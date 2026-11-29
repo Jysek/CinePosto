@@ -23,7 +23,7 @@ di successo, esclusioni). Le decisioni sono approvate.
 
 ## Passi
 
-- 0. Branch `feat/api-aggregation` dal `main` con il contratto già committato | files: — | done: branch attivo, `git status --porcelain` vuoto, i piani sono in storia (`git log --oneline -- docs/briefs/p0-api-aggregation`) | Stato: TODO
+- 0. Branch `feat/api-aggregation` dal `main` con il contratto già committato | files: — | done: branch attivo, `git status --porcelain` vuoto, i piani sono in storia (`git log --oneline -- docs/briefs/p0-api-aggregation`) | Stato: DONE
 - 1. Schema `ShowingWithCinema` e dettaglio film | files: `backend/app/schemas/showing.py`, `backend/app/schemas/film.py`, `backend/app/schemas/__init__.py`, `backend/app/routers/film.py` | done: `GET /film/{id}` espone `showings[].cinema.slug`; import di `ShowingWithCinema` dal container; `make test` verde | Stato: TODO
 - 2. Range di `/showings` con un service | files: `backend/app/services/showing_service.py`, `backend/app/routers/showings.py`, `backend/app/routers/cinema.py` | done: `date` vince; range default oggi..+7; `date_from > date_to` → 422; il cinema router usa lo stesso service; `make test` verde | Stato: TODO
 - 3. Test del contratto | files: `backend/tests/test_routers.py` | done: verdi i test — range = unione delle programmazioni per cinema nella stessa finestra; dettaglio con `cinema`; `date` singola invariata; range invertito 422 | Stato: TODO
