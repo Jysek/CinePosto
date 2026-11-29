@@ -52,8 +52,8 @@ jobs:
         # Il job notturno vive fuori dai package: si monta nel container del backend
         # per usare lo stesso ruff e pytest pinnati.
         run: |
-          docker compose run --rm -v ./deploy:/deploy backend python -m ruff check /deploy
-          docker compose run --rm -v ./deploy:/deploy backend python -m ruff format --check /deploy
+          docker compose run --rm -v ./deploy:/deploy backend python -m ruff check --config /app/ruff.toml /deploy
+          docker compose run --rm -v ./deploy:/deploy backend python -m ruff format --check --config /app/ruff.toml /deploy
           docker compose run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q
 
       - name: Scraper — lint (ruff)

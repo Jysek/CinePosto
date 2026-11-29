@@ -83,8 +83,8 @@ lint: ## Ruff (check + format) su backend, scraper e deploy
 	$(COMPOSE) run --rm backend python -m ruff format --check app/ tests/
 	$(SCRAPER) python -m ruff check scraper/ tests/
 	$(SCRAPER) python -m ruff format --check scraper/ tests/
-	$(COMPOSE) run --rm -v ./deploy:/deploy backend python -m ruff check /deploy
-	$(COMPOSE) run --rm -v ./deploy:/deploy backend python -m ruff format --check /deploy
+	$(COMPOSE) run --rm -v ./deploy:/deploy backend python -m ruff check --config /app/ruff.toml /deploy
+	$(COMPOSE) run --rm -v ./deploy:/deploy backend python -m ruff format --check --config /app/ruff.toml /deploy
 
 seed: ## Popola il DB dai JSON committati  ->  docker compose run --rm backend python -m app.seed_from_json
 	$(BACKEND) python -m app.seed_from_json
