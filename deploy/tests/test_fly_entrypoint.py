@@ -6,6 +6,7 @@ ogni package: qui si carica allo stesso modo, senza toccare `sys.path`.
 
 from __future__ import annotations
 
+import ast
 from importlib.util import module_from_spec, spec_from_file_location
 import inspect
 from pathlib import Path
@@ -113,5 +114,16 @@ def test_scheduler_thread_is_alive_when_the_server_starts(monkeypatch):
     assert "scrape-scheduler" in seen
 
 
-def test_main_does_not_replace_the_process_with_execvp():
-    assert "execvp(" not in inspect.getsource(job.main)
+def test_module_does_not_call_exec():
+    """Nessuna funzione del modulo può sostituire il processo: la docstring può nominarlo."""
+    tree = ast.parse(inspect.getsource(job))
+    exec_calls = [
+        node.func.attr
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "os"
+        and node.func.attr.startswith("exec")
+    ]
+    assert exec_calls == []

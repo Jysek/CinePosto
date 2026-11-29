@@ -1,8 +1,9 @@
 """Entrypoint di produzione su Fly.io.
 
 Un solo container fa due cose:
-  1) serve l'API e il web statico (uvicorn come processo principale, RIP 1);
-  2) alle 03:00 Europe/Rome esegue scrape + seed in un thread di servizio.
+  1) serve l'API e il web statico: l'entrypoint e' il PID 1 e uvicorn gira nella
+     thread principale;
+  2) alle 03:00 Europe/Rome esegue scrape + seed in un thread daemon.
 
 Perche' un thread e non un cron di piattaforma: il volume di Fly e' agganciato a una
 sola macchina, quindi un job su una macchina separata non potrebbe scrivere i JSON
