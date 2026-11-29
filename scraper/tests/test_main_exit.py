@@ -113,6 +113,33 @@ def test_main_exits_with_failure_when_only_cache_fills_the_run(stubbed_run):
     assert main_module.main(["--once"]) == 1
 
 
+def test_main_fails_when_all_connectors_raise_and_only_the_cache_fills_the_run(monkeypatch):
+    class FailingConnector:
+        def __init__(self, *args, **kwargs):
+            self.cinema_name = "Sala Test"
+            self.cinema_slug = "sala-test"
+
+        def scrape(self, today, dates=None):
+            raise RuntimeError("rete giù")
+
+    for name in CONNECTOR_CLASSES:
+        monkeypatch.setattr(main_module, name, FailingConnector)
+    monkeypatch.setattr(main_module, "today_local", lambda: date(2026, 11, 29))
+    monkeypatch.setattr(main_module, "get_week_dates", lambda: ["2026-11-29"] * 7)
+    monkeypatch.setattr(main_module, "load_previous_movies", lambda: [])
+    monkeypatch.setattr(main_module, "merge_films", lambda new, previous, today: list(new))
+    monkeypatch.setattr(main_module, "enrich_film", lambda film: film)
+    monkeypatch.setattr(main_module, "_save_cache", lambda slug, films: None)
+    monkeypatch.setattr(main_module, "_load_cache", lambda slug: [_film("Film dalla cache")])
+    monkeypatch.setattr(main_module, "setup_logging", lambda: None)
+    monkeypatch.setattr(main_module, "_write_atomic", lambda path, data: None)
+    monkeypatch.setattr(main_module, "save_snapshot", lambda today: None)
+    monkeypatch.setattr(main_module, "write_errors", lambda errors, today: None)
+    monkeypatch.setattr(main_module.time, "sleep", lambda seconds: None)
+
+    assert main_module.main(["--once"]) == 1
+
+
 def test_main_exits_zero_when_the_run_produces_active_films(stubbed_run):
     stubbed_run([_film("Film A")], [_film("Film A")])
 
