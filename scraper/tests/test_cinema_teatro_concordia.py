@@ -11,6 +11,7 @@ Se il sito cambia markup la fixture va ri-registrata.
 from __future__ import annotations
 
 from pathlib import Path
+import re
 from unittest import mock
 
 import responses
@@ -27,9 +28,54 @@ DATES = ["2026-09-20", "2026-09-21", "2026-09-22", "2026-09-23"]
 INVITE = "THE INVITE – IL PIACERE È TUTTO..."
 ULTIMO = "ULTIMO – TUTTO. LIVE A TOR VERGATA"
 
+FILM_URL_RE = re.compile(r"https://www\.cineconcordia\.it/films/")
+
+# Sinossi finta ma plausibile (oltre MIN_SYNOPSIS_CHARS e più lunga del one-liner
+# dei test): le fixture non hanno la pagina film, una GET per ogni trama debole.
+FILM_SYNOPSIS = (
+    "Una pasticcera di paese e il nipote attraversano l'Umbria per ritrovare il quaderno "
+    "delle ricette perdute, tra forni antichi, sagre e rancori di famiglia che si sciolgono "
+    "a tavola. Lungo la strada incontrano una banda di musicisti girovaghi, un sindaco che "
+    "promette miracoli e un cane che conosce tutte le strade sterrate della valle."
+)
+
+# One-liner vero (> MIN_SYNOPSIS_CHARS): debole solo perché inizia con «film del».
+ONE_LINER = (
+    "film del 2026 diretto da Mario Rossi, con un cast di esordienti e una storia di paese "
+    "raccontata in un'ora e mezza: non è una trama, è la scheda sintetica che Wikidata "
+    "pubblica per ogni film."
+)
+ONE_LINER_FILM_URL = "https://www.cineconcordia.it/films/tic-toc/"
+ONE_LINER_HOME = f"""
+<div itemscope itemtype="http://schema.org/ScreeningEvent">
+  <div itemprop="workPresented" itemscope itemtype="http://schema.org/Movie">
+    <meta itemprop="name" content="Tic Toc"/>
+    <meta itemprop="url" content="https://www.cineconcordia.it/films/tic-toc/"/>
+    <meta itemprop="description" content="{ONE_LINER}"/>
+  </div>
+  <div itemprop="startDate" content="2026-09-20T18:30:00+02:00">18:30</div>
+</div>
+"""
+
 
 def _load(name: str) -> str:
     return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+def _film_page(synopsis: str, og_description: str = "og:description corta") -> str:
+    """Pagina film minima: `article p` (vince) + og:description (perde)."""
+    return (
+        "<html><head>"
+        f'<meta property="og:description" content="{og_description}"/>'
+        "</head><body>"
+        f"<article><p>{synopsis}</p></article>"
+        "</body></html>"
+    )
+
+
+def _register_film_pages(synopsis: str = FILM_SYNOPSIS) -> None:
+    """Registra la pagina film di ogni film della fixture: una GET per trama debole."""
+    responses.add(responses.GET, FILM_URL_RE, body=_film_page(synopsis), status=200)
 
 
 def _by_title(films: list[Film], title: str) -> Film:
@@ -39,6 +85,7 @@ def _by_title(films: list[Film], title: str) -> Film:
 @responses.activate
 def test_extracts_movies_and_screenings_from_homepage_microdata():
     responses.add(responses.GET, CONCORDIA_URL, body=_load("concordia_home.html"), status=200)
+    _register_film_pages()
 
     result = CinemaTeatroConcordiaConnector().scrape(TODAY, dates=DATES)
 
@@ -50,6 +97,7 @@ def test_extracts_movies_and_screenings_from_homepage_microdata():
 @responses.activate
 def test_parses_start_date_from_content_attribute():
     responses.add(responses.GET, CONCORDIA_URL, body=_load("concordia_home.html"), status=200)
+    _register_film_pages()
 
     result = CinemaTeatroConcordiaConnector().scrape(TODAY, dates=DATES)
     film = _by_title(result.films, INVITE)
@@ -62,6 +110,7 @@ def test_parses_start_date_from_content_attribute():
 @responses.activate
 def test_reads_screening_event_with_single_quoted_itemtype():
     responses.add(responses.GET, CONCORDIA_URL, body=_load("concordia_home.html"), status=200)
+    _register_film_pages()
 
     # `itemtype='http://schema.org/ScreeningEvent'` (apici singoli) deve essere
     # riconosciuto come gli stessi eventi scritti con le virgolette doppie.
@@ -74,6 +123,7 @@ def test_reads_screening_event_with_single_quoted_itemtype():
 @responses.activate
 def test_deduplicates_movie_appearing_both_ancestor_and_work_presented():
     responses.add(responses.GET, CONCORDIA_URL, body=_load("concordia_home.html"), status=200)
+    _register_film_pages()
 
     result = CinemaTeatroConcordiaConnector().scrape(TODAY, dates=DATES)
 
@@ -96,6 +146,7 @@ def test_deduplicates_movie_appearing_both_ancestor_and_work_presented():
 @responses.activate
 def test_maps_movie_duration_pt_to_minutes():
     responses.add(responses.GET, CONCORDIA_URL, body=_load("concordia_home.html"), status=200)
+    _register_film_pages()
 
     result = CinemaTeatroConcordiaConnector().scrape(TODAY, dates=DATES)
 
@@ -106,6 +157,7 @@ def test_maps_movie_duration_pt_to_minutes():
 @responses.activate
 def test_filters_events_outside_requested_dates():
     responses.add(responses.GET, CONCORDIA_URL, body=_load("concordia_home.html"), status=200)
+    _register_film_pages()
 
     result = CinemaTeatroConcordiaConnector().scrape(TODAY, dates=["2026-09-22"])
 
@@ -117,6 +169,7 @@ def test_filters_events_outside_requested_dates():
 @responses.activate
 def test_decodes_html_entities_in_title():
     responses.add(responses.GET, CONCORDIA_URL, body=_load("concordia_home.html"), status=200)
+    _register_film_pages()
 
     result = CinemaTeatroConcordiaConnector().scrape(TODAY, dates=DATES)
 
@@ -128,6 +181,7 @@ def test_decodes_html_entities_in_title():
 @responses.activate
 def test_tags_showings_with_cinema_name_and_slug():
     responses.add(responses.GET, CONCORDIA_URL, body=_load("concordia_home.html"), status=200)
+    _register_film_pages()
 
     result = CinemaTeatroConcordiaConnector().scrape(TODAY, dates=DATES)
 
@@ -139,6 +193,7 @@ def test_tags_showings_with_cinema_name_and_slug():
 @responses.activate
 def test_sends_project_user_agent():
     responses.add(responses.GET, CONCORDIA_URL, body=_load("concordia_home.html"), status=200)
+    _register_film_pages()
 
     CinemaTeatroConcordiaConnector().scrape(TODAY, dates=DATES)
 
@@ -173,3 +228,36 @@ def test_fetch_film_detail_is_not_needed_for_homepage_metadata():
     connector = CinemaTeatroConcordiaConnector()
 
     assert connector.fetch_film_detail("https://www.cineconcordia.it/films/the-invite/") is None
+
+
+@responses.activate
+def test_replaces_one_liner_with_first_article_paragraph_from_film_page():
+    responses.add(responses.GET, CONCORDIA_URL, body=ONE_LINER_HOME, status=200)
+    responses.add(
+        responses.GET,
+        ONE_LINER_FILM_URL,
+        body=_film_page(FILM_SYNOPSIS, og_description="Trama da og:description che non deve vincere"),
+        status=200,
+    )
+
+    result = CinemaTeatroConcordiaConnector().scrape(TODAY, dates=[TODAY])
+
+    assert result.errors == []
+    assert result.films[0].description == FILM_SYNOPSIS
+    # La richiesta alla pagina film è registrata: una sola, dopo la homepage.
+    assert [call.request.url for call in responses.calls] == [CONCORDIA_URL, ONE_LINER_FILM_URL]
+
+
+@responses.activate
+def test_keeps_one_liner_when_film_page_fails():
+    responses.add(responses.GET, CONCORDIA_URL, body=ONE_LINER_HOME, status=200)
+    responses.add(responses.GET, ONE_LINER_FILM_URL, status=500)
+
+    with mock.patch("scraper.http.time.sleep", return_value=None):
+        result = CinemaTeatroConcordiaConnector().scrape(TODAY, dates=[TODAY])
+
+    # Errore non fatale: il film resta, con la descrizione originale.
+    assert result.films[0].description == ONE_LINER
+    assert len(result.errors) == 1
+    assert result.errors[0].phase == "detail"
+    assert result.errors[0].url == ONE_LINER_FILM_URL

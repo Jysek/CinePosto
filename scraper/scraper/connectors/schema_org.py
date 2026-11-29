@@ -87,6 +87,35 @@ def filter_films_to_dates(films: list[Film], dates: list[str] | None) -> list[Fi
     return filtered
 
 
+def extract_synopsis_from_html(html_text: str) -> str | None:
+    """Estrae la trama da una pagina film già scaricata (nessun I/O).
+
+    Ordine di preferenza: primo paragrafo non vuoto dentro `article` (il tema
+    dei siti delle sale ci mette la sinossi vera), poi `og:description`, infine
+    la meta description. HTML vuoto o non parsabile → None, mai eccezioni: la
+    trama è un arricchimento, non deve far fallire il connettore.
+    """
+    if not html_text or not html_text.strip():
+        return None
+    try:
+        soup = BeautifulSoup(html_text, "lxml")
+    except Exception as exc:  # lxml è tollerante, ma un HTML ostile non deve sollevare
+        logger.debug("HTML non parsabile per la trama: %s", exc)
+        return None
+
+    for paragraph in soup.select("article p"):
+        text = paragraph.get_text(" ", strip=True)
+        if text:
+            return text
+
+    for attrs in ({"property": "og:description"}, {"name": "description"}):
+        meta = soup.find("meta", attrs=attrs)
+        content = _attr_str(meta, "content") if meta is not None else None
+        if content and content.strip():
+            return content.strip()
+    return None
+
+
 class SchemaOrgExtractor:
     """Parametrizza l'estrazione schema.org con il contesto del cinema.
 

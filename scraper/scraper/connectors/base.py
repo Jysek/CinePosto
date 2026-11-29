@@ -3,8 +3,86 @@
 from __future__ import annotations
 
 import abc
+from dataclasses import replace
+import logging
+import re
 
-from scraper.models import ScrapeResult
+import requests
+
+from scraper.connectors.schema_org import extract_synopsis_from_html
+from scraper.errors import make_error
+from scraper.http import retry_request
+from scraper.models import CinemaError, Film, ScrapeResult
+from scraper.normalizer import is_truncated_description, pick_fuller_description
+
+logger = logging.getLogger(__name__)
+
+# Sotto questa soglia un testo non è una trama ma un one-liner da homepage o una
+# meta description tagliata: le sinossi vere delle sale stanno fra 200 e 880 char.
+MIN_SYNOPSIS_CHARS = 150
+
+# One-liner di Wikidata già cachati («film del 2026 diretto da…»): non sono trame.
+_ONE_LINER_RE = re.compile(r"^(?:film del \d{4}\b|film diretto da\b)", re.IGNORECASE)
+
+
+def is_weak_synopsis(text: str | None) -> bool:
+    """True se il testo non è una trama utilizzabile.
+
+    Debole = vuoto, più corto di `MIN_SYNOPSIS_CHARS`, troncato con i puntini di
+    sospensione (meta description dei CMS) oppure one-liner che inizia con
+    «film del <anno>» / «film diretto da».
+    """
+    if not text or not text.strip():
+        return True
+    stripped = text.strip()
+    if len(stripped) < MIN_SYNOPSIS_CHARS:
+        return True
+    if is_truncated_description(stripped):
+        return True
+    return _ONE_LINER_RE.match(stripped) is not None
+
+
+def fill_synopses_from_film_pages(
+    session: requests.Session,
+    films: list[Film],
+    *,
+    cinema_name: str,
+    label: str,
+    errors: list[CinemaError] | None = None,
+) -> None:
+    """Sostituisce le trame deboli con il primo `article p` della pagina film.
+
+    Una sola richiesta per film che ne ha bisogno (la lista arriva già filtrata
+    per data). Gli errori di rete/parsing non sono fatali: warning nei log e,
+    se il connettore passa `errors`, una voce in `ScrapeResult.errors`. La lista
+    `films` viene aggiornata in place con `Film` nuovi (`replace`).
+    """
+    for index, film in enumerate(films):
+        if not is_weak_synopsis(film.description):
+            continue
+        url = _film_page_url(film)
+        if url is None:
+            continue
+        try:
+            page_html = retry_request("get", url, session, label=label).text
+            candidate = extract_synopsis_from_html(page_html)
+        except Exception as exc:
+            logger.warning("%s: trama non recuperata da %s: %s", label, url, exc)
+            if errors is not None:
+                errors.append(make_error(cinema_name, exc, "detail", url=url))
+            continue
+        if candidate and pick_fuller_description(candidate, film.description) == candidate:
+            films[index] = replace(film, description=candidate)
+
+
+def _film_page_url(film: Film) -> str | None:
+    """URL della pagina film da leggere: il primo showing, se è http(s)."""
+    if not film.present_in:
+        return None
+    url = film.present_in[0].source_url
+    if url and url.startswith(("http://", "https://")):
+        return url
+    return None
 
 
 class BaseConnector(abc.ABC):
