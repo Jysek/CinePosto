@@ -1,6 +1,9 @@
 # App — React Native + Expo
 
-> Verificato su `247a42d` (`2026-11-23`): stack allineato a Expo SDK 58 (React Native 0.88.1,
+> Verificato su `b27b223` (2026-11-29): Home, Cerca e dettaglio film ricontrollati sul codice —
+> 3, 2 e 1 richiesta per schermata, nessun fan-out per cinema; `getShowings` passa `date` oppure
+> `date_from`/`date_to`; il dettaglio legge gli orari da `GET /film/{id}`.
+> Precedente: `247a42d` (`2026-11-23`): stack allineato a Expo SDK 58 (React Native 0.88.1,
 > React 19.3.0, react-native-web 0.21.4); le quattro schermate ricontrollate sull'export web con
 > Playwright. Il banner «Programmazione non aggiornata» (`StaleDataBanner`) è quello verificato
 > su fase-7 (2026-10-03) e non è cambiato.
@@ -105,11 +108,17 @@ SplashScreen
 
 ## Schermate
 
-- **FilmsTab** (Home): costruisce l'elenco film **dagli spettacoli della data
-  selezionata** (ogni spettacolo del backend porta con sé il film annidato), quindi
-  ogni giorno mostra esattamente ciò che è in cartellone. In cima un carosello
-  `SwipeableHero` con i primi film; sotto la `DateBar` (7 giorni) e la `MovieGrid`.
-  C'è un filtro per cinema (modal) e il pull-to-refresh.
+- **FilmsTab** (Home): **3 richieste** in parallelo — `GET /dataset` (banner di
+  freschezza), `GET /cinema` (modal filtro, tutte le sale) e `GET /showings?date=X`
+  (cartellone della data selezionata). Gli spettacoli arrivano già denormalizzati con
+  film e cinema annidati: ne nasce una card per film, con `cinemaSlugs` per il filtro e
+  `cinemaNames` per l'hero (`SwipeableHero` lo legge: se resta vuoto i nomi dei cinema
+  spariscono senza errori visibili). Così ogni giorno mostra esattamente ciò che è in
+  cartellone, tutti i cinema in una sola chiamata. In cima il carosello con i primi
+  film; sotto la `DateBar` (7 giorni) e la `MovieGrid`. C'è un filtro per cinema (modal)
+  e il pull-to-refresh. Nel modal una sala senza spettacoli nella data scelta **resta
+  elencata**, in grigio con `(nessun orario)`, e resta selezionabile: una sala muta non
+  deve sparire né sembrare rotta.
   Sotto l'header compare il banner `StaleDataBanner` quando il backend dice che i
   dati non sono aggiornati (`GET /dataset`, campo `is_stale`): **non bloccante** —
   la programmazione resta leggibile, l'avviso la accompagna — e con il bottone
@@ -120,6 +129,10 @@ SplashScreen
   `formatDateTime()` (`utils/dates.js`).
 - **SearchTab** (Cerca): ricerca per titolo con **debounce 300 ms** e annullamento
   delle risposte obsolete (`requestId`): se digiti in fretta conta solo l'ultima query.
+  **2 richieste** per query utile — `GET /film/search?q=` e
+  `GET /showings?date_from&date_to` sulla finestra `getNext7Days()` — poi match per
+  `film.id` per riempire `cinemaNames`; un film senza orari nella finestra resta senza
+  cinema.
 - **LocationTab** (Località): mappa OpenFreeMap con i cinema (marker con logo) e
   l'elenco con indirizzi; il tap apre il cinema in Google Maps **alla scheda del
   luogo salvato** (nome, foto, recensioni, orari): unica fonte dell'URL è
@@ -136,10 +149,15 @@ SplashScreen
   indirizzo, coordinate e place URL non sono costanti dell'app. In
   `constants/cinemas.js` restano colore e logo (presentazione) più la
   riesportazione di `cinemaMapsUrl` per `mapHtml.js`.
-- **MovieDetailScreen** (dettaglio): poster, durata, regista, generi, trama con
-  "leggi di più", link al trailer (ricerca YouTube) e **orari raggruppati per cinema**
-  nella data scelta. Si apre sulla data da cui arrivi (passata dalla Home) e, se quel
-  film in quella data non ha orari, salta alla prima data utile.
+- **MovieDetailScreen** (dettaglio): **1 richiesta** — `GET /film/{id}`, che porta già
+  `showings[]` con il `cinema` annidato e **senza** `film` (il film è il padre della
+  risposta). Gli orari vengono riportati alla finestra `getNext7Days()`, perché il
+  backend li restituisce da oggi in poi anche oltre i 7 giorni: senza il filtro una
+  data fuori finestra risulterebbe selezionata senza tab attivo.
+  Poster, durata, regista, generi, trama con "leggi di più", link al trailer (ricerca
+  YouTube) e **orari raggruppati per cinema** nella data scelta. Si apre sulla data da
+  cui arrivi (passata dalla Home) e, se quel film in quella data non ha orari, salta
+  alla prima data utile.
   La trama è collassata a `SYNOPSIS_COLLAPSED_LINES` righe (`numberOfLines`) e il
   bottone "Leggi di più" / "Mostra meno" compare **solo se il testo sfora davvero**:
   un testo invisibile senza clamp misura con `onLayout` l'altezza naturale e la
@@ -173,18 +191,20 @@ Chiama il backend via `fetch`; l'indirizzo base è in `constants/config.js`.
 | `getCinemaBySlug(slug)` | `GET /cinema/{slug}` |
 | `getCinemaShowings(slug, from, to)` | `GET /cinema/{slug}/showings?date_from=&date_to=` |
 | `getShowingsToday()` | `GET /showings` |
-| `getShowings(filters)` | `GET /showings?date=YYYY-MM-DD` |
+| `getShowings(filters)` | `GET /showings?date=YYYY-MM-DD` oppure `GET /showings?date_from=&date_to=` |
 | `getDatasetInfo()` | `GET /dataset` |
 
-Le funzioni `getFilmsToday`, `getCinemaBySlug`, `getShowingsToday` e `getShowings` sono
-esposte ma non ancora usate dalle schermate: le quattro che leggono i dati sono
-`getCinemas`, `getCinemaShowings` (Home, Cerca e dettaglio) e `getFilmById` (dettaglio)
-più `searchFilms`, e la Home chiama anche `getDatasetInfo` per il banner di freschezza.
+Usate dalle schermate: `getDatasetInfo`, `getCinemas` e `getShowings({ date })` per la Home;
+`searchFilms` e `getShowings({ date_from, date_to })` per la Cerca; `getFilmById` per il dettaglio
+(che così non chiama nessun endpoint di spettacoli). Restano esposte ma non chiamate dalle schermate
+`getFilmsToday`, `getCinemaBySlug`, `getShowingsToday` e `getCinemaShowings`.
 I preferiti (`addFavorite`, `getFavorites`, …) sono **locali**, salvati
 in AsyncStorage.
 
-> **Forma dei dati**: gli spettacoli del backend (`ShowingDetail`) hanno il film e il
-> cinema **annidati** → si leggono `s.film.id` e `s.cinema.slug` (non campi piatti).
+> **Forma dei dati**: gli spettacoli di `GET /showings` (`ShowingDetail`) hanno il film e il
+> cinema **annidati** → si leggono `s.film.id` e `s.cinema.slug` (non campi piatti). In
+> `GET /film/{id}` ogni spettacolo (`ShowingWithCinema`) ha il `cinema` annidato ma **non** il
+> `film`: il padre della risposta è già il film.
 
 ### Indirizzo del backend — `config.js`
 

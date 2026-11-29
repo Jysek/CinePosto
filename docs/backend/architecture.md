@@ -1,6 +1,9 @@
 # Backend — Architettura tecnica
 
-> Verificato su `cd3804c` (2026-11-19): tabella `dataset_meta` nel modello dati e
+> Verificato su `b27b223` (2026-11-29): `showing_service` è l'unica fonte della finestra di default
+> (oggi → +7 giorni) usata da `GET /showings` e da `GET /cinema/{slug}/showings`; `GET /film/{id}`
+> annida il cinema in `showings[]` (`ShowingWithCinema`, senza `film`).
+> Precedente: `cd3804c` (2026-11-19): tabella `dataset_meta` nel modello dati e
 > freschezza pubblica presa dalla run nel seed.
 > Precedente: fase-7 (`2026-10-03`) — endpoint pubblico `GET /api/v1/dataset` con
 > `dataset_service`/`dataset_repo` nel rispetto del layering (12 endpoint).
@@ -138,7 +141,7 @@ seeded_at     datetime default now  -- aggiornato a ogni seed: quando il seed ha
 | `GET`  | `/api/v1/film/settimana` | Film in programmazione oggi → +7 giorni |
 | `GET`  | `/api/v1/film/search?q=...&limit=...` | Ricerca per titolo (min 2 caratteri) |
 | `GET`  | `/api/v1/film/{film_id}` | Dettaglio film + prossimi showings |
-| `GET`  | `/api/v1/showings?date=YYYY-MM-DD` | Spettacoli di una data (default: oggi) |
+| `GET`  | `/api/v1/showings?date` o `?date_from&date_to` | Spettacoli di tutti i cinema in una data o in un range (default: oggi → +7 giorni) |
 | `GET`  | `/api/v1/dataset` | Riepilogo pubblico del dataset: conteggi e freschezza dei dati |
 | `POST` | `/api/v1/admin/reimport` | Rilegge JSON scraper (header `X-Admin-Token` richiesto) |
 | `GET`  | `/api/v1/admin/dataset-info` | Conteggi e ultima data dataset (protetto) |

@@ -1,6 +1,7 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `b41bdef` (`2026-11-29`): deploy online su Fly.io (8 cinema, 32 film, 139 spettacoli).
+> Verificato su `b27b223` (2026-11-29): aggregazione API (Home 3 GET, Cerca 2, Dettaglio 1) e
+> backend a 99 test. Deploy online su Fly.io (8 cinema, 32 film, 139 spettacoli).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -14,7 +15,7 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 | Area | Stato | Dove |
 |---|---|---|
 | Scraper | 8 connettori attivi | `scraper/copertura.md` |
-| Backend | 12 endpoint REST, 95 test | `backend/api.md` |
+| Backend | 12 endpoint REST, 99 test | `backend/api.md` |
 | App | web + iOS + Android, dati dall'API | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa | `deploy.md` |
 
@@ -377,3 +378,4 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   Docker attivo, quindi lint e test girano in CI. La prima CI è risultata rossa per due cause:
   import non ordinati in `main.py` (`5f6beda`) e deriva di `expo-doctor` — `expo` 58.1.0 e
   `expo-splash-screen` 58.0.15 (`a1987a8`), doctor 20/20 ed export web verdi.
+- **2026-11-29** — P0-A aggregazione API: la Home smette di fare una richiesta per cinema (3 GET: dataset, cinema, showings della data), la Cerca scende a 2 GET e il dettaglio film a 1 (GET /film/{id} ora annida il cinema in `showings[]`). `GET /showings` accetta un range `date_from`/`date_to` (default oggi → +7, `date` vince, range invertito 422) con i default in un nuovo `showing_service` condiviso con `/cinema/{slug}/showings`. Nel filtro della Home una sala senza orari resta elencata con `(nessun orario)`, in grigio, e selezionabile. Verificato sull'export web con Playwright (3/2/1 richieste, 4 sale mute su 8 nella data) e con 4 test backend nuovi; lint pulito, 99 test backend e 194 scraper. Docs: `api.md` §4.3/§4.6/§4.8/§8, `app/overview.md`, `backend/architecture.md`, conteggi allineati.

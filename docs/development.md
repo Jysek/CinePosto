@@ -1,8 +1,8 @@
 # Guida allo sviluppo
 
-> Verificato su `247a42d` (`2026-11-23`): app su Expo SDK 58 e prerequisito Node 22.13+ per il
-> tooling dell'SDK. Comandi di app e test ricontrollati; numeri dei test invariati dall'ultima
-> verifica (`056f04f`, `2026-09-26`).
+> Verificato su `b27b223` (`2026-11-29`): app su Expo SDK 58 e prerequisito Node 22.13+ per il
+> tooling dell'SDK. Comandi di app e test ricontrollati; numeri dei test allineati alla misura
+> di questa verifica (99 backend, 194 scraper di cui 1 `xfail`).
 
 > **Ambiente primario: Docker** (backend + scraper), uguale su Windows e macOS.
 > Scorciatoie in `make help`; setup passo-passo su Windows in
@@ -139,17 +139,19 @@ Swagger UI: `http://localhost:8000/docs`.
 ### Test
 
 ```bash
-python -m pytest tests/ -q       # 70 test (~0.2s)
+python -m pytest tests/ -q       # 99 test (~2s)
 python -m pytest tests/ -v       # verbose
 ```
 
 Setup dei test:
 - `conftest.py` — SQLite in-memory + `StaticPool` + override di `get_db`
 - `test_config.py` — 5 test sulla configurazione (token admin, path, CORS)
-- `test_repositories.py` — 21 unit test sui repository (normalizzazione titoli, upsert, search)
-- `test_routers.py` — 12 end-to-end via TestClient FastAPI
+- `test_cinema_maps_place_url.py` — 7 test sul link Google Maps delle sale (`maps_place_url`)
+- `test_repositories.py` — 25 unit test sui repository (normalizzazione titoli, upsert, search)
+- `test_routers.py` — 25 end-to-end via TestClient FastAPI (dettaglio, ricerca, range degli spettacoli)
 - `test_maintenance_dedup.py` — 10 test sullo script di fusione dei film duplicati
 - `test_seed_archive.py` — 8 test sull'archiviazione dei residui del seed (soft delete)
+- `test_seed_dataset_meta.py` — 7 test sulla meta del dataset (`generated_at` in UTC, riga unica)
 - `test_seed_identity.py` — 8 test sulla guardia di identità del seed (un film = una riga: riuso via `wikidata_id`, conflitti segnalati)
 - `test_maintenance_migrate_removed_at.py` — 4 test sulla migrazione idempotente delle colonne `removed_at`
 

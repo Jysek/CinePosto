@@ -30,8 +30,8 @@ di successo, esclusioni). Le decisioni sono approvate.
 - 4. Home in una chiamata, con la sala muta visibile | files: `app/src/screens/FilmsTab.js` | done: 3 GET (`dataset`, `cinema`, `showings?date=`); stessi film e filtro; `cinemaNames` valorizzato; `(nessun orario)` sulle sale a zero | Stato: DONE
 - 5. Cerca in due chiamate | files: `app/src/screens/SearchTab.js` | done: 2 GET (`search` + `showings` range); stessi nomi cinema per film | Stato: DONE
 - 6. Dettaglio in una chiamata | files: `app/src/screens/MovieDetailScreen.js` | done: 1 GET (`/film/{id}`); stessi gruppi/orari e salto alla prima data utile; nessun `getCinemaShowings` nel file | Stato: DONE
-- 7. Aggiorna i documenti | files: `docs/backend/api.md`, `docs/app/overview.md`, `docs/stato-e-diario.md` | done: §4.6 e §4.8 documentano cinema e range; §8 «Quando caricare cosa» non parla più di una richiesta per cinema; tabella client e diario aggiornati | Stato: TODO
-- 8. Allinea i conteggi dei test | files: `AGENTS.md`, `README.md`, `docs/panoramica.md`, `Makefile`, `docs/development-windows.md`, `docs/stato-e-diario.md` | done: ogni numero dichiarato è uguale a `pytest -q` misurato | Stato: TODO
+- 7. Aggiorna i documenti | files: `docs/backend/api.md`, `docs/app/overview.md`, `docs/stato-e-diario.md` | done: §4.6 e §4.8 documentano cinema e range; §8 «Quando caricare cosa» non parla più di una richiesta per cinema; tabella client e diario aggiornati | Stato: DONE
+- 8. Allinea i conteggi dei test | files: `AGENTS.md`, `README.md`, `docs/panoramica.md`, `Makefile`, `docs/development-windows.md`, `docs/stato-e-diario.md` | done: ogni numero dichiarato è uguale a `pytest -q` misurato | Stato: DONE
 - 9. Gate, review e push | files: — | done: `make lint`, `make test`, `npx expo export --platform web`, `make check-console` verdi su albero pulito; `reviewer` e `reviewer-contract` senza P0/P1 aperti; branch pushato su `origin` | Stato: TODO
 
 ## Lanes

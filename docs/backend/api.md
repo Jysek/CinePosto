@@ -1,6 +1,9 @@
 # CinePosto — Contratto API (v1)
 
-> Verificato su `cd3804c` (2026-11-19): `latest_scraped_at` viene dalla run di scraping, non dall'insert (§4.10).
+> Verificato su `b27b223` (2026-11-29): `GET /showings` accetta `date` oppure `date_from`/`date_to`
+> (§4.8), `GET /cinema/{slug}/showings` risponde 422 sul range invertito con il 404 che scatta prima
+> (§4.3), `GET /film/{id}` annida `cinema` in `showings[]` senza ripetere il film (§4.6).
+> Precedente: `cd3804c` (2026-11-19): `latest_scraped_at` viene dalla run di scraping, non dall'insert (§4.10).
 > Precedente: fase-7 (2026-10-03) — nuovo endpoint pubblico `GET /dataset` (§4.10).
 > Precedente: fase-19 (2026-10-03) — campo `maps_place_url` in `Cinema`/`CinemaWithCount` (§4.1, §4.2).
 > Precedente: `a360d5a` (`2026-09-25`) — semantica dei film/spettacoli archiviati (§2, §4.6, §5).
@@ -105,7 +108,8 @@ Il progetto è **JavaScript** (`.js`), non TypeScript. Per avere comunque **auto
  * @property {string|null} director
  * @property {string|null} synopsis
  * @property {string|null} wikidata_id
- * @property {Showing[]} showings    - prossimi spettacoli, ordinati per data
+ * @property {ShowingWithCinema[]} showings - prossimi spettacoli, ordinati per data; ognuno porta il
+ *   `cinema` annidato e NON il `film` (il film è già questo oggetto)
  */
 
 /**
@@ -120,6 +124,12 @@ Il progetto è **JavaScript** (`.js`), non TypeScript. Per avere comunque **auto
 
 /**
  * @typedef {Showing & { cinema: Cinema, film: Film }} ShowingDetail
+ */
+
+/**
+ * @typedef {Showing & { cinema: Cinema }} ShowingWithCinema
+ *   - spettacolo di un film: il `cinema` c'è, il `film` no, perché è il padre della
+ *     risposta `GET /film/{id}`
  */
 
 /**
@@ -237,7 +247,11 @@ async function fetchCinemas() {
 **Path params**: `slug`
 **Query params** (entrambi opzionali):
 - `date_from` (default: oggi)
-- `date_to` (default: +7 giorni)
+- `date_to` (default: `date_from` + 7 giorni, cioè 8 giorni inclusi anche quando `date_from` è nel
+  futuro)
+
+I default sono gli stessi di `GET /showings` (§4.8): le due rotte condividono la finestra, quindi lo
+stesso range dà la stessa copertura sia su un cinema sia su tutti.
 
 **Response**: `ShowingDetail[]` — include il film per ogni spettacolo (niente N+1 lato client).
 
@@ -262,7 +276,14 @@ curl "http://localhost:8000/api/v1/cinema/postmodernissimo/showings?date_from=20
 ]
 ```
 
-**Errori**: `404` se `slug` non esiste; **NON** ritorna 404 se semplicemente non ci sono showings → ritorna `[]`.
+**Errori**:
+- `404` se `slug` non esiste. Scatta **prima** del controllo sul range: uno slug sbagliato non
+  diventa un 422.
+- `422` se `date_from` è successiva a `date_to`. Un range invertito è una richiesta malformata e
+  adesso è un errore esplicito, non una lista vuota.
+- Nessun 404 quando il cinema esiste ma non ha spettacoli nella finestra: risponde `[]`.
+
+**Nota**: l'app integrata non chiama questo endpoint (la Home usa `GET /showings?date=`, vedi §8).
 
 ---
 
@@ -271,9 +292,9 @@ curl "http://localhost:8000/api/v1/cinema/postmodernissimo/showings?date_from=20
 **URL**: `GET /api/v1/film/oggi`
 **Response**: `Film[]` (versione "card", senza sinossi/regista)
 
-Uso principale previsto: **schermata Home**. Oggi la Home costruisce il cartellone dagli
-**spettacoli** (`GET /cinema/{slug}/showings`, vedi §8): l'endpoint resta disponibile
-per un caricamento leggero della sola lista film.
+Uso principale previsto: caricamento leggero della sola lista film. L'app integrata non lo chiama:
+la Home costruisce il cartellone dagli spettacoli di una data (`GET /showings?date=YYYY-MM-DD`,
+vedi §8).
 
 **Esempio risposta**:
 ```json
@@ -306,6 +327,11 @@ Uguale a `oggi` ma range più ampio (oggi → +6 giorni).
 **Path params**: `id` (integer)
 **Response**: `FilmDetail` — versione completa con sinossi + `showings[]`
 
+`showings[]` è `ShowingWithCinema`: gli stessi campi di uno spettacolo più il `cinema` annidato,
+**senza** `film` (il film è già il padre della risposta: ripeterlo dentro ogni orario
+duplicherebbe la stessa scheda una volta per sala e per data). Gli spettacoli tornano da oggi in
+poi, anche oltre i 7 giorni; l'app li filtra alla finestra del selettore date.
+
 **Esempio risposta**:
 ```json
 {
@@ -320,7 +346,15 @@ Uguale a `oggi` ma range più ampio (oggi → +6 giorni).
   "synopsis": "Un giovane uomo si ritrova coinvolto in una lotta...",
   "wikidata_id": "Q97154362",
   "showings": [
-    { "id": 128, "date": "2026-07-02", "times": ["18:30"], "language": "ITA", "screen": "Sala 1", "buy_url": "https://..." }
+    {
+      "id": 128,
+      "date": "2026-07-02",
+      "times": ["18:30"],
+      "language": "ITA",
+      "screen": "Sala 1",
+      "buy_url": "https://...",
+      "cinema": { "slug": "postmodernissimo", "name": "PostModernissimo", "...": "..." }
+    }
   ]
 }
 ```
@@ -344,14 +378,38 @@ Uso principale: **barra ricerca** con debounce lato app (300ms) per non spammare
 
 ---
 
-### 4.8 `GET /showings?date=YYYY-MM-DD` — Spettacoli di una data
+### 4.8 `GET /showings` — Spettacoli di una data o di un range
 
-**URL**: `GET /api/v1/showings?date=YYYY-MM-DD`
-**Query params**: `date` (opzionale, default: oggi)
+**URL**: `GET /api/v1/showings?date=YYYY-MM-DD` oppure
+`GET /api/v1/showings?date_from=YYYY-MM-DD&date_to=YYYY-MM-DD`
 
-**Response**: `ShowingDetail[]` — include cinema e film per ogni showing.
+**Query params** (tutti opzionali):
 
-Uso: **schermata "cosa danno oggi in tutti i cinema"**.
+| Parametro | Tipo | Default | Significato |
+|---|---|---|---|
+| `date` | `YYYY-MM-DD` | — | una sola data; se presente **vince** su `date_from`/`date_to` |
+| `date_from` | `YYYY-MM-DD` | oggi | inizio del range (incluso) |
+| `date_to` | `YYYY-MM-DD` | `date_from` + 7 giorni | fine del range (inclusa): 8 giorni in totale |
+
+Regole:
+- con `date` la risposta è quella della data singola, identica a prima che il range esistesse.
+  `date` **decide quale query parte**, non rende lecita una sintassi sbagliata: il range viene
+  validato comunque.
+- senza `date` vale il range `date_from..date_to`. Il default di `date_to` si ancora a `date_from`,
+  non a «oggi»: una finestra che parte nel futuro resta di 8 giorni.
+- `date_from > date_to` → **422** con un `detail` esplicito (`date_from non può essere successiva a
+  date_to`). Un range invertito è un errore della richiesta, non una lista vuota.
+
+**Response**: `ShowingDetail[]` — include cinema e film annidati per ogni showing, in una sola
+chiamata per tutti i cinema.
+
+**Esempio richiesta**:
+```bash
+curl "http://localhost:8000/api/v1/showings?date_from=2026-07-02&date_to=2026-07-09"
+```
+
+**Uso**: la Home chiede gli spettacoli di una data (`date=`); la ricerca chiede la settimana
+(`date_from`/`date_to`). È una sola richiesta al posto di una per cinema (vedi §8).
 
 ---
 
@@ -448,7 +506,7 @@ notturna delle 03:00 (timer systemd: scraper e poi seed).
 |---|---|---|
 | **200** | OK | Mostra dati |
 | **404** | Risorsa non esiste (film_id o cinema_slug errato) oppure film archiviato | Mostra schermata "non trovato" |
-| **422** | Query param malformato (es. `date=pippo`) | Mostra errore "parametri non validi" — bug tuo, non del backend |
+| **422** | Query param malformato (es. `date=pippo`) oppure range invertito (`date_from` successiva a `date_to`, sia su `/showings` sia su `/cinema/{slug}/showings`) | Mostra errore "parametri non validi" — bug tuo, non del backend |
 | **500** | Errore server | Mostra "riprova più tardi" |
 | **Network error** | Backend giù o offline | Cache locale se disponibile, altrimenti "offline" |
 
@@ -525,17 +583,23 @@ const films = await getFilmsToday();
 
 ### Quando caricare cosa (uso reale dell'app integrata)
 
-| Schermata | Endpoint |
+| Schermata | Richieste |
 |---|---|
-| Home "Films" (cartellone del giorno) | `GET /cinema` al mount + `GET /cinema/{slug}/showings?date_from=X&date_to=X` per ogni cinema |
+| Home "Films" (cartellone del giorno) | `GET /dataset` (banner di freschezza) + `GET /cinema` (modal filtro, tutte le sale) + `GET /showings?date=YYYY-MM-DD` — 3 GET |
+| Cerca | `GET /film/search?q=...` con debounce 300 ms + `GET /showings?date_from=X&date_to=Y` sulla finestra `getNext7Days()` per i nomi dei cinema — 2 GET |
+| Dettaglio film | `GET /film/{id}` — 1 GET, gli orari sono già dentro `showings[]` |
 | Lista cinema / Mappa | `GET /cinema` (lat/lon per i marker) |
 | Dettaglio cinema | `GET /cinema/{slug}` + `GET /cinema/{slug}/showings` |
-| Dettaglio film | `GET /film/{id}` (contiene già `showings[]`) + showings per cinema e data |
-| Ricerca | `GET /film/search?q=...` con debounce 300ms |
 
-`GET /film/oggi` e `GET /film/settimana` restano disponibili, ma l'app integrata non li chiama:
-la Home ricava il cartellone dagli spettacoli della data (ogni `ShowingDetail` porta il film
-annidato, quindi un'unica richiesta per cinema basta).
+Il range di `GET /showings` esiste proprio per **non** fare il fan-out: una richiesta sola copre
+tutti i cinema della finestra, quindi non serve più una chiamata per sala. `GET /film/oggi` e
+`GET /film/settimana` restano disponibili ma l'app integrata non li chiama: il cartellone della Home
+si costruisce dagli spettacoli della data scelta (ogni `ShowingDetail` porta il film annidato).
+
+**Sala senza spettacoli nella data scelta**: nel modal filtro della Home la sala compare lo stesso,
+etichettata `(nessun orario)` e ancora selezionabile. È una scelta di prodotto — una sala che oggi
+non proietta nulla non deve sparire dal filtro né sembrare rotta — quindi selezionandola la griglia
+resta vuota (`Nessun film trovato`) e non è un errore da gestire.
 
 ### Cache lato client
 
