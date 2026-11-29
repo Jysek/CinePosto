@@ -1,7 +1,8 @@
 # Cinema in Umbria — registro di copertura e progresso
 
-> Verificato su `857c68b` (`2026-09-24`): tabella sale e contatori confrontati col codice
-> (connettori in `main.py`); la ricognizione sui siti (19/09/2026) non è stata rieseguita.
+> Verificato su `feat/scraper-cinemap-fallback` (`2026-11-29`): tabella sale e contatori confrontati
+> col codice (connettori in `main.py`); le due righe The Space dichiarano il ripiego CineMap. La
+> ricognizione sui siti (19/09/2026) non è stata rieseguita.
 
 > **Documento di lavoro.** Serve a sapere *tutte* le sale dell'Umbria prima di scrivere i
 > connettori, e a tracciare cosa è implementato e cosa no. Va aggiornato **nello stesso commit**
@@ -42,13 +43,13 @@
 | # | Sala | Comune | Prov. | Sito | robots.txt | Fonte / tecnica | Stato |
 |---|---|---|---|---|---|---|---|
 | 1 | PostModernissimo | Perugia | PG | postmodernissimo.com | consentito | payload RSC + HTML | ✅ |
-| 2 | The Space Cinema Corciano | Corciano | PG | thespacecinema.it | consentito | API REST OAuth2 (venue 1027) | ✅ |
+| 2 | The Space Cinema Corciano | Corciano | PG | thespacecinema.it | consentito | API REST microservice (venue 1027) + ripiego CineMap | ✅ |
 | 3 | UCI Cinemas Perugia | Perugia | PG | ucicinemas.it | consentito | API JSON (Cloud Run) | ✅ |
 | 4 | Cinema Zenith | Perugia | PG | cinemazenith.it | `Disallow:` vuoto → ok | JSON-LD schema.org (fallback microdata settimana) | ✅ |
 | 5 | Nuovo Cinema Castello | Città di Castello | PG | nuovocinemacastello.it | ok | JSON-LD schema.org (tema `zen25`, come Zenith) | ✅ |
 | 6 | Cinema Metropolis | Umbertide | PG | cinemametropolis.it | ok | microdata schema.org `startDate` (homepage → `/films/<slug>/`) | ✅ |
 | 7 | Cinema Teatro Concordia | Marsciano | PG | cineconcordia.it | ok | microdata schema.org `startDate` | ✅ |
-| 8 | The Space Cinema Terni | Terni | TR | thespacecinema.it | ok | API REST microservice (venue 1006) | ✅ |
+| 8 | The Space Cinema Terni | Terni | TR | thespacecinema.it | ok | API REST microservice (venue 1006) + ripiego CineMap | ✅ |
 | 9 | Nuovo Cinema Méliès | Perugia | PG | cinegatti.it | ok | orari non nel markup statico | 🟠 |
 | 10 | Sant'Angelo Cinematografo | Perugia | PG | cinegatti.it | ok | da determinare | 🟠 |
 | 11 | Cinema Astra | Gubbio | PG | cinemaastra.com | ok | da determinare (`/movies/`) | 🟠 |

@@ -15,6 +15,8 @@ from typing import NamedTuple
 from scraper.config import (
     CACHE_DIR,
     CINEMA_LOCATIONS,
+    CINEMAP_CORCIANO_URL,
+    CINEMAP_TERNI_URL,
     CINEMAS_JSON,
     CITY,
     FILMS_JSON,
@@ -183,8 +185,20 @@ def run_scraper() -> ScrapeSummary:
 
     connectors = [
         PostModernissimoConnector(),
-        TheSpaceConnector(THE_SPACE_CINEMA_ID, THE_SPACE_CINEMA_NAME, THE_SPACE_CINEMA_SLUG, THE_SPACE_CINEMA_URL),
-        TheSpaceConnector(THE_SPACE_TERNI_ID, THE_SPACE_TERNI_NAME, THE_SPACE_TERNI_SLUG, THE_SPACE_TERNI_URL),
+        TheSpaceConnector(
+            THE_SPACE_CINEMA_ID,
+            THE_SPACE_CINEMA_NAME,
+            THE_SPACE_CINEMA_SLUG,
+            THE_SPACE_CINEMA_URL,
+            CINEMAP_CORCIANO_URL,
+        ),
+        TheSpaceConnector(
+            THE_SPACE_TERNI_ID,
+            THE_SPACE_TERNI_NAME,
+            THE_SPACE_TERNI_SLUG,
+            THE_SPACE_TERNI_URL,
+            CINEMAP_TERNI_URL,
+        ),
         UCIConnector(),
         CinemaZenithConnector(),
         NuovoCinemaCastelloConnector(),

@@ -1,0 +1,120 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "ScreeningEvent",
+    "name": "Dio ride",
+    "startDate": "2026-11-29T16:45:00.000Z",
+    "endDate": "2026-11-29T18:39:00.000Z",
+    "inLanguage": "it",
+    "workPresented": {
+      "@type": "Movie",
+      "@id": "https://www.cinemap.it/corciano/film/dio-ride",
+      "name": "Dio ride"
+    },
+    "location": {
+      "@type": "MovieTheater",
+      "@id": "https://www.cinemap.it/corciano/cinema/thespace-corciano",
+      "name": "The Space Cinema Corciano"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://www.thespacecinema.it/prenotare-il-biglietto/summary/1027/HO00003797/71050",
+      "availability": "https://schema.org/InStock"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ScreeningEvent",
+    "name": "Dio ride",
+    "startDate": "2026-11-29T16:45:00.000Z",
+    "endDate": "2026-11-29T18:39:00.000Z",
+    "inLanguage": "it",
+    "workPresented": {
+      "@type": "Movie",
+      "@id": "https://www.cinemap.it/corciano/film/dio-ride",
+      "name": "Dio ride"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://www.thespacecinema.it/prenotare-il-biglietto/summary/1027/HO00003797/71050",
+      "availability": "https://schema.org/InStock"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ScreeningEvent",
+    "name": "You Can See Everything",
+    "startDate": "2026-11-29T19:30:00.000Z",
+    "endDate": "2026-11-29T22:24:00.000Z",
+    "inLanguage": "en",
+    "workPresented": {
+      "@type": "Movie",
+      "@id": "https://www.cinemap.it/corciano/film/you-can-see-everything",
+      "name": "You Can See Everything"
+    },
+    "location": {
+      "@type": "MovieTheater",
+      "@id": "https://www.cinemap.it/corciano/cinema/thespace-corciano",
+      "name": "The Space Cinema Corciano"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://www.thespacecinema.it/prenotare-il-biglietto/summary/1027/HO00004012/71102",
+      "availability": "https://schema.org/InStock"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ScreeningEvent",
+    "name": "Se domani non torno",
+    "startDate": "2026-11-30T17:45:00.000Z",
+    "endDate": "2026-11-30T19:31:00.000Z",
+    "inLanguage": "fr",
+    "workPresented": {
+      "@type": "Movie",
+      "@id": "https://www.cinemap.it/corciano/film/se-domani-non-torno",
+      "name": "Se domani non torno"
+    },
+    "location": {
+      "@type": "MovieTheater",
+      "@id": "https://www.cinemap.it/corciano/cinema/thespace-corciano",
+      "name": "The Space Cinema Corciano"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ScreeningEvent",
+    "name": "Behemoth! - Una vita. Da ricomporre.",
+    "startDate": "2026-12-03T18:35:00.000Z",
+    "endDate": "2026-12-03T20:42:00.000Z",
+    "inLanguage": "it",
+    "workPresented": {
+      "@type": "Movie",
+      "@id": "https://www.cinemap.it/corciano/film/behemoth-una-vita-da-ricomporre",
+      "name": "Behemoth! - Una vita. Da ricomporre."
+    },
+    "location": {
+      "@type": "MovieTheater",
+      "@id": "https://www.cinemap.it/corciano/cinema/thespace-corciano",
+      "name": "The Space Cinema Corciano"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://www.thespacecinema.it/prenotare-il-biglietto/summary/1027/HO00003942/71167",
+      "availability": "https://schema.org/InStock"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ScreeningEvent",
+    "name": "",
+    "startDate": "2026-11-29T20:00:00.000Z",
+    "inLanguage": "it"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "MovieTheater",
+    "@id": "https://www.cinemap.it/corciano/cinema/thespace-corciano",
+    "name": "The Space Cinema Corciano"
+  }
+]

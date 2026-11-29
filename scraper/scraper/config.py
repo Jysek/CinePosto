@@ -151,6 +151,12 @@ THE_SPACE_TERNI_ID = 1006
 THE_SPACE_TERNI_NAME = "The Space Cinema Terni"
 THE_SPACE_TERNI_SLUG = "the-space-terni"
 THE_SPACE_TERNI_URL = f"{THE_SPACE_BASE_URL}/cinema/terni/al-cinema"
+# Ripiego quando l'API ufficiale risponde 403 agli IP datacenter (Cloudflare managed
+# challenge): CineMap pubblica le stesse sessioni come schema.org/ScreeningEvent.
+# robots.txt: `User-agent: * → Allow: /` (esclusi /api, /_next, /admin, /anteprima, /pianifica).
+CINEMAP_BASE_URL = "https://www.cinemap.it"
+CINEMAP_CORCIANO_URL = f"{CINEMAP_BASE_URL}/corciano/cinema/thespace-corciano"
+CINEMAP_TERNI_URL = f"{CINEMAP_BASE_URL}/terni/cinema/thespace-terni"
 
 UCI_CINEMA_NAME = "UCI Cinemas Perugia"
 UCI_CINEMA_SLUG = "uci-perugia"

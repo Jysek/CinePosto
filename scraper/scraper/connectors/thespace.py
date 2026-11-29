@@ -12,6 +12,7 @@ import requests
 
 from scraper.config import (
     DEFAULT_USER_AGENT,
+    PROJECT_USER_AGENT,
     REQUEST_TIMEOUT,
     THE_SPACE_AUTH_URL,
     THE_SPACE_BASE_URL,
@@ -19,6 +20,7 @@ from scraper.config import (
     thespace_films_url,
 )
 from scraper.connectors.base import BaseConnector
+from scraper.connectors.cinemap import scrape_cinemap
 from scraper.errors import make_error
 from scraper.http import retry_request
 from scraper.models import CinemaError, Film, ScrapeResult, Showing
@@ -70,20 +72,31 @@ class TheSpaceConnector(BaseConnector):
     Corciano (1027) e Terni (1006) differiscono solo per questi valori. Fonte
     primaria: l'API microservice del sito (token guest via POST vuoto
     all'endpoint auth, poi una chiamata films per data). Se l'API fallisce si
-    degrada allo scraping HTML via CloakBrowser, che copre il solo giorno corrente.
+    prova il ripiego CineMap (stesse sessioni come schema.org/ScreeningEvent) e
+    solo alla fine lo scraping HTML via CloakBrowser, che copre il giorno corrente.
     """
 
-    def __init__(self, cinema_id: int, name: str, slug: str, cinema_url: str) -> None:
+    def __init__(
+        self,
+        cinema_id: int,
+        name: str,
+        slug: str,
+        cinema_url: str,
+        cinemap_url: str | None = None,
+    ) -> None:
         """Args:
         cinema_id: venue id di fallback, se la risoluzione da /showings/cinemas fallisce.
         name: nome pubblico (es. "The Space Cinema Terni"), usato anche per risolvere il venue.
         slug: slug stabile del cinema, chiave in CINEMA_LOCATIONS e nel DB.
         cinema_url: pagina pubblica del cinema (Referer e fallback browser).
+        cinemap_url: pagina CineMap dello stesso cinema, usata come ripiego quando l'API
+            risponde 403 (Cloudflare blocca gli IP datacenter). None = nessun ripiego.
         """
         self._cinema_id = cinema_id
         self._name = name
         self._slug = slug
         self._cinema_url = cinema_url
+        self._cinemap_url = cinemap_url
 
     @property
     def cinema_name(self) -> str:
@@ -96,31 +109,63 @@ class TheSpaceConnector(BaseConnector):
         return self._slug
 
     def scrape(self, today: str, dates: list[str] | None = None) -> ScrapeResult:
-        """Prova l'API per tutte le date; su errore ripiega sul browser (solo oggi).
+        """API ufficiale → ripiego CineMap → browser (solo oggi).
 
-        Se falliscono entrambe le vie ritorna un ScrapeResult con il solo
-        errore `scrape_fallback`: la run complessiva prosegue con gli altri cinema.
+        Se falliscono tutte le vie ritorna un ScrapeResult con il solo errore
+        `scrape_fallback` e il dettaglio di ogni tentativo: la run complessiva
+        prosegue con gli altri cinema.
         """
         target_dates = dates or [today]
         try:
             return self._scrape_via_api(today, target_dates)
         except Exception as exc:
-            logger.warning("The Space API failed, falling back to CloakBrowser: %s", exc)
+            logger.warning("The Space API failed, trying CineMap fallback: %s", exc)
+
+        cinemap_failure: Exception | str = "non configurato"
+        if self._cinemap_url:
             try:
-                return self._scrape_via_browser(today)
-            except Exception as browser_exc:
-                logger.error("The Space CloakBrowser fallback also failed: %s", browser_exc, exc_info=True)
-                return ScrapeResult(
-                    errors=[
-                        make_error(
-                            self.cinema_name,
-                            browser_exc,
-                            "scrape_fallback",
-                            url=self._cinema_url,
-                            detail=f"API failed: {exc}; Browser failed: {browser_exc}",
-                        )
-                    ]
+                films = self._scrape_via_cinemap(target_dates)
+                if films:
+                    logger.info("The Space %s: %d film dal ripiego CineMap", self._name, len(films))
+                    return ScrapeResult(films=films)
+                cinemap_failure = "nessun film nella finestra richiesta"
+                logger.warning("The Space CineMap fallback returned no films for %s", self._name)
+            except Exception as cinemap_exc:
+                cinemap_failure = cinemap_exc
+                logger.error("The Space CineMap fallback failed: %s", cinemap_exc, exc_info=True)
+
+        try:
+            result = self._scrape_via_browser(today)
+        except Exception as browser_exc:
+            logger.error("The Space CloakBrowser fallback also failed: %s", browser_exc, exc_info=True)
+            return ScrapeResult(
+                errors=[
+                    make_error(
+                        self.cinema_name,
+                        browser_exc,
+                        "scrape_fallback",
+                        url=self._cinema_url,
+                        detail=f"CineMap failed: {cinemap_failure}; Browser failed: {browser_exc}",
+                    )
+                ]
+            )
+
+        if result.films:
+            return result
+        # Il browser non solleva quando non trova le card: senza questo errore la sala
+        # sparirebbe dall'app senza una riga in errors.json e senza attivare la cache.
+        logger.error("The Space CloakBrowser fallback found no films for %s", self._name)
+        return ScrapeResult(
+            errors=[
+                make_error(
+                    self.cinema_name,
+                    RuntimeError("nessuna card film nella pagina del cinema"),
+                    "scrape_fallback",
+                    url=self._cinema_url,
+                    detail=f"CineMap failed: {cinemap_failure}; Browser: nessuna card film",
                 )
+            ]
+        )
 
     def _resolve_cinema_id(self, session: requests.Session) -> int:
         """Risolve il venue id corrente dal nome, con fallback su quello configurato.
@@ -225,6 +270,16 @@ class TheSpaceConnector(BaseConnector):
             raise
 
         return ScrapeResult(films=films, errors=errors)
+
+    def _scrape_via_cinemap(self, dates: list[str]) -> list[Film]:
+        """Ripiego: orari da CineMap quando l'API ufficiale è bloccata.
+
+        Due richieste per cinema (oggi + vista settimanale), User-Agent identificabile
+        del progetto: la fonte è un aggregatore, non vogliamo passarci per un bot anonimo.
+        """
+        session = requests.Session()
+        session.headers.update({"User-Agent": PROJECT_USER_AGENT, "Accept": "text/html"})
+        return scrape_cinemap(session, self._cinemap_url or "", self.cinema_name, self.cinema_slug, dates)
 
     def _parse_api_film(self, data: dict, today: str) -> Film | None:
         """Costruisce un Film dal JSON dell'API; None se manca il titolo.

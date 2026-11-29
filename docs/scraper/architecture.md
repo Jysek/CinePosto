@@ -1,7 +1,8 @@
 # DOCS — Documentazione tecnica CinePosto Scraper
 
-> Verificato su `0908be7` (2026-11-29): `run_scraper()` restituisce `ScrapeSummary` e la run esce 1
-> con zero film attivi o zero fonti fresche.
+> Verificato su `feat/scraper-cinemap-fallback` (2026-11-29): §The Space aggiornata con il ripiego
+> CineMap (API → CineMap → browser); `run_scraper()` restituisce `ScrapeSummary` e la run esce 1 con
+> zero film attivi o zero fonti fresche.
 > Precedente: `4c18aa7` (`2026-11-21`): la risoluzione del permalink `/extra/` resta dentro il
 > record (confine con brace-matching, con la finestra piatta come ripiego) e conteggi dei test.
 > Precedente:
@@ -241,9 +242,9 @@ PostModernissimo usa Next.js 13 con React Server Components. Il payload dati è 
 
 ### The Space Cinema Corciano
 
-**File:** `connectors/thespace.py`  
+**File:** `connectors/thespace.py` (ripiego CineMap in `connectors/cinemap.py`)  
 **Accesso:** API REST proprietaria con OAuth2 `client_credentials`  
-**Fallback:** CloakBrowser se API inaccessibile
+**Fallback:** ripiego CineMap (schema.org) se l'API risponde 403, poi CloakBrowser
 
 **Autenticazione:** POST `{API_BASE}/auth/token` con body `{}` (JSON vuoto). Il token non è presente nella risposta — la sessione `requests.Session` mantiene i cookie impostati dal server. Non c'è un campo `access_token` da estrarre.
 
@@ -261,6 +262,8 @@ PostModernissimo usa Next.js 13 con React Server Components. Il payload dati è 
 - `showingGroups` → lista di oggetti con `"date"` (ISO/Z), `"sessions"` con `"startTime"` (ISO/Z), `"screenName"`, `"attributes"` (lista con `"attributeType": "Language"`)
 
 **Parsing date:** le date arrivano in formato ISO con timezone Z; vengono convertite con `dt.fromisoformat(str(d).replace("Z", "+00:00"))`.
+
+**Fallback CineMap:** quando l'API risponde `403` (Cloudflare interpone una managed challenge agli IP datacenter, quindi in produzione l'API è inaccessibile) il connettore chiama `scrape_cinemap` su `https://www.cinemap.it/{citta}/cinema/thespace-{citta}`, che pubblica le stesse sessioni come `schema.org/ScreeningEvent` in JSON-LD. Due richieste per cinema (pagina "oggi" + vista settimanale), più un'eventuale richiesta per ogni giorno che la vista settimanale non copre; `startDate` è UTC e va convertito in Europe/Rome (`16:45Z` → `17:45`); `inLanguage` diventa `language` (`it` → nessuna etichetta, `en` → `VERSIONE ORIGINALE`); `offers.url` è la pagina di prenotazione ufficiale The Space e finisce in `source_url`. Cosa manca rispetto all'API: `screenName` (nessuna sala) e poster/sinossi, che restano a Wikidata e alle altre sale.
 
 **Fallback browser:** `_scrape_via_browser(today)` usa CloakBrowser per aprire `{BASE_URL}/cinema/corciano/al-cinema` e parsare le card HTML con selettori generici. Recupera solo titolo, poster e orari (senza dettagli).
 
@@ -728,7 +731,8 @@ main.run_scraper()
 ├── TheSpaceConnector.scrape(today, week_dates)
 │   ├── POST auth/token                            [OAuth2 no-token]
 │   ├── per ogni data: GET films?showingDate=...   [_retry_request]
-│   └── [se API fallisce] CloakBrowser fallback
+│   ├── [se l'API fallisce] scrape_cinemap()       [JSON-LD ScreeningEvent]
+│   └── [se anche CineMap fallisce] CloakBrowser
 │
 ├── UCIConnector.scrape(today, week_dates)
 │   └── per ogni data: GET Cloud Run API           [_retry_request]

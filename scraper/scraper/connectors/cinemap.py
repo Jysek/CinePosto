@@ -1,0 +1,269 @@
+"""Ripiego CineMap: orari di The Space da schema.org `ScreeningEvent` (JSON-LD).
+
+Perché esiste: la zona `thespacecinema.it` risponde `403` con `Cf-Mitigated: challenge`
+agli IP datacenter (vedi `docs/problemi-aperti.md`), quindi l'API ufficiale non è
+raggiungibile dalla produzione. CineMap pubblica le stesse sessioni come
+`ScreeningEvent` — film, orario UTC, lingua e link di prenotazione ufficiale — così il
+connettore The Space la usa come ripiego invece di restare a zero film.
+
+La fonte ufficiale resta la prima scelta: quando (se) Cloudflare smette di bloccare gli
+IP dei datacenter, questo modulo non viene nemmeno chiamato.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from datetime import datetime
+import json
+import logging
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
+
+from bs4 import BeautifulSoup
+import requests
+
+from scraper.http import retry_request
+from scraper.models import Film, Showing
+from scraper.normalizer import normalize_title
+
+logger = logging.getLogger(__name__)
+
+_ROME = ZoneInfo("Europe/Rome")
+_SCREENING_EVENT = "ScreeningEvent"
+_ALLOWED_URL_SCHEMES = {"http", "https"}
+
+# CineMap rende la programmazione di oggi nella pagina senza query e un blocco
+# **lun–dom** quando l'URL porta un `date` qualsiasi dentro quel blocco: il parametro
+# sceglie la settimana, non il giorno (verificato il 2026-11-29: `?date=2026-12-10`
+# restituisce 07/12 → 13/12). Per questo i giorni mancanti si chiedono uno alla volta
+# scegliendo la prima data scoperta: al massimo due blocchi bastano a coprire la finestra.
+_WEEK_QUERY_PARAM = "date"
+_BLOCK_FETCH_LIMIT = 3
+
+# `inLanguage` è un codice BCP-47. L'italiano è il default silenzioso della UI, quindi
+# non si mostra nulla; l'inglese corrisponde alla "VERSIONE ORIGINALE" che l'API
+# ufficiale espone come attributo della sessione.
+_LANGUAGE_LABELS = {"it": None, "en": "VERSIONE ORIGINALE", "vos": "VERSIONE ORIGINALE"}
+
+
+def _iter_ld_nodes(payload: object) -> Iterator[dict]:
+    """Cammina un payload JSON-LD e restituisce i dict, gestendo liste e `@graph`.
+
+    CineMap oggi incapsula gli eventi in una lista, ma la forma non è contrattuale:
+    `@graph` è la variante standard di schema.org e va gestita senza cambiare il resto.
+    """
+    nodes = [payload]
+    while nodes:
+        node = nodes.pop()
+        if isinstance(node, dict):
+            graph = node.get("@graph")
+            if isinstance(graph, list):
+                nodes.extend(graph)
+            yield node
+        elif isinstance(node, list):
+            nodes.extend(node)
+
+
+def extract_screening_events(html: str) -> list[dict]:
+    """Estrae i `ScreeningEvent` da tutti i blocchi `application/ld+json` della pagina.
+
+    Un blocco malformato non ferma gli altri: si logga e si prosegue, perché la pagina
+    porta anche WebSite, MovieTheater e BreadcrumbList che non ci servono.
+    """
+    events: list[dict] = []
+    for script in BeautifulSoup(html, "lxml").select('script[type="application/ld+json"]'):
+        raw = script.string or script.get_text()
+        if not raw.strip():
+            continue
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            logger.warning("CineMap: blocco JSON-LD illeggibile (%s)", exc)
+            continue
+        for node in _iter_ld_nodes(payload):
+            if node.get("@type") == _SCREENING_EVENT:
+                events.append(node)
+    return events
+
+
+def local_start(event: dict) -> datetime | None:
+    """Converte `startDate` (ISO, UTC) nell'orario locale di Europe/Rome.
+
+    CineMap scrive UTC con lo `Z` finale: senza conversione un film delle 20:30
+    comparirebbe alle 19:30. Un timestamp senza fuso (che il sito non emette oggi)
+    viene trattato come ora locale, con un warning: meglio un orario da verificare
+    che una sala vuota per un cambio di formato.
+    """
+    raw = event.get("startDate")
+    if not isinstance(raw, str) or not raw:
+        return None
+    try:
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        logger.warning("CineMap: startDate non valida %r", raw)
+        return None
+    if parsed.tzinfo is None:
+        logger.warning("CineMap: startDate senza fuso %r, la tratto come ora locale", raw)
+        return parsed.replace(tzinfo=_ROME)
+    return parsed.astimezone(_ROME)
+
+
+def language_label(event: dict) -> str | None:
+    """Etichetta di lingua per la UI a partire da `inLanguage`.
+
+    I codici sconosciuti vengono mostrati in maiuscolo invece di essere scartati:
+    meglio una sigla (`FR`) che una sessione persa.
+    """
+    code = event.get("inLanguage")
+    if not isinstance(code, str) or not code.strip():
+        return None
+    normalized = code.strip().lower()
+    if normalized in _LANGUAGE_LABELS:
+        return _LANGUAGE_LABELS[normalized]
+    return normalized.upper()
+
+
+def _safe_http_url(value: object) -> str | None:
+    """Accetta solo URL http(s) assoluti: il JSON-LD è un confine non fidato.
+
+    `source_url` diventa `buy_url` nel DB e l'app lo apre con `Linking.openURL`:
+    uno schema diverso (`javascript:`, `data:`) o un URL relativo sarebbe un link
+    rotto o pericoloso, quindi si scarta invece di propagarlo.
+    """
+    if not isinstance(value, str) or not value:
+        return None
+    parsed = urlparse(value)
+    if parsed.scheme.lower() not in _ALLOWED_URL_SCHEMES or not parsed.netloc:
+        logger.warning("CineMap: URL scartato %r", value)
+        return None
+    return value
+
+
+def _event_source_url(event: dict) -> str | None:
+    """URL stabile della scheda film su CineMap.
+
+    Non si usa `offers.url`: è l'URL della *singola* sessione e `_consolidate_showings`
+    tiene un solo `source_url` per riga (data + lingua), quindi un film con due orari
+    mostrerebbe il link della prima proiezione anche per la seconda. La pagina film è
+    stabile e da lì si arriva alla prenotazione ufficiale.
+    """
+    work = event.get("workPresented")
+    if isinstance(work, dict):
+        url = _safe_http_url(work.get("@id"))
+        if url:
+            return url
+    offers = event.get("offers")
+    if isinstance(offers, dict):
+        return _safe_http_url(offers.get("url"))
+    return None
+
+
+def events_to_films(
+    events: list[dict],
+    cinema_name: str,
+    cinema_slug: str,
+    dates: list[str],
+) -> list[Film]:
+    """Raggruppa gli eventi in Film con un Showing per sessione, filtrando la finestra.
+
+    Dedup su (titolo, orario di inizio): le due pagine (oggi e settimana) possono
+    sovrapporsi e un evento ripetuto non deve contare due volte. Gli eventi fuori
+    dalle date richieste si scartano: la pagina settimanale copre anche giorni che
+    non servono a questa run.
+    """
+    window = set(dates)
+    showings_by_title: dict[str, list[Showing]] = {}
+    seen: set[tuple[str, str, str]] = set()
+
+    for event in events:
+        title = str(event.get("name") or "").strip()
+        start = local_start(event)
+        if not title or start is None:
+            continue
+        date = start.strftime("%Y-%m-%d")
+        if date not in window:
+            continue
+        language = language_label(event)
+        # La lingua entra nella chiave: in un multiplex lo stesso film può iniziare
+        # allo stesso minuto in italiano e in versione originale, su due sale diverse.
+        key = (title, start.isoformat(), language or "")
+        if key in seen:
+            continue
+        seen.add(key)
+        showings_by_title.setdefault(title, []).append(
+            Showing(
+                cinema=cinema_name,
+                cinema_slug=cinema_slug,
+                date=date,
+                times=[start.strftime("%H:%M")],
+                source_url=_event_source_url(event),
+                language=language,
+            )
+        )
+
+    return [
+        Film(
+            title=title,
+            title_normalized=normalize_title(title),
+            present_in=showings,
+        )
+        for title, showings in showings_by_title.items()
+    ]
+
+
+def _fetch_events(session: requests.Session, url: str) -> list[dict]:
+    """GET di una pagina CineMap e parsing dei suoi ScreeningEvent."""
+    response = retry_request("get", url, session, label="CINEMAP")
+    return extract_screening_events(response.text)
+
+
+def _fetch_events_leniently(session: requests.Session, url: str) -> list[dict]:
+    """Come `_fetch_events`, ma una pagina che fallisce non azzera quelle già lette.
+
+    Se il blocco settimanale risponde 500 o va in timeout, i film di oggi sono già in
+    mano: meglio una sala coperta per un giorno che una sala sparita per un errore di rete.
+    """
+    try:
+        return _fetch_events(session, url)
+    except Exception as exc:
+        logger.warning("CineMap: richiesta fallita per %s: %s", url, exc)
+        return []
+
+
+def _covered_dates(events: list[dict]) -> set[str]:
+    """Date locali (YYYY-MM-DD) coperte dagli eventi raccolti finora."""
+    return {start.strftime("%Y-%m-%d") for start in (local_start(e) for e in events) if start is not None}
+
+
+def scrape_cinemap(
+    session: requests.Session,
+    cinema_url: str,
+    cinema_name: str,
+    cinema_slug: str,
+    dates: list[str],
+) -> list[Film]:
+    """Raccoglie la programmazione della finestra `dates` con una pagina «oggi» e i blocchi.
+
+    La pagina nuda copre solo oggi; ogni pagina con `?date=` copre il blocco lun–dom che
+    contiene quella data. Il ciclo chiede quindi la **prima** data ancora scoperta: con una
+    finestra di otto giorni bastano al massimo due blocchi, e un blocco che non aggiunge
+    nulla interrompe il giro (niente richieste ripetute sulla stessa settimana).
+    """
+    if not cinema_url:
+        return []
+
+    events = _fetch_events_leniently(session, cinema_url)
+    for _ in range(_BLOCK_FETCH_LIMIT):
+        missing = [date for date in dates if date not in _covered_dates(events)]
+        if not missing:
+            break
+        before = _covered_dates(events)
+        block = _fetch_events_leniently(session, f"{cinema_url}?{_WEEK_QUERY_PARAM}={missing[0]}")
+        if not block:
+            break
+        events.extend(block)
+        if _covered_dates(events) == before:
+            logger.warning("CineMap: il blocco per %s non ha aggiunto date, mi fermo", missing[0])
+            break
+
+    return events_to_films(events, cinema_name, cinema_slug, dates)

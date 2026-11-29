@@ -1,7 +1,8 @@
 # Sviluppo su Windows
 
-> Verificato su `0908be7` (`2026-11-29`): comandi `make deploy-test` e `make health-sources`,
-> conteggi dei test allineati (105 backend, 204 scraper).
+> Verificato su `feat/scraper-cinemap-fallback` (`2026-11-29`): conteggi allineati (105 backend,
+> 244 scraper).
+> Precedente: `0908be7` (`2026-11-29`): comandi `make deploy-test` e `make health-sources`.
 > Precedente: `0af560a` (`2026-11-29`): `make health-sources` e conteggi.
 > Precedente: `247a42d` (`2026-11-23`): nota su Expo Go e prerequisito Node portati a SDK 58.
 > Comandi e percorsi ricontrollati su `4c18aa7` (`2026-11-21`); §5 (Expo Go, rete e firewall su
@@ -100,7 +101,7 @@ Con `make` (scorciatoia) o con il comando `docker compose` equivalente: sono la 
 | Log del backend | `make logs` | `docker compose logs -f backend` |
 | Stato container | `make ps` | `docker compose ps` |
 | Test backend (105) | `make test` | `docker compose run --rm backend python -m pytest tests/ -q` |
-| Test scraper (204) | `make test-scraper` | `docker compose run --rm scraper python -m pytest tests/ -q` |
+| Test scraper (244) | `make test-scraper` | `docker compose run --rm scraper python -m pytest tests/ -q` |
 | Test entrypoint job (7) | `make deploy-test` | `docker compose run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q` |
 | Lint (ruff check + format) | `make lint` | `ruff check` e `ruff format --check` su backend, scraper e deploy (6 comandi, vedi il target `lint` nel `Makefile`) |
 | Messaggi di console ASCII | `make check-console` | controlla che `Makefile`, `dev.cmd` e `scripts/*.sh` stampino solo ASCII (vedi §9) |

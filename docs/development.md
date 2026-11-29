@@ -1,7 +1,9 @@
 # Guida allo sviluppo
 
-> Verificato su `0908be7` (`2026-11-29`): `make deploy-test` e `deploy/` in `make lint`, test
-> dell'entrypoint e conteggi (105 backend, 204 scraper di cui 1 `xfail`).
+> Verificato su `feat/scraper-cinemap-fallback` (`2026-11-29`): ripiego CineMap per The Space, conteggi
+> allineati (105 backend, 244 scraper di cui 1 `xfail`).
+> Precedente: `0908be7` (`2026-11-29`): `make deploy-test` e `deploy/` in `make lint`, test
+> dell'entrypoint e conteggi.
 > Precedente: `0af560a` (`2026-11-29`): `make health-sources` e test dell'entrypoint.
 > Precedente: `b27b223` (`2026-11-29`): app su Expo SDK 58 e prerequisito Node 22.13+ per il
 > tooling dell'SDK.

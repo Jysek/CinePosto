@@ -1,7 +1,8 @@
 # The Space Cinema Terni — scheda connettore
 
-> Verificato su `857c68b` (`2026-09-24`): costanti, connettore e test confrontati col codice;
-> le chiamate API osservate il 19/09/2026 non sono state ri-verificate.
+> Verificato su `feat/scraper-cinemap-fallback` (`2026-11-29`): aggiunto il ripiego CineMap (§3.4),
+> verificato sulla pagina reale; le chiamate API osservate il 19/09/2026 non sono state
+> ri-verificate.
 
 > **Stato**: 🟢 fonte verificata, pronta per il connettore · **Ondata 1** (riuso del
 > connettore API di Corciano) · Ricognizione **19 settembre 2026**.
@@ -119,6 +120,30 @@ Esempio reale di sessione (Terni, 19/09):
   ] }
 ```
 
+### 3.4 Ripiego CineMap (403 in produzione)
+
+Da fine novembre 2026 la zona `thespacecinema.it` risponde **403** con `Cf-Mitigated: challenge`
+agli IP datacenter: l'API ufficiale funziona da rete residenziale e non dalla macchina Fly
+(diagnosi in `docs/problemi-aperti.md`). Il connettore quindi, prima di degradare al browser,
+usa `scraper/connectors/cinemap.py`:
+
+- URL: `https://www.cinemap.it/corciano/cinema/thespace-corciano` e `…/terni/cinema/thespace-terni`
+  (costanti `CINEMAP_*` in `config.py`); robots.txt `User-agent: * → Allow: /`.
+- Dati: `schema.org/ScreeningEvent` in JSON-LD — `name`, `startDate` (UTC), `inLanguage`,
+  `workPresented.@id`, `offers.url` (prenotazione ufficiale The Space, con il venue id giusto).
+- Richieste: una pagina "oggi" più i **blocchi lun–dom** necessari: il parametro `?date=` sceglie la
+  settimana che contiene la data, non il giorno, quindi il connettore chiede ogni volta la prima
+  data ancora scoperta (al massimo tre blocchi, e un blocco che non aggiunge giorni ferma il giro).
+- `source_url` è la scheda film su CineMap (`workPresented.@id`), non `offers.url`: il modello
+  consolida una riga per data e lingua, quindi l'URL della singola sessione sarebbe sbagliato per
+  gli altri orari della stessa riga. Gli URL sono accettati solo se http(s) assoluti.
+- Fallimenti parziali: se un blocco va in errore i film già raccolti restano (una sala coperta per
+  un giorno vale più di una sala sparita per un timeout).
+- Fuso: `startDate` è UTC e va convertito in `Europe/Rome` (`16:45Z` → `17:45`, verificato contro
+  ComingSoon il 29/11/2026). Il test copre anche l'ora legale.
+- Non c'è `screenName`: `Showing.screen` resta `None`. Poster e sinossi arrivano da Wikidata e
+  dalle altre sale; per un film programmato solo qui restano assenti.
+
 ## 4. Specifica di implementazione
 
 ### 4.1 Refactor di `thespace.py` (preferibile)
@@ -128,11 +153,19 @@ Il connettore attuale ha costanti globali (`THE_SPACE_CINEMA_ID = 1027`, nome, s
 
 ```python
 class TheSpaceConnector(BaseConnector):
-    def __init__(self, cinema_id: int, name: str, slug: str, cinema_url: str) -> None:
+    def __init__(
+        self,
+        cinema_id: int,
+        name: str,
+        slug: str,
+        cinema_url: str,
+        cinemap_url: str | None = None,   # ripiego CineMap, vedi §3.4
+    ) -> None:
         self._cinema_id = cinema_id
         self._name = name
         self._slug = slug
         self._cinema_url = cinema_url
+        self._cinemap_url = cinemap_url
     ...
 ```
 

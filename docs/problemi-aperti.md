@@ -1,7 +1,8 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `b41bdef` (`2026-11-29`): aggiunta la voce su The Space non scrapabile dalla
-> produzione Fly; le altre voci non sono state ricontrollate in questa sessione.
+> Verificato su `feat/scraper-cinemap-fallback` (`2026-11-29`): la voce su The Space ha la diagnosi
+> completa (403 Cloudflare solo sugli IP datacenter) e la mitigazione CineMap; le altre voci non sono
+> state ricontrollate in questa sessione.
 > Precedente: `4c18aa7` (`2026-11-21`, slug del permalink e guard `/extra/`).
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
@@ -56,14 +57,27 @@ query o fragment (`?fbclid=…`, `#trailer`) il segmento non combacia e la risol
 silenzio (film con `source_url` assente, nessun log). Oggi i fixture e i dati committati hanno URL
 puliti, quindi è latente. Fix: `urlparse(permalink).path` prima dello split.
 
-### The Space non è scrapabile dalla produzione Fly
-**Dove**: `scraper/connectors/thespace.py` (`_scrape_via_api`, `_scrape_via_browser`) · **Prova**:
-run del 2026-11-29 su Fly (`fly ssh console -C "python -m scraper.main --once"`) → `403 Forbidden`
-su `/api/microservice/auth/token`, poi `CloakBrowserLicenseError: No CloakBrowser license key` ·
-**Data**: `2026-11-29`
-Le due sale The Space (Corciano, Terni) restano a 0 film in produzione, mentre gli altri 6 connettori
-scrapano regolarmente (32 film, 139 spettacoli). Da decidere: licenza CloakBrowser nel container
-oppure un connettore alternativo per The Space.
+### The Space risponde 403 solo dagli IP datacenter: la fonte primaria è inaccessibile
+**Dove**: `scraper/scraper/connectors/thespace.py` (`_scrape_via_api`) · **Prova**: la stessa
+`POST https://www.thespacecinema.it/api/microservice/auth/token`, con gli stessi header e lo stesso
+User-Agent, eseguita due volte il 2026-11-29: dalla macchina Fly `80ee113b137e28`
+(`CF-RAY: …-FRA`) → `403 Forbidden`, `Cf-Mitigated: challenge`, body `<title>Just a moment...</title>`;
+dal PC di sviluppo su rete residenziale (`CF-RAY: …-MXP`) → `200 OK` con `microservicesToken`,
+`microservicesRefreshToken`, `accessTokenExpirationTime` · **Data**: `2026-11-29`
+Le due richieste differiscono solo per l'IP: il sito risponde, il connettore è corretto. È Cloudflare
+che applica la managed challenge all'ASN del datacenter. Non esistono host alternativi: la
+piattaforma del gruppo Vue (`www.myvue.com`) risponde 200 da Fly ma espone solo i 91 venue UK; gli
+host italiani dei certificati (`api-int`, `sc10api`, `partner`, `api`, `anteprime`) stanno sulla
+stessa zona di `www`; il frontend chiama gli orari su `/api/microservice/showings/...` sullo stesso
+origin e `api-int.thespacecinema.it/prod/api/v1/` serve solo l'area fedeltà. Mitigazione attiva dal
+2026-11-29: ripiego **CineMap** (`connectors/cinemap.py`), che pubblica le stesse sessioni come
+`schema.org/ScreeningEvent` ed è raggiungibile da Fly. Le osservazioni su myvue.com (91 venue GBP,
+nessun italiano), sul feed RSS di myMovies («Pagina in manutenzione») e sui bundle JS (base
+`/showings` relativa, `api-int…/prod/api/v1/{reward,subscription}`) sono verifiche di sessione del
+2026-11-29, non riproducibili da un comando del repo. Resta aperto il fatto che la fonte ufficiale
+non è leggibile dalla produzione: se Cloudflare smette di bloccare l'ASN, il ripiego non viene
+usato; se CineMap cambia struttura o chiude l'accesso, le due sale tornano mute. Le alternative a
+pagamento (licenza CloakBrowser, proxy residenziale) sono state scartate per scelta: nessuna spesa.
 
 ### I lettori di dettaglio non hanno un guard esplicito su `/extra/`
 **Dove**: `scraper/scraper/connectors/postmodernissimo.py` (`fetch_film_detail`,

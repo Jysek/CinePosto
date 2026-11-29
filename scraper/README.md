@@ -134,6 +134,7 @@ scraper/
     ├── schema_org.py           # estrattore condiviso JSON-LD + microdata
     ├── postmodernissimo.py
     ├── thespace.py             # parametrizzato: Corciano + Terni
+    ├── cinemap.py              # ripiego The Space: JSON-LD ScreeningEvent
     ├── uci.py
     ├── cinema_zenith.py
     ├── nuovo_cinema_castello.py

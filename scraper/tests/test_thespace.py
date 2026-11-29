@@ -13,6 +13,7 @@ import pytest
 import responses
 
 from scraper.config import (
+    CINEMAP_CORCIANO_URL,
     THE_SPACE_AUTH_URL,
     THE_SPACE_CINEMA_ID,
     THE_SPACE_CINEMA_NAME,
@@ -26,7 +27,7 @@ from scraper.config import (
     thespace_films_url,
 )
 from scraper.connectors.thespace import TheSpaceConnector, _extract_venues
-from scraper.models import Film
+from scraper.models import Film, ScrapeResult
 
 FIXTURES = Path(__file__).parent / "fixtures"
 TERNI_DATE = "2026-09-19"
@@ -299,3 +300,95 @@ def test_parse_showing_groups_skips_malformed_date(connector):
     }
     showings = connector._parse_api_showing_groups(data, "2026-06-24", "http://test")
     assert showings == []
+
+
+# --- ripiego CineMap quando l'API ufficiale è bloccata (403 Cloudflare) ---
+
+CINEMAP_DATE = "2026-11-29"
+CINEMAP_WINDOW = ["2026-11-29", "2026-11-30"]
+
+
+def _cinemap_html() -> str:
+    events = _fixture("cinemap_corciano_2026-11-29.json")
+    return f'<script type="application/ld+json">{json.dumps(events)}</script>'
+
+
+def _corciano_with_cinemap() -> TheSpaceConnector:
+    return TheSpaceConnector(
+        THE_SPACE_CINEMA_ID,
+        THE_SPACE_CINEMA_NAME,
+        THE_SPACE_CINEMA_SLUG,
+        THE_SPACE_CINEMA_URL,
+        CINEMAP_CORCIANO_URL,
+    )
+
+
+@responses.activate
+def test_falls_back_to_cinemap_when_the_api_is_forbidden():
+    # 403 = challenge Cloudflare: retry_request non ritenta, il connettore prova CineMap.
+    responses.add(responses.POST, THE_SPACE_AUTH_URL, status=403)
+    responses.add(responses.GET, CINEMAP_CORCIANO_URL, body=_cinemap_html(), status=200)
+    responses.add(responses.GET, f"{CINEMAP_CORCIANO_URL}?date={CINEMAP_WINDOW[-1]}", body=_cinemap_html(), status=200)
+
+    result = _corciano_with_cinemap().scrape(CINEMAP_DATE, dates=CINEMAP_WINDOW)
+
+    assert result.errors == []
+    assert {film.title for film in result.films} == {"Dio ride", "You Can See Everything", "Se domani non torno"}
+    showings = [showing for film in result.films for showing in film.present_in]
+    assert {showing.cinema for showing in showings} == {THE_SPACE_CINEMA_NAME}
+    assert {showing.cinema_slug for showing in showings} == {THE_SPACE_CINEMA_SLUG}
+    # L'auth è chiamata una volta sola: il 403 non viene ritentato.
+    assert sum(1 for call in responses.calls if call.request.method == "POST") == 1
+
+
+@responses.activate
+def test_cinemap_without_films_reports_the_failure_with_both_sources(monkeypatch):
+    monkeypatch.setattr(
+        TheSpaceConnector,
+        "_scrape_via_browser",
+        lambda self, today: (_ for _ in ()).throw(RuntimeError("CloakBrowser non disponibile")),
+    )
+    empty_day = "2027-01-01"
+    responses.add(responses.POST, THE_SPACE_AUTH_URL, status=403)
+    responses.add(responses.GET, CINEMAP_CORCIANO_URL, body=_cinemap_html(), status=200)
+    responses.add(responses.GET, f"{CINEMAP_CORCIANO_URL}?date={empty_day}", body="<html></html>", status=200)
+
+    result = _corciano_with_cinemap().scrape(empty_day, dates=[empty_day])
+
+    assert result.films == []
+    assert len(result.errors) == 1
+    assert result.errors[0].phase == "scrape_fallback"
+    assert "CineMap" in (result.errors[0].detail or "")
+
+
+@responses.activate
+def test_connector_without_aggregator_keeps_going_straight_to_the_browser(monkeypatch):
+    browser_films = [Film(title="Dal Browser", title_normalized="dal browser")]
+    monkeypatch.setattr(
+        TheSpaceConnector,
+        "_scrape_via_browser",
+        lambda self, today: ScrapeResult(films=browser_films),
+    )
+    responses.add(responses.POST, THE_SPACE_AUTH_URL, status=403)
+
+    result = _corciano().scrape(CINEMAP_DATE, dates=[CINEMAP_DATE])
+
+    assert result.films == browser_films
+    assert not any("cinemap.it" in call.request.url for call in responses.calls)
+
+
+@responses.activate
+def test_browser_fallback_without_films_reports_an_error(monkeypatch):
+    # _scrape_via_browser non solleva quando non trova le card: senza un errore esplicito
+    # la sala sparirebbe dall'app senza traccia in errors.json.
+    monkeypatch.setattr(TheSpaceConnector, "_scrape_via_browser", lambda self, today: ScrapeResult())
+    responses.add(responses.POST, THE_SPACE_AUTH_URL, status=403)
+    responses.add(responses.GET, CINEMAP_CORCIANO_URL, body="<html></html>", status=200)
+    responses.add(responses.GET, f"{CINEMAP_CORCIANO_URL}?date={CINEMAP_DATE}", body="<html></html>", status=200)
+
+    result = _corciano_with_cinemap().scrape(CINEMAP_DATE, dates=[CINEMAP_DATE])
+
+    assert result.films == []
+    assert len(result.errors) == 1
+    assert result.errors[0].phase == "scrape_fallback"
+    assert "nessuna card" in (result.errors[0].detail or "")

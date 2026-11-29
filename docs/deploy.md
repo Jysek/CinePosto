@@ -91,9 +91,9 @@ fly ssh console -C "python -m scraper.main --once"    # run manuale motivato
 - stampa i conteggi per sala, così l'email di GitHub dice *quale* sala è muta;
 - non ha segreti né account nuovi: GitHub manda già l'email al proprietario sul fallimento.
 
-Una o due sale a 0 sono **diagnostica, non un errore**: The Space risponde 403 da Fly e le sue
-due sale restano mute senza che la sentinella fallisca ogni giorno. Se sono mute tutte, invece,
-è un errore. Un deploy precedente al campo `sources` risponde senza quell'elenco: la sentinella
+Una o due sale a 0 sono **diagnostica, non un errore**: da Fly la fonte primaria di The Space risponde
+403 (challenge Cloudflare), quindi le due sale sono coperte dal ripiego CineMap e restano mute solo
+se anche quello si rompe. Se sono mute tutte, invece, è un errore. Un deploy precedente al campo `sources` risponde senza quell'elenco: la sentinella
 ripiega sui totali.
 
 GitHub **spegne i workflow schedulati dopo 60 giorni** senza attività nel repository. Per

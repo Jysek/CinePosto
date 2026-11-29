@@ -1,9 +1,8 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `0908be7` (2026-11-29): P0-B operatività del run notturno (job senza `exec`,
-> retry unico, seed solo dopo scrape riuscito, `sources[]` per sala, sentinella GitHub) e P0-A
-> già in produzione. Deploy online su Fly.io (8 cinema, 32 film, 139 spettacoli); backend 105
-> test, scraper 204.
+> Verificato su `feat/scraper-cinemap-fallback` (2026-11-29): P0-C, The Space ha un ripiego CineMap
+> e le sue due sale non restano più mute. Deploy online su Fly.io invariato (8 cinema, 32 film, 139
+> spettacoli fino al prossimo run); backend 105 test, scraper 244.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -22,9 +21,10 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
 **In corso / prossimo passo**: estensione della copertura a tutte le sale dell'Umbria (8 connettori
-su 30 sale note, 11 con sito noto e tecnica da analizzare — vedi `scraper/copertura.md`). Restano
-aperti The Space non scrapabile dalla produzione (licenza o fonte alternativa, vedi
-`problemi-aperti.md`) e la copertura della provincia di Terni.
+su 30 sale note, 11 con sito noto e tecnica da analizzare — vedi `scraper/copertura.md`). Resta
+aperto che la fonte primaria di The Space non è leggibile dalla produzione (Cloudflare 403 sugli IP
+datacenter): le due sale sono coperte dal ripiego CineMap, vedi `problemi-aperti.md`. Buco
+principale di copertura: la provincia di Terni.
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
 
@@ -392,3 +392,23 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   `deploy/` in `make lint` e un passo in CI. Test: 105 backend, 204 scraper (203 pass + 1
   `xfail`), 7 entrypoint. Docs: `deploy.md` (sale tutte a 0, ora legale, seed/DB), `development.md`,
   `development-windows.md`, `AGENTS.md`, contratto e piano P0-B.
+- **2026-11-29** — P0-C, The Space diagnosticato e coperto. La richiesta di una notte dalla macchina
+  Fly tornava `403` con `Cf-Mitigated: challenge` e la stessa richiesta dal PC di sviluppo `200`:
+  non è l'API né il connettore, è Cloudflare che mette una managed challenge agli IP datacenter.
+  Scartate le vie a pagamento (licenza CloakBrowser, proxy residenziale) e verificate le alternative
+  gratuite: nessun host secondario (tutti sulla stessa zona), `myvue.com` raggiungibile ma solo con
+  i 91 venue UK, feed RSS di myMovies fuori servizio, frontend che chiama gli orari sullo stesso
+  origin. La strada trovata è **CineMap**: pubblica le stesse sessioni come
+  `schema.org/ScreeningEvent` in JSON-LD, robots `Allow: /`, risponde 200 da Fly. Nuovo
+  `connectors/cinemap.py` usato come **ripiego** dentro `TheSpaceConnector` (API → CineMap →
+  browser): una pagina «oggi» più i blocchi lun–dom necessari (al massimo tre, scegliendo ogni volta
+  la prima data scoperta), `startDate` UTC convertito in Europe/Rome (verificato contro ComingSoon:
+  `16:45Z` = `17:45`), `inLanguage` → `language`, `source_url` = scheda film stabile (non l'URL
+  della singola sessione, che il modello non sa distinguere in una riga con più orari). Si perde la
+  sala (`screenName`) e poster/sinossi per i film programmati solo qui. Test: 244 scraper (243 pass
+  + 1 `xfail`), di cui 40 nuovi su parsing, fuso, finestra, dedup, URL fidati e catena di ripiego.
+  Docs: `scraper/architecture.md`, `connettori/the-space-terni.md` §3.4, `copertura.md`,
+  `problemi-aperti.md`, `deploy.md`, `scraper/README.md`, `NOTICE` (nuova voce «Aggregatore
+  CineMap» tra i dati di terzi), conteggi in `AGENTS.md`, `README.md`, `panoramica.md`,
+  `development*.md`. Da valutare in futuro, non toccato qui: la guardia sui numeri romani di
+  `normalizer.py` (test `xfail` in `tests/test_title_aliases.py`, voce in `problemi-aperti.md`).

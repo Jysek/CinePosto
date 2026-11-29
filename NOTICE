@@ -28,6 +28,12 @@ https://github.com/Emanuele2006iii/CinePosto
   raccolta dai siti pubblici delle singole sale dell'Umbria, nel rispetto di
   `robots.txt`, con rate limiting, una run notturna e uno User-Agent identificabile.
   I contenuti restano © dei rispettivi cinema.
+- **Aggregatore CineMap** (`cinemap.it`) — quando la fonte ufficiale di una sala
+  risponde `403` agli indirizzi dei datacenter (oggi The Space Cinema), gli orari di
+  quelle sale si leggono dalla scheda pubblica del cinema su `cinemap.it`, con lo
+  stesso rispetto di `robots.txt`, uno User-Agent identificabile e una sola richiesta
+  per blocco settimanale a run notturna. I contenuti restano © di The Space Cinema;
+  il link di acquisto resta quello ufficiale della sala.
 - **Poster e sinossi** — i poster sono link/URL a risorse di terzi, non ridistribuiti
   dal progetto.
 - **Marchi e loghi** — i nomi, i loghi e i marchi delle sale appartengono ai rispettivi
