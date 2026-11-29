@@ -1,7 +1,8 @@
 # Nuovo Cinema Castello — scheda connettore
 
-> Verificato su `857c68b` (`2026-09-24`): costanti, connettore e test confrontati col codice;
-> il markup del sito osservato il 19/09/2026 non è stato ri-verificato.
+> Verificato su `09ae080` (2026-11-30): il connettore completa la trama debole dalla pagina film.
+> Costanti e test restano quelli della verifica su `857c68b` (`2026-09-24`); il markup del sito
+> osservato il 19/09/2026 non è stato ri-verificato.
 
 > **Stato**: 🟢 fonte verificata, pronta per il connettore · **Ondata 1** (famiglia schema.org,
 > gemello di Zenith) · Ricognizione **19 settembre 2026**.
@@ -121,7 +122,11 @@ righe.
    - fallback (opzionale, ondata 1.1): per ogni `Movie.@id` senza spettacoli nella finestra,
      `GET` il dettaglio e ri-estrai;
    - errori → `ScrapeResult(errors=[…])`.
-3. `fetch_film_detail(url)` → opzionale: parse `dt_row` per genere/anno (o `None`).
+3. `fetch_film_detail(url)` → `None`: i metadati extra non servono, la homepage li porta già.
+4. Trama: se la descrizione della homepage è debole (vuota, sotto i 150 caratteri, troncata o
+   one-liner), per ogni film `fill_synopses_from_film_pages` legge **una volta** la pagina film
+   (`source_url` del primo spettacolo) e prende il primo `article p`, poi `og:description`, poi
+   la meta description. Un errore sulla pagina è non fatale.
 
 **Costanti in `config.py`**:
 

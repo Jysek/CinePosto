@@ -1,7 +1,8 @@
 # Cinema Zenith — scheda connettore
 
-> Verificato su `857c68b` (`2026-09-24`): costanti, connettore e test confrontati col codice;
-> il markup del sito osservato il 19/09/2026 non è stato ri-verificato.
+> Verificato su `09ae080` (2026-11-30): il connettore completa la trama debole dalla pagina film.
+> Costanti e test restano quelli della verifica su `857c68b` (`2026-09-24`); il markup del sito
+> osservato il 19/09/2026 non è stato ri-verificato.
 
 > **Stato**: 🟢 fonte verificata, pronta per il connettore · **Ondata 0** (pilota della famiglia
 > schema.org) · Ricognizione **19 settembre 2026**.
@@ -130,9 +131,9 @@ L'estrattore deve saper leggere anche questa variante (vedi README, passo 4).
 `https://cinemazenith.it/film/dove-la-fiesta/` ha una tabella
 `<div class="dt_row"><header class="dt_cel"><strong>Genere:</strong></header>
 <div class="dt_cel">Commedia</div></div>` con: **Genere, Regia, Durata, Anno, Nazione,
-Titolo originale**, e la sinossi in `.opus-content p`. Utile per arricchire i film, ma
-**non necessario per l'MVP**: `fetch_film_detail` può partire come `return None`
-(come fa UCI) e aggiungere i campi in una seconda iterazione.
+Titolo originale**, e la sinossi in `.opus-content p`. La sinossi viene letta dal primo `<p>`
+dentro `article` quando la homepage non porta una trama vera (§4, passo 4); gli altri metadati
+umani non servono: la homepage porta già titolo, regia, durata e poster.
 
 ## 4. Specifica di implementazione
 
@@ -147,7 +148,11 @@ Titolo originale**, e la sinossi in `.opus-content p`. Utile per arricchire i fi
      (fallback, stessa estrazione);
    - errore di rete/parsing → `ScrapeResult(errors=[make_error(...)])`, mai eccezione.
 3. Filtro date: tenere solo gli `startDate` in `dates` (default `get_week_dates()`).
-4. `fetch_film_detail(url)` → opzionale, `None` per l'MVP.
+4. Trama: se la homepage porta solo un one-liner o una meta description troncata, per ogni film
+   la cui descrizione è debole `fill_synopses_from_film_pages` legge **una volta** la pagina
+   `/film/<slug>/` (`source_url` del primo spettacolo) e prende il primo `article p`, poi
+   `og:description`, poi la meta description. Un errore sulla pagina è non fatale.
+5. `fetch_film_detail(url)` → `None`: l'arricchimento della trama è nel passo 4, non nel contratto.
 
 **Costanti in `config.py`**:
 

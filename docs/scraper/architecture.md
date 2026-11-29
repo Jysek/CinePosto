@@ -1,14 +1,8 @@
 # DOCS — Documentazione tecnica CinePosto Scraper
 
-> Verificato su `feat/scraper-cinemap-fallback` (2026-11-29): §The Space aggiornata con il ripiego
-> CineMap (API → CineMap → browser); `run_scraper()` restituisce `ScrapeSummary` e la run esce 1 con
-> zero film attivi o zero fonti fresche.
-> Precedente: `4c18aa7` (`2026-11-21`): la risoluzione del permalink `/extra/` resta dentro il
-> record (confine con brace-matching, con la finestra piatta come ripiego) e conteggi dei test.
-> Precedente:
-> `cbaf9d0` (2026-11-21) — la fusione per slug completa il permalink dal record `/films/`
-> successivo; prima ancora fase-19 (2026-10-03) — campo `maps_place_url` in `CINEMA_LOCATIONS` e
-> in `cinemas.json`.
+> Verificato su `09ae080` (2026-11-30): metadati film presi dalle pagine delle sale (CineMap,
+> pagine film schema.org, UCI), trama solo dalle sale, poster della sala prima di Wikidata e
+> sinossi ridotta a testo semplice al seed.
 
 ## Indice
 
@@ -42,7 +36,7 @@ scraper/
 ├── models.py            # Dataclass Film, Showing, CinemaError, ScrapeResult
 ├── delta.py             # Merge con run precedente, storico history
 ├── errors.py            # Scrittura errors.json accumulativo
-├── metadata.py          # Enrichment Wikidata (poster, regista, durata)
+├── metadata.py          # Enrichment Wikidata (poster, regista, durata, anno; niente trama)
 ├── normalizer.py        # Normalizzazione titoli, fuzzy match, Levenshtein
 ├── title_aliases.py     # Alias di titoli fra fonti + match cross-fonte (match_cross_source)
 ├── browser.py           # CloakBrowser singleton (Chromium anti-fingerprint)
@@ -90,7 +84,7 @@ Unica fonte di verità per costanti e path. Non contiene logica.
 | `CACHE_DIR` | `output/cache/` — cache per-cinema |
 | `MOVIES_JSON` | `output/movies.json` |
 | `ERRORS_JSON` | `output/errors.json` |
-| `WIKIDATA_CACHE` | `.wikidata_cache.json` — cache persistente Wikidata |
+| `WIKIDATA_CACHE` | `.wikidata_cache.json` — cache persistente Wikidata, esclusa dall'immagine Docker (`.dockerignore`) |
 | `FILMS_JSON` | `output/films.json` — tabella `films` DB-ready |
 | `SHOWINGS_JSON` | `output/showings.json` — tabella `showings` DB-ready |
 | `SCRAPER_TZ` | `ZoneInfo("Europe/Rome")` (override con `SCRAPER_TZ` env) |
@@ -140,12 +134,12 @@ Rappresentazione interna di un film durante il run.
 | `title` | str | Titolo originale (con HTML unescaped) |
 | `title_normalized` | str | Titolo normalizzato (lowercase, senza suffissi) |
 | `present_in` | list[Showing] | Tutte le proiezioni raccolte |
-| `poster` | str\|None | URL poster finale (dopo enrichment) |
-| `description` | str\|None | Trama |
+| `poster` | str\|None | URL poster finale: vale `source_poster` quando esiste, altrimenti il P18 Wikidata |
+| `description` | str\|None | Trama, **solo dai siti delle sale** (homepage, pagina film o JSON-LD) |
 | `genres` | list[str] | Generi |
 | `status` | str | `"in_programmazione"` o `"rimosso"` |
 | `history` | list[dict] | Log eventi: `{"date": "YYYY-MM-DD", "action": "added\|updated\|removed"}` |
-| `source_poster` | str\|None | Poster dal sito del cinema (fallback se Wikidata non trova niente) |
+| `source_poster` | str\|None | Poster dal sito del cinema: ha priorità e viene promosso a `poster` prima di Wikidata |
 | `duration` | str\|None | Durata (`"N min"`) |
 | `director` | str\|None | Regista |
 
@@ -224,7 +218,7 @@ PostModernissimo usa Next.js 13 con React Server Components. Il payload dati è 
 1. `GET /` — scarica la homepage
 2. `_parse_rsc_payload(html)` — estrae il chunk più grande dal pattern `self.__next_f.push([1,"..."])` e lo unescapa (solo `\"` e `\\`)
 3. Regex `{"id":N,"title":"...","slug":"...","permalink":"..."}` trova tutti i film nel payload. Un permalink che contiene `/extra/` (route rimossa dal sito, risponde 404) viene **risolto** sul primo permalink `/films/` successivo al match, con lo stesso slug, **dentro lo stesso record** (la ricerca si ferma alla `}` che chiude il record, non a una finestra fissa; se quella `}` cade dentro una stringa il conteggio si chiude in anticipo e la ricerca ripiega sulla vecchia finestra di 3000 caratteri); se la risoluzione fallisce ma lo stesso slug ricompare più avanti come record `/films/`, è la fusione a completare il permalink, altrimenti il record resta senza link e le sue proiezioni escono con `source_url` assente. La risoluzione avviene prima della chiave di deduplica, quindi la voce `/extra/` e la voce `/films/` dello stesso film si fondono in un solo film
-4. Per ogni film: `_extract_shows(text, pos)` cerca il blocco `"shows":[...]` entro 5000 caratteri dall'inizio del film; `_extract_details(text, pos)` cerca `"details":{...}` entro 3000 caratteri; `_extract_content(text, pos)` cerca la sinossi intera in `"content":"..."` nella stessa finestra (scartata se nel frattempo è iniziata un'altra voce film)
+4. Per ogni film: `_extract_shows(text, pos)` cerca il blocco `"shows":[...]` entro 5000 caratteri dall'inizio del film; `_extract_details(text, pos)` cerca `"details":{...}` entro 3000 caratteri; `_extract_content(text, pos)` scorre i campi `"content":"..."` nella stessa finestra (si ferma se nel frattempo è iniziata un'altra voce film) e accetta solo un valore che sia una trama: almeno 40 caratteri, con lettere, non un solo importo (`$23`). Un `content` scartato non ferma il film: si ricade sulla pagina di dettaglio
 5. `_is_event_stub(movie)` filtra eventi non-film (parole chiave: "ospiti", "rassegna", "concerto", ecc.)
 6. Filtra gli show per `target_date_ints` e `opzioni != "noprog"`
 7. `_parse_film_cards(soup)` — parser HTML parallelo per poster (da `<img>` nei `<li class="movie-item">`)
@@ -233,7 +227,7 @@ PostModernissimo usa Next.js 13 con React Server Components. Il payload dati è 
 
 **Formato date nel payload:** `YYYYMMDD` (intero, non ISO). Conversione: `f"{d[:4]}-{d[4:6]}-{d[6:8]}"`.
 
-**Parsing dettaglio:** `fetch_film_detail(url)` cerca la sinossi in ordine **dal più completo al più debole**: payload RSC della pagina di dettaglio (`content` della voce col giusto slug), poi primo `<p>` in `article, .film-content, .description`, infine `<meta name="description">` — che il CMS tronca a ~100 caratteri a metà parola, quindi è solo l'ultima spiaggia. Un dettaglio irraggiungibile non rompe la run: viene raccolto in `ScrapeResult.errors` (fase `detail`) e il film resta con la descrizione del payload, se presente.
+**Parsing dettaglio:** `fetch_film_detail(url)` cerca la sinossi in ordine **dal più completo al più debole**: payload RSC della pagina di dettaglio (`content` della voce col giusto slug, con la stessa validazione da trama), poi primo `<p>` in `article, .film-content, .description`, infine `<meta name="description">` — che il CMS tronca a ~100 caratteri a metà parola, quindi è solo l'ultima spiaggia. Un dettaglio irraggiungibile non rompe la run: viene raccolto in `ScrapeResult.errors` (fase `detail`) e il film resta con la descrizione del payload, se presente.
 
 **Finestre di ricerca hardcoded** (nota: possono causare dati incompleti su payload molto grandi):
 - `details`: +3000 caratteri dalla posizione del film
@@ -263,7 +257,7 @@ PostModernissimo usa Next.js 13 con React Server Components. Il payload dati è 
 
 **Parsing date:** le date arrivano in formato ISO con timezone Z; vengono convertite con `dt.fromisoformat(str(d).replace("Z", "+00:00"))`.
 
-**Fallback CineMap:** quando l'API risponde `403` (Cloudflare interpone una managed challenge agli IP datacenter, quindi in produzione l'API è inaccessibile) il connettore chiama `scrape_cinemap` su `https://www.cinemap.it/{citta}/cinema/thespace-{citta}`, che pubblica le stesse sessioni come `schema.org/ScreeningEvent` in JSON-LD. Due richieste per cinema (pagina "oggi" + vista settimanale), più un'eventuale richiesta per ogni giorno che la vista settimanale non copre; `startDate` è UTC e va convertito in Europe/Rome (`16:45Z` → `17:45`); `inLanguage` diventa `language` (`it` → nessuna etichetta, `en` → `VERSIONE ORIGINALE`); `offers.url` è la pagina di prenotazione ufficiale The Space e finisce in `source_url`. Cosa manca rispetto all'API: `screenName` (nessuna sala) e poster/sinossi, che restano a Wikidata e alle altre sale.
+**Fallback CineMap:** quando l'API risponde `403` (Cloudflare interpone una managed challenge agli IP datacenter, quindi in produzione l'API è inaccessibile) il connettore chiama `scrape_cinemap` su `https://www.cinemap.it/{citta}/cinema/thespace-{citta}`, che pubblica le stesse sessioni come `schema.org/ScreeningEvent` in JSON-LD. Due richieste per cinema (pagina "oggi" + vista settimanale), più un'eventuale richiesta per ogni giorno che la vista settimanale non copre; `startDate` è UTC e va convertito in Europe/Rome (`16:45Z` → `17:45`); `inLanguage` diventa `language` (`it` → nessuna etichetta, `en` → `VERSIONE ORIGINALE`); `workPresented.@id` è la scheda film su CineMap e diventa `source_url`, mentre `offers.url` (la prenotazione ufficiale The Space) resta solo come ripiego. Dopo aver costruito i film, `enrich_films_with_movie_pages` legge **la pagina film di CineMap** per ogni `source_url` che sia una scheda CineMap (host `cinemap.it`; gli URL di prenotazione The Space non vengono interrogati): dal nodo `Movie` del JSON-LD arrivano poster TMDb, trama, generi, regia, durata e anno. Una richiesta per slug, con cache di modulo condivisa fra Terni e Corciano (la pagina film è la stessa, cambia solo il segmento città); una pagina rotta è non fatale (warning e film senza quei campi). Resta `screenName` assente: `Showing.screen` è `None`.
 
 **Fallback browser:** `_scrape_via_browser(today)` usa CloakBrowser per aprire `{BASE_URL}/cinema/corciano/al-cinema` e parsare le card HTML con selettori generici. Recupera solo titolo, poster e orari (senza dettagli).
 
@@ -281,17 +275,17 @@ https://myuci---uci-backend-production-nfluwp7wga-oc.a.run.app/api/theatres/uci-
 ```
 
 **Struttura risposta:** `data["data"]` → lista film. Per ogni film:
-- `title` → titolo
+- `title` → titolo mostrato, senza il suffisso di sala «C.A.» (`strip_c_a_suffix`)
 - `slug` → usato per costruire `detail_url`
 - `poster` o `top_image` → poster (verificato che inizi con `http`)
 - `genres` → lista dict con `"name"` o lista stringa
-- `description` → HTML grezzo (pulito con `_strip_html`)
+- `description` → HTML grezzo: i blocchi diventano paragrafi separati da riga vuota, si tolgono l'etichetta «CONTENUTO ALTERNATIVO» e la coda «Si ricorda che il film inizia circa 25 minuti…», poi si rimuovono i tag
 - `not_today: true` → film nel programma ma non oggi → skip
 - `screens` → struttura annidata: `[{formato: [{language, screen, performances: [{day, actual_start_at}]}]}]`
 
-**Campi NON presenti nell'API UCI:** `director`, `duration`. Arrivano solo da Wikidata (se trovati).
+**Campi NON presenti nell'API UCI:** `director`, `duration`. Li porta la **pagina film** (`https://ucicinemas.it/film/<slug>/`) in un nodo JSON-LD `Movie`: `duration` ISO (`PT*`) e `director` (stringa o oggetto con `name`). `_complete_from_detail` la chiede una volta per slug e riempie solo i campi ancora vuoti; un errore di rete o di parsing è non fatale (warning, campi `None`). Wikidata resta l'ultima riserva per i buchi.
 
-**`fetch_film_detail`:** attualmente stub — restituisce `{}`. Non usato dall'orchestratore.
+**`fetch_film_detail`:** stub che restituisce `None`: l'arricchimento vive dentro `_parse_programming_movie`, non nel contratto `fetch_film_detail`.
 
 ---
 
@@ -344,6 +338,23 @@ Normalizza il campo `genres` proveniente dalle API in `list[str]`. Le API restit
 
 Usato da `TheSpaceConnector` (API restituisce talvolta lista stringhe, talvolta lista dict) e `UCIConnector` (lista dict con chiave `"name"`).
 
+### Trama dalle pagine film (`is_weak_synopsis`, `fill_synopses_from_film_pages`, `extract_synopsis_from_html`)
+
+Le homepage di Zenith, Nuovo Cinema Castello e Concordia portano al più un one-liner, a volte
+una meta description troncata: non sono trame. Il connettore, dopo il filtro per data, chiama
+`fill_synopses_from_film_pages` (`base.py`) che per ogni film con trama **debole** legge **la
+pagina film** indicata dal primo `source_url` (una richiesta per film che ne ha bisogno).
+
+Una trama è debole se è vuota, più corta di 150 caratteri (`MIN_SYNOPSIS_CHARS`), si chiude con i
+puntini di sospensione o è un one-liner («film del 2026…», «film diretto da…»). La pagina si legge
+in ordine di preferenza: primo `<p>` dentro `article`, poi `og:description`, infine la meta
+description. Una pagina che non risponde è non fatale: warning nei log e, se il connettore passa
+`errors`, una voce in `ScrapeResult.errors` con fase `detail`. La trama nuova sostituisce quella
+debole solo se `pick_fuller_description` la preferisce (non troncata, poi più lunga).
+
+`extract_synopsis_from_html` in `schema_org.py` è la funzione pura usata dal helper: riceve l'HTML
+già scaricato e non fa I/O.
+
 ---
 
 ## Modulo normalizer.py
@@ -392,24 +403,24 @@ Normalizza qualsiasi formato di durata a `"N min"`:
 
 ## Modulo metadata.py — Wikidata enrichment
 
-**Scopo:** arricchire ogni `Film` con poster, descrizione, regista, durata, titolo originale, **anno di pubblicazione, wikidata_id** se non già presenti dal connettore.
+**Scopo:** arricchire ogni `Film` con poster, regista, durata, titolo originale, **anno di pubblicazione, wikidata_id** se non già presenti dal connettore. **La trama non viene da Wikidata**: arriva solo dai siti delle sale.
 
 ### Strategia
 
-1. Controlla se tutti i campi sono già presenti — in tal caso, skip
-2. Cerca nel cache in-memory (`_cache: dict[str, dict]`) con chiave `normalize_title(title).lower()`
-3. Se non in cache, chiama `_search_fuzzy(title)` → API `wbsearchentities` di Wikidata
-4. Per ogni risultato, controlla se la descrizione contiene "film" o "movie"
-5. Se trovato, chiama `_fetch_entity_details(entity_id)` → `EntityData/{id}.json`
-6. **Estrae dalla entity Wikidata**:
-   - `P18` (immagine) → `poster` (URL Commons)
+1. Promuove `source_poster` a `poster` se `poster` è vuoto (il poster della sala vince su Wikidata)
+2. Controlla se `poster`, `director` e `duration` sono già presenti — in tal caso, skip
+3. Cerca nel cache in-memory (`_cache: dict[str, dict]`) con chiave `normalize_title(title).lower()`
+4. Se non in cache, chiama `_search_fuzzy(title)` → API `wbsearchentities` di Wikidata
+5. Per ogni risultato, controlla se la descrizione contiene "film" o "movie"
+6. Se trovato, chiama `_fetch_entity_details(entity_id)` → `EntityData/{id}.json`
+7. **Estrae dalla entity Wikidata**:
+   - `P18` (immagine) → `poster` (URL Commons) **solo se il nome file parla di poster/locandina/manifesto** (`_is_poster_filename`); un P18 che è una foto del cast o del festival viene scartato
    - `P57` (regista) → `director` (con secondo lookup per risolvere il nome)
    - `P2047` (durata) → `duration` ("109 min")
    - `P577` (data pubblicazione) → `year` (int, primi 4 char del `time` field)
    - `entity_id` stesso → `wikidata_id` (es. `"Q97154362"`)
    - `labels.it` / `labels.en` → `title`, `original_title`
-   - `descriptions.it` / `descriptions.en` → `description`
-7. Salva in cache e su disco (`.wikidata_cache.json`)
+8. Salva in cache e su disco (`.wikidata_cache.json`)
 
 ### Meccanismi di protezione
 
@@ -420,10 +431,10 @@ Normalizza qualsiasi formato di durata a `"N min"`:
 | Rate limit 429 | Header `Retry-After` | Backoff adattivo |
 | Pausa post-ricerca | 2s | Sleep dopo ogni ricerca con successo |
 
-**Nota:** il campo `"genres"` non viene mai popolato da Wikidata — `_fetch_entity_details` non estrae questo dato. Wikidata arricchisce: poster, descrizione, regista, durata, titolo originale, anno, wikidata_id.
+**Nota:** il campo `"genres"` non viene mai popolato da Wikidata — `_fetch_entity_details` non estrae questo dato. Wikidata arricchisce: poster (solo se è una locandina), regista, durata, titolo originale, anno, wikidata_id.
 
 **Copertura effettiva** (misura storica al 2026-07-02 su 19 film dei 3 cinema di allora; da rimisurare):
-- `poster`, `description`: 100%
+- `poster`: 100% (oggi però solo se il P18 è una locandina)
 - `director`: 95%
 - `runtime_minutes` (dopo parsing "X min"): 74%
 - `genres`: 69% (viene dai connettori, non da Wikidata)
@@ -431,9 +442,9 @@ Normalizza qualsiasi formato di durata a `"N min"`:
 
 **Nota:** la risoluzione del regista (P57) esegue un secondo `_fetch_entity_details(director_id)` che bypassa il rate limiter di `_sparql_query` (usa direttamente `requests.get`). Questo è accettabile dato che l'endpoint `/wiki/Special:EntityData/` è distinto da SPARQL.
 
-### Cache negativa (mancante)
+### Cache negativa
 
-Se un titolo non viene trovato su Wikidata, la ricerca viene ripetuta ad ogni run. Con ~20 film per run, questo genera ~20 richieste HTTP inutili + 20 sleep da 1-2 secondi = 20-40 secondi sprecati per run. Bug noto: manca cache negativa.
+Un titolo assente da Wikidata viene registrato in cache con la sentinella `__NOT_FOUND__`: la run successiva lo ritrova e non ripete né la ricerca né lo sleep. La distinzione fra «cercato e non trovato» (sentinella) e «mai cercato» (chiave assente) è ciò che rende la cache negativa sicura da riusare.
 
 ---
 
@@ -706,14 +717,18 @@ campo del dizionario finisce nel JSON.
 
 | Campo | PostModernissimo | The Space | UCI |
 |---|---|---|---|
-| title | RSC payload | API `filmTitle` | API `title` |
-| poster | HTML cards + RSC details | API `posterImageSrc` | API `poster` / `top_image` |
-| description | `fetch_film_detail` | API `synopsisShort` | API `description` (HTML) |
-| genres | RSC `details.genere` | API `genres` | API `genres` |
-| director | RSC `details.regia` | API `director` | — (solo Wikidata) |
-| duration | RSC `details.durata` | API `runningTime` | — (solo Wikidata) |
+| title | RSC payload | API `filmTitle` | API `title`, senza «C.A.» |
+| poster | HTML cards + RSC details | API `posterImageSrc`; CineMap pagina film | API `poster` / `top_image` |
+| description | RSC `content` valido, altrimenti `fetch_film_detail` | API `synopsisShort`; CineMap pagina film | API `description` (HTML → paragrafi) |
+| genres | RSC `details.genere` | API `genres`; CineMap pagina film | API `genres` |
+| director | RSC `details.regia` | API `director`; CineMap pagina film | pagina film (JSON-LD `Movie`) |
+| duration | RSC `details.durata` | API `runningTime`; CineMap pagina film | pagina film (JSON-LD `Movie`) |
 | language | — | API `attributes[Language]` | API `language.name` |
 | screen | — | API `screenName` | API `screens` (formato chiave) |
+
+Zenith, Nuovo Cinema Castello e Concordia (schema.org) seguono la tabella di
+[connettori/README.md](connettori/README.md): la trama viene dalla pagina film quando l'homepage
+ne porta solo una debole.
 
 ---
 
@@ -732,18 +747,20 @@ main.run_scraper()
 │   ├── POST auth/token                            [OAuth2 no-token]
 │   ├── per ogni data: GET films?showingDate=...   [_retry_request]
 │   ├── [se l'API fallisce] scrape_cinemap()       [JSON-LD ScreeningEvent]
+│   │   └── enrich_films_with_movie_pages()        [una pagina film per slug, cache]
 │   └── [se anche CineMap fallisce] CloakBrowser
 │
 ├── UCIConnector.scrape(today, week_dates)
-│   └── per ogni data: GET Cloud Run API           [_retry_request]
+│   ├── per ogni data: GET Cloud Run API           [_retry_request]
+│   └── per ogni slug nuovo: pagina film           [JSON-LD Movie: durata/regia]
 │
 ├── [retry dopo 300s per connettori falliti]
 │
 ├── _deduplicate_films(all_films)                  [match cross-fonte + alias]
 │
-├── per ogni film: enrich_film(film)               [Wikidata API]
+├── per ogni film: enrich_film(film)               [source_poster→poster, poi Wikidata]
 │   ├── _search_wikidata(title)                    [cache → wbsearchentities]
-│   └── _fetch_entity_details(entity_id)           [EntityData JSON]
+│   └── _fetch_entity_details(entity_id)           [EntityData JSON; niente trama]
 │
 ├── _merge_films_by_wikidata_id(all_films)         [stessa identità Wikidata]
 │

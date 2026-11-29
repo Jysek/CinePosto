@@ -1,8 +1,8 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `feat/scraper-cinemap-fallback` (2026-11-29): P0-C, The Space ha un ripiego CineMap
-> e le sue due sale non restano più mute. Deploy online su Fly.io invariato (8 cinema, 32 film, 139
-> spettacoli fino al prossimo run); backend 105 test, scraper 244.
+> Verificato su `fix/scraper-metadati-sale` (2026-11-30): copertine e trame arrivano dalle sale
+> (CineMap, pagine film schema.org, UCI), Wikidata non fornisce più trame, la sinossi nel DB è
+> testo semplice. Backend 110 test, scraper 290 (289 pass + 1 xfail).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -16,7 +16,7 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 | Area | Stato | Dove |
 |---|---|---|
 | Scraper | 8 connettori attivi | `scraper/copertura.md` |
-| Backend | 12 endpoint REST, 105 test | `backend/api.md` |
+| Backend | 12 endpoint REST, 110 test | `backend/api.md` |
 | App | web + iOS + Android, dati dall'API | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
@@ -412,3 +412,18 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   CineMap» tra i dati di terzi), conteggi in `AGENTS.md`, `README.md`, `panoramica.md`,
   `development*.md`. Da valutare in futuro, non toccato qui: la guardia sui numeri romani di
   `normalizer.py` (test `xfail` in `tests/test_title_aliases.py`, voce in `problemi-aperti.md`).
+- **2026-11-30** — Metadati dalle sale. Le copertine e le trame arrivano dal sito della sala, non
+  da Wikidata: per The Space il ripiego CineMap legge ora la pagina film (JSON-LD `Movie`) e porta
+  poster TMDb, trama, generi, regia, durata e anno, con una richiesta per slug e cache condivisa fra
+  Terni e Corciano; Zenith, Castello e Concordia sostituiscono le trame deboli con il primo
+  `article p` della pagina film (poi `og:description`); PostModernissimo scarta i `content` che
+  sono prezzi o righe corte e ricade sul dettaglio; UCI pulisce le descrizioni (paragrafi, via
+  «CONTENUTO ALTERNATIVO» e la coda sui 25 minuti), toglie «C.A.» dal titolo e legge durata/regia
+  dalla pagina film. In `metadata.py` il poster della sala è promosso a `poster` prima
+  dell'arricchimento, Wikidata non fornisce più `description` e il P18 vale solo se il nome file è
+  da locandina. Il backend riduce la sinossi a testo semplice al seed, confronta sul testo semplice,
+  aggiorna il titolo visibile quando la chiave naturale non cambia e non sovrascrive con
+  `None`/stringa vuota. `scraper/.wikidata_cache.json` è escluso dal contesto Docker. Test: 110
+  backend, 290 scraper (289 pass + 1 `xfail`). Gate verdi (`make lint`, `make test`,
+  `make test-scraper`). Docs: `scraper/architecture.md`, schede connettori, `backend/schema-mapping.md`,
+  `problemi-aperti.md`, `stato-e-diario.md`.

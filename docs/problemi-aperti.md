@@ -1,9 +1,7 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `feat/scraper-cinemap-fallback` (`2026-11-29`): la voce su The Space ha la diagnosi
-> completa (403 Cloudflare solo sugli IP datacenter) e la mitigazione CineMap; le altre voci non sono
-> state ricontrollate in questa sessione.
-> Precedente: `4c18aa7` (`2026-11-21`, slug del permalink e guard `/extra/`).
+> Verificato su `09ae080` (2026-11-30): le voci restano quelle aperte; il ciclo sui metadati delle
+> sale non ne ha chiusa nessuna. La diagnosi The Space/CineMap resta valida.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
 coperto, con la prova che lo dimostra. Quando un problema si risolve, **la voce si cancella**:

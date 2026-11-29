@@ -1,8 +1,7 @@
 # The Space Cinema Terni — scheda connettore
 
-> Verificato su `feat/scraper-cinemap-fallback` (`2026-11-29`): aggiunto il ripiego CineMap (§3.4),
-> verificato sulla pagina reale; le chiamate API osservate il 19/09/2026 non sono state
-> ri-verificate.
+> Verificato su `09ae080` (2026-11-30): il ripiego CineMap arricchisce ogni film dalla pagina film
+> (JSON-LD `Movie`). Le chiamate API osservate il 19/09/2026 non sono state ri-verificate.
 
 > **Stato**: 🟢 fonte verificata, pronta per il connettore · **Ondata 1** (riuso del
 > connettore API di Corciano) · Ricognizione **19 settembre 2026**.
@@ -141,8 +140,14 @@ usa `scraper/connectors/cinemap.py`:
   un giorno vale più di una sala sparita per un timeout).
 - Fuso: `startDate` è UTC e va convertito in `Europe/Rome` (`16:45Z` → `17:45`, verificato contro
   ComingSoon il 29/11/2026). Il test copre anche l'ora legale.
-- Non c'è `screenName`: `Showing.screen` resta `None`. Poster e sinossi arrivano da Wikidata e
-  dalle altre sale; per un film programmato solo qui restano assenti.
+- Non c'è `screenName`: `Showing.screen` resta `None`.
+- **Metadati dalla pagina film.** Dopo aver costruito i film, `enrich_films_with_movie_pages`
+  legge per ognuno la pagina film di CineMap (il `source_url` che punta a `cinemap.it`): dal
+  nodo `Movie` del JSON-LD arrivano poster TMDb, trama, generi, regia, durata e anno. Una
+  richiesta per slug; la pagina è la stessa per Terni e Corciano (cambia solo il segmento
+  città), quindi una cache di modulo evita la seconda richiesta. Una pagina rotta è non fatale:
+  warning e film senza quei campi. Gli URL di prenotazione The Space (`offers.url`) non vengono
+  interrogati: non sono schede film.
 
 ## 4. Specifica di implementazione
 

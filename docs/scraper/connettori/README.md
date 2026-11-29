@@ -1,8 +1,8 @@
 # Connettori — schede di implementazione
 
-> Verificato su `6fff83b` (`2026-09-26`): la scheda di PostModernissimo e l'indice aggiunti in
-> questa sessione; schede, contratto tecnico e sezione alias sono della verifica su `5c53fd5`;
-> il markup dei siti non è stato ri-verificato (nessuno scraping live).
+> Verificato su `09ae080` (2026-11-30): trama dalla pagina film quando l'homepage ne porta solo
+> una debole; helper condiviso `fill_synopses_from_film_pages`. Il markup dei siti resta quello
+> osservato nella ricognizione del 19/09/2026, non ri-verificato dal vivo.
 
 Schede pronte per essere passate a una **sessione nuova**: contengono lo studio fatto sul
 sito (piattaforma, markup reale, URL, insidie) e la specifica di implementazione per il
@@ -58,9 +58,9 @@ implementate** sta in [../copertura.md](../copertura.md).
 
 | Cinema | Scheda | Famiglia tecnica | Fonte primaria |
 |---|---|---|---|
-| Cinema Zenith | [cinema-zenith.md](cinema-zenith.md) | schema.org JSON-LD (tema `zen25` + Silver Screen by Ummon) | homepage, 1 richiesta |
-| Nuovo Cinema Castello | [nuovo-cinema-castello.md](nuovo-cinema-castello.md) | schema.org JSON-LD (tema `zen25`) | homepage, 1 richiesta |
-| Cinema Teatro Concordia | [cinema-teatro-concordia.md](cinema-teatro-concordia.md) | schema.org microdata (tema `concordia`) | homepage, 1 richiesta |
+| Cinema Zenith | [cinema-zenith.md](cinema-zenith.md) | schema.org JSON-LD (tema `zen25` + Silver Screen by Ummon) | homepage, 1 richiesta + pagina film per trame deboli |
+| Nuovo Cinema Castello | [nuovo-cinema-castello.md](nuovo-cinema-castello.md) | schema.org JSON-LD (tema `zen25`) | homepage, 1 richiesta + pagina film per trame deboli |
+| Cinema Teatro Concordia | [cinema-teatro-concordia.md](cinema-teatro-concordia.md) | schema.org microdata (tema `concordia`) | homepage, 1 richiesta + pagina film per trame deboli |
 | Cinema Metropolis | [cinema-metropolis.md](cinema-metropolis.md) | schema.org microdata (tema `postmetro`) | homepage + N dettagli film |
 | PostModernissimo | [postmodernissimo.md](postmodernissimo.md) | Next.js RSC + HTML (connettore storico) | homepage RSC + N dettagli film |
 | The Space Cinema Terni | [the-space-terni.md](the-space-terni.md) | API REST microservice (come Corciano) | API, 1 richiesta/data |
@@ -102,7 +102,22 @@ def extract_jsonld_graph(html: str) -> list[dict]:
 
 def extract_microdata_items(html: str, type_: str) -> list[Tag]:
     """Tutti gli elementi con itemtype schema.org/<type_>, nesting-aware."""
+
+def extract_synopsis_from_html(html: str) -> str | None:
+    """Trama dalla pagina film: primo `article p`, poi `og:description`, infine
+    meta description. Non fa I/O; HTML vuoto o illeggibile → None."""
 ```
+
+### Trama dalla pagina film
+
+Le homepage di Zenith, Nuovo Cinema Castello e Concordia espongono al più un one-liner o una meta
+description troncata. Dopo il filtro per data, il connettore chiama `fill_synopses_from_film_pages`
+(`base.py`): per ogni film la cui trama è **debole** (vuota, sotto i 150 caratteri, chiusa con
+`...`, oppure one-liner «film del …» / «film diretto da …») legge **una volta** la pagina film
+dal `source_url` del primo spettacolo. La trama si prende nell'ordine: primo `<p>` dentro
+`article`, poi `og:description`, infine la meta description. Una pagina che non risponde è non
+fatale: warning e voce in `ScrapeResult.errors` (fase `detail`), il film resta con la trama
+debole. Una trama nuova sostituisce la vecchia solo se `pick_fuller_description` la preferisce.
 
 ### Algoritmo
 
@@ -131,6 +146,7 @@ def extract_microdata_items(html: str, type_: str) -> list[Tag]:
 | `Movie.name` | `Film.title` | `html.unescape` obbligatorio (`&#8211;`) |
 | `Movie.@id` / `url` | `Showing.source_url` | URL pagina dettaglio |
 | `Movie.image` | `Film.source_poster` | URL assoluto |
+| `Movie.description` | `Film.description` | dalla homepage se presente; altrimenti pagina film (vedi sopra) |
 | `Movie.director.name` (JSON-LD) / `director` (microdata) | `Film.director` | stringa |
 | `Movie.duration` `PT102M` | `Film.duration` | l'estrattore converte `PT#H#M`/`PT#M` → `"N min"`; `normalize_duration` resta come rete di sicurezza |
 | `Movie.dateCreated` (microdata) | `Film.year` | JSON-LD non lo emette |
