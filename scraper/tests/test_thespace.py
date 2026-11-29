@@ -26,6 +26,7 @@ from scraper.config import (
     THE_SPACE_TERNI_URL,
     thespace_films_url,
 )
+from scraper.connectors.cinemap import clear_movie_cache
 from scraper.connectors.thespace import TheSpaceConnector, _extract_venues
 from scraper.models import Film, ScrapeResult
 
@@ -49,6 +50,14 @@ def _fixture(name: str) -> dict:
 
 def _requested_films_urls() -> list[str]:
     return [call.request.url for call in responses.calls if "/films" in call.request.url]
+
+
+@pytest.fixture(autouse=True)
+def _isolate_movie_cache():
+    """Cache film vuota a ogni test: il ripiego CineMap non riusa metadati altrui."""
+    clear_movie_cache()
+    yield
+    clear_movie_cache()
 
 
 @pytest.fixture
@@ -329,6 +338,8 @@ def test_falls_back_to_cinemap_when_the_api_is_forbidden():
     responses.add(responses.POST, THE_SPACE_AUTH_URL, status=403)
     responses.add(responses.GET, CINEMAP_CORCIANO_URL, body=_cinemap_html(), status=200)
     responses.add(responses.GET, f"{CINEMAP_CORCIANO_URL}?date={CINEMAP_WINDOW[-1]}", body=_cinemap_html(), status=200)
+    for slug in ("dio-ride", "you-can-see-everything", "se-domani-non-torno"):
+        responses.add(responses.GET, f"https://www.cinemap.it/corciano/film/{slug}", body="<html></html>", status=200)
 
     result = _corciano_with_cinemap().scrape(CINEMAP_DATE, dates=CINEMAP_WINDOW)
 
