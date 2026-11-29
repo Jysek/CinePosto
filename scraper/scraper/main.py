@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 from dataclasses import replace
 from datetime import datetime
 import json
@@ -155,12 +156,15 @@ def setup_logging() -> None:
     )
 
 
-def run_scraper() -> None:
+def run_scraper() -> int:
     """Orchestrazione di una run completa: connettori → dedup → delta → Wikidata → JSON.
 
     Politica errori: nessun connettore può far fallire la run. Chi fallisce
     viene ritentato una volta dopo RETRY_DELAY; se fallisce ancora si usa la
     cache dell'ultima run buona e l'errore finisce in errors.json.
+
+    Ritorna il numero di film attivi scritti in films.json: è la misura che
+    distingue una run usabile da una vuota (vedi `run_exit_code`).
     """
     today = today_local().isoformat()
     week_dates = get_week_dates()
@@ -296,6 +300,19 @@ def run_scraper() -> None:
         removed,
         len(all_errors),
     )
+    return active
+
+
+def run_exit_code(active_films: int) -> int:
+    """Codice di uscita della run: 1 solo se la run è inutilizzabile.
+
+    Zero film attivi vuol dire che il palinsesto è vuoto per tutte le sale: il
+    seed non deve partire sopra un DB svuotato, quindi la run fallisce e il job
+    la ritenta. Gli errori di una singola fonte restano non fatali: lì le altre
+    sale e la cache tengono in piedi la run, e la sentinella sui conteggi per
+    sala vede comunque la sala muta.
+    """
+    return 0 if active_films > 0 else 1
 
 
 # Metadati che un film fuso adotta dagli altri membri del gruppo quando gli mancano.
@@ -455,17 +472,24 @@ def schedule() -> None:
         logger.info("Scheduler stopped")
 
 
-if __name__ == "__main__":
-    setup_logging()
-    import argparse
+def main(argv: list[str] | None = None) -> int:
+    """Entry point CLI: una run sola o lo scheduler di sviluppo.
 
+    Ritorna il codice di uscita della run: `__main__` lo passa a `sys.exit`,
+    così il job di produzione vede il fallimento invece di un exit 0 sempre verde.
+    """
     parser = argparse.ArgumentParser(description="CinePosto Scraper — Perugia cinema scraper")
     parser.add_argument("--once", action="store_true", help="Run once and exit (no scheduling)")
     # NB: in produzione preferire systemd timer + --once. --schedule resta per uso dev locale.
     parser.add_argument("--schedule", action="store_true", help="Run with APScheduler (every 24h, dev only)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if args.once or not args.schedule:
-        run_scraper()
-    else:
-        schedule()
+        return run_exit_code(run_scraper())
+    schedule()
+    return 0
+
+
+if __name__ == "__main__":
+    setup_logging()
+    sys.exit(main())
