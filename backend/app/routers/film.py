@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.schemas import FilmDetail, FilmOut, ShowingOut
+from app.schemas import FilmDetail, FilmOut, ShowingWithCinema
 from app.services import film_service
 
 router = APIRouter(prefix="/film", tags=["film"])
@@ -37,12 +37,12 @@ def search_films(
 # Altrimenti FastAPI interpreta "oggi" come film_id e cerca di castarlo a int (422).
 @router.get("/{film_id}", response_model=FilmDetail)
 def get_film(film_id: int, db: Session = Depends(get_db)):
-    """Dettaglio film + prossimi spettacoli (denormalizzato)."""
+    """Dettaglio film + prossimi spettacoli (con il cinema, senza ripetere il film)."""
     result = film_service.get_film_detail(db, film_id)
     if result is None:
         raise HTTPException(status_code=404, detail="Film non trovato")
     film, upcoming = result
     return FilmDetail(
         **film.__dict__,
-        showings=[ShowingOut.model_validate(s) for s in upcoming],
+        showings=[ShowingWithCinema.model_validate(s) for s in upcoming],
     )

@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict
 if TYPE_CHECKING:
     # Solo per il linter: a runtime la forward reference è risolta da
     # FilmDetail.model_rebuild() in schemas/__init__.py (evita import circolare).
-    from app.schemas.showing import ShowingOut
+    from app.schemas.showing import ShowingWithCinema
 
 
 class FilmOut(BaseModel):
@@ -30,6 +30,8 @@ class FilmDetail(FilmOut):
     director: str | None = None
     synopsis: str | None = None
     wikidata_id: str | None = None
-    # Lista dei prossimi spettacoli. `ShowingOut` viene definito in schemas/showing.py:
-    # usiamo forward reference (stringa) per evitare import circolare.
-    showings: list["ShowingOut"] = []
+    # Lista dei prossimi spettacoli: il film è già il padre della risposta,
+    # quindi ogni spettacolo porta il cinema e non ripete il film.
+    # `ShowingWithCinema` è definito in schemas/showing.py: usiamo forward
+    # reference (stringa) per evitare l'import circolare.
+    showings: list["ShowingWithCinema"] = []

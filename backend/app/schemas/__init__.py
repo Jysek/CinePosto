@@ -3,9 +3,9 @@
 from .cinema import CinemaOut, CinemaWithCount
 from .dataset import DatasetInfo
 from .film import FilmDetail, FilmOut
-from .showing import ShowingDetail, ShowingOut
+from .showing import ShowingDetail, ShowingOut, ShowingWithCinema
 
-# FilmDetail contiene `list["ShowingOut"]` come forward reference (stringa).
+# FilmDetail contiene `list["ShowingWithCinema"]` come forward reference (stringa).
 # Ora che tutti gli schemi sono importati, chiediamo a Pydantic di risolvere
 # quel riferimento in classe reale. Senza questa chiamata, /film/{id}
 # fallirebbe a runtime con PydanticInvalidForwardRef.
@@ -19,4 +19,5 @@ __all__ = [
     "FilmDetail",
     "ShowingOut",
     "ShowingDetail",
+    "ShowingWithCinema",
 ]

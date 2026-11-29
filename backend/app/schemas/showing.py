@@ -35,7 +35,19 @@ class ShowingOut(BaseModel):
 
 class ShowingDetail(ShowingOut):
     """Versione denormalizzata: include cinema e film completi.
-    Usata su GET /showings?date=... per evitare N+1 query lato client."""
+    Usata su GET /showings (data singola o range) per evitare N+1 query lato client."""
 
     cinema: CinemaOut
     film: FilmOut
+
+
+class ShowingWithCinema(ShowingOut):
+    """Spettacolo con il cinema annidato e SENZA il film.
+
+    Usata su `GET /film/{id}`: il film è già il padre della risposta, quindi
+    ripeterlo dentro ogni spettacolo duplicherebbe la stessa scheda N volte
+    (una per giorno/sala). Il cinema invece serve, perché il client raggruppa
+    gli orari per sala.
+    """
+
+    cinema: CinemaOut

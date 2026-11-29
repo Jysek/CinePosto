@@ -1,14 +1,13 @@
 """Endpoint REST per Cinema."""
 
-from datetime import date, timedelta
+from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.repositories import showing_repo
 from app.schemas import CinemaOut, CinemaWithCount, ShowingDetail
-from app.services import cinema_service
+from app.services import cinema_service, showing_service
 
 router = APIRouter(prefix="/cinema", tags=["cinema"])
 
@@ -38,12 +37,13 @@ def list_cinema_showings(
     db: Session = Depends(get_db),
 ):
     """Programmazione di un cinema in un range di date (default: prossimi 7 giorni)."""
-    # Verifica che il cinema esista (altrimenti 404, non lista vuota silenziosa)
+    # Verifica che il cinema esista (altrimenti 404, non lista vuota silenziosa).
+    # Scatta prima di toccare il range: uno slug sbagliato non deve diventare un 422.
     if cinema_service.get_cinema(db, slug) is None:
         raise HTTPException(status_code=404, detail="Cinema non trovato")
 
-    # Default range: da oggi a +7 giorni
-    df = date_from or date.today()
-    dt = date_to or (df + timedelta(days=7))
-
-    return showing_repo.list_by_cinema_in_range(db, slug, df, dt)
+    # Stessi default di /showings: la finestra vive nel service, non nel router.
+    try:
+        return showing_service.list_cinema_showings(db, slug, date_from=date_from, date_to=date_to)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc

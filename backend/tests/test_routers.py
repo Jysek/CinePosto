@@ -106,6 +106,122 @@ def test_get_film_detail_returns_detail_schema(client, session, sample_film, sam
     assert body["showings"][0]["times"] == ["20:00"]
 
 
+def test_film_detail_showings_carry_cinema_and_omit_film(client, session, sample_film, sample_cinema):
+    """Ogni spettacolo porta il cinema; il film non si ripete, è già il padre.
+
+    Il client raggruppa gli orari per sala: senza `cinema` dovrebbe interrogare
+    ogni cinema; con il film annidato la stessa scheda tornerebbe N volte.
+    """
+    session.add(
+        Showing(
+            film_id=sample_film.id,
+            cinema_slug=sample_cinema.slug,
+            date=date.today(),
+            times='["20:00"]',
+        )
+    )
+    session.commit()
+
+    body = client.get(f"/api/v1/film/{sample_film.id}").json()
+
+    assert len(body["showings"]) == 1
+    assert body["showings"][0]["cinema"]["slug"] == sample_cinema.slug
+    assert "film" not in body["showings"][0]
+
+
+# ============ /api/v1/showings ============
+
+
+def test_showings_range_returns_showings_of_every_cinema_in_window(client, session, sample_cinema, sample_film):
+    """Il range è l'unione delle programmazioni: la finestra taglia, non la sala.
+
+    Due cinema, due film, una data dentro la finestra di default e una fuori:
+    la Home deve vedere entrambe le sale in una sola chiamata.
+    """
+    other_cinema = Cinema(
+        slug="altro-cinema",
+        name="Altro Cinema",
+        city="Terni",
+        address="Via Altro 2",
+        region="Umbria",
+        lat=42.56,
+        lon=12.64,
+    )
+    other_film = Film(title="Altro Film", title_normalized="altro film", year=2026)
+    session.add_all([other_cinema, other_film])
+    session.commit()
+    session.refresh(other_film)
+
+    today = date.today()
+    inside = today + timedelta(days=3)
+    outside = today + timedelta(days=30)  # oltre gli 8 giorni della finestra
+    session.add_all(
+        [
+            Showing(film_id=sample_film.id, cinema_slug=sample_cinema.slug, date=inside, times='["18:00"]'),
+            Showing(film_id=other_film.id, cinema_slug=other_cinema.slug, date=inside, times='["21:00"]'),
+            Showing(film_id=other_film.id, cinema_slug=other_cinema.slug, date=outside, times='["22:00"]'),
+        ]
+    )
+    session.commit()
+
+    resp = client.get("/api/v1/showings")
+
+    assert resp.status_code == 200
+    body = resp.json()
+    assert {(s["cinema"]["slug"], s["date"]) for s in body} == {
+        (sample_cinema.slug, inside.isoformat()),
+        (other_cinema.slug, inside.isoformat()),
+    }
+    # Il range esplicito della stessa finestra deve dare la stessa risposta.
+    explicit = client.get(
+        "/api/v1/showings",
+        params={
+            "date_from": today.isoformat(),
+            "date_to": (today + timedelta(days=7)).isoformat(),
+        },
+    )
+    assert explicit.json() == body
+
+
+def test_showings_single_date_returns_only_that_date_and_wins_over_range(client, session, sample_cinema, sample_film):
+    """`date` singola resta invariata e, se arriva anche un range, decide lei."""
+    today = date.today()
+    later = today + timedelta(days=2)
+    session.add_all(
+        [
+            Showing(film_id=sample_film.id, cinema_slug=sample_cinema.slug, date=today, times='["20:00"]'),
+            Showing(film_id=sample_film.id, cinema_slug=sample_cinema.slug, date=later, times='["21:30"]'),
+        ]
+    )
+    session.commit()
+
+    body = client.get(
+        "/api/v1/showings",
+        params={
+            "date": today.isoformat(),
+            "date_from": today.isoformat(),
+            "date_to": later.isoformat(),
+        },
+    ).json()
+
+    assert [s["date"] for s in body] == [today.isoformat()]
+
+
+def test_showings_inverted_range_returns_422(client):
+    """Range invertito = errore della richiesta, non lista vuota silenziosa."""
+    today = date.today()
+    resp = client.get(
+        "/api/v1/showings",
+        params={
+            "date_from": (today + timedelta(days=7)).isoformat(),
+            "date_to": today.isoformat(),
+        },
+    )
+
+    assert resp.status_code == 422
+    assert "date_from" in resp.json()["detail"]
+
+
 # ============ /api/v1/film/search ============
 
 
