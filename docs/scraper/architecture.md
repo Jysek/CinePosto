@@ -1,6 +1,8 @@
 # DOCS — Documentazione tecnica CinePosto Scraper
 
-> Verificato su `4c18aa7` (`2026-11-21`): la risoluzione del permalink `/extra/` resta dentro il
+> Verificato su `3caed40` (2026-11-29): `run_scraper()` restituisce `ScrapeSummary` e la run esce 1
+> con zero film attivi o zero fonti fresche.
+> Precedente: `4c18aa7` (`2026-11-21`): la risoluzione del permalink `/extra/` resta dentro il
 > record (confine con brace-matching, con la finestra piatta come ripiego) e conteggi dei test.
 > Precedente:
 > `cbaf9d0` (2026-11-21) — la fusione per slug completa il permalink dal record `/films/`
@@ -533,6 +535,11 @@ Flusso principale:
 10. `save_snapshot(today)` — snapshot giornaliero
 11. `write_errors(all_errors, today)` — aggiorna errors.json
 12. `close_browser()` — cleanup CloakBrowser
+
+**Ritorno ed exit code.** `run_scraper()` restituisce `ScrapeSummary(active_films, fresh_sources)`.
+`run_exit_code()` traduce il riepilogo nel codice del processo: **1** se non resta nessun film
+attivo **oppure** nessuna fonte ha prodotto film freschi (cache e delta non contano), 0 altrimenti.
+`main()` passa il codice a `sys.exit`; il job notturno usa l'exit code per decidere se seedare.
 
 ### `_deduplicate_films(films) -> list[Film]`
 

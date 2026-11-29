@@ -1,7 +1,7 @@
 # Guida allo sviluppo
 
 > Verificato su `db5a51c` (`2026-11-29`): `make deploy-test` e `deploy/` in `make lint`, test
-> dell'entrypoint e conteggi (105 backend, 203 scraper di cui 1 `xfail`).
+> dell'entrypoint e conteggi (105 backend, 204 scraper di cui 1 `xfail`).
 > Precedente: `0af560a` (`2026-11-29`): `make health-sources` e test dell'entrypoint.
 > Precedente: `b27b223` (`2026-11-29`): app su Expo SDK 58 e prerequisito Node 22.13+ per il
 > tooling dell'SDK.
@@ -224,7 +224,8 @@ make health              # il backend locale risponde?
 ```
 
 `make health-sources` legge `https://cineposto.fly.dev/api/v1/dataset` e stampa una riga per
-sala, mute comprese: è lo stesso controllo che fa la sentinella schedulata
-(`.github/workflows/prod-health.yml`) e serve anche quando GitHub spegne i workflow dopo 60
+sala, mute comprese: legge gli stessi dati della sentinella schedulata
+(`.github/workflows/prod-health.yml`), ma il verdetto (stale, tutte le sale a 0) è della
+sentinella; il comando serve anche quando GitHub spegne i workflow dopo 60
 giorni di inattività. Il significato dei campi e la tolleranza a un deploy senza `sources`
 sono in [deploy.md](deploy.md) e [backend/api.md §4.10](backend/api.md).

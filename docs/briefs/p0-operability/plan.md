@@ -30,7 +30,7 @@ di successo, esclusioni). Le decisioni sono approvate.
 - 5. Sentinella schedulata e diagnostica manuale | files: `.github/workflows/prod-health.yml`, `Makefile`, `.github/workflows/ci.yml` | done: YAML valida; fallisce anche quando tutte le sale sono a 0; `make health-sources` e `make deploy-test` in `make help`; la CI esegue lint+format+test di `deploy/` | Stato: DONE
 - 6. Aggiorna i documenti | files: `docs/deploy.md`, `docs/backend/api.md`, `docs/development.md`, `docs/development-windows.md`, `AGENTS.md`, `docs/stato-e-diario.md` | done: retry, sentinella (sale tutte a 0 e ora legale), `sources[]`, `make health-sources` e `make deploy-test` documentati; diario in coda | Stato: DONE
 - 7. Allinea i conteggi dei test | files: `AGENTS.md`, `README.md`, `docs/panoramica.md`, `Makefile`, `docs/development-windows.md`, `docs/stato-e-diario.md` | done: ogni numero dichiarato è uguale a `pytest -q` misurato su backend e scraper | Stato: DONE
-- 8. Gate, review e push | files: — | done: `make lint`, `make test`, `make test-scraper`, `make deploy-test`, `make check-console` verdi su albero pulito; `reviewer` e `reviewer-contract` senza P0/P1 aperti; branch pushato su `origin` | Stato: TODO
+- 8. Gate, review e push | files: — | done: `make lint`, `make test`, `make test-scraper`, `make deploy-test`, `make check-console` verdi su albero pulito; `reviewer` e `reviewer-contract` senza P0/P1 aperti; branch pushato su `origin` | Stato: DONE
 
 ## Review (passo 8)
 
@@ -48,6 +48,12 @@ Review di correttezza: 1 P0, 3 P1, 3 P2, tutti accolti.
   e un passo in CI.
 - **P2** — doppio conteggio degli attivi; commento del cron sull'ora legale; `DatasetSource`
   riesportato; frase «i JSON di ieri» corretta in «il DB resta quello dell'ultima run riuscita».
+
+Seconda review: contratto APPROVATO; correttezza con **1 P1** (la config ruff non si applicava
+a `deploy/`) e 5 P2, tutti chiusi: `--config /app/ruff.toml` nei gate, guardia AST contro `exec`
+su tutto il modulo, docstring del processo (PID 1, uvicorn nella thread principale), test del
+ramo cache con tutti i connettori che sollevano, contratto di `run_scraper()` in
+`architecture.md`, `make health-sources` senza verdetto.
 
 ## Lanes
 

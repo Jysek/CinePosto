@@ -3,7 +3,7 @@
 > Verificato su `db5a51c` (2026-11-29): P0-B operatività del run notturno (job senza `exec`,
 > retry unico, seed solo dopo scrape riuscito, `sources[]` per sala, sentinella GitHub) e P0-A
 > già in produzione. Deploy online su Fly.io (8 cinema, 32 film, 139 spettacoli); backend 105
-> test, scraper 203.
+> test, scraper 204.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -389,6 +389,6 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   nessun connettore produce film freschi (cache e delta pieni non bastano a marcare fresco un
   dataset vecchio: nuovo `ScrapeSummary(active_films, fresh_sources)`), e la sentinella fallisce
   anche se tutte le sale sono a 0. I test dell'entrypoint entrano nei gate: `make deploy-test`,
-  `deploy/` in `make lint` e un passo in CI. Test: 105 backend, 203 scraper (202 pass + 1
+  `deploy/` in `make lint` e un passo in CI. Test: 105 backend, 204 scraper (203 pass + 1
   `xfail`), 7 entrypoint. Docs: `deploy.md` (sale tutte a 0, ora legale, seed/DB), `development.md`,
   `development-windows.md`, `AGENTS.md`, contratto e piano P0-B.
