@@ -7,7 +7,7 @@ import json
 import responses
 
 from scraper.config import POSTMOD_CINEMA_URL
-from scraper.connectors.postmodernissimo import PostModernissimoConnector
+from scraper.connectors.postmodernissimo import PostModernissimoConnector, _is_synopsis_candidate
 
 
 def _build_rsc_push(movies: list[dict]) -> str:
@@ -25,6 +25,15 @@ def _show(date: str, orario: str) -> dict:
     return {"date": date, "orario": orario, "opzioni": "off", "nota": None, "ticket": ""}
 
 
+def test_is_synopsis_candidate_rejects_prices_and_short_text():
+    """Un `content` RSC è una trama solo se è testo, abbastanza lungo e non un prezzo."""
+    assert not _is_synopsis_candidate("")
+    assert not _is_synopsis_candidate("$23")
+    assert not _is_synopsis_candidate("12345")
+    assert not _is_synopsis_candidate("Testo troppo corto.")
+    assert _is_synopsis_candidate("Una sinossi vera, abbastanza lunga da essere credibile.")
+
+
 @responses.activate
 def test_postmodernissimo_connector_scrape():
     rsc_push = _build_rsc_push(
@@ -34,7 +43,7 @@ def test_postmodernissimo_connector_scrape():
                 "title": "Test Film",
                 "slug": "test-film",
                 "permalink": "https://www.postmodernissimo.com/films/test-film",
-                "content": "A test film description.",
+                "content": "Una descrizione di prova abbastanza lunga da essere una trama vera.",
                 "details": {
                     "regia": "Test Director",
                     "genere": "Commedia, Drammatico",
