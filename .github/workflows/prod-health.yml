@@ -1,0 +1,65 @@
+# Sentinella del run notturno, senza account nuovi e senza segreti.
+#
+# GitHub manda gia' l'email al proprietario quando un job schedulato fallisce:
+# questo workflow legge la risposta pubblica di /api/v1/dataset e fallisce se i
+# dati sono vecchi (`is_stale`) o se non c'e' nemmeno uno spettacolo. I conteggi
+# per sala finiscono nel log, cosi' il messaggio dice *quale* sala e' muta.
+#
+# GitHub disabilita i workflow schedulati dopo 60 giorni senza attivita' nel
+# repository: per riaccenderlo basta un push, oppure `make health-sources` a mano.
+name: Sentinella produzione
+
+on:
+  schedule:
+    # 04:30 UTC = 05:30 Europe/Rome, dopo la run delle 03:00.
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dataset:
+    name: Il dataset e' fresco e non vuoto?
+    runs-on: ubuntu-latest
+    steps:
+      - name: Interroga /api/v1/dataset
+        env:
+          DATASET_URL: https://cineposto.fly.dev/api/v1/dataset
+        run: |
+          curl -fsS --max-time 20 --retry 3 --retry-delay 10 "$DATASET_URL" -o dataset.json
+          python3 - <<'PY'
+          import json
+          import sys
+
+          with open("dataset.json", encoding="utf-8") as fh:
+              dataset = json.load(fh)
+
+          showings = dataset.get("showings", 0)
+          is_stale = dataset.get("is_stale", True)
+          # Un deploy precedente al campo `sources` deve comunque funzionare:
+          # la sentinella si regge sui totali, i conteggi per sala sono diagnostica.
+          sources = dataset.get("sources", [])
+
+          print(f"run: {dataset.get('latest_scraped_at')} ({dataset.get('age_hours')} h fa)")
+          print(f"totale: {showings} spettacoli in {dataset.get('cinemas', 0)} cinema, stale={is_stale}")
+
+          if not sources:
+              print("sources assente: deploy precedente al campo, restano i totali")
+
+          for source in sorted(sources, key=lambda s: (s["showings"], s["name"])):
+              print(f"  {source['name']:<30} {source['showings']:>4}  ({source['slug']})")
+
+          mute = [source["name"] for source in sources if source["showings"] == 0]
+          if mute:
+              print(f"sale mute (diagnostica, non un errore): {', '.join(mute)}")
+
+          problems = []
+          if is_stale:
+              problems.append("dataset vecchio (is_stale)")
+          if showings == 0:
+              problems.append("nessuno spettacolo nel dataset")
+          if problems:
+              sys.exit("FAIL: " + "; ".join(problems))
+          print("OK: dataset fresco e non vuoto")
+          PY

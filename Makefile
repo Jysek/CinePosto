@@ -11,6 +11,7 @@ COMPOSE_PROD := docker compose -f compose.yaml -f compose.prod.yaml
 BACKEND      := $(COMPOSE) run --rm backend
 SCRAPER      := $(COMPOSE) run --rm scraper
 API          := http://localhost:8000
+PROD_API     := https://cineposto.fly.dev
 
 # compose.prod.yaml pretende ADMIN_TOKEN e CORS_ORIGINS con `:?`, e il controllo scatta
 # gia' quando Docker Compose interpreta il file: senza queste variabili non funziona
@@ -35,7 +36,7 @@ else
 endif
 
 .DEFAULT_GOAL := help
-.PHONY: help dev check-app-web check-console up down restart logs ps build shell test test-scraper lint seed scrape health prod-test prod-up prod-scrape prod-seed prod-down clean
+.PHONY: help dev check-app-web check-console up down restart logs ps build shell test test-scraper lint seed scrape health health-sources prod-test prod-up prod-scrape prod-seed prod-down clean
 
 help: ## Mostra questo aiuto
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -89,6 +90,9 @@ scrape: ## Scraping LIVE di tutti i cinema (etichetta: pochi giri al giorno)
 
 health: ## Verifica che il backend risponda
 	@curl -s -o /dev/null -w "GET /health -> HTTP %{http_code}\n" $(API)/health
+
+health-sources: ## Conteggi per sala dal dataset di produzione (diagnostica sale mute)
+	@curl -fsS --max-time 20 $(PROD_API)/api/v1/dataset | python -c 'import json,sys; d=json.load(sys.stdin); print("run:", d.get("latest_scraped_at"), "| stale:", d.get("is_stale"), "| showings:", d.get("showings")); [print("  %-30s %4d  (%s)" % (s["name"], s["showings"], s["slug"])) for s in sorted(d.get("sources", []), key=lambda x: (x["showings"], x["name"]))]'
 
 prod-test: ## Prova la configurazione di produzione in locale (Caddy + TLS self-signed su 8443)
 	$(PROD_DUMMY_ENV) TLS_DIRECTIVE="tls internal" HTTP_PORT=8080 HTTPS_PORT=8443 \
