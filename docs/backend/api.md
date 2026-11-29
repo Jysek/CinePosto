@@ -1,6 +1,8 @@
 # CinePosto — Contratto API (v1)
 
-> Verificato su `b27b223` (2026-11-29): `GET /showings` accetta `date` oppure `date_from`/`date_to`
+> Verificato su `0af560a` (2026-11-29): `GET /dataset` espone `sources[]` con i conteggi per sala,
+> mute comprese (§4.10).
+> Precedente: `b27b223` (2026-11-29): `GET /showings` accetta `date` oppure `date_from`/`date_to`
 > (§4.8), `GET /cinema/{slug}/showings` risponde 422 sul range invertito con il 404 che scatta prima
 > (§4.3), `GET /film/{id}` annida `cinema` in `showings[]` senza ripetere il film (§4.6).
 > Precedente: `cd3804c` (2026-11-19): `latest_scraped_at` viene dalla run di scraping, non dall'insert (§4.10).

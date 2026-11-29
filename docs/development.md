@@ -1,8 +1,9 @@
 # Guida allo sviluppo
 
-> Verificato su `b27b223` (`2026-11-29`): app su Expo SDK 58 e prerequisito Node 22.13+ per il
-> tooling dell'SDK. Comandi di app e test ricontrollati; numeri dei test allineati alla misura
-> di questa verifica (105 backend, 200 scraper di cui 1 `xfail`).
+> Verificato su `0af560a` (`2026-11-29`): comando `make health-sources`, test dell'entrypoint
+> (`deploy/tests`) e conteggi dei test (105 backend, 200 scraper di cui 1 `xfail`).
+> Precedente: `b27b223` (`2026-11-29`): app su Expo SDK 58 e prerequisito Node 22.13+ per il
+> tooling dell'SDK.
 
 > **Ambiente primario: Docker** (backend + scraper), uguale su Windows e macOS.
 > Scorciatoie in `make help`; setup passo-passo su Windows in

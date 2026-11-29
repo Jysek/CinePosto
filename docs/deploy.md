@@ -1,6 +1,8 @@
 # Deploy
 
-> Verificato su `b41bdef` (`2026-11-29`): deploy eseguito su Fly.io, app `cineposto`,
+> Verificato su `0af560a` (`2026-11-29`): job notturno con retry unico e seed solo dopo uno scrape
+> riuscito, sentinella `prod-health` e comando `make health-sources`.
+> Precedente: `b41bdef` (`2026-11-29`): deploy eseguito su Fly.io, app `cineposto`,
 > regione `fra`; `/health`, home web e `/api/v1/cinema` rispondono.
 
 Come CinePosto va in produzione: **una macchina Fly.io** che serve API e web sullo stesso

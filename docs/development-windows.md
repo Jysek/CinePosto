@@ -1,6 +1,8 @@
 # Sviluppo su Windows
 
-> Verificato su `247a42d` (`2026-11-23`): nota su Expo Go e prerequisito Node portati a SDK 58.
+> Verificato su `0af560a` (`2026-11-29`): comando `make health-sources` e conteggi dei test
+> allineati (105 backend, 200 scraper).
+> Precedente: `247a42d` (`2026-11-23`): nota su Expo Go e prerequisito Node portati a SDK 58.
 > Comandi e percorsi ricontrollati su `4c18aa7` (`2026-11-21`); §5 (Expo Go, rete e firewall su
 > telefono reale) non rieseguita.
 

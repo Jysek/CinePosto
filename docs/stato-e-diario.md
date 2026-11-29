@@ -1,7 +1,8 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `b27b223` (2026-11-29): aggregazione API (Home 3 GET, Cerca 2, Dettaglio 1) e
-> backend a 105 test. Deploy online su Fly.io (8 cinema, 32 film, 139 spettacoli).
+> Verificato su `0af560a` (2026-11-29): P0-B operatività del run notturno (retry unico, seed solo
+> dopo scrape riuscito, `sources[]` per sala, sentinella GitHub) e P0-A già in produzione.
+> Deploy online su Fly.io (8 cinema, 32 film, 139 spettacoli); backend 105 test, scraper 200.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -17,12 +18,12 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 | Scraper | 8 connettori attivi | `scraper/copertura.md` |
 | Backend | 12 endpoint REST, 105 test | `backend/api.md` |
 | App | web + iOS + Android, dati dall'API | `app/overview.md` |
-| Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa | `deploy.md` |
+| Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
 **In corso / prossimo passo**: estensione della copertura a tutte le sale dell'Umbria (8 connettori
 su 30 sale note, 11 con sito noto e tecnica da analizzare — vedi `scraper/copertura.md`). Restano
-aperti The Space non scrapabile dalla produzione e la fonte dell'ultimo aggiornamento dati
-(`generated_at` della run, vedi `problemi-aperti.md`).
+aperti The Space non scrapabile dalla produzione (licenza o fonte alternativa, vedi
+`problemi-aperti.md`) e la copertura della provincia di Terni.
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
 
