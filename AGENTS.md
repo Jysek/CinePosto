@@ -32,6 +32,7 @@ L'ambiente primario è **Docker** (funziona uguale su Windows e macOS, e non ric
 | Lint | `make lint` |
 | Messaggi di console ASCII | `make check-console` |
 | Seed DB dai JSON | `make seed` |
+| Sale mute in produzione (dataset) | `make health-sources` |
 | Scraping live (con parsimonia) | `make scrape` |
 | Aiuto completo | `make help` |
 

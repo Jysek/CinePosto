@@ -59,11 +59,40 @@ curl -s https://cineposto.fly.dev/api/v1/cinema | head
 ## Scraping notturno
 
 Il thread in `deploy/fly_entrypoint.py` esegue `scraper.main --once` + `app.seed_from_json`
-ogni giorno alle **03:00 Europe/Rome**. Un errore del job viene loggato e non ferma l'API.
+ogni giorno alle **03:00 Europe/Rome**:
+
+- se lo scrape fallisce, **ritenta una volta sola** dopo 10 minuti;
+- il seed parte **solo** se lo scrape è riuscito (exit 0). Un fallimento lascia i JSON di ieri,
+  e seedarli renderebbe «fresco» un palinsesto che non lo è: meglio un DB vecchio, che la
+  sentinella vede, di un DB apparentemente aggiornato;
+- lo scraper esce **1** quando la run non è utilizzabile, cioè con **zero film attivi** per
+  tutte le sale. Gli errori di una singola fonte restano non fatali: lì la sala muta si vede
+  dai conteggi per sala, non dall'exit code;
+- un errore del thread viene loggato e non ferma mai l'API. Ogni esito è una riga `[job]`.
 
 ```bash
-fly logs                      # righe "[job] ..." all'orario del run
-fly ssh console -C "python -m scraper.main --once"   # run manuale motivato
+fly logs                                              # righe "[job] ..." all'orario del run
+fly ssh console -C "python -m scraper.main --once"    # run manuale motivato
+```
+
+## Sentinella del run notturno
+
+`.github/workflows/prod-health.yml` gira ogni giorno alle **04:30 UTC** (05:30 Europe/Rome,
+dopo la run) e legge `GET /api/v1/dataset`:
+
+- fallisce se `is_stale` è vero (dati oltre le 36 h) o se `showings` è 0;
+- stampa i conteggi per sala, così l'email di GitHub dice *quale* sala è muta;
+- non ha segreti né account nuovi: GitHub manda già l'email al proprietario sul fallimento.
+
+Le sale a 0 sono **diagnostica, non un errore**: The Space risponde 403 da Fly e le sue due
+sale restano mute senza che la sentinella debba fallire ogni giorno. Un deploy precedente al
+campo `sources` risponde senza quell'elenco: la sentinella ripiega sui totali.
+
+GitHub **spegne i workflow schedulati dopo 60 giorni** senza attività nel repository. Per
+riaccenderli basta un push; per la lettura a mano:
+
+```bash
+make health-sources      # conteggi per sala dal dataset di produzione
 ```
 
 ## Dominio personalizzato
@@ -119,7 +148,7 @@ gira come root perché deve scrivere il volume e far girare lo scraper.
 |---|---|
 | `health` 502 | `fly status`, `fly logs`: la macchina sta partendo o il processo è morto |
 | API 401/403 su `/api/v1/admin/*` | `ADMIN_TOKEN` non impostato o non ancora deployato |
-| Dati vecchi | `fly logs` cerca `[job]`; se il run è fallito, rilancio manuale |
+| Dati vecchi | `fly logs` cerca `[job]`; se la sentinella ha già mandato l'email, `make health-sources` dice quali sale sono mute |
 | Deploy interrotto | `fly deploy --ha=false` di nuovo: il builder riparte dalla cache |
 | Volume mancante | `fly volumes list`; il deploy fallisce se `cineposto_data` non esiste |
 

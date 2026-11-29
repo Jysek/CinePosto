@@ -439,6 +439,7 @@ admin `/admin/dataset-info` resta protetto e **separato**: non è questo.
 | `stale_after_hours` | `number` | soglia applicata, esplicita (oggi 36: `Settings.dataset_stale_after_hours`) — il client non la indovina |
 | `showings` | `number` | righe in `showings` (conteggio totale, archiviate incluse) |
 | `cinemas` | `number` | righe in `cinemas` |
+| `sources` | `array` | una voce per **ogni sala registrata**: `{slug, name, showings}`. `showings` conta gli spettacoli **attivi** (non archiviati, film attivo), quindi la somma delle voci può essere minore del totale. Le sale a 0 ci sono: è così che una sala muta si vede |
 
 **Esempio richiesta**:
 ```bash
@@ -453,7 +454,17 @@ curl http://localhost:8000/api/v1/dataset
   "is_stale": false,
   "stale_after_hours": 36,
   "showings": 1196,
-  "cinemas": 8
+  "cinemas": 8,
+  "sources": [
+    { "slug": "cinema-metropolis", "name": "Cinema Metropolis", "showings": 140 },
+    { "slug": "cinema-teatro-concordia", "name": "Cinema Teatro Concordia", "showings": 180 },
+    { "slug": "cinema-zenith", "name": "Cinema Zenith", "showings": 150 },
+    { "slug": "nuovo-cinema-castello", "name": "Nuovo Cinema Castello", "showings": 96 },
+    { "slug": "postmodernissimo", "name": "PostModernissimo", "showings": 210 },
+    { "slug": "the-space-corciano", "name": "The Space Cinema Corciano", "showings": 0 },
+    { "slug": "the-space-terni", "name": "The Space Cinema Terni", "showings": 0 },
+    { "slug": "uci-perugia", "name": "UCI Cinemas Perugia", "showings": 420 }
+  ]
 }
 ```
 
@@ -465,9 +476,30 @@ curl http://localhost:8000/api/v1/dataset
   "is_stale": true,
   "stale_after_hours": 36,
   "showings": 1196,
-  "cinemas": 8
+  "cinemas": 8,
+  "sources": [
+    { "slug": "cinema-metropolis", "name": "Cinema Metropolis", "showings": 140 },
+    { "slug": "cinema-teatro-concordia", "name": "Cinema Teatro Concordia", "showings": 180 },
+    { "slug": "cinema-zenith", "name": "Cinema Zenith", "showings": 150 },
+    { "slug": "nuovo-cinema-castello", "name": "Nuovo Cinema Castello", "showings": 96 },
+    { "slug": "postmodernissimo", "name": "PostModernissimo", "showings": 210 },
+    { "slug": "the-space-corciano", "name": "The Space Cinema Corciano", "showings": 0 },
+    { "slug": "the-space-terni", "name": "The Space Cinema Terni", "showings": 0 },
+    { "slug": "uci-perugia", "name": "UCI Cinemas Perugia", "showings": 420 }
+  ]
 }
 ```
+
+**Conteggi per sala (`sources`)**: sono la fotografia che rende visibile una sala muta. Le
+voci ci sono **tutte**, comprese quelle a 0, ordinate per nome, e ogni `showings` conta gli
+spettacoli attivi — lo stesso perimetro delle altre API pubbliche (`removed_at IS NULL` e film
+attivo). Il totale in `showings` resta invece il conteggio storico del DB, archiviate
+incluse: la somma di `sources` può quindi essere più bassa. Il campo è additivo: un client che
+non lo conosce continua a leggere i totali.
+
+La sentinella schedulata (`.github/workflows/prod-health.yml`) e `make health-sources`
+leggono proprio `sources`: un deploy precedente al campo risponde senza `sources`, e i due
+strumenti ripiegano sui totali invece di rompersi.
 
 **Formato del timestamp**: ISO 8601 **con offset UTC** (`+00:00`), in controtendenza col
 «Timezone Europe/Rome» di §2: qui serve un **istante**, non una data di programmazione. In

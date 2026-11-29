@@ -101,6 +101,7 @@ Con `make` (scorciatoia) o con il comando `docker compose` equivalente: sono la 
 | Lint (ruff check + format) | `make lint` | `ruff check` e `ruff format --check` su backend e scraper (4 comandi, vedi il target `lint` nel `Makefile`) |
 | Messaggi di console ASCII | `make check-console` | controlla che `Makefile`, `dev.cmd` e `scripts/*.sh` stampino solo ASCII (vedi §9) |
 | Seed del DB | `make seed` | `docker compose run --rm backend python -m app.seed_from_json` |
+| Sale mute in produzione | `make health-sources` | `curl -fsS https://cineposto.fly.dev/api/v1/dataset` + conteggi per sala (richiede `python` nel PATH) |
 | Scraping **live** | `make scrape` | `docker compose run --rm scraper python -m scraper.main --once` |
 | Shell nel container | `make shell` | `docker compose run --rm backend bash` |
 | Ferma tutto | `make down` | `docker compose down` |

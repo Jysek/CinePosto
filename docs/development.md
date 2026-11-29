@@ -202,3 +202,16 @@ sudo systemctl status cineposto-scraper.service          # ultima run
 sudo systemctl start cineposto-scraper.service           # forza run manuale subito
 sudo journalctl -u cineposto-scraper.service -f --since "1 hour ago"
 ```
+
+## Diagnostica di produzione
+
+```bash
+make health-sources      # conteggi per sala dal dataset pubblico di produzione
+make health              # il backend locale risponde?
+```
+
+`make health-sources` legge `https://cineposto.fly.dev/api/v1/dataset` e stampa una riga per
+sala, mute comprese: è lo stesso controllo che fa la sentinella schedulata
+(`.github/workflows/prod-health.yml`) e serve anche quando GitHub spegne i workflow dopo 60
+giorni di inattività. Il significato dei campi e la tolleranza a un deploy senza `sources`
+sono in [deploy.md](deploy.md) e [backend/api.md §4.10](backend/api.md).
