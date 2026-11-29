@@ -1,7 +1,7 @@
 """Re-export degli schemas + risoluzione delle forward reference."""
 
 from .cinema import CinemaOut, CinemaWithCount
-from .dataset import DatasetInfo
+from .dataset import DatasetInfo, DatasetSource
 from .film import FilmDetail, FilmOut
 from .showing import ShowingDetail, ShowingOut, ShowingWithCinema
 
@@ -15,6 +15,7 @@ __all__ = [
     "CinemaOut",
     "CinemaWithCount",
     "DatasetInfo",
+    "DatasetSource",
     "FilmOut",
     "FilmDetail",
     "ShowingOut",
