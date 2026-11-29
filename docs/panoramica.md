@@ -1,8 +1,9 @@
 # CinePosto — Panoramica del sistema
 
-> Verificato su `247a42d` (`2026-11-23`): stack dell'app a Expo SDK 58. Il resto del documento è
-> quello dell'ultima verifica completa su fase-7 (2026-10-03), endpoint e avviso di freschezza
-> compresi.
+> Verificato su `b27b223` (`2026-11-29`): aggregazione API (Home 3 GET, Cerca 2, Dettaglio 1),
+> range degli spettacoli e cinema annidato nel dettaglio film. Conteggi dei test allineati alla
+> misura (101 backend, 194 scraper); la verifica completa del resto del documento resta quella di
+> fase-7 (2026-10-03).
 
 > **Il documento da leggere per capire il progetto da cima a fondo.** Spiega cosa fa ogni componente, come si parlano e perché sono stati fatti così. Per il dettaglio di ogni parte, i link alle aree tecniche sono in fondo a ogni sezione.
 
@@ -80,7 +81,7 @@ schemas/      → DTO Pydantic: il contratto JSON verso l'app (trasversale)
 
 **Endpoint principali** (12 totali, Swagger su `/docs`): `/api/v1/film/oggi`, `/film/settimana`, `/film/search?q=`, `/film/{id}`, `/cinema`, `/cinema/{slug}/showings`, `/showings?date=` o `?date_from=&date_to=`, `/dataset` (stato e freschezza dei dati, pubblico), più 2 admin protetti da token (`/admin/reimport`, `/admin/dataset-info`) e `/health`.
 
-- Numeri: **99 test** (unit sui repository, seed con archiviazione dei residui e guardia di identità, script di manutenzione, end-to-end con TestClient su DB in-memory).
+- Numeri: **101 test** (unit sui repository, seed con archiviazione dei residui e guardia di identità, script di manutenzione, end-to-end con TestClient su DB in-memory).
 - Decisioni chiave: **SQLite anche in produzione** (D4 — un file, zero amministrazione, carico di lettura minuscolo: perfetto per l'MVP), **Wikidata-only senza TMDB** (D1 — niente API key, niente limiti commerciali).
 
 📂 Dettaglio: [backend/architecture.md](backend/architecture.md) · [backend/schema-mapping.md](backend/schema-mapping.md) (come ogni campo JSON diventa colonna) · [backend/api.md](backend/api.md) (contratto API completo per l'app)
@@ -119,7 +120,7 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 
 ## 7. Qualità
 
-- **293 test automatici** totali (194 scraper + 99 backend), lint ruff pulito su entrambi, CI a 2 job.
+- **295 test automatici** totali (194 scraper + 101 backend), lint ruff pulito su entrambi, CI a 2 job.
 - Seed **idempotente**: importare gli stessi JSON N volte produce sempre lo stesso DB.
 - Docstring complete su tutto il codice di produzione (backend, scraper, connettori).
 

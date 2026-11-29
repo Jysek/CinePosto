@@ -367,7 +367,7 @@ poi, anche oltre i 7 giorni; l'app li filtra alla finestra del selettore date.
 
 **URL**: `GET /api/v1/film/search?q=dune&limit=20`
 **Query params**:
-- `q` (obbligatorio, min 2 caratteri; sotto → `[]`)
+- `q` (obbligatorio, min 2 caratteri; sotto → `422`)
 - `limit` (default 20)
 
 **Response**: `Film[]`
@@ -589,7 +589,6 @@ const films = await getFilmsToday();
 | Cerca | `GET /film/search?q=...` con debounce 300 ms + `GET /showings?date_from=X&date_to=Y` sulla finestra `getNext7Days()` per i nomi dei cinema — 2 GET |
 | Dettaglio film | `GET /film/{id}` — 1 GET, gli orari sono già dentro `showings[]` |
 | Lista cinema / Mappa | `GET /cinema` (lat/lon per i marker) |
-| Dettaglio cinema | `GET /cinema/{slug}` + `GET /cinema/{slug}/showings` |
 
 Il range di `GET /showings` esiste proprio per **non** fare il fan-out: una richiesta sola copre
 tutti i cinema della finestra, quindi non serve più una chiamata per sala. `GET /film/oggi` e
