@@ -1,6 +1,6 @@
 # Deploy
 
-> Verificato su `db5a51c` (`2026-11-29`): job notturno con `uvicorn.run` nella thread principale
+> Verificato su `0908be7` (`2026-11-29`): job notturno con `uvicorn.run` nella thread principale
 > (niente `exec`), retry unico, seed solo dopo uno scrape riuscito, sentinella `prod-health`
 > (anche con tutte le sale a 0) e `make health-sources`.
 > Precedente: `0af560a` (`2026-11-29`): retry, sentinella e `sources[]`.

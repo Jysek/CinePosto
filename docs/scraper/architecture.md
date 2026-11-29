@@ -1,6 +1,6 @@
 # DOCS — Documentazione tecnica CinePosto Scraper
 
-> Verificato su `3caed40` (2026-11-29): `run_scraper()` restituisce `ScrapeSummary` e la run esce 1
+> Verificato su `0908be7` (2026-11-29): `run_scraper()` restituisce `ScrapeSummary` e la run esce 1
 > con zero film attivi o zero fonti fresche.
 > Precedente: `4c18aa7` (`2026-11-21`): la risoluzione del permalink `/extra/` resta dentro il
 > record (confine con brace-matching, con la finestra piatta come ripiego) e conteggi dei test.

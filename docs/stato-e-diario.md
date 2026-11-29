@@ -1,6 +1,6 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `db5a51c` (2026-11-29): P0-B operatività del run notturno (job senza `exec`,
+> Verificato su `0908be7` (2026-11-29): P0-B operatività del run notturno (job senza `exec`,
 > retry unico, seed solo dopo scrape riuscito, `sources[]` per sala, sentinella GitHub) e P0-A
 > già in produzione. Deploy online su Fly.io (8 cinema, 32 film, 139 spettacoli); backend 105
 > test, scraper 204.

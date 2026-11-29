@@ -1,6 +1,6 @@
 # Sviluppo su Windows
 
-> Verificato su `db5a51c` (`2026-11-29`): comandi `make deploy-test` e `make health-sources`,
+> Verificato su `0908be7` (`2026-11-29`): comandi `make deploy-test` e `make health-sources`,
 > conteggi dei test allineati (105 backend, 204 scraper).
 > Precedente: `0af560a` (`2026-11-29`): `make health-sources` e conteggi.
 > Precedente: `247a42d` (`2026-11-23`): nota su Expo Go e prerequisito Node portati a SDK 58.

@@ -1,6 +1,6 @@
 # CinePosto — Panoramica del sistema
 
-> Verificato su `db5a51c` (`2026-11-29`): P0-A (aggregazione API) e P0-B (job notturno senza
+> Verificato su `0908be7` (`2026-11-29`): P0-A (aggregazione API) e P0-B (job notturno senza
 > `exec`, retry, sentinella, `sources[]`); conteggi dei test 105 backend, 204 scraper.
 > La verifica completa del resto del documento resta quella di fase-7 (2026-10-03).
 
