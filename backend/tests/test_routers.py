@@ -373,6 +373,7 @@ def test_dataset_info_is_stale_on_empty_database(client):
     assert body["age_hours"] is None
     assert body["showings"] == 0
     assert body["cinemas"] == 0
+    assert body["sources"] == []
 
 
 def test_dataset_info_reports_the_configured_threshold(client):
@@ -432,3 +433,76 @@ def test_admin_dataset_info_uses_the_same_source_and_format(client, session, sam
     body = resp.json()
     assert body["latest_scraped_at"].endswith("+00:00")
     assert body["showings"] == 1
+
+
+# ============ /api/v1/dataset — conteggi per sala ============
+
+
+def _add_cinema(session, slug: str, name: str) -> Cinema:
+    cinema = Cinema(
+        slug=slug,
+        name=name,
+        city="Perugia",
+        address="Via Test 2",
+        region="Umbria",
+        lat=43.12,
+        lon=12.40,
+    )
+    session.add(cinema)
+    session.commit()
+    return cinema
+
+
+def test_dataset_info_lists_the_silent_cinema_with_zero_showings(client, session, sample_cinema, sample_film):
+    """Due sale, una senza spettacoli: `sources` ha due voci ordinate per nome, la muta a 0."""
+    _add_cinema(session, "cinema-muto", "Cinema Muto")
+    _add_showing(session, sample_cinema, sample_film, _naive_utc())
+
+    body = client.get("/api/v1/dataset").json()
+
+    assert body["cinemas"] == 2
+    assert body["sources"] == [
+        {"slug": "cinema-muto", "name": "Cinema Muto", "showings": 0},
+        {"slug": "test-cinema", "name": "Test Cinema", "showings": 1},
+    ]
+
+
+def test_dataset_info_counts_showings_for_each_cinema(client, session, sample_cinema, sample_film):
+    """I conteggi per sala sono i propri, non il totale del DB ripetuto su ogni voce."""
+    secondo = _add_cinema(session, "secondo-cinema", "Secondo Cinema")
+    _add_showing(session, sample_cinema, sample_film, _naive_utc(), day_offset=0)
+    _add_showing(session, secondo, sample_film, _naive_utc(), day_offset=0)
+    _add_showing(session, secondo, sample_film, _naive_utc(), day_offset=1)
+
+    body = client.get("/api/v1/dataset").json()
+
+    per_cinema = {source["slug"]: source["showings"] for source in body["sources"]}
+    assert per_cinema == {"secondo-cinema": 2, "test-cinema": 1}
+    assert body["showings"] == 3
+
+
+def test_dataset_info_does_not_count_archived_showings_in_sources(client, session, sample_cinema, sample_film):
+    """Uno spettacolo archiviato resta nel totale storico ma non conta per la sala."""
+    showing = _add_showing(session, sample_cinema, sample_film, _naive_utc())
+    showing.removed_at = _naive_utc()
+    session.commit()
+
+    body = client.get("/api/v1/dataset").json()
+
+    assert body["sources"] == [{"slug": "test-cinema", "name": "Test Cinema", "showings": 0}]
+    # `showings` continua a essere il conteggio totale del DB, archiviate incluse.
+    assert body["showings"] == 1
+
+
+def test_admin_dataset_info_agrees_with_the_public_counts(client, session, sample_cinema, sample_film):
+    """L'admin e il dataset pubblico dichiarano gli stessi conteggi, sala muta inclusa."""
+    _add_cinema(session, "cinema-muto", "Cinema Muto")
+    _add_showing(session, sample_cinema, sample_film, _naive_utc())
+
+    public = client.get("/api/v1/dataset").json()
+    admin = client.get("/api/v1/admin/dataset-info", headers={"X-Admin-Token": get_settings().admin_token}).json()
+
+    assert admin["cinemas"] == public["cinemas"] == 2
+    assert admin["showings"] == public["showings"] == 1
+    assert admin["latest_scraped_at"] == public["latest_scraped_at"]
+    assert len(public["sources"]) == admin["cinemas"]
