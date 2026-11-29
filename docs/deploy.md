@@ -1,7 +1,9 @@
 # Deploy
 
-> Verificato su `0af560a` (`2026-11-29`): job notturno con retry unico e seed solo dopo uno scrape
-> riuscito, sentinella `prod-health` e comando `make health-sources`.
+> Verificato su `db5a51c` (`2026-11-29`): job notturno con `uvicorn.run` nella thread principale
+> (niente `exec`), retry unico, seed solo dopo uno scrape riuscito, sentinella `prod-health`
+> (anche con tutte le sale a 0) e `make health-sources`.
+> Precedente: `0af560a` (`2026-11-29`): retry, sentinella e `sources[]`.
 > Precedente: `b41bdef` (`2026-11-29`): deploy eseguito su Fly.io, app `cineposto`,
 > regione `fra`; `/health`, home web e `/api/v1/cinema` rispondono.
 
@@ -64,12 +66,14 @@ Il thread in `deploy/fly_entrypoint.py` esegue `scraper.main --once` + `app.seed
 ogni giorno alle **03:00 Europe/Rome**:
 
 - se lo scrape fallisce, **ritenta una volta sola** dopo 10 minuti;
-- il seed parte **solo** se lo scrape è riuscito (exit 0). Un fallimento lascia i JSON di ieri,
-  e seedarli renderebbe «fresco» un palinsesto che non lo è: meglio un DB vecchio, che la
-  sentinella vede, di un DB apparentemente aggiornato;
-- lo scraper esce **1** quando la run non è utilizzabile, cioè con **zero film attivi** per
-  tutte le sale. Gli errori di una singola fonte restano non fatali: lì la sala muta si vede
-  dai conteggi per sala, non dall'exit code;
+- il seed parte **solo** se lo scrape è riuscito (exit 0). Un fallimento non tocca il DB, che
+  resta quello dell'ultima run buona: meglio un DB vecchio, che la sentinella vede, di un DB
+  apparentemente aggiornato. I JSON sul volume vengono riscritti anche da una run fallita,
+  quindi un seed manuale dopo una notte rossa importerebbe quell'output;
+- lo scraper esce **1** quando la run non è utilizzabile: **zero film attivi** per tutte le
+  sale, oppure **zero fonti fresche** (tutti i connettori a vuoto, anche se cache e delta
+  riempiono il merge). Gli errori di una singola fonte restano non fatali: lì la sala muta si
+  vede dai conteggi per sala, non dall'exit code;
 - un errore del thread viene loggato e non ferma mai l'API. Ogni esito è una riga `[job]`.
 
 ```bash
@@ -79,16 +83,18 @@ fly ssh console -C "python -m scraper.main --once"    # run manuale motivato
 
 ## Sentinella del run notturno
 
-`.github/workflows/prod-health.yml` gira ogni giorno alle **04:30 UTC** (05:30 Europe/Rome,
-dopo la run) e legge `GET /api/v1/dataset`:
+`.github/workflows/prod-health.yml` gira ogni giorno alle **04:30 UTC** (05:30 in ora solare,
+06:30 in ora legale, dopo la run) e legge `GET /api/v1/dataset`:
 
-- fallisce se `is_stale` è vero (dati oltre le 36 h) o se `showings` è 0;
+- fallisce se `is_stale` è vero (dati oltre le 36 h), se `showings` è 0 o se **tutte** le sale
+  hanno 0 spettacoli attivi;
 - stampa i conteggi per sala, così l'email di GitHub dice *quale* sala è muta;
 - non ha segreti né account nuovi: GitHub manda già l'email al proprietario sul fallimento.
 
-Le sale a 0 sono **diagnostica, non un errore**: The Space risponde 403 da Fly e le sue due
-sale restano mute senza che la sentinella debba fallire ogni giorno. Un deploy precedente al
-campo `sources` risponde senza quell'elenco: la sentinella ripiega sui totali.
+Una o due sale a 0 sono **diagnostica, non un errore**: The Space risponde 403 da Fly e le sue
+due sale restano mute senza che la sentinella fallisca ogni giorno. Se sono mute tutte, invece,
+è un errore. Un deploy precedente al campo `sources` risponde senza quell'elenco: la sentinella
+ripiega sui totali.
 
 GitHub **spegne i workflow schedulati dopo 60 giorni** senza attività nel repository. Per
 riaccenderli basta un push; per la lettura a mano:

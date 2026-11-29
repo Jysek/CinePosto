@@ -1,7 +1,8 @@
 # Guida allo sviluppo
 
-> Verificato su `0af560a` (`2026-11-29`): comando `make health-sources`, test dell'entrypoint
-> (`deploy/tests`) e conteggi dei test (105 backend, 200 scraper di cui 1 `xfail`).
+> Verificato su `db5a51c` (`2026-11-29`): `make deploy-test` e `deploy/` in `make lint`, test
+> dell'entrypoint e conteggi (105 backend, 203 scraper di cui 1 `xfail`).
+> Precedente: `0af560a` (`2026-11-29`): `make health-sources` e test dell'entrypoint.
 > Precedente: `b27b223` (`2026-11-29`): app su Expo SDK 58 e prerequisito Node 22.13+ per il
 > tooling dell'SDK.
 
@@ -203,6 +204,17 @@ sudo systemctl status cineposto-scraper.service          # ultima run
 sudo systemctl start cineposto-scraper.service           # forza run manuale subito
 sudo journalctl -u cineposto-scraper.service -f --since "1 hour ago"
 ```
+
+## Job notturno di produzione
+
+```bash
+make deploy-test        # 7 test dell'entrypoint, nei container
+```
+
+L'entrypoint vive in `deploy/fly_entrypoint.py`: avvia il thread dello scraping e serve l'API
+nella thread principale (niente `exec`, che ucciderebbe il thread). I test non toccano la rete
+né i siti dei cinema; col Python locale si lanciano dalla radice con
+`python -m pytest deploy/tests -q`.
 
 ## Diagnostica di produzione
 

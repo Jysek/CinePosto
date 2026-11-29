@@ -1,8 +1,9 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `0af560a` (2026-11-29): P0-B operatività del run notturno (retry unico, seed solo
-> dopo scrape riuscito, `sources[]` per sala, sentinella GitHub) e P0-A già in produzione.
-> Deploy online su Fly.io (8 cinema, 32 film, 139 spettacoli); backend 105 test, scraper 200.
+> Verificato su `db5a51c` (2026-11-29): P0-B operatività del run notturno (job senza `exec`,
+> retry unico, seed solo dopo scrape riuscito, `sources[]` per sala, sentinella GitHub) e P0-A
+> già in produzione. Deploy online su Fly.io (8 cinema, 32 film, 139 spettacoli); backend 105
+> test, scraper 203.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -381,3 +382,13 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   `expo-splash-screen` 58.0.15 (`a1987a8`), doctor 20/20 ed export web verdi.
 - **2026-11-29** — P0-A aggregazione API: la Home smette di fare una richiesta per cinema (3 GET: dataset, cinema, showings della data), la Cerca scende a 2 GET e il dettaglio film a 1 (GET /film/{id} ora annida il cinema in `showings[]`). `GET /showings` accetta un range `date_from`/`date_to` (default oggi → +7, `date` vince, range invertito 422) con i default in un nuovo `showing_service` condiviso con `/cinema/{slug}/showings`. Nel filtro della Home una sala senza orari resta elencata con `(nessun orario)`, in grigio, e selezionabile. Verificato sull'export web con Playwright (3/2/1 richieste, 4 sale mute su 8 nella data) e con 6 test backend nuovi (4 di contratto, 2 sulla rotta di un cinema compreso l'ordine 404→422). Le review di correttezza e di contratto hanno chiuso zero P0; i P1 trovati sono stati corretti con una guardia sui caricamenti fuori ordine (Home e Cerca) e con i due test mancanti. Lint pulito, 101 test backend e 194 scraper. Docs: `api.md` §4.3/§4.6/§4.7/§4.8/§8, `app/overview.md`, `backend/architecture.md`, `development.md`, conteggi allineati.
 - **2026-11-29** — P0-B operatività del run notturno. Lo scraper esce **1** quando la run non lascia nessun film attivo: `run_scraper` restituisce il conteggio, `run_exit_code` lo traduce e `__main__` passa il codice a `sys.exit` (il blocco diventa `main(argv)`, verificabile senza rete). Il job di produzione (`deploy/fly_entrypoint.py`) non ingoia più il return code del sottoprocesso: ritenta lo scrape **una volta** dopo 10 minuti e fa partire il seed **solo** se lo scrape è riuscito, così un fallimento lascia il DB vecchio invece di rendere «fresco» un palinsesto che non lo è. `GET /api/v1/dataset` aggiunge `sources[]`: una voce per ogni sala, **mute comprese**, da una sola query aggregata che parte da `cinemas` con LEFT JOIN su `showings`; `sources[].showings` conta gli attivi, il totale `showings` resta storico (archiviate incluse). Sentinella `.github/workflows/prod-health.yml` (04:30 UTC, dopo la run): legge il dataset pubblico e fallisce su `is_stale` o zero spettacoli, stampando i conteggi per sala; tollera un deploy senza `sources`. `make health-sources` fa la stessa lettura a mano, per i 60 giorni di inattività che spengono gli schedule di GitHub. Test: 6 nuovi sullo scraper (200 raccolti, 199 pass + 1 `xfail`), 4 sul dataset backend (105), 5 sull'entrypoint in `deploy/tests` (fuori dalla CI, il gate li lancia dal venv nativo). Verifiche: lint, test backend e scraper, `make check-console` verdi; sentinella provata a mano su produzione (risposta senza `sources` → ripiego sui totali, exit 0) e con `sources` sintetiche su sale mute e su dataset stale (exit 1). Docs: `deploy.md` (retry, sentinella, diagnostica), `api.md` §4.10, `development.md`, `development-windows.md`, `AGENTS.md`.
+- **2026-11-29** — P0-B, fix della review di correttezza. Il job notturno non è mai partito:
+  `os.execvp` sostituiva l'immagine del processo e uccideva il thread `scrape-scheduler` prima
+  del primo `sleep`. Ora `uvicorn.run` gira nella thread principale e il thread del job resta
+  vivo, con test dedicato e guardia statica contro `execvp`. Lo scraper esce **1** anche quando
+  nessun connettore produce film freschi (cache e delta pieni non bastano a marcare fresco un
+  dataset vecchio: nuovo `ScrapeSummary(active_films, fresh_sources)`), e la sentinella fallisce
+  anche se tutte le sale sono a 0. I test dell'entrypoint entrano nei gate: `make deploy-test`,
+  `deploy/` in `make lint` e un passo in CI. Test: 105 backend, 203 scraper (202 pass + 1
+  `xfail`), 7 entrypoint. Docs: `deploy.md` (sale tutte a 0, ora legale, seed/DB), `development.md`,
+  `development-windows.md`, `AGENTS.md`, contratto e piano P0-B.

@@ -28,7 +28,8 @@ L'ambiente primario è **Docker** (funziona uguale su Windows e macOS, e non ric
 | Avvia tutto (Docker + backend + app) | `make dev` |
 | Avvia il backend | `make up` |
 | Test backend (105) | `make test` |
-| Test scraper (200, 1 xfail) | `make test-scraper` |
+| Test scraper (203, 1 xfail) | `make test-scraper` |
+| Test entrypoint job (7) | `make deploy-test` |
 | Lint | `make lint` |
 | Messaggi di console ASCII | `make check-console` |
 | Seed DB dai JSON | `make seed` |
@@ -44,10 +45,11 @@ Senza Docker (fallback, richiede Python 3.12 locale), dal componente giusto:
 
 | Cosa | Comando |
 |---|---|
-| Test scraper | `python3 -m pytest tests/ -q` (200 test, di cui 1 `xfail`) |
+| Test scraper | `python3 -m pytest tests/ -q` (203 test, di cui 1 `xfail`) |
 | Lint scraper | `python3 -m ruff check scraper/ tests/` e `python3 -m ruff format --check scraper/ tests/` |
 | Run scraper (una volta) | `python3 -m scraper.main --once` |
 | Test backend | `python -m pytest tests/ -q` (105 test) |
+| Test entrypoint job | `python -m pytest deploy/tests -q` (7 test) |
 | Seed DB dai JSON | `python -m app.seed_from_json` |
 | Avvio backend | `uvicorn app.main:app --reload --port 8000` |
 | App: web | `npx expo start --web` |
@@ -103,7 +105,7 @@ sicurezza e di rispetto verso le fonti:
 Una modifica non è finita finché:
 
 1. `ruff check` e `ruff format --check` passano su scraper e backend (`make lint`);
-2. i test del componente passano (`make test` / `make test-scraper`), e i test nuovi
+2. i test del componente passano (`make test` / `make test-scraper` / `make deploy-test`), e i test nuovi
    **descrivono il comportamento** (`test_returns_empty_list_when_no_showings`, non `test1`);
 3. per l'app passano `npx expo-doctor` e l'export web (`make check-app-web`);
 4. la CI (`.github/workflows/ci.yml`) resta verde;
