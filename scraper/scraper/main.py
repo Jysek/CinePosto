@@ -10,6 +10,7 @@ import logging
 import os
 import sys
 import time
+from typing import NamedTuple
 
 from scraper.config import (
     CACHE_DIR,
@@ -156,15 +157,24 @@ def setup_logging() -> None:
     )
 
 
-def run_scraper() -> int:
+class ScrapeSummary(NamedTuple):
+    """Esito minimo di una run per il codice di uscita del processo."""
+
+    active_films: int
+    fresh_sources: int
+
+
+def run_scraper() -> ScrapeSummary:
     """Orchestrazione di una run completa: connettori → dedup → delta → Wikidata → JSON.
 
-    Politica errori: nessun connettore può far fallire la run. Chi fallisce
+    Politica errori: nessun connettore singolo può far fallire la run. Chi fallisce
     viene ritentato una volta dopo RETRY_DELAY; se fallisce ancora si usa la
     cache dell'ultima run buona e l'errore finisce in errors.json.
 
-    Ritorna il numero di film attivi scritti in films.json: è la misura che
-    distingue una run usabile da una vuota (vedi `run_exit_code`).
+    Ritorna il riepilogo (film attivi, fonti fresche) che `run_exit_code` traduce
+    nel codice di uscita del processo. Una run con cache/delta ma nessuna fonte
+    fresca non è una run: il DB verrebbe marcato con un `generated_at` nuovo sopra
+    dati vecchi.
     """
     today = today_local().isoformat()
     week_dates = get_week_dates()
@@ -186,6 +196,9 @@ def run_scraper() -> int:
     all_errors = []
     failed_connectors: list = []
     cache_fallbacks: dict[str, list[Film]] = {}
+    # Fonti che hanno davvero prodotto film in questa run (cache esclusa): è il
+    # segnale che distingue una run fresca da una che vive solo di delta/cache.
+    fresh_sources = 0
 
     for connector in connectors:
         logger.info("Scraping %s ...", connector.cinema_name)
@@ -198,6 +211,7 @@ def run_scraper() -> int:
                 len(result.errors),
             )
             if result.films:
+                fresh_sources += 1
                 _save_cache(connector.cinema_slug, result.films)
             all_films.extend(result.films)
             all_errors.extend(result.errors)
@@ -233,6 +247,7 @@ def run_scraper() -> int:
                     len(result.errors),
                 )
                 if result.films:
+                    fresh_sources += 1
                     _save_cache(connector.cinema_slug, result.films)
                     all_films.extend(result.films)
                 all_errors.extend(result.errors)
@@ -292,7 +307,7 @@ def run_scraper() -> int:
         # gia' chiuso, browser mai avviato) e allora si logga e basta.
         logger.warning("Browser cleanup failed: %s", exc)
 
-    active = sum(1 for f in merged_films if f.status == "in_programmazione")
+    active = len(active_films)
     removed = sum(1 for f in merged_films if f.status == "rimosso")
     logger.info(
         "=== Scraper complete: %d active, %d removed, %d errors ===",
@@ -300,19 +315,22 @@ def run_scraper() -> int:
         removed,
         len(all_errors),
     )
-    return active
+    return ScrapeSummary(active_films=active, fresh_sources=fresh_sources)
 
 
-def run_exit_code(active_films: int) -> int:
-    """Codice di uscita della run: 1 solo se la run è inutilizzabile.
+def run_exit_code(summary: ScrapeSummary) -> int:
+    """Codice di uscita: 1 se la run è inutilizzabile, 0 altrimenti.
 
-    Zero film attivi vuol dire che il palinsesto è vuoto per tutte le sale: il
-    seed non deve partire sopra un DB svuotato, quindi la run fallisce e il job
-    la ritenta. Gli errori di una singola fonte restano non fatali: lì le altre
-    sale e la cache tengono in piedi la run, e la sentinella sui conteggi per
-    sala vede comunque la sala muta.
+    Inutilizzabile significa **zero film attivi** (palinsesto vuoto) oppure **zero
+    fonti fresche** (tutti i connettori a vuoto): nel secondo caso cache e delta
+    possono riempire `merged_films`, ma il seed marcherebbe con un `generated_at`
+    nuovo un palinsesto che non è stato raccolto oggi. In entrambi i casi il seed
+    non deve partire. Gli errori di una singola fonte restano non fatali: lì le
+    altre sale e la sentinella sui conteggi per sala tengono la run in piedi.
     """
-    return 0 if active_films > 0 else 1
+    if summary.active_films == 0 or summary.fresh_sources == 0:
+        return 1
+    return 0
 
 
 # Metadati che un film fuso adotta dagli altri membri del gruppo quando gli mancano.

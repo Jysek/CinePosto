@@ -63,29 +63,52 @@ def stubbed_run(monkeypatch):
     return _install
 
 
-def test_run_scraper_returns_the_number_of_active_films(stubbed_run):
+def test_run_scraper_returns_active_films_and_fresh_sources(stubbed_run):
     stubbed_run([_film("Film A"), _film("Film B")], [_film("Film A"), _film("Film B")])
 
-    assert main_module.run_scraper() == 2
+    summary = main_module.run_scraper()
+
+    assert summary.active_films == 2
+    # Otto istanze di connettore (TheSpaceConnector due volte): tutte producono film.
+    assert summary.fresh_sources == 8
 
 
 def test_run_scraper_does_not_count_removed_films(stubbed_run):
     merged = [_film("Film A"), _film("Film B", status="rimosso")]
     stubbed_run([_film("Film A"), _film("Film B")], merged)
 
-    assert main_module.run_scraper() == 1
+    assert main_module.run_scraper().active_films == 1
+
+
+def test_run_scraper_counts_no_fresh_source_when_only_cache_fills_the_run(stubbed_run):
+    stubbed_run([], [_film("Film A")])
+
+    summary = main_module.run_scraper()
+
+    assert summary.active_films == 1
+    assert summary.fresh_sources == 0
 
 
 def test_run_exit_code_fails_when_no_film_is_active():
-    assert main_module.run_exit_code(0) == 1
+    assert main_module.run_exit_code(main_module.ScrapeSummary(active_films=0, fresh_sources=5)) == 1
 
 
-def test_run_exit_code_succeeds_when_at_least_one_film_is_active():
-    assert main_module.run_exit_code(3) == 0
+def test_run_exit_code_fails_when_no_source_produced_fresh_films():
+    assert main_module.run_exit_code(main_module.ScrapeSummary(active_films=3, fresh_sources=0)) == 1
+
+
+def test_run_exit_code_succeeds_with_active_films_from_a_fresh_source():
+    assert main_module.run_exit_code(main_module.ScrapeSummary(active_films=3, fresh_sources=5)) == 0
 
 
 def test_main_exits_with_failure_when_the_run_produces_no_active_film(stubbed_run):
     stubbed_run([], [])
+
+    assert main_module.main(["--once"]) == 1
+
+
+def test_main_exits_with_failure_when_only_cache_fills_the_run(stubbed_run):
+    stubbed_run([], [_film("Film A")])
 
     assert main_module.main(["--once"]) == 1
 
