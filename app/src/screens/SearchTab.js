@@ -37,6 +37,17 @@ export default function SearchTab({ navigation }) {
     return () => clearTimeout(debounceTimer.current);
   }, []);
 
+  // Annulla la ricerca in corso: ferma il debounce e invalida la risposta in
+  // volo (requestId), altrimenti una richiesta partita prima del «clear»
+  // ripopolerebbe la lista sotto il campo vuoto.
+  const resetSearch = () => {
+    clearTimeout(debounceTimer.current);
+    requestId.current += 1;
+    setResults([]);
+    setSearched(false);
+    setLoading(false);
+  };
+
   const runSearch = async (text) => {
     // Con meno di 2 caratteri handleSearch non chiama questa funzione: nessuna
     // richiesta di orari parte per una ricerca vuota.
@@ -87,9 +98,7 @@ export default function SearchTab({ navigation }) {
     setQuery(text);
     clearTimeout(debounceTimer.current);
     if (text.trim().length < 2) {
-      setResults([]);
-      setSearched(false);
-      setLoading(false);
+      resetSearch();
       return;
     }
     debounceTimer.current = setTimeout(() => runSearch(text), SEARCH_DEBOUNCE_MS);
@@ -144,7 +153,7 @@ export default function SearchTab({ navigation }) {
           returnKeyType="search"
         />
         {query.length > 0 && (
-          <TouchableOpacity onPress={() => { setQuery(''); setResults([]); setSearched(false); }}>
+          <TouchableOpacity onPress={() => { setQuery(''); resetSearch(); }}>
             <Ionicons name="close-circle" size={18} color={Colors.gray} />
           </TouchableOpacity>
         )}

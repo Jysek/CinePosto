@@ -1,6 +1,6 @@
 // Schermata Home ("Films"): film in cartellone nella data selezionata, con
 // hero in evidenza, barra date, griglia di locandine e filtro per cinema.
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   View,
   ScrollView,
@@ -23,6 +23,31 @@ import Colors from '../constants/colors';
 import { getToday } from '../utils/dates';
 import { getCinemas, getDatasetInfo, getShowings } from '../api/api';
 
+// Raggruppa gli spettacoli di una data in una card per film.
+// Ogni showing (ShowingDetail) porta con sé film e cinema annidati: così ogni
+// data mostra ESATTAMENTE i film in cartellone quel giorno (prima si partiva
+// dai "film di oggi", perdendo quelli programmati in altre date).
+// `cinemaNames` è letto da SwipeableHero: se resta vuoto i nomi dei cinema
+// spariscono dall'hero senza alcun errore visibile.
+function buildDailyFilms(showings) {
+  const byFilm = {};
+  showings.forEach((s) => {
+    if (!s.film || !s.cinema) return;
+    const id = s.film.id;
+    if (!byFilm[id]) {
+      byFilm[id] = { film: s.film, cinemaNames: new Set(), cinemaSlugs: new Set() };
+    }
+    byFilm[id].cinemaNames.add(s.cinema.name);
+    byFilm[id].cinemaSlugs.add(s.cinema.slug);
+  });
+
+  return Object.values(byFilm).map(({ film, cinemaNames, cinemaSlugs }) => ({
+    ...film,
+    cinemaNames: [...cinemaNames],
+    cinemaSlugs: [...cinemaSlugs],
+  }));
+}
+
 export default function FilmsTab({ navigation }) {
   const [films, setFilms] = useState([]);
   const [cinemas, setCinemas] = useState([]);
@@ -36,12 +61,19 @@ export default function FilmsTab({ navigation }) {
   // per il primo caricamento a schermo intero)
   const [updating, setUpdating] = useState(false);
   const [selectedDate, setSelectedDate] = useState(getToday);
+  // Contatore dei caricamenti: solo l'ultimo avviato può scrivere lo stato.
+  const lastLoadId = useRef(0);
 
   // Unico filtro: cinema selezionato (slug, es. 'uci-perugia'; null = tutti)
   const [selectedCinema, setSelectedCinema] = useState(null);
   const [filterModalVisible, setFilterModalVisible] = useState(false);
 
   const loadData = useCallback(async () => {
+    // Cambiando data due volte in fretta partono due caricamenti: solo
+    // l'ultimo può scrivere nello stato, altrimenti la griglia può mostrare
+    // la data A con la pill della data B (e spegnere lo spinner sbagliato).
+    const loadId = ++lastLoadId.current;
+    const isCurrent = () => loadId === lastLoadId.current;
     try {
       setError(null);
       setUpdating(true);
@@ -50,7 +82,9 @@ export default function FilmsTab({ navigation }) {
       // /dataset non risponde la home deve continuare a funzionare. Niente
       // banner in quel caso, ma l'errore non si ingoia: finisce in console.
       getDatasetInfo()
-        .then(setDataset)
+        .then((info) => {
+          if (isCurrent()) setDataset(info);
+        })
         .catch((e) => console.warn('Stato dei dati non disponibile:', e.message));
 
       // Due sole richieste per i contenuti: l'elenco cinema (serve al modal
@@ -61,38 +95,17 @@ export default function FilmsTab({ navigation }) {
         getCinemas(),
         getShowings({ date: selectedDate }),
       ]);
+      if (!isCurrent()) return;
       setCinemas(cinemasData);
-
-      // La lista film si costruisce dagli spettacoli della data selezionata:
-      // ogni showing (ShowingDetail) porta con sé film e cinema annidati. Così
-      // ogni data mostra ESATTAMENTE i film in cartellone quel giorno (prima si
-      // partiva dai "film di oggi", perdendo quelli programmati in altre date).
-      const byFilm = {};
-      showings.forEach((s) => {
-        if (!s.film || !s.cinema) return;
-        const id = s.film.id;
-        if (!byFilm[id]) {
-          byFilm[id] = { film: s.film, cinemaNames: new Set(), cinemaSlugs: new Set() };
-        }
-        // SwipeableHero legge cinemaNames: la nuova aggregazione deve
-        // continuare a valorizzarlo, altrimenti i nomi dei cinema in hero
-        // spariscono senza alcun errore visibile.
-        byFilm[id].cinemaNames.add(s.cinema.name);
-        byFilm[id].cinemaSlugs.add(s.cinema.slug);
-      });
-
-      const enrichedFilms = Object.values(byFilm).map(({ film, cinemaNames, cinemaSlugs }) => ({
-        ...film,
-        cinemaNames: [...cinemaNames],
-        cinemaSlugs: [...cinemaSlugs],
-      }));
-      setFilms(enrichedFilms);
+      setFilms(buildDailyFilms(showings));
     } catch (e) {
-      setError(e.message);
+      if (isCurrent()) setError(e.message);
     } finally {
-      setLoading(false);
-      setRefreshing(false);
-      setUpdating(false);
+      if (isCurrent()) {
+        setLoading(false);
+        setRefreshing(false);
+        setUpdating(false);
+      }
     }
   }, [selectedDate]);
 
