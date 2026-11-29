@@ -374,4 +374,6 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   arrivate le immagini web/GHCR per il self-host (`0cfe2c9`) e il deploy Fly (`b41bdef`). The
   Space risponde 403 da Fly e il fallback CloakBrowser non ha licenza: voce in
   `problemi-aperti.md`, le sue due sale restano a 0 film. La macchina locale non aveva l'engine
-  Docker attivo, quindi lint e test girano in CI.
+  Docker attivo, quindi lint e test girano in CI. La prima CI è risultata rossa per due cause:
+  import non ordinati in `main.py` (`5f6beda`) e deriva di `expo-doctor` — `expo` 58.1.0 e
+  `expo-splash-screen` 58.0.15 (`a1987a8`), doctor 20/20 ed export web verdi.
