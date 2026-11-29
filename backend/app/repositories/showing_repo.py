@@ -2,12 +2,22 @@
 
 from datetime import date as date_type
 from datetime import datetime
+from typing import NamedTuple
 
-from sqlalchemy import ColumnElement, func, select
+from sqlalchemy import ColumnElement, and_, func, select
 from sqlalchemy.orm import Session, joinedload
 
+from app.models.cinema import Cinema
 from app.models.film import Film
 from app.models.showing import Showing
+
+
+class CinemaShowings(NamedTuple):
+    """Spettacoli attivi di una sala: slug, nome e conteggio."""
+
+    slug: str
+    name: str
+    showings: int
 
 
 def _active_only() -> tuple[ColumnElement[bool], ...]:
@@ -118,6 +128,24 @@ def count_active_in_window(db: Session, cinema_slug: str, date_from: date_type, 
 def count_all(db: Session) -> int:
     """Numero totale di spettacoli nel DB (usato dal riepilogo pubblico del dataset)."""
     return db.scalar(select(func.count()).select_from(Showing))
+
+
+def count_active_by_cinema(db: Session) -> list[CinemaShowings]:
+    """Spettacoli attivi per sala, **incluse le sale a zero**, con una sola query.
+
+    Il LEFT JOIN parte da Cinema, non da Showing: una sala muta deve comparire con
+    `showings = 0`, altrimenti non si distingue da una sala assente e la sentinella
+    sui conteggi non ha niente da guardare. Il conteggio è quello di `_active_only`,
+    gli stessi spettacoli che le API pubbliche mostrano.
+    """
+    stmt = (
+        select(Cinema.slug, Cinema.name, func.count(Showing.id))
+        .select_from(Cinema)
+        .outerjoin(Showing, and_(Showing.cinema_slug == Cinema.slug, *_active_only()))
+        .group_by(Cinema.slug, Cinema.name)
+        .order_by(Cinema.name)
+    )
+    return [CinemaShowings(slug, name, count) for slug, name, count in db.execute(stmt)]
 
 
 def latest_scraped_at(db: Session) -> datetime | None:

@@ -61,7 +61,12 @@ def get_dataset_info(db: Session) -> dict:
 
     Ritorna un dict nuovo (nessuna mutazione) con i campi dello schema
     `DatasetInfo`: `latest_scraped_at` (ISO con offset UTC), `age_hours`,
-    `is_stale`, `stale_after_hours`, `showings`, `cinemas`.
+    `is_stale`, `stale_after_hours`, `showings`, `cinemas`, `sources`.
+
+    `sources` è la fotografia per sala: tutte le sale registrate, comprese quelle a
+    zero spettacoli. È il dato che rende visibile una sala muta; `showings` resta il
+    totale storico del DB (archiviate incluse) per non cambiare il significato del
+    campo che il client già legge.
     """
     settings = get_settings()
     stale_after_hours = settings.dataset_stale_after_hours
@@ -82,4 +87,5 @@ def get_dataset_info(db: Session) -> dict:
         "stale_after_hours": stale_after_hours,
         "showings": showing_repo.count_all(db),
         "cinemas": cinema_repo.count_all(db),
+        "sources": [source._asdict() for source in showing_repo.count_active_by_cinema(db)],
     }

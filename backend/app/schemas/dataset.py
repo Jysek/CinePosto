@@ -3,6 +3,21 @@
 from pydantic import BaseModel
 
 
+class DatasetSource(BaseModel):
+    """Una sala con quanti spettacoli attivi ha nel DB.
+
+    Le sale a zero restano nell'elenco: è così che una sala muta diventa visibile
+    invece di sparire (la sentinella notturna confronta i conteggi per sala).
+    """
+
+    # Slug della sala: la chiave stabile, uguale a `cinemas.json` e alle API.
+    slug: str
+    # Nome leggibile, per il log della sentinella.
+    name: str
+    # Spettacoli attivi (non archiviati, film attivo): stesso perimetro delle API.
+    showings: int
+
+
 class DatasetInfo(BaseModel):
     """Riepilogo pubblico del dataset: conteggi e freschezza dei dati.
 
@@ -27,3 +42,5 @@ class DatasetInfo(BaseModel):
     stale_after_hours: int
     showings: int
     cinemas: int
+    # Tutte le sale registrate, comprese quelle a zero spettacoli.
+    sources: list[DatasetSource]
