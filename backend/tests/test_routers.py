@@ -222,6 +222,43 @@ def test_showings_inverted_range_returns_422(client):
     assert "date_from" in resp.json()["detail"]
 
 
+# ============ /api/v1/cinema/{slug}/showings ============
+
+
+def test_cinema_showings_inverted_range_returns_422(client, sample_cinema):
+    """Anche la programmazione di una sala rifiuta un range invertito."""
+    today = date.today()
+    resp = client.get(
+        f"/api/v1/cinema/{sample_cinema.slug}/showings",
+        params={
+            "date_from": (today + timedelta(days=7)).isoformat(),
+            "date_to": today.isoformat(),
+        },
+    )
+
+    assert resp.status_code == 422
+    assert "date_from" in resp.json()["detail"]
+
+
+def test_cinema_showings_returns_404_before_validating_the_range(client):
+    """Slug sbagliato e range invertito insieme: vince il 404.
+
+    L'ordine conta: uno slug inesistente è una risorsa mancante, non una
+    richiesta malformata, e non deve diventare un 422 per via del range.
+    """
+    today = date.today()
+    resp = client.get(
+        "/api/v1/cinema/non-esiste/showings",
+        params={
+            "date_from": (today + timedelta(days=7)).isoformat(),
+            "date_to": today.isoformat(),
+        },
+    )
+
+    assert resp.status_code == 404
+    assert "non trovato" in resp.json()["detail"].lower()
+
+
 # ============ /api/v1/film/search ============
 
 
