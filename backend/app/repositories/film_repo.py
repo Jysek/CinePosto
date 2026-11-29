@@ -1,6 +1,7 @@
 """Data access layer: query su Film."""
 
 from datetime import date as date_type
+import html
 import logging
 import re
 import unicodedata
@@ -120,13 +121,29 @@ def list_in_programming(db: Session, date_from: date_type, date_to: date_type) -
     return list(db.scalars(stmt))
 
 
-# Metadati aggiornati in tutti i rami dell'upsert (i null del JSON non sovrascrivono).
+# Metadati aggiornati in tutti i rami dell'upsert (i null e le stringhe vuote del
+# JSON non sovrascrivono).
 # `synopsis` è fuori dalla lista: si aggiorna solo se più completa, vedi
 # `_pick_fuller_synopsis`. `wikidata_id` non è in questa lista: si scrive solo
 # quando è libero — vedi la tabella dei casi di `upsert_from_scraper`.
 METADATA_FIELDS = ("original_title", "runtime_minutes", "genres", "director", "poster_url")
 
 _TRUNCATED_SYNOPSIS_TAIL = re.compile(r"(\.{3}|…)\s*$")
+
+
+def _plain_text(value: str | None) -> str | None:
+    """Riduce una sinossi HTML a testo semplice per confrontarne la lunghezza.
+
+    Duplicato da `seed_from_json._plain_text`: backend e scraper sono pacchetti
+    indipendenti e il confronto deve vedere la trama, non i tag. None o stringa
+    vuota → None.
+    """
+    if not value:
+        return None
+    spaced = re.sub(r"</(?:p|div|li)>|<br\s*/?>", " ", value, flags=re.IGNORECASE)
+    stripped = re.sub(r"<[^>]+>", "", spaced)
+    collapsed = re.sub(r"\s+", " ", html.unescape(stripped)).strip()
+    return collapsed or None
 
 
 def _is_truncated_synopsis(text: str) -> bool:
@@ -137,29 +154,50 @@ def _is_truncated_synopsis(text: str) -> bool:
 def _pick_fuller_synopsis(current: str | None, new: str) -> str:
     """Sceglie fra la sinossi presente e quella nuova la più completa.
 
-    Una descrizione tronca a metà parola (finisce con "...") non deve mai
-    sovrascrivere una sinossi intera, e viceversa: a pari troncamento vince la
-    più lunga; a parità di lunghezza resta quella presente. È la stessa regola
-    del merge dello scraper (`pick_fuller_description`, `normalizer.py`),
-    duplicata qui perché backend e scraper sono due pacchetti indipendenti.
+    Il confronto avviene sul TESTO SEMPLICE: una riga con tag HTML non deve vincere
+    solo perché la stringa grezza è più lunga (`<p><strong>…` non è trama). Una
+    descrizione tronca a metà parola (finisce con "...") non sovrascrive mai una
+    sinossi intera; a pari troncamento vince la più lunga, e a parità di lunghezza
+    vince la nuova. È la stessa regola
+    del merge dello scraper (`pick_fuller_description`, `normalizer.py`), duplicata
+    qui perché backend e scraper sono due pacchetti indipendenti.
     """
     if not current:
         return new
-    truncated_current = _is_truncated_synopsis(current)
-    truncated_new = _is_truncated_synopsis(new)
+    current_plain = _plain_text(current) or ""
+    new_plain = _plain_text(new) or ""
+    truncated_current = _is_truncated_synopsis(current_plain)
+    truncated_new = _is_truncated_synopsis(new_plain)
     if truncated_current != truncated_new:
         return new if truncated_current else current
-    return new if len(new) > len(current) else current
+    return new if len(new_plain) >= len(current_plain) else current
 
 
 def _update_metadata(film: Film, data: dict) -> None:
-    """Aggiorna i soli metadati non-null del payload su una riga esistente."""
+    """Aggiorna i soli metadati valorizzati del payload su una riga esistente.
+
+    Un `None` o una stringa vuota non sovrascrivono un dato già presente: l'assenza
+    nel JSON non è un'istruzione di cancellazione. La sinossi si tocca solo se la
+    nuova trama è truthy e completa di più (vedi `_pick_fuller_synopsis`).
+    """
     for key in METADATA_FIELDS:
-        if data.get(key) is not None:
-            setattr(film, key, data[key])
+        value = data.get(key)
+        if value is not None and value != "":
+            setattr(film, key, value)
     new_synopsis = data.get("synopsis")
-    if new_synopsis is not None:
+    if new_synopsis:
         film.synopsis = _pick_fuller_synopsis(film.synopsis, new_synopsis)
+
+
+def _refresh_title(film: Film, title: str, title_normalized: str) -> None:
+    """Aggiorna la sola forma visibile del titolo se la chiave naturale non cambia.
+
+    `title_normalized` e `year` restano quelli della riga: la chiave è interna e la
+    sua stabilità vale più del titolo corrente (altrimenti il lookup per chiave
+    creerebbe un doppione alla run successiva).
+    """
+    if title != film.title and title_normalized == film.title_normalized:
+        film.title = title
 
 
 def upsert_from_scraper(db: Session, data: dict) -> Film:
@@ -176,7 +214,7 @@ def upsert_from_scraper(db: Session, data: dict) -> Film:
 
     | N | W | cosa si fa |
     |---|---|---|
-    | riga | stessa riga oppure W = None | upsert di sempre: metadati non-null + anno adottato |
+    | riga | stessa riga oppure W = None | upsert di sempre: metadati valorizzati + anno adottato |
     | None | riga | **riuso**: stesso film tornato con un'altra forma di titolo → metadati di W, mai INSERT |
     | riga | riga diversa | **conflitto**: solo metadati di N, nessuna scrittura di `wikidata_id`, mai INSERT |
     | None | None | INSERT (unico caso in cui si inserisce) |
@@ -185,6 +223,8 @@ def upsert_from_scraper(db: Session, data: dict) -> Film:
     né `title`: se una run futura ripropone la forma vecchia senza wikidata, il lookup per
     chiave deve continuare a trovare questa riga — ogni cambio di chiave riapre la porta
     ai doppioni. La chiave è interna: la sua stabilità vale più del titolo corrente.
+    Quando invece è la riga della chiave naturale (N) quella aggiornata, il solo `title`
+    visibile segue la forma nuova se `normalize_title` resta uguale (`_refresh_title`).
 
     Il conflitto di identità non è un errore: il seed continua e la coppia si segnala a
     valle (`seed_from_json._identity_conflicts`) nel formato `dedup_films --merge A:B`.
@@ -233,6 +273,7 @@ def upsert_from_scraper(db: Session, data: dict) -> Film:
         # lo stesso film. Nessuna scrittura di `wikidata_id` (non su N, non su W):
         # si aggiornano i soli metadati di N e la coppia si segnala a valle.
         _update_metadata(film, data)
+        _refresh_title(film, title, title_normalized)
         db.flush()
         return film
 
@@ -240,6 +281,7 @@ def upsert_from_scraper(db: Session, data: dict) -> Film:
     # (W = None, oppure W = N) e anno NULL della riga adottato — la chiave si completa,
     # non si duplica.
     _update_metadata(film, data)
+    _refresh_title(film, title, title_normalized)
     if wikidata_id is not None:
         film.wikidata_id = wikidata_id
     if film.year is None and year is not None:

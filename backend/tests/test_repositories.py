@@ -189,6 +189,60 @@ def test_upsert_replaces_truncated_synopsis_with_full_one(session):
     assert found.synopsis == full
 
 
+def test_upsert_replaces_longer_html_synopsis_with_shorter_plain_text(session):
+    """Una sinossi HTML più lunga in caratteri grezzi cede a una plain più corta.
+
+    I tag gonfiano la stringa senza aggiungere trama: il confronto deve vedere il
+    testo semplice, altrimenti la riga HTML vecchia vince per sempre.
+    """
+    html_synopsis = "<p><strong>Sinossi</strong> pulita</p>"  # grezza più lunga, plain "Sinossi pulita"
+    plain_synopsis = "Sinossi pulita e completa"  # grezza più corta, plain più lunga
+    assert len(html_synopsis) > len(plain_synopsis)
+    assert len(plain_synopsis) > len("Sinossi pulita")
+
+    film_repo.upsert_from_scraper(session, {"title": "Naza", "year": 2026, "synopsis": html_synopsis})
+    session.commit()
+
+    film_repo.upsert_from_scraper(session, {"title": "Naza", "year": 2026, "synopsis": plain_synopsis})
+    session.commit()
+
+    found = film_repo.get_by_natural_key(session, "naza", 2026)
+    assert found.synopsis == plain_synopsis
+
+
+def test_upsert_updates_title_when_the_natural_key_stays_the_same(session):
+    """Stessa chiave naturale, forma del titolo diversa: si aggiorna solo il titolo visibile."""
+    film_repo.upsert_from_scraper(session, {"title": "MATRIX", "year": 1999})
+    session.commit()
+
+    updated = film_repo.upsert_from_scraper(session, {"title": "Matrix", "year": 1999})
+    session.commit()
+
+    assert updated.title == "Matrix"
+    assert updated.title_normalized == "matrix"  # chiave invariata
+    assert updated.year == 1999
+
+
+def test_upsert_does_not_overwrite_metadata_with_none_or_empty_string(session):
+    """`None` e `""` non cancellano i metadati già presenti sulla riga."""
+    film_repo.upsert_from_scraper(
+        session,
+        {"title": "Dune", "year": 2021, "director": "Villeneuve", "synopsis": "Sinossi vera"},
+    )
+    session.commit()
+
+    film_repo.upsert_from_scraper(
+        session,
+        {"title": "Dune", "year": 2021, "director": "", "synopsis": "", "poster_url": None},
+    )
+    session.commit()
+
+    found = film_repo.get_by_natural_key(session, "dune", 2021)
+    assert found.director == "Villeneuve"
+    assert found.synopsis == "Sinossi vera"
+    assert found.poster_url is None  # nessun poster prima, nessun poster dopo
+
+
 def test_upsert_does_not_duplicate_when_only_the_year_is_null(session):
     """Un anno NULL nel JSON non crea una seconda riga se il film esiste già con l'anno.
 

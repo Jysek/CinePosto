@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from datetime import UTC, date, datetime
+import html
 from itertools import combinations
 import json
 import logging
@@ -48,6 +49,23 @@ def _parse_duration(raw: str | int | None) -> int | None:
         return raw
     match = re.search(r"(\d+)", str(raw))
     return int(match.group(1)) if match else None
+
+
+def _plain_text(value: str | None) -> str | None:
+    """Riduce una sinossi HTML a testo semplice: il DB non deve mai contenere tag.
+
+    I tag di blocco (`</p>`, `<br>`, `</div>`, `</li>`) diventano spazio per non
+    incollare parole adiacenti; i tag residui si rimuovono, le entità si decodificano
+    e gli spazi/newline si collassano. None o stringa vuota → None.
+    """
+    if not value:
+        return None
+    # Stesso aiuto dello scraper, duplicato qui perché backend e scraper sono
+    # pacchetti indipendenti: al confine del seed il testo arriva già "plain".
+    spaced = re.sub(r"</(?:p|div|li)>|<br\s*/?>", " ", value, flags=re.IGNORECASE)
+    stripped = re.sub(r"<[^>]+>", "", spaced)
+    collapsed = re.sub(r"\s+", " ", html.unescape(stripped)).strip()
+    return collapsed or None
 
 
 def _load_json(path: Path) -> dict:
@@ -118,7 +136,7 @@ def _seed_films(db: Session, data: dict) -> tuple[int, dict[str, int], set[tuple
             "genres": genres_csv,
             "director": entry.get("director"),
             "poster_url": entry.get("poster") or entry.get("poster_url"),
-            "synopsis": entry.get("synopsis") or entry.get("description"),
+            "synopsis": _plain_text(entry.get("synopsis") or entry.get("description")),
             "wikidata_id": entry.get("wikidata_id"),  # null se il film non è su Wikidata
         }
         film = film_repo.upsert_from_scraper(db, payload)
