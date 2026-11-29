@@ -1,0 +1,60 @@
+# Pubblica le immagini di produzione su GHCR a ogni push su main.
+#
+# Perche' in CI e non sulla VM: la Always Free E2.1.Micro ha 1/8 di OCPU e 1 GB di RAM,
+# non abbastanza per `expo export` (Metro chiede 1,5-2 GB). La VM fa solo `pull`.
+#
+# Dopo il primo push i package vanno resi PUBBLICI (GitHub -> Packages -> impostazioni):
+# se restano privati, sulla VM serve `docker login ghcr.io` con un PAT `read:packages`.
+name: Publish images
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  images:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - name: backend
+            context: ./backend
+            dockerfile: ./backend/Dockerfile
+            build_args: ""
+          - name: scraper
+            context: ./scraper
+            dockerfile: ./scraper/Dockerfile
+            build_args: "INSTALL_EXTRAS="
+          - name: web
+            context: .
+            dockerfile: ./deploy/web.Dockerfile
+            build_args: "EXPO_PUBLIC_API_BASE=/api/v1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          # GHCR richiede il namespace in minuscolo.
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          build-args: ${{ matrix.build_args }}
+          push: true
+          tags: |
+            ghcr.io/jysek/cineposto-${{ matrix.name }}:prod
+            ghcr.io/jysek/cineposto-${{ matrix.name }}:sha-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

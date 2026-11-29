@@ -1,16 +1,40 @@
-# Caddy — reverse proxy HTTPS verso il backend FastAPI.
+# Caddy - web statico (export Expo) e reverse proxy verso FastAPI, sullo stesso dominio.
 #
-# Produzione:  DOMAIN=cineposto.example.org        → certificato Let's Encrypt automatico
-# Test locale: DOMAIN=localhost TLS_DIRECTIVE="tls internal"  → certificato self-signed
+# Produzione:  DOMAIN=cineposto.me                  -> certificato Let's Encrypt automatico
+# Test locale: DOMAIN=localhost TLS_DIRECTIVE="tls internal" -> certificato self-signed
 #
-# TLS_DIRECTIVE vuota è valida: Caddy ignora le righe vuote.
+# TLS_DIRECTIVE vuota e' valida: Caddy ignora le righe vuote.
+# I blocchi `handle` sono mutuamente esclusivi e valutati in ordine: prima l'API, poi il
+# fallback SPA (react-navigation su web usa deep link che non esistono come file).
 {$DOMAIN:localhost} {
 	{$TLS_DIRECTIVE}
 
 	encode zstd gzip
 
-	# L'header X-Forwarded-For arriva al backend per i log.
-	reverse_proxy backend:8000
+	# Metro emette gli asset in /_expo con hash nel nome: cache immutabile.
+	header /_expo/* Cache-Control "public, max-age=31536000, immutable"
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+	handle /health {
+		reverse_proxy backend:8000
+	}
+	handle /docs* {
+		reverse_proxy backend:8000
+	}
+	handle /redoc* {
+		reverse_proxy backend:8000
+	}
+	handle /openapi.json {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
 
 	log {
 		output stdout

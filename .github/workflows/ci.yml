@@ -34,6 +34,11 @@ jobs:
       - name: Build delle immagini
         run: docker compose --profile scrape build
 
+      - name: Build dell'immagine web (Caddy + export Expo)
+        # Intercetta un Dockerfile rotto prima di main: l'immagine vera viene pubblicata
+        # su GHCR dal workflow Publish images, non da qui.
+        run: docker build -f deploy/web.Dockerfile -t cineposto-web:ci .
+
       - name: Backend — lint (ruff)
         run: docker compose run --rm backend python -m ruff check app/ tests/
 

@@ -1,0 +1,25 @@
+# Contesto di build delle immagini.
+# - deploy/web.Dockerfile usa solo app/ e il Caddyfile
+# - deploy/fly.Dockerfile usa app/, backend/ e scraper/
+# Esclusi sempre: dipendenze gia' installate, artefatti, dati e segreti.
+.git
+.github
+docs
+data
+app/node_modules
+app/dist
+app/.expo
+app/package-lock.json.tmp
+backend/tests
+backend/data
+scraper/tests
+scraper/output
+scraper/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/*.log
+.playwright-mcp

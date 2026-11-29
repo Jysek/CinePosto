@@ -96,8 +96,9 @@ prod-test: ## Prova la configurazione di produzione in locale (Caddy + TLS self-
 	@echo "Attendi qualche secondo, poi: curl -k https://localhost:8443/health"
 	@echo "Per fermarla: make prod-down"
 
-prod-up: ## Avvia in produzione (legge .env.prod: ADMIN_TOKEN, CORS_ORIGINS, DOMAIN)
-	$(COMPOSE_PROD) --env-file .env.prod up -d --build
+prod-up: ## Avvia in produzione (pull delle immagini GHCR, poi up)
+	-$(COMPOSE_PROD) --env-file .env.prod pull
+	$(COMPOSE_PROD) --env-file .env.prod up -d
 
 prod-scrape: ## Primo scrape reale in produzione  ->  crea i JSON in ./data/output
 	$(COMPOSE_PROD) --env-file .env.prod run --rm scraper
