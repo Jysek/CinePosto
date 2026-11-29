@@ -1,7 +1,7 @@
 """FastAPI entrypoint — composizione app + router + middleware + lifecycle."""
 
-import os
 from contextlib import asynccontextmanager
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
