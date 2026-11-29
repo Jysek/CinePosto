@@ -1,7 +1,7 @@
 # CinePosto — Stato attuale e diario
 
 > Verificato su `b27b223` (2026-11-29): aggregazione API (Home 3 GET, Cerca 2, Dettaglio 1) e
-> backend a 101 test. Deploy online su Fly.io (8 cinema, 32 film, 139 spettacoli).
+> backend a 105 test. Deploy online su Fly.io (8 cinema, 32 film, 139 spettacoli).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -15,7 +15,7 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 | Area | Stato | Dove |
 |---|---|---|
 | Scraper | 8 connettori attivi | `scraper/copertura.md` |
-| Backend | 12 endpoint REST, 101 test | `backend/api.md` |
+| Backend | 12 endpoint REST, 105 test | `backend/api.md` |
 | App | web + iOS + Android, dati dall'API | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa | `deploy.md` |
 

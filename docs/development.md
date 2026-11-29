@@ -2,7 +2,7 @@
 
 > Verificato su `b27b223` (`2026-11-29`): app su Expo SDK 58 e prerequisito Node 22.13+ per il
 > tooling dell'SDK. Comandi di app e test ricontrollati; numeri dei test allineati alla misura
-> di questa verifica (101 backend, 194 scraper di cui 1 `xfail`).
+> di questa verifica (105 backend, 200 scraper di cui 1 `xfail`).
 
 > **Ambiente primario: Docker** (backend + scraper), uguale su Windows e macOS.
 > Scorciatoie in `make help`; setup passo-passo su Windows in
@@ -139,7 +139,7 @@ Swagger UI: `http://localhost:8000/docs`.
 ### Test
 
 ```bash
-python -m pytest tests/ -q       # 101 test (~2s)
+python -m pytest tests/ -q       # 105 test (~2s)
 python -m pytest tests/ -v       # verbose
 ```
 
@@ -148,7 +148,7 @@ Setup dei test:
 - `test_config.py` — 5 test sulla configurazione (token admin, path, CORS)
 - `test_cinema_maps_place_url.py` — 7 test sul link Google Maps delle sale (`maps_place_url`)
 - `test_repositories.py` — 25 unit test sui repository (normalizzazione titoli, upsert, search)
-- `test_routers.py` — 27 end-to-end via TestClient FastAPI (dettaglio, ricerca, range degli spettacoli)
+- `test_routers.py` — 31 end-to-end via TestClient FastAPI (dettaglio, ricerca, range degli spettacoli, conteggi per sala del dataset)
 - `test_maintenance_dedup.py` — 10 test sullo script di fusione dei film duplicati
 - `test_seed_archive.py` — 8 test sull'archiviazione dei residui del seed (soft delete)
 - `test_seed_dataset_meta.py` — 7 test sulla meta del dataset (`generated_at` in UTC, riga unica)

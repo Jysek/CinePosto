@@ -20,7 +20,7 @@ cineposto/
 ```
 
 Una pipeline in tre stadi collegati da **contratti espliciti**: file JSON tra scraper e backend,
-API REST tra backend e app. Ogni stadio si testa da solo — **295 test** (194 scraper, 101 backend).
+API REST tra backend e app. Ogni stadio si testa da solo — **305 test** (200 scraper, 105 backend).
 Uno dei test dello scraper è marcato `xfail`: documenta un limite noto ([`docs/problemi-aperti.md`](docs/problemi-aperti.md)) e diventa passante quando il limite si chiude.
 
 | Componente | Tecnologie | Cosa fa |
@@ -41,7 +41,7 @@ git clone https://github.com/Jysek/CinePosto.git && cd CinePosto
 make dev     # accende Docker se serve, avvia backend e app (browser + telefono)
 make scrape  # scarica la programmazione aggiornata dai siti dei cinema
 make seed    # carica i dati nel database
-make test    # 101 test backend dentro il container
+make test    # 105 test backend dentro il container
 make help    # tutti i comandi
 ```
 
