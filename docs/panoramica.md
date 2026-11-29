@@ -103,7 +103,8 @@ dallo stesso dominio, con SQLite e i JSON dello scraper su un volume persistente
 gira ogni giorno alle 03:00 Europe/Rome in un thread dell'entrypoint, perché il volume è
 agganciato a una macchina sola. La build web (`npx expo export --platform web`) è dentro
 l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
-(`.github/workflows/ci.yml`) lancia i test di scraper e backend a ogni push.
+(`.github/workflows/ci.yml`) lancia i test di scraper, backend e dell'entrypoint del job
+(`deploy/tests`) a ogni push.
 
 ## 6. Le decisioni di design in una tabella
 
