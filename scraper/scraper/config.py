@@ -8,7 +8,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-OUTPUT_DIR = BASE_DIR / "output"
+# SCRAPER_OUTPUT_DIR sposta l'output fuori dall'albero del codice: serve su Fly (volume
+# montato in /data) e in qualunque container dove il package sta in site-packages.
+# Senza la variabile resta ./output accanto al package, come in sviluppo.
+OUTPUT_DIR = Path(os.getenv("SCRAPER_OUTPUT_DIR", BASE_DIR / "output")).expanduser().resolve()
 HISTORY_DIR = OUTPUT_DIR / "history"
 CACHE_DIR = OUTPUT_DIR / "cache"
 MOVIES_JSON = OUTPUT_DIR / "movies.json"

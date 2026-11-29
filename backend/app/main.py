@@ -1,9 +1,14 @@
 """FastAPI entrypoint — composizione app + router + middleware + lifecycle."""
 
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
 from app.database import Base, engine
@@ -55,6 +60,9 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    # Compressione anche senza Caddy davanti (su Fly il web statico è servito da qui).
+    app.add_middleware(GZipMiddleware, minimum_size=1024)
+
     # Router principali sotto /api/v1
     app.include_router(cinema.router, prefix="/api/v1")
     app.include_router(dataset.router, prefix="/api/v1")
@@ -67,6 +75,26 @@ def create_app() -> FastAPI:
     def health():
         """Liveness probe: risponde 200 se il processo è vivo. Non tocca il DB."""
         return {"status": "ok"}
+
+    # Web statico: su Fly una sola macchina serve API e export di Expo (deploy/fly.Dockerfile).
+    # Su una VM con Caddy davanti WEB_DIST resta vuota e il web lo serve Caddy.
+    # Il catch-all è registrato per ultimo, quindi non copre le rotte già registrate.
+    web_dist = os.getenv("WEB_DIST")
+    if web_dist and Path(web_dist).is_dir():
+        web_root = Path(web_dist).resolve()
+        assets = web_root / "_expo"
+        if assets.is_dir():
+            app.mount("/_expo", StaticFiles(directory=assets), name="expo-assets")
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        def spa_fallback(full_path: str):
+            """Serve il file richiesto; per le rotte SPA sconosciute torna index.html."""
+            if full_path.startswith(("api/", "docs", "redoc", "openapi.json")):
+                raise HTTPException(status_code=404)
+            candidate = (web_root / full_path).resolve()
+            if candidate.is_file() and web_root in candidate.parents:
+                return FileResponse(candidate)
+            return FileResponse(web_root / "index.html")
 
     return app
 
