@@ -9,9 +9,11 @@ sola macchina, quindi un job su una macchina separata non potrebbe scrivere i JS
 che il backend legge. Gli errori del job non devono fermare l'API: vengono loggati e
 il ciclo riparte il giorno dopo.
 
-Il seed parte **solo** se lo scrape e' riuscito: una run fallita lascia i JSON di
-ieri, e seedarli renderebbe "fresco" un palinsesto che non lo e'. Lo scrape fallisce
-(exit 1) quando non resta nessun film attivo; gli errori di una singola fonte no.
+Il seed parte **solo** se lo scrape e' riuscito: una run fallita non tocca il DB,
+che resta quello dell'ultima run buona. Lo scrape fallisce (exit 1) quando non resta
+nessun film attivo **oppure** nessuna fonte ha prodotto film freschi; gli errori di
+una singola fonte no. Attenzione: i JSON sul volume vengono riscritti anche da una
+run fallita, quindi un seed manuale dopo una notte rossa importerebbe quell'output.
 """
 
 from collections.abc import Callable
@@ -96,22 +98,23 @@ def scrape_loop() -> None:
             print(f"[job] errore inatteso: {exc!r}", flush=True)
 
 
-def main() -> None:
+def main(server_run: Callable[[], None] | None = None) -> None:
+    """Avvia il job nel thread di servizio e serve l'API nella thread principale.
+
+    Niente `os.execvp`: `exec` sostituisce l'immagine del processo e distrugge
+    tutti gli altri thread, quindi il job notturno morirebbe prima del primo
+    `sleep`. `uvicorn` gira nella thread principale e il thread dello scraping
+    resta vivo accanto; `server_run` e' il punto di innesto dei test.
+    """
     threading.Thread(target=scrape_loop, name="scrape-scheduler", daemon=True).start()
-    port = os.environ.get("PORT", "8000")
-    os.execvp(
-        "uvicorn",
-        [
-            "uvicorn",
-            "app.main:app",
-            "--host",
-            "0.0.0.0",
-            "--port",
-            port,
-            "--workers",
-            "1",
-        ],
-    )
+    if server_run is not None:
+        server_run()
+        return
+
+    import uvicorn
+
+    port = int(os.environ.get("PORT", "8000"))
+    uvicorn.run("app.main:app", host="0.0.0.0", port=port, workers=1)
 
 
 if __name__ == "__main__":

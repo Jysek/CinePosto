@@ -7,7 +7,9 @@ ogni package: qui si carica allo stesso modo, senza toccare `sys.path`.
 from __future__ import annotations
 
 from importlib.util import module_from_spec, spec_from_file_location
+import inspect
 from pathlib import Path
+import threading
 from types import SimpleNamespace
 
 ENTRYPOINT = Path(__file__).resolve().parents[1] / "fly_entrypoint.py"
@@ -92,3 +94,24 @@ def test_scrape_and_seed_reports_a_failed_seed(capsys):
     assert job.scrape_and_seed(run_cmd=run_cmd, sleep_fn=lambda seconds: None) is False
     assert calls == [SCRAPE, SEED]
     assert "seed fallito (exit 1)" in capsys.readouterr().out
+
+
+def test_scheduler_thread_is_alive_when_the_server_starts(monkeypatch):
+    """Il job deve esistere gia' quando parte il server: niente exec che uccide i thread."""
+    stop = threading.Event()
+    monkeypatch.setattr(job, "scrape_loop", stop.wait)
+    seen: list[str] = []
+
+    def fake_server() -> None:
+        seen.extend(thread.name for thread in threading.enumerate())
+
+    try:
+        job.main(server_run=fake_server)
+    finally:
+        stop.set()
+
+    assert "scrape-scheduler" in seen
+
+
+def test_main_does_not_replace_the_process_with_execvp():
+    assert "execvp(" not in inspect.getsource(job.main)
