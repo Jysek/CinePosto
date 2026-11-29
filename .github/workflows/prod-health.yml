@@ -2,8 +2,9 @@
 #
 # GitHub manda gia' l'email al proprietario quando un job schedulato fallisce:
 # questo workflow legge la risposta pubblica di /api/v1/dataset e fallisce se i
-# dati sono vecchi (`is_stale`) o se non c'e' nemmeno uno spettacolo. I conteggi
-# per sala finiscono nel log, cosi' il messaggio dice *quale* sala e' muta.
+# dati sono vecchi (`is_stale`), se non c'e' nemmeno uno spettacolo o se tutte le
+# sale sono a zero. I conteggi per sala finiscono nel log, cosi' il messaggio dice
+# *quale* sala e' muta.
 #
 # GitHub disabilita i workflow schedulati dopo 60 giorni senza attivita' nel
 # repository: per riaccenderlo basta un push, oppure `make health-sources` a mano.
@@ -11,7 +12,7 @@ name: Sentinella produzione
 
 on:
   schedule:
-    # 04:30 UTC = 05:30 Europe/Rome, dopo la run delle 03:00.
+    # 04:30 UTC = 05:30 in ora solare, 06:30 in ora legale; dopo la run delle 03:00.
     - cron: "30 4 * * *"
   workflow_dispatch:
 
@@ -59,6 +60,8 @@ jobs:
               problems.append("dataset vecchio (is_stale)")
           if showings == 0:
               problems.append("nessuno spettacolo nel dataset")
+          if sources and sum(source["showings"] for source in sources) == 0:
+              problems.append("nessuna sala ha spettacoli attivi")
           if problems:
               sys.exit("FAIL: " + "; ".join(problems))
           print("OK: dataset fresco e non vuoto")

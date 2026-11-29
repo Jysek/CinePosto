@@ -36,7 +36,7 @@ else
 endif
 
 .DEFAULT_GOAL := help
-.PHONY: help dev check-app-web check-console up down restart logs ps build shell test test-scraper lint seed scrape health health-sources prod-test prod-up prod-scrape prod-seed prod-down clean
+.PHONY: help dev check-app-web check-console up down restart logs ps build shell test test-scraper deploy-test lint seed scrape health health-sources prod-test prod-up prod-scrape prod-seed prod-down clean
 
 help: ## Mostra questo aiuto
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -75,11 +75,16 @@ test: ## Test del backend (105)  ->  docker compose run --rm backend python -m p
 test-scraper: ## Test dello scraper  ->  docker compose run --rm scraper python -m pytest tests/ -q
 	$(SCRAPER) python -m pytest tests/ -q
 
-lint: ## Ruff (check + format) su backend e scraper
+deploy-test: ## Test dell'entrypoint del job notturno (7)  ->  docker compose run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q
+	$(COMPOSE) run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q
+
+lint: ## Ruff (check + format) su backend, scraper e deploy
 	$(COMPOSE) run --rm backend python -m ruff check app/ tests/
 	$(COMPOSE) run --rm backend python -m ruff format --check app/ tests/
 	$(SCRAPER) python -m ruff check scraper/ tests/
 	$(SCRAPER) python -m ruff format --check scraper/ tests/
+	$(COMPOSE) run --rm -v ./deploy:/deploy backend python -m ruff check /deploy
+	$(COMPOSE) run --rm -v ./deploy:/deploy backend python -m ruff format --check /deploy
 
 seed: ## Popola il DB dai JSON committati  ->  docker compose run --rm backend python -m app.seed_from_json
 	$(BACKEND) python -m app.seed_from_json
