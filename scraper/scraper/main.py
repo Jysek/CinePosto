@@ -310,11 +310,16 @@ def run_scraper() -> ScrapeSummary:
     active = len(active_films)
     removed = sum(1 for f in merged_films if f.status == "rimosso")
     logger.info(
-        "=== Scraper complete: %d active, %d removed, %d errors ===",
+        "=== Scraper complete: %d active, %d removed, %d errors, %d fresh sources ===",
         active,
         removed,
         len(all_errors),
+        fresh_sources,
     )
+    if fresh_sources == 0:
+        logger.warning(
+            "Nessuna fonte ha prodotto film freschi: la run non è utilizzabile e il seed non partirà"
+        )
     return ScrapeSummary(active_films=active, fresh_sources=fresh_sources)
 
 
