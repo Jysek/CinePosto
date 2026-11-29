@@ -194,9 +194,9 @@ Specifica completa in [schema-mapping.md](schema-mapping.md).
 
 **Trigger del seed**:
 - **Manualmente**: script `python -m app.seed_from_json` (al primo deploy / fix locale).
-- **Periodicamente**: `cron` esterno o `systemd timer` invoca `POST /api/v1/admin/reimport` dopo che lo scraper ha aggiornato i JSON.
+- **Ogni notte**: su Fly l'entrypoint esegue il seed subito dopo lo scrape (`deploy/fly_entrypoint.py`); nel self-host lo invoca `cron`/`systemd` o `POST /api/v1/admin/reimport`.
 
-Nessuno scheduler interno al backend (decisione D2): lo scraper vive nel suo processo via systemd timer separato (vedi `scraper/deploy/cineposto-scraper.timer`).
+Nessuno scheduler interno al backend (decisione D2): lo scraping vive fuori dall'app — thread dell'entrypoint su Fly, systemd timer nel self-host (vedi `scraper/deploy/cineposto-scraper.timer`).
 
 ---
 

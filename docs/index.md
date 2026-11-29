@@ -28,7 +28,7 @@ Nessuna registrazione utente.
 | `panoramica.md` | Il sistema da cima a fondo: flusso dei dati, componenti, decisioni | completo |
 | `development.md` | Setup nativo (venv + npm), test, lint, variabili d'ambiente | completo |
 | `development-windows.md` | Setup su Windows con Docker, app sul telefono, firewall | completo |
-| `deploy.md` | Produzione: VPS, Caddy, scraping notturno, backup | completo |
+| `deploy.md` | Produzione su Fly.io: macchina, volume, segreti, scraping, backup, costi | completo |
 | `scraper/architecture.md` | Connettori, normalizzazione, Wikidata, delta, deploy systemd | completo |
 | `scraper/copertura.md` | Registro delle sale dell'Umbria: cosa è coperto e cosa no | si aggiorna a ogni sala |
 | `scraper/connettori/README.md` | Come si scrive un connettore e quali esistono | completo |

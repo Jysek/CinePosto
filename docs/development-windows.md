@@ -239,7 +239,7 @@ Differenze rispetto a macOS/Linux: `python3` → `py -3.12`, `source venv/bin/ac
 
 ## 8. Produzione in locale
 
-Verifica che la configurazione di produzione funzioni **prima** di toccare una VPS:
+Verifica che la configurazione di produzione funzioni **prima** di toccare la produzione (Fly o una VM propria):
 
 ```bash
 make prod-test      # Caddy con TLS self-signed su https://localhost:8443

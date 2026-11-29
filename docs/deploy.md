@@ -1,150 +1,130 @@
 # Deploy
 
-> Verificato su `d0f56bb` (`2026-09-24`): procedura e target Makefile confrontati col repo;
-> ciclo `make prod-test` → `make prod-down` eseguito davvero (8443 OK, down exit 0).
+> Verificato su `b41bdef` (`2026-11-29`): deploy eseguito su Fly.io, app `cineposto`,
+> regione `fra`; `/health`, home web e `/api/v1/cinema` rispondono.
 
-Come CinePosto va in produzione. La configurazione **è già nel repo e verificata in locale**
-(`make prod-test`): sulla VPS resta da eseguire, non da progettare.
-
-> **Stato**: procedura pronta, non ancora eseguita. La VPS Oracle (Always Free) va ancora creata.
+Come CinePosto va in produzione: **una macchina Fly.io** che serve API e web sullo stesso
+dominio, con SQLite e i JSON dello scraper su un volume persistente.
 
 ## Architettura
 
+```mermaid
+flowchart LR
+  U[Browser e app] -->|HTTPS| E[Fly.io edge]
+  E --> M[Macchina 512 MB - fra]
+  M --> A[uvicorn: web statico, /api/v1, /health]
+  M --> V[(Volume /data: cineposto.db + output JSON)]
+  T[Thread alle 03:00 Europe/Rome] --> S[scraper --once + seed]
+  S --> V
 ```
-                    ┌────────────────────────── VPS (Oracle Always Free, Arm) ─────────────────────────┐
-   internet ──443──▶│  caddy (HTTPS, Let's Encrypt)  ──▶  backend (uvicorn, utente non privilegiato)     │
-                    │                                        │                                      │
-                    │                                        ├── /data/cineposto.db   (SQLite)       │
-                    │                                        └── /scraper/output/*.json (sola lett.) │
-                    │  systemd timer 03:00 ──▶ scraper (one-shot) ──▶ ./data/output/*.json             │
-                    └───────────────────────────────────────────────────────────────────────────────────┘
-```
 
-- Solo Caddy è raggiungibile da fuori (porte 80/443). Il backend **non** ha porte pubblicate.
-- I dati stanno in `./data` (fuori dal repo): `data/db` (SQLite) e `data/output` (JSON dello scraper).
-- `git pull` non tocca mai i dati, perché non c'è codice bind-montato in produzione.
+- **Un solo container** (`deploy/fly.Dockerfile`): backend FastAPI, pacchetto scraper e
+  export web di Expo. Su Fly due macchine separate costerebbero più dei 5 $/mese del piano Free.
+- **Un solo processo principale**: `uvicorn` (entrypoint `deploy/fly_entrypoint.py`); lo
+  scraping gira in un thread di servizio perché il volume è agganciato a una macchina sola.
+- **Web servito da FastAPI** (`WEB_DIST`), non da Caddy: un dominio, nessun CORS.
+- **Dati in `/data`**: `cineposto.db` e `output/*.json`, fuori dall'immagine.
+- La macchina è **sempre accesa** (`auto_stop_machines = "off"`): niente cold start.
 
-## 1. Creare la VPS
+## Prerequisiti
 
-Oracle Cloud → **Always Free**: `VM.Standard.A1.Flex`, **2 OCPU / 12 GB**, immagine
-**Ubuntu 24.04 (Arm)**, nella *home region*. Se compare "out of host capacity", riprova in
-un'altra availability domain o più tardi.
+- Account Fly.io con carta (il piano Free personale include **5 $/mese** di risorse).
+- `flyctl` installato: su Windows `iwr https://fly.io/install.ps1 -useb | iex`.
+- `git clone` del repo e `fly auth login`.
 
-Due accorgimenti:
-
-- **Passa a Pay As You Go** (resti a 0 € dentro i limiti Always Free): le istanze Always Free
-  vengono **reclamate** se per 7 giorni CPU p95 < 20%, rete < 20% e memoria < 20% — un'API a
-  basso traffico è esattamente quel profilo.
-- Apri le porte **80 e 443** nella security list del VCN (di default è aperta solo la 22).
-
-## 2. Preparare la macchina (una volta)
+## Primo deploy
 
 ```bash
-ssh ubuntu@<ip>
-sudo apt update && sudo apt install -y docker.io docker-compose-v2 git
-sudo usermod -aG docker ubuntu && exit   # rientra per avere il gruppo docker
-git clone https://github.com/Jysek/CinePosto.git /opt/cineposto   # o git@github.com:...
-cd /opt/cineposto
+fly apps create cineposto                    # il nome deve essere libero
+fly volumes create cineposto_data --size 1 --region fra
+fly secrets set ADMIN_TOKEN=<python3 -c "import secrets; print(secrets.token_urlsafe(32))">
+fly deploy --ha=false                        # --ha=false: una sola macchina, un solo volume
 ```
 
-## 3. Configurare i segreti
+`CORS_ORIGINS` e `ENV=production` stanno in `fly.toml` sotto `[env]`; `ADMIN_TOKEN` è un
+segreto e non va mai nel repo. Dopo aver cambiato un segreto serve `fly secrets deploy`.
 
-Creare `/opt/cineposto/.env.prod` (non versionato):
+## Primo popolamento
+
+Il volume nasce vuoto: il DB si crea al primo avvio, ma senza dati finché non gira lo
+scraper. Un run manuale (una volta sola, non in loop):
 
 ```bash
-DOMAIN=cineposto.example.org
-CORS_ORIGINS=["https://cineposto.example.org"]
-ADMIN_TOKEN=<genera con: python3 -c "import secrets; print(secrets.token_urlsafe(32))">
+fly ssh console -C "python -m scraper.main --once"
+fly ssh console -C "python -m app.seed_from_json"
+curl https://cineposto.fly.dev/health
+curl -s https://cineposto.fly.dev/api/v1/cinema | head
 ```
 
-`compose.prod.yaml` **si rifiuta di partire** senza `ADMIN_TOKEN` e `CORS_ORIGINS`: è voluto.
+## Scraping notturno
 
-Il DNS del dominio deve puntare all'IP della VPS **prima** del primo avvio, altrimenti Caddy
-non riesce a ottenere il certificato Let's Encrypt (per una prova senza dominio si può usare
-`DOMAIN=<ip>.sslip.io`).
-
-## 4. Primo avvio
+Il thread in `deploy/fly_entrypoint.py` esegue `scraper.main --once` + `app.seed_from_json`
+ogni giorno alle **03:00 Europe/Rome**. Un errore del job viene loggato e non ferma l'API.
 
 ```bash
-cd /opt/cineposto
-mkdir -p data/output data/db
-
-docker compose -f compose.yaml -f compose.prod.yaml --env-file .env.prod up -d --build
-docker compose -f compose.yaml -f compose.prod.yaml --env-file .env.prod run --rm scraper   # primo scrape reale
-docker compose -f compose.yaml -f compose.prod.yaml --env-file .env.prod run --rm backend python -m app.seed_from_json
-
-curl https://cineposto.example.org/health     # → {"status":"ok"}
+fly logs                      # righe "[job] ..." all'orario del run
+fly ssh console -C "python -m scraper.main --once"   # run manuale motivato
 ```
 
-I target equivalenti del Makefile usano già `--env-file .env.prod`:
-`make prod-up`, `make prod-scrape`, `make prod-seed`.
-
-## 5. Scraping notturno (systemd timer)
-
-I file in `scraper/deploy/` sono la versione "nativa" (Python sulla macchina). In Docker il
-timer lancia il container:
-
-```ini
-# /etc/systemd/system/cineposto-scraper.service
-[Unit]
-Description=CinePosto — scraping notturno
-After=docker.service network-online.target
-
-[Service]
-Type=oneshot
-WorkingDirectory=/opt/cineposto
-ExecStart=/usr/bin/docker compose -f compose.yaml -f compose.prod.yaml --env-file .env.prod run --rm scraper
-ExecStartPost=/usr/bin/docker compose -f compose.yaml -f compose.prod.yaml --env-file .env.prod run --rm backend python -m app.seed_from_json
-```
-
-```ini
-# /etc/systemd/system/cineposto-scraper.timer
-[Unit]
-Description=CinePosto — trigger giornaliero alle 03:00
-
-[Timer]
-OnCalendar=*-*-* 03:00:00
-Persistent=true
-RandomizedDelaySec=10min
-
-[Install]
-WantedBy=timers.target
-```
+## Dominio personalizzato
 
 ```bash
-sudo systemctl enable --now cineposto-scraper.timer
-systemctl list-timers cineposto-scraper.timer
+fly certs add cineposto.me
 ```
 
-## 6. Backup
+Poi il record DNS indicato da `fly certs show cineposto.me` (A/AAAA verso gli IP Fly, oppure
+CNAME verso `cineposto.fly.dev`). Quando il dominio è attivo, aggiornare `CORS_ORIGINS` in
+`fly.toml` e rideployare. `fly certs show` deve riportare `Status: Ready`.
 
-Tutto ciò che conta sta in `./data` (DB + JSON):
+## Backup e ripristino
+
+Il volume ha **snapshot giornalieri** con 5 giorni di retention (gratis sotto i 10 GB):
 
 ```bash
-tar czf ~/cineposto-$(date +%F).tar.gz -C /opt/cineposto data
+fly volumes snapshots list vol_<id>          # id da `fly volumes list`
+fly ssh sftp get /data/cineposto.db          # copia puntuale sul PC
 ```
 
-Backup automatico giornaliero con timer systemd, oppure `rclone` verso l'Object Storage
-Always Free di Oracle (10 GB). Ripristino: scompattare `data/` e riavviare lo stack.
-
-## 7. Aggiornare
+Ripristino: creare un volume da uno snapshot e riagganciarlo alla macchina
 
 ```bash
-cd /opt/cineposto
+fly volumes create cineposto_data --snapshot-id <snap_id> --size 1 --region fra
+fly deploy --ha=false
+```
+
+## Aggiornare
+
+```bash
 git pull
-docker compose -f compose.yaml -f compose.prod.yaml --env-file .env.prod up -d --build
+fly deploy --ha=false
 ```
 
-Nessun bind mount di codice: il riavvio usa la nuova immagine, i dati restano.
+Nessun bind mount: l'immagine nuova sostituisce la vecchia, il volume resta.
 
-## Verifica in locale prima di toccare la VPS
+## Costi e limiti
 
-```bash
-make prod-test        # Caddy con TLS self-signed su https://localhost:8443
-curl -k https://localhost:8443/health
-make prod-down
-```
+| Voce | Costo |
+|---|---|
+| Macchina `shared-cpu-1x` 512 MB, sempre accesa | ~3,69 $/mese |
+| Volume 1 GB | 0,15 $/mese |
+| Egress Europa | 0,02 $/GB (il traffico dell'app è minimo) |
+| Piano Free | **5 $/mese inclusi**: l'uso previsto resta sotto, quindi 0 $ di tasca |
 
-Questo controlla la stessa configurazione (volumi, Caddy, variabili obbligatorie) senza
-rischiare sulla macchina di produzione. In CI il file viene validato a ogni push con
-`docker compose ... config --quiet`.
+Limiti da conoscere: una sola macchina (nessuna HA), volume legato a una zona, il container
+gira come root perché deve scrivere il volume e far girare lo scraper.
+
+## Diagnostica
+
+| Sintomo | Cosa guardare |
+|---|---|
+| `health` 502 | `fly status`, `fly logs`: la macchina sta partendo o il processo è morto |
+| API 401/403 su `/api/v1/admin/*` | `ADMIN_TOKEN` non impostato o non ancora deployato |
+| Dati vecchi | `fly logs` cerca `[job]`; se il run è fallito, rilancio manuale |
+| Deploy interrotto | `fly deploy --ha=false` di nuovo: il builder riparte dalla cache |
+| Volume mancante | `fly volumes list`; il deploy fallisce se `cineposto_data` non esiste |
+
+## Alternativa self-host
+
+Il repo mantiene anche lo stack Docker con Caddy (`compose.prod.yaml`, `make prod-test`,
+`make prod-up`) per chi vuole una VM propria: stessi container, TLS gestito da Caddy e
+scraping con timer systemd. Non è il percorso di produzione attuale.

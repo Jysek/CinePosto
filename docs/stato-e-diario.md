@@ -1,7 +1,6 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su fase-7 (`2026-10-03`): avviso "programmazione non aggiornata" (12 endpoint REST,
-> 95 test backend). Precedente: `7e325b9` (`2026-10-03`).
+> Verificato su `b41bdef` (`2026-11-29`): deploy online su Fly.io (8 cinema, 32 film, 139 spettacoli).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -17,11 +16,11 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 | Scraper | 8 connettori attivi | `scraper/copertura.md` |
 | Backend | 12 endpoint REST, 95 test | `backend/api.md` |
 | App | web + iOS + Android, dati dall'API | `app/overview.md` |
-| Deploy | procedura pronta e verificata in locale, non ancora eseguita sulla VPS | `deploy.md` |
+| Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa | `deploy.md` |
 
 **In corso / prossimo passo**: estensione della copertura a tutte le sale dell'Umbria (8 connettori
 su 30 sale note, 11 con sito noto e tecnica da analizzare — vedi `scraper/copertura.md`). Restano
-aperti il primo deploy sulla VPS (`problemi-aperti.md`) e la fonte dell'ultimo aggiornamento dati
+aperti The Space non scrapabile dalla produzione e la fonte dell'ultimo aggiornamento dati
 (`generated_at` della run, vedi `problemi-aperti.md`).
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
@@ -364,3 +363,15 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   `~0.21.4` in `package.json`, che `expo install --fix` aveva scritto come `^0.21.4`, così il
   range non può derivare a 0.22 fuori dalla matrice dell'SDK. Push del branch sul remoto a fine
   ciclo.
+- **2026-11-29** — **Deploy in produzione su Fly.io**. Oracle non era percorribile: la home region
+  `eu-turin-1` offre solo `VM.Standard.A1.Flex` (verificato con `oci compute shape list`), quindi
+  `VM.Standard.E2.1.Micro` non esiste e la home region non si cambia; Azure for Students non
+  accettava l'ateneo. App `cineposto`, regione `fra`, macchina 512 MB sempre accesa con volume
+  `/data`: un'immagine unica (`deploy/fly.Dockerfile`) serve API e web con uvicorn e lancia
+  scrape+seed alle 03:00 Europe/Rome in un thread (`deploy/fly_entrypoint.py`). Verifiche:
+  `/health` 200, home SPA servita da FastAPI, 8 cinema, 32 film e 139 spettacoli dopo il primo
+  scrape, `dataset` non stale, CORS corretto, 404 sulle API sconosciute. Lo stesso giorno sono
+  arrivate le immagini web/GHCR per il self-host (`0cfe2c9`) e il deploy Fly (`b41bdef`). The
+  Space risponde 403 da Fly e il fallback CloakBrowser non ha licenza: voce in
+  `problemi-aperti.md`, le sue due sale restano a 0 film. La macchina locale non aveva l'engine
+  Docker attivo, quindi lint e test girano in CI.

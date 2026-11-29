@@ -64,12 +64,11 @@ backend, scraper e build web a ogni push.
 - ✅ Scraper, backend e app completi e collegati
 - ✅ Ricerca in-app, mappa delle sale, orari per data
 - ✅ Avviso "dati non aggiornati" nell'app (banner sulla home, `GET /api/v1/dataset`)
-- ✅ Docker per sviluppo e produzione, CI, deploy pronto e verificato in locale
+- ✅ Docker per sviluppo e produzione, CI, deploy online su Fly.io (`cineposto.fly.dev`)
 - 🔄 **Estensione a tutte le sale dell'Umbria**: quelle implementate sono 8 su 30 sale note
   (21 comuni con almeno una sala), come tracciato in
   [`docs/scraper/copertura.md`](docs/scraper/copertura.md). Un connettore alla volta, con
   una tabella di copertura che dichiara per ogni sala se ha una fonte leggibile
-- ⏳ Deploy sulla VPS (procedura pronta in [`docs/deploy.md`](docs/deploy.md))
 - ❌ Fuori scope per scelta: account utente, acquisto biglietti in-app, notifiche
 
 ## Documentazione
@@ -81,7 +80,7 @@ Tutto in [`docs/`](docs/index.md). Da dove partire:
 | [`docs/panoramica.md`](docs/panoramica.md) | Il sistema spiegato da cima a fondo |
 | [`docs/development-windows.md`](docs/development-windows.md) | Setup su Windows con Docker, telefono, firewall |
 | [`docs/development.md`](docs/development.md) | Setup nativo (venv + npm), test, lint, variabili d'ambiente |
-| [`docs/deploy.md`](docs/deploy.md) | Come va in produzione (VPS, Caddy, timer, backup) |
+| [`docs/deploy.md`](docs/deploy.md) | Come va in produzione (Fly.io, volume, timer, backup) |
 | [`docs/backend/api.md`](docs/backend/api.md) | Contratto API completo |
 
 ## Crediti e licenza

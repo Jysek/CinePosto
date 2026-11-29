@@ -746,7 +746,9 @@ main.run_scraper()
 
 ---
 
-## Deploy e systemd
+## Deploy
+
+### Self-host con systemd
 
 Il deploy è gestito da `scraper/deploy/setup.sh` che installa:
 - Un **systemd timer** (`cineposto-scraper.timer`) con trigger giornaliero alle 03:00 + `Persistent=true` + `RandomizedDelaySec=10min`
@@ -756,7 +758,13 @@ Il deploy è gestito da `scraper/deploy/setup.sh` che installa:
 > Scelta architetturale (decisione L3): timer esterno + `--once` invece di `--schedule` interno con APScheduler.
 > Vantaggi: ogni run è un processo isolato (no memory leak nel daemon), `systemctl status` mostra l'ultima esecuzione, log distinti per run, restart granulare con `Restart=on-failure` su una singola esecuzione invece che sull'intero scheduler.
 
+### Fly.io (produzione attuale)
+
+Su Fly lo scraper non usa systemd: `deploy/fly_entrypoint.py` esegue `python -m scraper.main --once` e subito dopo `python -m app.seed_from_json` ogni giorno alle 03:00 Europe/Rome, in un thread del processo che serve l'API. Il motivo è il volume: su Fly è agganciato a una macchina sola, quindi un job su una macchina separata non potrebbe scrivere i JSON che il backend legge. Gli errori del job finiscono in `fly logs` e non fermano l'API.
+
 ### ⚠️ Miglioramento noto: reimport non automatizzato
+
+Vale per la variante self-host con systemd: su Fly il seed è già concatenato allo scrape.
 
 Oggi `cineposto-scraper.service` lancia solo `python -m scraper.main --once` — non chiama `POST /admin/reimport` sul backend dopo la run. Risultato: alle 3:00 lo scraper aggiorna i JSON, ma il **database resta quello vecchio finché qualcuno non chiama manualmente l'endpoint admin** (oggi va bene per le demo, non per un servizio che deve aggiornarsi da solo ogni notte).
 

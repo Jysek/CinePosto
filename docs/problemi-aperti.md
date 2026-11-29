@@ -1,9 +1,8 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `4c18aa7` (`2026-11-21`): aggiunte le due voci sul confronto dello slug del
-> permalink e sui guard `/extra/` nei lettori di dettaglio; le altre voci non sono state
-> ricontrollate in questa sessione. Precedente: feat/backend-dataset-meta (`2026-11-19`, voce di
-> `latest_scraped_at` cancellata perché risolta).
+> Verificato su `b41bdef` (`2026-11-29`): aggiunta la voce su The Space non scrapabile dalla
+> produzione Fly; le altre voci non sono state ricontrollate in questa sessione.
+> Precedente: `4c18aa7` (`2026-11-21`, slug del permalink e guard `/extra/`).
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
 coperto, con la prova che lo dimostra. Quando un problema si risolve, **la voce si cancella**:
@@ -56,6 +55,15 @@ Lo slug si ricava con `rstrip("/").split("/")[-1]` sulla stringa grezza: se il p
 query o fragment (`?fbclid=…`, `#trailer`) il segmento non combacia e la risoluzione fallisce in
 silenzio (film con `source_url` assente, nessun log). Oggi i fixture e i dati committati hanno URL
 puliti, quindi è latente. Fix: `urlparse(permalink).path` prima dello split.
+
+### The Space non è scrapabile dalla produzione Fly
+**Dove**: `scraper/connectors/thespace.py` (`_scrape_via_api`, `_scrape_via_browser`) · **Prova**:
+run del 2026-11-29 su Fly (`fly ssh console -C "python -m scraper.main --once"`) → `403 Forbidden`
+su `/api/microservice/auth/token`, poi `CloakBrowserLicenseError: No CloakBrowser license key` ·
+**Data**: `2026-11-29`
+Le due sale The Space (Corciano, Terni) restano a 0 film in produzione, mentre gli altri 6 connettori
+scrapano regolarmente (32 film, 139 spettacoli). Da decidere: licenza CloakBrowser nel container
+oppure un connettore alternativo per The Space.
 
 ### I lettori di dettaglio non hanno un guard esplicito su `/extra/`
 **Dove**: `scraper/scraper/connectors/postmodernissimo.py` (`fetch_film_detail`,

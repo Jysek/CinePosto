@@ -55,7 +55,7 @@ Dopo la raccolta: **normalizzazione titoli** (minuscole, via accenti e punteggia
 
 - Numeri: **194 test**, 8 connettori; l'output copre le 8 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
 - Etica scraping: rispetto robots.txt, rate limiting, run notturna, User-Agent identificabile con contatto reale (RF-09/RNF-04).
-- Produzione: systemd timer + service `--once` su VM Linux (decisione L3 — niente scheduler interno: se il processo muore, systemd lo rilancia lui).
+- Produzione: una macchina Fly.io con volume persistente; il run giornaliero è un thread dell'entrypoint che esegue `--once` e poi il seed (decisione L3: lo scraper resta `--once`, nessuno scheduler dentro il pacchetto).
 
 📂 Dettaglio: [scraper/architecture.md](scraper/architecture.md)
 
@@ -98,14 +98,19 @@ schemas/      → DTO Pydantic: il contratto JSON verso l'app (trasversale)
 
 ## 5. Deploy
 
-Su VM Linux: lo scraper gira con un systemd timer (file in `scraper/deploy/`), il backend con uvicorn. L'app si distribuisce come build web statica (`npx expo export --platform web`) su un qualsiasi hosting di file statici. La CI GitHub Actions (`.github/workflows/ci.yml`) lancia due job a ogni push, uno per lo scraper e uno per il backend.
+Produzione su **Fly.io** (app `cineposto`, regione `fra`): una sola macchina serve API e web
+dallo stesso dominio, con SQLite e i JSON dello scraper su un volume persistente. Lo scraping
+gira ogni giorno alle 03:00 Europe/Rome in un thread dell'entrypoint, perché il volume è
+agganciato a una macchina sola. La build web (`npx expo export --platform web`) è dentro
+l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
+(`.github/workflows/ci.yml`) lancia i test di scraper e backend a ogni push.
 
 ## 6. Le decisioni di design in una tabella
 
 | ID | Decisione | Perché |
 |---|---|---|
 | L1/L2 | Codice e modelli in inglese, commenti in italiano | convenzione di settore + leggibilità per il team |
-| L3 | Scheduling = systemd, non APScheduler | il processo scraper resta semplice; robustezza delegata all'OS |
+| L3 | Scheduling fuori dallo scraper: systemd nel self-host, thread nell'entrypoint su Fly | il processo scraper resta semplice; su Fly il volume è agganciato a una macchina sola |
 | L5 | Scope congelato dal 07/07 | ultima settimana solo fix e polish, zero feature nuove |
 | D1 | Wikidata-only per i metadati film | gratuito, senza API key, licenza aperta |
 | D3 | PK Film intera + UNIQUE naturale; PK Cinema = slug | titoli fragili come chiavi; slug stabili e parlanti |
