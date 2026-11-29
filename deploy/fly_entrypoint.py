@@ -8,18 +8,26 @@ Perche' un thread e non un cron di piattaforma: il volume di Fly e' agganciato a
 sola macchina, quindi un job su una macchina separata non potrebbe scrivere i JSON
 che il backend legge. Gli errori del job non devono fermare l'API: vengono loggati e
 il ciclo riparte il giorno dopo.
+
+Il seed parte **solo** se lo scrape e' riuscito: una run fallita lascia i JSON di
+ieri, e seedarli renderebbe "fresco" un palinsesto che non lo e'. Lo scrape fallisce
+(exit 1) quando non resta nessun film attivo; gli errori di una singola fonte no.
 """
 
+from collections.abc import Callable
+from datetime import datetime, timedelta
 import os
 import subprocess
 import sys
 import threading
 import time
-from datetime import datetime, timedelta
 
 SCRAPE_HOUR = 3
 SCRAPE_MINUTE = 0
 RETRY_DELAY_SECONDS = 600
+
+SCRAPER_CMD = [sys.executable, "-m", "scraper.main", "--once"]
+SEED_CMD = [sys.executable, "-m", "app.seed_from_json"]
 
 
 def seconds_until_next_run(hour: int, minute: int) -> float:
@@ -31,12 +39,50 @@ def seconds_until_next_run(hour: int, minute: int) -> float:
     return (target - now).total_seconds()
 
 
-def run(cmd: list[str]) -> None:
-    """Esegue un comando loggando l'esito, senza propagare l'eccezione."""
+def run(cmd: list[str]) -> int:
+    """Esegue un comando loggando l'esito e ne ritorna il codice di uscita.
+
+    Il codice non si ingoia: e' l'unica cosa che distingue uno scrape riuscito da
+    uno fallito, e il chiamante decide se seedare.
+    """
     print(f"[job] {' '.join(cmd)}", flush=True)
     result = subprocess.run(cmd, check=False)
     if result.returncode != 0:
         print(f"[job] exit {result.returncode}", flush=True)
+    return result.returncode
+
+
+def scrape_and_seed(
+    run_cmd: Callable[[list[str]], int] = run,
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> bool:
+    """Scrape una volta, un solo retry dopo dieci minuti, seed solo se lo scrape e' 0.
+
+    Il retry copre i guasti transitori di rete: il primo tentativo e' di norma il
+    caso buono, il secondo quello che salva la notte. Se falliscono entrambi si
+    aspetta il giorno dopo — mai un seed sopra JSON parziali o vecchi. Un seed
+    fallito dopo uno scrape buono lascia il DB indietro di un giorno: la sentinella
+    lo vede dopo 36 ore e il log dice perche'.
+    """
+    code = run_cmd(SCRAPER_CMD)
+    if code != 0:
+        print(
+            f"[job] scrape fallito (exit {code}): nuovo tentativo tra {RETRY_DELAY_SECONDS // 60} minuti",
+            flush=True,
+        )
+        sleep_fn(RETRY_DELAY_SECONDS)
+        code = run_cmd(SCRAPER_CMD)
+    if code != 0:
+        print(f"[job] scrape fallito due volte (exit {code}): niente seed, si riprova domani", flush=True)
+        return False
+
+    seed_code = run_cmd(SEED_CMD)
+    if seed_code != 0:
+        print(f"[job] seed fallito (exit {seed_code}): il DB resta indietro, la sentinella lo vede", flush=True)
+        return False
+
+    print("[job] scrape e seed completati", flush=True)
+    return True
 
 
 def scrape_loop() -> None:
@@ -45,11 +91,9 @@ def scrape_loop() -> None:
         time.sleep(seconds_until_next_run(SCRAPE_HOUR, SCRAPE_MINUTE))
         print(f"[job] avvio scraping {datetime.now().isoformat(timespec='seconds')}", flush=True)
         try:
-            run([sys.executable, "-m", "scraper.main", "--once"])
-            run([sys.executable, "-m", "app.seed_from_json"])
+            scrape_and_seed()
         except Exception as exc:  # noqa: BLE001 - il job non deve mai fermare l'API
             print(f"[job] errore inatteso: {exc!r}", flush=True)
-            time.sleep(RETRY_DELAY_SECONDS)
 
 
 def main() -> None:
