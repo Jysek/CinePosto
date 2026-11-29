@@ -317,9 +317,7 @@ def run_scraper() -> ScrapeSummary:
         fresh_sources,
     )
     if fresh_sources == 0:
-        logger.warning(
-            "Nessuna fonte ha prodotto film freschi: la run non è utilizzabile e il seed non partirà"
-        )
+        logger.warning("Nessuna fonte ha prodotto film freschi: la run non è utilizzabile e il seed non partirà")
     return ScrapeSummary(active_films=active, fresh_sources=fresh_sources)
 
 
