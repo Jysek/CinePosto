@@ -17,7 +17,8 @@ import {
 import Ionicons from '@react-native-vector-icons/ionicons';
 import PosterImage from '../components/PosterImage';
 import Colors from '../constants/colors';
-import { searchFilms, getCinemas, getCinemaShowings } from '../api/api';
+import { getNext7Days } from '../utils/dates';
+import { searchFilms, getShowings } from '../api/api';
 
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -37,41 +38,41 @@ export default function SearchTab({ navigation }) {
   }, []);
 
   const runSearch = async (text) => {
+    // Con meno di 2 caratteri handleSearch non chiama questa funzione: nessuna
+    // richiesta di orari parte per una ricerca vuota.
+    if (text.trim().length < 2) return;
+
     const id = ++requestId.current;
     setLoading(true);
     setSearched(true);
     try {
-      const [filmsData, cinemasData] = await Promise.all([
+      // Due sole richieste: i film che corrispondono al testo e gli spettacoli
+      // della settimana, che il backend restituisce già denormalizzati con
+      // film e cinema annidati (prima era una richiesta per ogni cinema).
+      const week = getNext7Days();
+      const [filmsData, showings] = await Promise.all([
         searchFilms(text),
-        getCinemas(),
+        getShowings({ date_from: week[0], date_to: week[week.length - 1] }),
       ]);
 
       const filmCinemaMap = {};
       filmsData.forEach((f) => { filmCinemaMap[f.id] = new Set(); });
 
-      // Nessun risultato: inutile scaricare gli orari dei cinema.
-      await Promise.all(
-        (filmsData.length === 0 ? [] : cinemasData).map(async (cinema) => {
-          try {
-            const showings = await getCinemaShowings(cinema.slug);
-            showings.forEach((s) => {
-              // ShowingDetail annida il film: s.film.id (non s.film_id).
-              const filmId = s.film?.id;
-              if (filmCinemaMap[filmId]) {
-                filmCinemaMap[filmId].add(cinema.name);
-              }
-            });
-          } catch (e) {
-            console.warn(`Orari non disponibili per ${cinema.slug}:`, e.message);
-          }
-        })
-      );
+      // Match per id del film: uno spettacolo di un film che non è tra i
+      // risultati viene semplicemente ignorato.
+      showings.forEach((s) => {
+        // ShowingDetail annida film e cinema: s.film.id (non s.film_id).
+        const cinemaName = s.cinema?.name;
+        const set = filmCinemaMap[s.film?.id];
+        if (cinemaName && set) set.add(cinemaName);
+      });
 
       // Nel frattempo è partita una ricerca più recente: ignora questa.
       if (id !== requestId.current) return;
 
       const enriched = filmsData.map((f) => ({
         ...f,
+        // Un film senza orari nella settimana resta senza cinema, come prima.
         cinemaNames: [...(filmCinemaMap[f.id] || [])],
       }));
       setResults(enriched);

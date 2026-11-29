@@ -21,7 +21,7 @@ import MovieGrid from '../components/MovieGrid';
 import StaleDataBanner from '../components/StaleDataBanner';
 import Colors from '../constants/colors';
 import { getToday } from '../utils/dates';
-import { getCinemas, getCinemaShowings, getDatasetInfo } from '../api/api';
+import { getCinemas, getDatasetInfo, getShowings } from '../api/api';
 
 export default function FilmsTab({ navigation }) {
   const [films, setFilms] = useState([]);
@@ -53,32 +53,33 @@ export default function FilmsTab({ navigation }) {
         .then(setDataset)
         .catch((e) => console.warn('Stato dei dati non disponibile:', e.message));
 
-      const cinemasData = await getCinemas();
+      // Due sole richieste per i contenuti: l'elenco cinema (serve al modal
+      // filtro, anche per le sale che in questa data non hanno film) e gli
+      // spettacoli della data, che il backend restituisce già denormalizzati
+      // con film e cinema annidati. Prima si faceva una richiesta per cinema.
+      const [cinemasData, showings] = await Promise.all([
+        getCinemas(),
+        getShowings({ date: selectedDate }),
+      ]);
       setCinemas(cinemasData);
 
       // La lista film si costruisce dagli spettacoli della data selezionata:
-      // ogni showing (ShowingDetail) porta con sé il film annidato. Così ogni
-      // data mostra ESATTAMENTE i film in cartellone quel giorno (prima si
+      // ogni showing (ShowingDetail) porta con sé film e cinema annidati. Così
+      // ogni data mostra ESATTAMENTE i film in cartellone quel giorno (prima si
       // partiva dai "film di oggi", perdendo quelli programmati in altre date).
       const byFilm = {};
-      await Promise.all(
-        cinemasData.map(async (cinema) => {
-          try {
-            const showings = await getCinemaShowings(cinema.slug, selectedDate, selectedDate);
-            showings.forEach((s) => {
-              if (!s.film) return;
-              const id = s.film.id;
-              if (!byFilm[id]) {
-                byFilm[id] = { film: s.film, cinemaNames: new Set(), cinemaSlugs: new Set() };
-              }
-              byFilm[id].cinemaNames.add(cinema.name);
-              byFilm[id].cinemaSlugs.add(cinema.slug);
-            });
-          } catch (e) {
-            console.warn(`Orari non disponibili per ${cinema.slug}:`, e.message);
-          }
-        })
-      );
+      showings.forEach((s) => {
+        if (!s.film || !s.cinema) return;
+        const id = s.film.id;
+        if (!byFilm[id]) {
+          byFilm[id] = { film: s.film, cinemaNames: new Set(), cinemaSlugs: new Set() };
+        }
+        // SwipeableHero legge cinemaNames: la nuova aggregazione deve
+        // continuare a valorizzarlo, altrimenti i nomi dei cinema in hero
+        // spariscono senza alcun errore visibile.
+        byFilm[id].cinemaNames.add(s.cinema.name);
+        byFilm[id].cinemaSlugs.add(s.cinema.slug);
+      });
 
       const enrichedFilms = Object.values(byFilm).map(({ film, cinemaNames, cinemaSlugs }) => ({
         ...film,
@@ -107,6 +108,10 @@ export default function FilmsTab({ navigation }) {
   const handleMoviePress = (movie) => {
     navigation.navigate('MovieDetail', { id: movie.id, date: selectedDate });
   };
+
+  // Sale con almeno uno spettacolo nella data scelta. Le altre restano nel
+  // filtro (una sala muta non deve sparire) ma con l'etichetta «nessun orario».
+  const cinemasWithShowings = new Set(films.flatMap((f) => f.cinemaSlugs || []));
 
   // Il filtro agisce sui dati già scaricati: non serve ricaricare.
   const filteredFilms = films
@@ -246,14 +251,21 @@ export default function FilmsTab({ navigation }) {
                   setFilterModalVisible(false);
                 }}
               >
-                <Text
-                  style={[
-                    styles.modalOptionText,
-                    selectedCinema === slug && styles.modalOptionTextActive,
-                  ]}
-                >
-                  {slug ? cinemaName(slug) : 'Tutti i cinema'}
-                </Text>
+                <View style={styles.modalOptionLabel}>
+                  <Text
+                    style={[
+                      styles.modalOptionText,
+                      selectedCinema === slug && styles.modalOptionTextActive,
+                    ]}
+                  >
+                    {slug ? cinemaName(slug) : 'Tutti i cinema'}
+                  </Text>
+                  {/* Sala senza spettacoli nella data scelta: resta
+                      selezionabile, ma lo dice invece di sembrare rotta. */}
+                  {slug && !cinemasWithShowings.has(slug) && (
+                    <Text style={styles.modalOptionEmpty}>(nessun orario)</Text>
+                  )}
+                </View>
                 {selectedCinema === slug && (
                   <Ionicons name="checkmark" size={20} color={Colors.primary} />
                 )}
@@ -420,5 +432,15 @@ const styles = StyleSheet.create({
   modalOptionTextActive: {
     color: Colors.primary,
     fontWeight: '600',
+  },
+  modalOptionLabel: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    flexShrink: 1,
+  },
+  modalOptionEmpty: {
+    color: Colors.gray,
+    fontSize: 13,
   },
 });

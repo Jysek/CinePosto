@@ -19,7 +19,7 @@ import PosterImage from '../components/PosterImage';
 import Colors from '../constants/colors';
 import { CINEMA_LOGOS, cinemaColor, cinemaInitials } from '../constants/cinemas';
 import { getToday, getNext7Days, formatShortDate, isToday } from '../utils/dates';
-import { getFilmById, getCinemas, getCinemaShowings } from '../api/api';
+import { getFilmById } from '../api/api';
 
 const HEADER_HEIGHT = 300;
 
@@ -53,34 +53,22 @@ export default function MovieDetailScreen({ route, navigation }) {
   useEffect(() => {
     const load = async () => {
       try {
-        // Dettagli del film (titolo, trama, poster, ecc.).
+        // Dettagli del film (titolo, trama, poster, ecc.) e, insieme, i suoi
+        // spettacoli: il dettaglio ora li include già denormalizzati con il
+        // cinema annidato (prima si interrogava la programmazione di ogni
+        // cinema e si teneva solo questo film).
         const data = await getFilmById(id);
         setFilm(data);
 
-        // Gli orari per cinema NON sono nel dettaglio film: le showings del
-        // backend (ShowingOut) non includono il cinema. Li ricostruiamo
-        // interrogando la programmazione settimanale di ogni cinema e tenendo
-        // solo quelli di questo film. Ogni showing così ottenuto (ShowingDetail)
-        // porta con sé l'oggetto `cinema`, necessario per il raggruppamento.
-        const cinemas = await getCinemas();
-        const week = getNext7Days();
-        const from = week[0];
-        const to = week[week.length - 1];
-        const perCinema = await Promise.all(
-          cinemas.map(async (cinema) => {
-            try {
-              const list = await getCinemaShowings(cinema.slug, from, to);
-              return list.filter((s) => s.film?.id === Number(id));
-            } catch {
-              return [];
-            }
-          })
-        );
-        const flat = perCinema.flat();
-        setShowings(flat);
+        // Il backend restituisce gli spettacoli da oggi in poi, anche oltre i
+        // 7 giorni: li si riporta alla finestra del selettore date, altrimenti
+        // una data fuori finestra risulterebbe selezionata senza tab attivo.
+        const week = new Set(getNext7Days());
+        const inWeek = (data.showings || []).filter((s) => week.has(s.date));
+        setShowings(inWeek);
         // Molti film sono programmati in un solo giorno: se la data d'ingresso
         // non ha spettacoli per questo film, salta alla prima data utile.
-        const avail = [...new Set(flat.map((s) => s.date))].sort();
+        const avail = [...new Set(inWeek.map((s) => s.date))].sort();
         setSelectedDate((cur) => (avail.length && !avail.includes(cur) ? avail[0] : cur));
       } catch (e) {
         console.error(e);
