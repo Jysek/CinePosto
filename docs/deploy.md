@@ -128,3 +128,7 @@ gira come root perché deve scrivere il volume e far girare lo scraper.
 Il repo mantiene anche lo stack Docker con Caddy (`compose.prod.yaml`, `make prod-test`,
 `make prod-up`) per chi vuole una VM propria: stessi container, TLS gestito da Caddy e
 scraping con timer systemd. Non è il percorso di produzione attuale.
+
+Le immagini arrivano da GHCR (`ghcr.io/jysek/cineposto-*:prod`, pubblicate da `publish.yml`).
+Su GitHub i package nascono **privati**: o si rendono pubblici da *Packages → Settings*, oppure
+sulla VM si esegue una volta `docker login ghcr.io -u Jysek` con un PAT che abbia `read:packages`.
