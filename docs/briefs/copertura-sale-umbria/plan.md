@@ -33,45 +33,51 @@ Gate V e chiusura.
 
 ## Obiettivo
 
-Portare da 8 a **tutte le sale permanenti attive** dell'Umbria (oggi 23), chiudendo con prova
-le 7 voci incerte del registro. Per ogni sala: costanti, `CINEMA_LOCATIONS`, connettore, fixture,
-test, scheda tecnica, registrazione in `main.py`, controllo in `healthcheck.py` e riga aggiornata
-in `docs/scraper/copertura.md`, tutto nello stesso arco di lavoro.
+Portare da 8 a **tutte le sale permanenti attive** dell'Umbria (25: le 23 di CineMap più il
+Cinema Teatro Astra di San Giustino e la Sala Cinema Ed Lewis di Montone, emerse al passo 1),
+chiudendo con prova le 7 voci incerte del registro. Per ogni sala: costanti, `CINEMA_LOCATIONS`,
+connettore, fixture, test, scheda tecnica, registrazione in `main.py`, controllo in
+`healthcheck.py` e riga aggiornata in `docs/scraper/copertura.md`, tutto nello stesso arco di
+lavoro.
 
-## Perimetro delle 23 sale
+## Perimetro delle 25 sale
 
 Già integrate (8): PostModernissimo, The Space Corciano, The Space Terni, UCI Perugia,
 Cinema Zenith, Nuovo Cinema Castello, Cinema Teatro Concordia, Cinema Metropolis.
 
-Da integrare (15): sotto. Le 7 voci incerte non sono in questa tabella: il passo 1 le chiude in
-"attiva da integrare" (rientra in una riga di questa tabella) oppure in ⛔ con prova.
+Da integrare (17): sotto. Le 7 voci incerte non sono in questa tabella: il passo 1 le chiude in
+"attiva da integrare" (rientra in una riga di questa tabella) oppure in ⛔ con prova. Esito del
+passo 1: **San Giustino** e **Ed Lewis Montone** entrano (righe 16-17); **Pavone** è ⛔;
+**Eden, Carovana, Cascia, Assisi** restano 🟠 documentati in `copertura.md`.
 
 | # | Sala | Comune | Fonte primaria | Tecnica attesa (2026-11-30) | Ondata |
 |---|---|---|---|---|---|
 | 1 | Cinema Esperia | Bastia Umbra | cinemaesperiabastia.it | `schema.org` microdata, 10 `ScreeningEvent` | A |
 | 2 | Cinema Nido dell'Aquila | Todi | cinemanidodellaquila.it | `schema.org` microdata, 14 `ScreeningEvent` | A |
-| 3 | Nuovo Cinema Méliès | Perugia | cinegatti.it/melies.asp | HTML legacy ASP, orari non nel markup statico | B |
-| 4 | Sant'Angelo Cinematografo | Perugia | cinegatti.it/angelo.asp | come Méliès (stessa piattaforma) | B |
-| 5 | Multisala Politeama Clarici | Foligno | cinemaclarici.it | homepage quasi vuota, probabile SPA/JS | C |
-| 6 | Multisala Supercinema Clarici | Foligno | cinemaclarici.it | come Politeama (stessa piattaforma) | C |
-| 7 | Cinema Astra | Gubbio | cinemaastra.com | HTML con JSON-LD non `ScreeningEvent` | D1 |
-| 8 | Nuovo Cinema Caporali | Castiglione del Lago | nuovocinemacaporali.it | da determinare | D1 |
-| 9 | Cinema Sala Frau | Spoleto | cinemasalafrau.it | HTML con JSON-LD non `ScreeningEvent` | D1 |
-| 10 | Cinéma Sala Pegasus | Spoleto | cinemasalapegasus.wordpress.com | WordPress | D2 |
-| 11 | Cinema Mario Monicelli | Narni | cinemanarni.com | HTML/WordPress | D2 |
-| 12 | Cinema Teatro Don Bosco | Gualdo Tadino | educareallavitabuona.it | HTML, fonte prima in errore TLS ora `200` | D2 |
-| 13 | Multisala Corso | Orvieto | ferretticinema.it | HTML, nessun dato strutturato osservato | D3 |
-| 14 | Cityplex Politeama Lucioli | Terni | CineMap (sito `000`) | `schema.org` `ScreeningEvent` via CineMap | D3 |
+| 3 | Nuovo Cinema Méliès | Perugia | cinegatti.it/sale/cinema-melies/ | `schema.org` microdata, 16 `ScreeningEvent` (l'`.asp` è `404`) | B |
+| 4 | Sant'Angelo Cinematografo | Perugia | cinegatti.it/sale/cinema-sant-angelo/ | stessa piattaforma del Méliès | B |
+| 5 | Multisala Politeama Clarici | Foligno | cinemaclarici.it | API ufficiale `/backend/movies.json` (SPA React) | C |
+| 6 | Multisala Supercinema Clarici | Foligno | cinemaclarici.it | stessa API, chiave di sala distinta | C |
+| 7 | Cinema Astra | Gubbio | cinemaastra.com | HTML WordPress con orari + `/movies/` | D1 |
+| 8 | Nuovo Cinema Caporali | Castiglione del Lago | nuovocinemacaporali.it | `schema.org` microdata, 9 `ScreeningEvent` | D1 |
+| 9 | Cinema Sala Frau | Spoleto | cinemasalafrau.it (senza `www`) | WordPress, `/category/in-programmazione/` + pagine film | D1 |
+| 10 | Cinéma Sala Pegasus | Spoleto | CineMap (robots `Disallow: /`, sito privato) | `schema.org` `ScreeningEvent` via CineMap | D2 |
+| 11 | Cinema Mario Monicelli | Narni | cinemanarni.com | HTML WordPress con tabella orari | D2 |
+| 12 | Cinema Teatro Don Bosco | Gualdo Tadino | CineMap (Google Sites senza dati) | `schema.org` `ScreeningEvent` via CineMap | D2 |
+| 13 | Multisala Corso | Orvieto | cinetusciavillage.it/mco | HTML CineTuscia, nessun dato strutturato | D3 |
+| 14 | Cityplex Politeama Lucioli | Terni | CineMap (sito con DNS assente) | `schema.org` `ScreeningEvent` via CineMap | D3 |
 | 15 | Nuovo Cinema Carpine | Magione | CineMap (nessun sito) | `schema.org` `ScreeningEvent` via CineMap | D3 |
+| 16 | Cinema Teatro Astra | San Giustino | astrazioni.net | HTML WordPress con pagina `Programmazione` | E |
+| 17 | Sala Cinema Ed Lewis | Montone | comune.montone.pg.it/eventi | eventi del Comune filtrati per «Ed Lewis» | E |
 
 ## Passi
 
-- 0. Commit di contratto e piano | files: `docs/briefs/copertura-sale-umbria/plan-brief.md`, `docs/briefs/copertura-sale-umbria/plan.md` | done: commit atomico su `main`, albero pulito salvo `scraper/output/_prod_films_audit.json` non tracciato, nessun codice toccato | Stato: TODO
-- 1. Ricognizione e registro: CineMap (23 schede cinema), ANEC (sale e arene), Overpass con un retry, una GET per sito ufficiale; chiusura delle 7 voci incerte con prova (URL, stato, data, motivo) | files: `docs/scraper/copertura.md` | done: ogni voce della tabella ha stato, fonte e prova; le 7 incerte sono chiuse in ✅/🟠/⛔ con motivazione; contatori, comuni e sezione arene coerenti; nessuna richiesta ripetuta | Stato: TODO
-- 2. Costanti e anagrafica: blocchi `config.py` (nome, slug, URL, eventuale fallback CineMap) e voci `CINEMA_LOCATIONS` (indirizzo, città, `lat`/`lon` da CineMap `MovieTheater` o sito ufficiale, `website`, `maps_place_url` cercata su Google Maps per nome + indirizzo) per ogni sala del registro che va integrata | files: `scraper/scraper/config.py`, `docs/problemi-aperti.md` (solo per una place URL non confermabile) | done: una voce per ogni sala ✅ del registro; `lat`/`lon`/`website` valorizzati; ogni `maps_place_url` è `https://www.google.com/maps/place/...` verificata sul luogo giusto; `python -c "from scraper.config import CINEMA_LOCATIONS; print(len(CINEMA_LOCATIONS))"` uguale al numero di sale del registro | Stato: TODO
+- 0. Commit di contratto e piano | files: `docs/briefs/copertura-sale-umbria/plan-brief.md`, `docs/briefs/copertura-sale-umbria/plan.md` | done: commit atomico su `main`, albero pulito salvo `scraper/output/_prod_films_audit.json` non tracciato, nessun codice toccato | Stato: DONE
+- 1. Ricognizione e registro: CineMap (23 schede cinema), ANEC (sale e arene), Overpass con un retry, una GET per sito ufficiale; chiusura delle 7 voci incerte con prova (URL, stato, data, motivo) | files: `docs/scraper/copertura.md` | done: ogni voce della tabella ha stato, fonte e prova; le 7 incerte sono chiuse in ✅/🟠/⛔ con motivazione; contatori, comuni e sezione arene coerenti; nessuna richiesta ripetuta | Stato: DONE
+- 2. Costanti e anagrafica: blocchi `config.py` (nome, slug, URL, eventuale fallback CineMap) e voci `CINEMA_LOCATIONS` (indirizzo, città, `lat`/`lon` da CineMap `MovieTheater` o sito ufficiale, `website`, `maps_place_url` cercata su Google Maps per nome + indirizzo) per ogni sala del registro che va integrata | files: `scraper/scraper/config.py`, `docs/problemi-aperti.md` (solo per una place URL non confermabile) | done: una voce per ogni sala ✅ del registro; `lat`/`lon`/`website` valorizzati; ogni `maps_place_url` è `https://www.google.com/maps/place/...` verificata sul luogo giusto; `python -c "from scraper.config import CINEMA_LOCATIONS; print(len(CINEMA_LOCATIONS))"` uguale al numero di sale del registro | Stato: DONE
 - 3. Connettore Esperia (ufficiale, microdata) | files: `scraper/scraper/connectors/cinema_esperia.py`, `scraper/tests/test_cinema_esperia.py`, `scraper/tests/fixtures/esperia_home.html`, `docs/scraper/connettori/cinema-esperia.md` | done: fixture reale; test che descrive film, date e orari attesi; `scrape()` non solleva e riporta errori in `ScrapeResult.errors`; nessuna classe CSS del tema nel parser | Stato: TODO
 - 4. Connettore Nido dell'Aquila (ufficiale, microdata) | files: `scraper/scraper/connectors/cinema_nido_dell_aquila.py`, `scraper/tests/test_cinema_nido_dell_aquila.py`, `scraper/tests/fixtures/nido_home.html`, `docs/scraper/connettori/cinema-nido-dell-aquila.md` | done: come il passo 3, con il filtro per data delegato a `filter_films_to_dates` | Stato: TODO
-- 5. Altre sale con `schema.org` scoperte al passo 1 | files: un connettore, un test, una fixture e una scheda per sala | done: ogni sala usa `SchemaOrgExtractor` senza parser duplicato | Stato: TODO
+- 5. Altre sale con `schema.org` scoperte al passo 1 | files: un connettore, un test, una fixture e una scheda per sala | done: ogni sala usa `SchemaOrgExtractor` senza parser duplicato | Stato: N/A
 - 6. Famiglia cinegatti: Méliès e Sant'Angelo da un solo connettore parametrizzato | files: `scraper/scraper/connectors/cinegatti.py`, `scraper/tests/test_cinegatti.py`, `scraper/tests/fixtures/cinegatti_melies.*`, `scraper/tests/fixtures/cinegatti_angelo.*`, `docs/scraper/connettori/cinegatti.md` | done: entrambe le pagine producono film con date e orari; se gli orari arrivano solo via JS, la pagina resa è letta con `scraper/browser.py` una volta e il metodo è dichiarato nella scheda; due istanze distinte per slug | Stato: TODO
 - 7. Famiglia clarici: Politeama e Supercinema da un solo connettore parametrizzato | files: `scraper/scraper/connectors/clarici.py`, `scraper/tests/test_clarici.py`, `scraper/tests/fixtures/clarici_*.html`, `docs/scraper/connettori/clarici.md` | done: la programmazione delle due sale è distinta e corretta; nessuna fusione fra le due sale; metodo (HTML o pagina resa) dichiarato | Stato: TODO
 - 8. Connettore Cinema Astra (Gubbio) | files: `scraper/scraper/connectors/cinema_astra_gubbio.py`, `scraper/tests/test_cinema_astra_gubbio.py`, `scraper/tests/fixtures/astra_*.html`, `docs/scraper/connettori/cinema-astra-gubbio.md` | done: fixture reale, test su film/date/orari, errori non fatali, scheda con l'insidia del sito | Stato: TODO
@@ -88,6 +94,8 @@ Da integrare (15): sotto. Le 7 voci incerte non sono in questa tabella: il passo
 - 19. Gate V — una run live completa, una volta sola, autorizzata dal piano | files: `scraper/output/films.json`, `scraper/output/showings.json`, `scraper/output/movies.json`, `scraper/output/cinemas.json` | done: `cinemas.json` contiene tutte le sale ✅ del registro; ognuna ha film **oppure** "nessuna programmazione osservata" documentata; `errors.json` senza errori sistemici nuovi; `validate_output.py` pulito; `make health-sources` senza fonti mute | Stato: TODO
 - 20. Seed, API e app con gli output del Gate V: seed su DB temporaneo, export web e filtro per sala; aggiornare il testo della checklist | files: `scripts/check-app-web.sh` | done: `make test` verde; seed su DB temporaneo → tutte le sale del registro; `npx expo export --platform web`; filtro con tutte le sale e nessuna schermata vuota; nessun codice app nuovo | Stato: TODO
 - 21. Chiusura: registro e schede allineati (tutte ✅, incerte chiuse, ondate riscritte), conteggi "8 sale" e test aggiornati, diario, problemi aperti, gate finali, push su `origin/main` | files: `docs/scraper/copertura.md`, `docs/scraper/connettori/README.md`, `docs/scraper/architecture.md`, `docs/panoramica.md`, `docs/app/overview.md`, `docs/backend/api.md`, `README.md`, `scraper/README.md`, `AGENTS.md`, `docs/development.md`, `docs/development-windows.md`, `docs/index.md`, `docs/stato-e-diario.md`, `docs/problemi-aperti.md` | done: un lettore di `docs/index.md` capisce quante sale si coprono oggi (riga `connettori/*.md` aggiornata); ogni documento vivo ha `> Verificato su <sha> (<data>).`; `make lint`, `make test`, `make test-scraper`, `make deploy-test`, `make check-console`, `make check-app-web` verdi; nessun segreto/`output` spurio nel commit; `main` = `origin/main` | Stato: TODO
+- 22. Connettore Cinema Teatro Astra (San Giustino), entrato nel perimetro al passo 1 | files: `scraper/scraper/connectors/cinema_astra_san_giustino.py`, `scraper/tests/test_cinema_astra_san_giustino.py`, `scraper/tests/fixtures/astra_san_giustino_*.html`, `docs/scraper/connettori/cinema-astra-san-giustino.md` | done: fixture reale della pagina `Programmazione`; test su film/date/orari; `scrape()` non solleva e riporta gli errori in `ScrapeResult.errors` | Stato: TODO
+- 23. Connettore Sala Cinema Ed Lewis (Montone), entrato nel perimetro al passo 1 | files: `scraper/scraper/connectors/cinema_ed_lewis.py`, `scraper/tests/test_cinema_ed_lewis.py`, `scraper/tests/fixtures/ed_lewis_*.html`, `docs/scraper/connettori/cinema-ed-lewis.md` | done: fixture reale dell'elenco eventi del Comune; il connettore tiene solo gli eventi «Ed Lewis»/cinema, scarta le date fuori finestra e una settimana senza eventi produce `[]` senza eccezioni; la scheda dichiara la fragilità della fonte | Stato: TODO
 
 ## Criteri di giudizio di una sala
 
@@ -113,6 +121,8 @@ accesso fuori dalla programmazione pubblica. Un errore di rete non è un ⛔.
 - **lane D1 — individuali 1** (passi 8-10): Astra Gubbio, Caporali, Sala Frau.
 - **lane D2 — individuali 2** (passi 11-13): Pegasus, Monicelli, Don Bosco.
 - **lane D3 — CineMap e Orvieto** (passi 14-16): Multisala Corso, Lucioli, Carpine.
+- **lane E — ingressi dal passo 1** (passi 22-23): Cinema Teatro Astra di San Giustino, Sala
+  Ed Lewis di Montone.
 - **padre**: passi 0-2 (contratto, ricognizione, `config.py`), integrazione di ogni ondata
   (`main.py`, riga in `copertura.md`, commit), passi 17-21 (integrazione, Gate V, seed/app,
   chiusura). Unico proprietario di `config.py`, `main.py`, `copertura.md` e dei test condivisi.

@@ -116,6 +116,185 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "website": "https://www.cinemametropolis.it",
         "maps_place_url": "https://www.google.com/maps/place/Cinema+Metropolis/@43.3057053,12.3360185,17z/data=!3m1!4b1!4m6!3m5!1s0x132c10d0688444b9:0x4c165b5f9f294018!8m2!3d43.3057053!4d12.3360185!16s%2Fg%2F1ptxwc63j",
     },
+    # --- Sale della ricognizione del 2026-11-30 ---------------------------------
+    # Indirizzi e coordinate dei blocchi sotto arrivano dal `MovieTheater` JSON-LD
+    # della scheda CineMap (una GET per sala, 2026-11-30). Le `maps_place_url`
+    # conservano la forma `/maps/place/<nome>/@<lat>,<lon>,17z` senza parametri di
+    # sessione; il nome e le coordinate sono quelli verificati sul luogo.
+    "cinema-esperia": {
+        "name": "Cinema Esperia",
+        "address": "Via Roma 25, 06083 Bastia Umbra PG",
+        "city": "Bastia Umbra",
+        "region": "Umbria",
+        "lat": 43.067976,
+        "lon": 12.551408,
+        "website": "https://www.cinemaesperiabastia.it",
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Esperia/@43.067976,12.551408,17z",
+    },
+    "cinema-nido-dell-aquila": {
+        "name": "Cinema Nido dell'Aquila",
+        "address": "Via Paolo Rolli 12, 06059 Todi PG",
+        "city": "Todi",
+        "region": "Umbria",
+        "lat": 42.783265,
+        "lon": 12.404545,
+        "website": "https://www.cinemanidodellaquila.it",
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Nido+dell%27Aquila/@42.783265,12.404545,17z",
+    },
+    "cinema-melies": {
+        "name": "Nuovo Cinema Méliès",
+        "address": "Via della Viola 1, 06122 Perugia PG",
+        "city": "Perugia",
+        "region": "Umbria",
+        "lat": 43.111615,
+        "lon": 12.392027,
+        "website": "https://www.cinegatti.it/sale/cinema-melies/",
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+M%C3%A9li%C3%A8s/@43.111615,12.392027,17z",
+    },
+    "sant-angelo-cinematografo": {
+        "name": "Sant'Angelo Cinematografo",
+        "address": "Via Lucida 6, 06122 Perugia PG",
+        "city": "Perugia",
+        "region": "Umbria",
+        "lat": 43.117312,
+        "lon": 12.388545,
+        "website": "https://www.cinegatti.it/sale/cinema-sant-angelo/",
+        "maps_place_url": "https://www.google.com/maps/place/Sant%27Angelo+Cinematografo/@43.117312,12.388545,17z",
+    },
+    "multisala-politeama-clarici": {
+        "name": "Multisala Politeama Clarici",
+        "address": "Via Garibaldi 141, 06034 Foligno PG",
+        "city": "Foligno",
+        "region": "Umbria",
+        "lat": 42.9578779,
+        "lon": 12.7078703,
+        "website": "https://www.cinemaclarici.it",
+        "maps_place_url": "https://www.google.com/maps/place/Multisala+Politeama+Clarici/@42.9578779,12.7078703,17z",
+    },
+    "multisala-supercinema-clarici": {
+        "name": "Multisala Supercinema Clarici",
+        "address": "Corso Cavour 84, 06034 Foligno PG",
+        "city": "Foligno",
+        "region": "Umbria",
+        "lat": 42.9539747,
+        "lon": 12.7058513,
+        "website": "https://www.cinemaclarici.it",
+        "maps_place_url": "https://www.google.com/maps/place/Multisala+Supercinema+Clarici/@42.9539747,12.7058513,17z",
+    },
+    "cinema-astra-gubbio": {
+        "name": "Cinema Astra",
+        "address": "Via Giovanni Ansidei 47/c, 06024 Gubbio PG",
+        "city": "Gubbio",
+        "region": "Umbria",
+        "lat": 43.3517003,
+        "lon": 12.5804433,
+        "website": "https://www.cinemaastra.com",
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Astra/@43.3517003,12.5804433,17z",
+    },
+    "cinema-caporali": {
+        "name": "Nuovo Cinema Caporali",
+        "address": "Piazzetta San Domenico 1, 06061 Castiglione del Lago PG",
+        "city": "Castiglione del Lago",
+        "region": "Umbria",
+        "lat": 43.1267154,
+        "lon": 12.0526383,
+        "website": "https://www.nuovocinemacaporali.it",
+        "maps_place_url": "https://www.google.com/maps/place/Nuovo+Cinema+Caporali/@43.1267154,12.0526383,17z",
+    },
+    "cinema-sala-frau": {
+        "name": "Cinema Sala Frau",
+        "address": "Via Saffi 13, 06049 Spoleto PG",
+        "city": "Spoleto",
+        "region": "Umbria",
+        "lat": 42.731,
+        "lon": 12.7388,
+        "website": "https://cinemasalafrau.it",
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Frau/@42.731,12.7388,17z",
+    },
+    "cinema-sala-pegasus": {
+        "name": "Cinéma Sala Pegasus",
+        "address": "Via del Mercato 30, 06049 Spoleto PG",
+        "city": "Spoleto",
+        "region": "Umbria",
+        "lat": 42.729,
+        "lon": 12.74,
+        "website": "https://cinemasalapegasus.wordpress.com",
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Pegasus/@42.729,12.74,17z",
+    },
+    "cinema-monicelli": {
+        "name": "Cinema Mario Monicelli",
+        "address": "Via Vittorio Emanuele 22, 05035 Narni TR",
+        "city": "Narni",
+        "region": "Umbria",
+        "lat": 42.5166715,
+        "lon": 12.5158509,
+        "website": "https://www.cinemanarni.com",
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Mario+Monicelli/@42.5166715,12.5158509,17z",
+    },
+    "cinema-don-bosco": {
+        "name": "Cinema Teatro Don Bosco",
+        "address": "Viale Don Bosco 38, 06023 Gualdo Tadino PG",
+        "city": "Gualdo Tadino",
+        "region": "Umbria",
+        "lat": 43.2330523,
+        "lon": 12.7842322,
+        "website": "https://www.educareallavitabuona.it",
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Teatro+Don+Bosco/@43.2330523,12.7842322,17z",
+    },
+    "multisala-corso": {
+        "name": "Multisala Corso",
+        "address": "Via dei Cartari 13, 05018 Orvieto TR",
+        "city": "Orvieto",
+        "region": "Umbria",
+        "lat": 42.718139,
+        "lon": 12.1104056,
+        "website": "https://www.cinetusciavillage.it/mco",
+        "maps_place_url": "https://www.google.com/maps/place/Multisala+Corso/@42.718139,12.1104056,17z",
+    },
+    "politeama-lucioli": {
+        "name": "Cityplex Politeama Lucioli",
+        "address": "Largo Stanislao Falchi 3, 05100 Terni TR",
+        "city": "Terni",
+        "region": "Umbria",
+        "lat": 42.5607416,
+        "lon": 12.6462966,
+        "website": "https://www.cinematernipoliteama.it",
+        "maps_place_url": "https://www.google.com/maps/place/Cityplex+Politeama+Lucioli/@42.5607416,12.6462966,17z",
+    },
+    "nuovo-cinema-carpine": {
+        "name": "Nuovo Cinema Carpine",
+        "address": "Piazzale Giacomo Matteotti, 06063 Magione PG",
+        "city": "Magione",
+        "region": "Umbria",
+        "lat": 43.142613,
+        "lon": 12.203699,
+        # Nessun sito proprio: la scheda CineMap è la pagina pubblica più stabile.
+        "website": "https://www.cinemap.it/magione/cinema/carpine-magione",
+        "maps_place_url": "https://www.google.com/maps/place/Nuovo+Cinema+Carpine/@43.142613,12.203699,17z",
+    },
+    "cinema-teatro-astra-san-giustino": {
+        "name": "Cinema Teatro Astra",
+        "address": "Via Citernese 1/B, 06016 San Giustino PG",
+        "city": "San Giustino",
+        "region": "Umbria",
+        "lat": 43.5477097,
+        "lon": 12.1774431,
+        "website": "https://www.astrazioni.net",
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Teatro+Astra/@43.5477097,12.1774431,17z",
+    },
+    "cinema-ed-lewis": {
+        "name": "Sala Cinema Ed Lewis",
+        # Ex Mattatoio di Montone: non è geocodificato, si usano le coordinate del
+        # centro storico (Nominatim, 2026-11-30). Il programma esce sui canali
+        # social del cinema e sul portale turistico, non su un sito proprio.
+        "address": "Ex Mattatoio, 06014 Montone PG",
+        "city": "Montone",
+        "region": "Umbria",
+        "lat": 43.3623727,
+        "lon": 12.3264425,
+        "website": "https://montonein.it",
+        "maps_place_url": "https://www.google.com/maps/place/Montone/@43.3623727,12.3264425,17z",
+    },
 }
 SCRAPER_LOG = BASE_DIR / "scraper.log"
 WIKIDATA_CACHE = BASE_DIR / ".wikidata_cache.json"
@@ -198,6 +377,82 @@ METROPOLIS_BASE_URL = "https://www.cinemametropolis.it"
 METROPOLIS_URL = f"{METROPOLIS_BASE_URL}/"
 # Alternativa a finestra corta (solo oggi); non usata dal connettore a due fasi.
 METROPOLIS_TODAY_URL = f"{METROPOLIS_BASE_URL}/oggi-in-sala/"
+
+# --- Sale della ricognizione del 2026-11-30 ---------------------------------
+# Microdata schema.org: un solo estrattore (`SchemaOrgExtractor`) copre Esperia,
+# Nido dell'Aquila, la famiglia cinegatti e Caporali. L'URL è quello verificato
+# il 2026-11-30: alcuni siti di CineMap puntavano a URL ormai `404`.
+ESPERIA_NAME = "Cinema Esperia"
+ESPERIA_SLUG = "cinema-esperia"
+ESPERIA_BASE_URL = "https://www.cinemaesperiabastia.it"
+ESPERIA_URL = f"{ESPERIA_BASE_URL}/"
+
+NIDO_NAME = "Cinema Nido dell'Aquila"
+NIDO_SLUG = "cinema-nido-dell-aquila"
+NIDO_BASE_URL = "https://www.cinemanidodellaquila.it"
+NIDO_URL = f"{NIDO_BASE_URL}/"
+
+CINEGATTI_BASE_URL = "https://www.cinegatti.it"
+# Ogni sala ha la sua pagina: il connettore è parametrizzato sullo slug della sala.
+CINEGATTI_MELIES_URL = f"{CINEGATTI_BASE_URL}/sale/cinema-melies/"
+CINEGATTI_SANTANGELO_URL = f"{CINEGATTI_BASE_URL}/sale/cinema-sant-angelo/"
+
+CAPORALI_NAME = "Nuovo Cinema Caporali"
+CAPORALI_SLUG = "cinema-caporali"
+CAPORALI_BASE_URL = "https://www.nuovocinemacaporali.it"
+CAPORALI_URL = f"{CAPORALI_BASE_URL}/"
+
+# I due Clarici condividono un solo backend PHP: `movies.json` espone la
+# programmazione con la chiave di sala (`Politeama` / `Supercinema`).
+CLARICI_BASE_URL = "https://www.cinemaclarici.it"
+CLARICI_MOVIES_URL = f"{CLARICI_BASE_URL}/backend/movies.json"
+
+ASTRA_GUBBIO_NAME = "Cinema Astra"
+ASTRA_GUBBIO_SLUG = "cinema-astra-gubbio"
+ASTRA_GUBBIO_BASE_URL = "https://www.cinemaastra.com"
+ASTRA_GUBBIO_URL = f"{ASTRA_GUBBIO_BASE_URL}/"
+ASTRA_GUBBIO_MOVIES_URL = f"{ASTRA_GUBBIO_BASE_URL}/movies/"
+
+FRAU_NAME = "Cinema Sala Frau"
+FRAU_SLUG = "cinema-sala-frau"
+# `www` rompe il TLS: il certificato è intestato al solo host senza prefisso.
+FRAU_BASE_URL = "https://cinemasalafrau.it"
+FRAU_URL = f"{FRAU_BASE_URL}/"
+FRAU_PROGRAMMAZIONE_URL = f"{FRAU_BASE_URL}/category/in-programmazione/"
+
+MONICELLI_NAME = "Cinema Mario Monicelli"
+MONICELLI_SLUG = "cinema-monicelli"
+MONICELLI_BASE_URL = "https://www.cinemanarni.com"
+MONICELLI_URL = f"{MONICELLI_BASE_URL}/"
+
+DON_BOSCO_NAME = "Cinema Teatro Don Bosco"
+DON_BOSCO_SLUG = "cinema-don-bosco"
+DON_BOSCO_BASE_URL = "https://www.educareallavitabuona.it"
+
+MULTISALA_CORSO_NAME = "Multisala Corso"
+MULTISALA_CORSO_SLUG = "multisala-corso"
+# `ferretticinema.it` è un iframe verso il circuito CineTuscia: la pagina vera è `/mco`.
+MULTISALA_CORSO_BASE_URL = "https://www.cinetusciavillage.it"
+MULTISALA_CORSO_URL = f"{MULTISALA_CORSO_BASE_URL}/mco"
+
+ASTRA_SAN_GIUSTINO_NAME = "Cinema Teatro Astra"
+ASTRA_SAN_GIUSTINO_SLUG = "cinema-teatro-astra-san-giustino"
+ASTRA_SAN_GIUSTINO_BASE_URL = "https://www.astrazioni.net"
+ASTRA_SAN_GIUSTINO_PROGRAMMAZIONE_URL = f"{ASTRA_SAN_GIUSTINO_BASE_URL}/programmazione/"
+
+# Ripieghi CineMap per i siti ufficiali risultati illeggibili il 2026-11-30:
+# Pegasus (robots `Disallow: /`), Don Bosco (Google Sites senza dati), Lucioli
+# (DNS assente), Carpine (nessun sito). Il connettore è `cinemap_primary.py`.
+CINEMAP_PEGASUS_URL = f"{CINEMAP_BASE_URL}/spoleto/cinema/cinema-sala-pegasus"
+CINEMAP_DON_BOSCO_URL = f"{CINEMAP_BASE_URL}/gualdo-tadino/cinema/don-bosco-gualdo-tadino"
+CINEMAP_LUCIOLI_URL = f"{CINEMAP_BASE_URL}/terni/cinema/politeama-lucioli-terni"
+CINEMAP_CARPINE_URL = f"{CINEMAP_BASE_URL}/magione/cinema/carpine-magione"
+
+# Ed Lewis non ha un sito proprio e non è su CineMap: la fonte pubblica più
+# stabile è l'elenco eventi del Comune di Montone, filtrato per «Ed Lewis»/cinema.
+ED_LEWIS_NAME = "Sala Cinema Ed Lewis"
+ED_LEWIS_SLUG = "cinema-ed-lewis"
+ED_LEWIS_EVENTI_URL = "https://comune.montone.pg.it/eventi"
 
 REQUEST_TIMEOUT = 30
 

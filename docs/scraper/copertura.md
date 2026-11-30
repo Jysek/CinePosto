@@ -1,92 +1,104 @@
 # Cinema in Umbria — registro di copertura e progresso
 
-> Verificato su `feat/scraper-cinemap-fallback` (`2026-11-29`): tabella sale e contatori confrontati
-> col codice (connettori in `main.py`); le due righe The Space dichiarano il ripiego CineMap. La
-> ricognizione sui siti (19/09/2026) non è stata rieseguita.
+> Verificato su `main` (`1acabe7`) il `2026-11-30` con ricognizione live: CineMap
+> (23 schede cinema), ANEC Umbria, Overpass (due mirror, entrambi in errore) e una GET
+> per sito ufficiale. Contatori confrontati col codice (connettori in `main.py`).
 
 > **Documento di lavoro.** Serve a sapere *tutte* le sale dell'Umbria prima di scrivere i
 > connettori, e a tracciare cosa è implementato e cosa no. Va aggiornato **nello stesso commit**
 > in cui si aggiunge o si toglie una sala (regola di `AGENTS.md`).
 >
-> Ultima ricognizione: **19 settembre 2026**.
-> Legenda stato: ✅ implementato · 🟢 fonte verificata, pronto per il connettore · 🟠 sito noto,
-> tecnica da analizzare · 🔵 identità o sito da verificare · ⛔ escluso (motivo indicato).
+> Ultima ricognizione: **30 novembre 2026**.
+> Legenda stato: ✅ implementato o pronto per il connettore · 🟠 fonte nota ma non ancora
+> implementabile · ⛔ escluso (motivo indicato).
 
 ## Riepilogo
 
 | Metrica | Valore |
 |---|---|
 | Comuni dell'Umbria | 92 |
-| Comuni con almeno una sala nota | 21 |
-| Comuni senza sala nota | 71 |
-| **Sale implementate** | **8** |
-| Sale con fonte verificata, pronte per il connettore | 0 |
-| Sale con sito noto, tecnica da analizzare | 11 |
-| Sale con identità o sito da verificare | 11 |
-| Sale escluse con motivazione | 8 |
+| Comuni con almeno una sala nota | 17 |
+| Comuni senza sala nota | 75 |
+| **Sale permanenti attive coperte dal piano** | **24** |
+| Sale implementate | 8 |
+| Sale pronte da integrare | 16 |
+| Sale attive ma senza fonte leggibile (🟠) | 5 |
+| Sale escluse con motivazione | 9 |
+
+Le 24 sale attive sono le 23 schede permanenti di CineMap più il **Cinema Teatro Astra di
+San Giustino**, attivo dal dicembre 2023 e assente da CineMap. Le 5 voci 🟠 sono sale o
+progetti attivi di cui oggi non esiste una fonte strutturata leggibile: restano documentate
+e non entrano nel perimetro finché una fonte non diventa leggibile.
 
 ## Metodo
 
-1. **Elenco sale**: unione di tre fonti incrociate —
-   [ANEC Umbria](https://www.umbriacinema.it/) (sale associate),
-   **OpenStreetMap/Overpass** (`amenity=cinema` in Umbria, con coordinate),
-   ricerche web per comune.
-2. **Elenco comuni**: confini amministrativi `admin_level=8` da OSM → 92 comuni, l'elenco
-   ufficiale usato nell'ultima sezione.
-3. **Verifica per ogni sala**: raggiungibilità del sito, `robots.txt`, sitemap, tipo di fonte
-   (HTML, microdata schema.org, API), sempre con lo User-Agent identificabile del progetto:
+1. **Elenco sale**: unione di tre fonti incrociate — CineMap (sitemap, 23 schede permanenti),
+   [ANEC Umbria](https://www.umbriacinema.it/) (sale associate), ricerche web per le voci
+   incerte. **OpenStreetMap/Overpass** non è interrogabile il 2026-11-30 (endpoint pubblico e
+   due mirror in timeout): la verifica OSM resta da ritentare e oggi non ha contribuito.
+2. **Elenco comuni**: confini amministrativi `admin_level=8` da OSM → 92 comuni (elenco
+   ufficiale usato nell'ultima sezione).
+3. **Verifica per ogni sala**: raggiungibilità del sito, `robots.txt`, tipo di fonte (HTML,
+   microdata schema.org, JSON-LD, API), sempre con lo User-Agent identificabile del progetto:
    `CinePosto/1.0 (+https://github.com/Jysek/CinePosto; 55837328+Jysek@users.noreply.github.com)`.
-4. **Nessuno scraping ripetuto**: solo singole richieste di verifica su pagine pubbliche.
+4. **Nessuno scraping ripetuto**: una GET per pagina per la ricognizione e per le fixture;
+   1 req/s per host; nessun ciclo.
 
 ## Sale dell'Umbria — stato di implementazione
 
-| # | Sala | Comune | Prov. | Sito | robots.txt | Fonte / tecnica | Stato |
-|---|---|---|---|---|---|---|---|
-| 1 | PostModernissimo | Perugia | PG | postmodernissimo.com | consentito | payload RSC + HTML | ✅ |
-| 2 | The Space Cinema Corciano | Corciano | PG | thespacecinema.it | consentito | API REST microservice (venue 1027) + ripiego CineMap | ✅ |
-| 3 | UCI Cinemas Perugia | Perugia | PG | ucicinemas.it | consentito | API JSON (Cloud Run) | ✅ |
-| 4 | Cinema Zenith | Perugia | PG | cinemazenith.it | `Disallow:` vuoto → ok | JSON-LD schema.org (fallback microdata settimana) | ✅ |
-| 5 | Nuovo Cinema Castello | Città di Castello | PG | nuovocinemacastello.it | ok | JSON-LD schema.org (tema `zen25`, come Zenith) | ✅ |
-| 6 | Cinema Metropolis | Umbertide | PG | cinemametropolis.it | ok | microdata schema.org `startDate` (homepage → `/films/<slug>/`) | ✅ |
-| 7 | Cinema Teatro Concordia | Marsciano | PG | cineconcordia.it | ok | microdata schema.org `startDate` | ✅ |
-| 8 | The Space Cinema Terni | Terni | TR | thespacecinema.it | ok | API REST microservice (venue 1006) + ripiego CineMap | ✅ |
-| 9 | Nuovo Cinema Méliès | Perugia | PG | cinegatti.it | ok | orari non nel markup statico | 🟠 |
-| 10 | Sant'Angelo Cinematografo | Perugia | PG | cinegatti.it | ok | da determinare | 🟠 |
-| 11 | Cinema Astra | Gubbio | PG | cinemaastra.com | ok | da determinare (`/movies/`) | 🟠 |
-| 12 | Cinema Esperia | Bastia Umbra | PG | cinemaesperiabastia.it | ok | markup `timeslot`, no microdata | 🟠 |
-| 13 | Nuovo Cinema Caporali | Castiglione del Lago | PG | nuovocinemacaporali.it | ok | da determinare | 🟠 |
-| 14 | Multisala Politeama Clarici | Foligno | PG | cinemaclarici.it | ok (`/kubrick/` escluso) | da determinare | 🟠 |
-| 15 | Multisala Supercinema Clarici | Foligno | PG | cinemaclarici.it | ok | da determinare | 🟠 |
-| 16 | Cinema Sala Frau | Spoleto | PG | cinemasalafrau.it | ok | da determinare | 🟠 |
-| 17 | Cinéma Sala Pegasus | Spoleto | PG | cinemasalapegasus.wordpress.com | da verificare | da determinare | 🟠 |
-| 18 | Cinema Nido dell'Aquila | Todi | PG | cinemanidodellaquila.it | ok | da determinare | 🟠 |
-| 19 | Cinema Mario Monicelli | Narni | TR | cinemanarni.com | ok | da determinare (sala comunale) | 🟠 |
-| 20 | Cinema Pavone | Perugia | PG | — | — | solo OSM: forse non più attivo | 🔵 |
-| 21 | Cinema Eden | Città di Castello | PG | cinemaeden.it (da confermare) | da verificare | città e attività da confermare | 🔵 |
-| 22 | Cinema Ed Lewis | Montone | PG | — | — | solo OSM: natura da chiarire | 🔵 |
-| 23 | Cinema Teatro Don Bosco | Gualdo Tadino | PG | educareallavitabuona.it | ⚠️ errore TLS 525 | fonte instabile | 🔵 |
-| 24 | Cinema Teatro Astra | San Giustino | PG | — | — | solo OSM: sito da trovare | 🔵 |
-| 25 | Cityplex Politeama Lucioli | Terni | TR | cinematernipoliteama.it | — | sito non raggiungibile | 🔵 |
-| 26 | Cinema Corso | Orvieto | TR | (link ANEC non aggiornato) | — | da chiarire se attivo e con quale sito | 🔵 |
-| 27 | Nuovo Cinema Carpine | Magione | PG | — | — | nessun sito proprio trovato | 🔵 |
-| 28 | Cinema Carovana | Norcia | PG | — | — | nessun sito proprio trovato | 🔵 |
-| 29 | Sala multimediale | Cascia | PG | — | — | solo OSM: da verificare | 🔵 |
-| 30 | Palazzo del Monte Frumentario | Assisi | PG | — | — | da verificare se cinema permanente | 🔵 |
+La colonna **Prova** riporta l'esito osservato il 2026-11-30 (stato HTTP, numero di
+`ScreeningEvent`, forma del dato). Una GET per pagina, con l'UA del progetto.
+
+| # | Sala | Comune | Prov. | Sito ufficiale | robots.txt | Fonte / tecnica | Stato | Prova (2026-11-30) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | PostModernissimo | Perugia | PG | postmodernissimo.com | consentito | payload RSC + HTML | ✅ | già implementato |
+| 2 | The Space Cinema Corciano | Corciano | PG | thespacecinema.it | consentito | API REST microservice (venue 1027) + ripiego CineMap | ✅ | già implementato |
+| 3 | UCI Cinemas Perugia | Perugia | PG | ucicinemas.it | consentito | API JSON (Cloud Run) | ✅ | già implementato |
+| 4 | Cinema Zenith | Perugia | PG | cinemazenith.it | `Disallow:` vuoto → ok | JSON-LD schema.org (fallback microdata settimana) | ✅ | già implementato |
+| 5 | Nuovo Cinema Castello | Città di Castello | PG | nuovocinemacastello.it | ok | JSON-LD schema.org (tema `zen25`) | ✅ | già implementato |
+| 6 | Cinema Teatro Concordia | Marsciano | PG | cineconcordia.it | ok | microdata schema.org `startDate` | ✅ | già implementato |
+| 7 | Cinema Metropolis | Umbertide | PG | cinemametropolis.it | ok | microdata schema.org `startDate` (homepage → `/films/<slug>/`) | ✅ | già implementato |
+| 8 | The Space Cinema Terni | Terni | TR | thespacecinema.it | ok | API REST microservice (venue 1006) + ripiego CineMap | ✅ | già implementato |
+| 9 | Cinema Esperia | Bastia Umbra | PG | cinemaesperiabastia.it | `Disallow:` vuoto → ok | microdata schema.org: 10 `ScreeningEvent`, 37 `Movie` | ✅ da integrare | `200`, 126 KB, microdata |
+| 10 | Cinema Nido dell'Aquila | Todi | PG | cinemanidodellaquila.it | `Disallow:` vuoto → ok | microdata schema.org: 14 `ScreeningEvent`, 44 `Movie` | ✅ da integrare | `200`, 123 KB, microdata |
+| 11 | Nuovo Cinema Méliès | Perugia | PG | cinegatti.it/sale/cinema-melies/ | `Disallow:` vuoto → ok | microdata schema.org: 16 `ScreeningEvent` | ✅ da integrare | `200`, 221 KB; `/melies.asp` oggi `404` |
+| 12 | Sant'Angelo Cinematografo | Perugia | PG | cinegatti.it/sale/cinema-sant-angelo/ | `Disallow:` vuoto → ok | stessa piattaforma del Méliès, un connettore parametrizzato | ✅ da integrare | `200`, 130 KB, 0 `ScreeningEvent` questa settimana |
+| 13 | Multisala Politeama Clarici | Foligno | PG | cinemaclarici.it | `/kubrick/` escluso | SPA React su API ufficiale `/backend/movies.json` | ✅ da integrare | `200`; `movies.json` 13 film, orari per `Politeama`/`Supercinema` |
+| 14 | Multisala Supercinema Clarici | Foligno | PG | cinemaclarici.it | `/kubrick/` escluso | come il Politeama, stessa API, chiave di sala distinta | ✅ da integrare | come sopra |
+| 15 | Cinema Astra | Gubbio | PG | cinemaastra.com | `Disallow:` vuoto → ok | HTML WordPress: orari in homepage, dettagli in `/movies/` | ✅ da integrare | `200`, 63 KB; nessun dato strutturato |
+| 16 | Nuovo Cinema Caporali | Castiglione del Lago | PG | nuovocinemacaporali.it | `Disallow:` vuoto → ok | microdata schema.org: 9 `ScreeningEvent`, 65 elementi | ✅ da integrare | `200`, 162 KB, microdata |
+| 17 | Cinema Sala Frau | Spoleto | PG | cinemasalafrau.it (senza `www`: il certificato `www` è invalido) | `Disallow:` vuoto → ok | WordPress: `/category/in-programmazione/` + pagine film | ✅ da integrare | `200` senza `www`, 96 KB; con `www` errore TLS |
+| 18 | Cinéma Sala Pegasus | Spoleto | PG | cinemasalapegasus.wordpress.com | **`Disallow: /`** | sito privato e non scansionabile → ripiego CineMap dichiarato | ✅ indiretta | robots vieta la scansione; pagina «Sito privato»; CineMap 6 eventi |
+| 19 | Cinema Mario Monicelli | Narni | TR | cinemanarni.com | solo `wp-admin` escluso | HTML WordPress: tabella orari in homepage + PDF mensile | ✅ da integrare | `200`, 30 KB, orari in tabella |
+| 20 | Cinema Teatro Don Bosco | Gualdo Tadino | PG | educareallavitabuona.it | consentito | Google Sites senza dati strutturati → ripiego CineMap dichiarato | ✅ indiretta | `200` (TLS tornato valido), 0 `ScreeningEvent`; CineMap 0 eventi |
+| 21 | Multisala Corso | Orvieto | TR | ferretticinema.it → cinetusciavillage.it/mco | consentito | HTML CineTuscia, nessun dato strutturato | ✅ da integrare | `ferretticinema.it` è un iframe verso CineTuscia; `mco` `200`, 44 KB |
+| 22 | Cityplex Politeama Lucioli | Terni | TR | cinematernipoliteama.it | — | sito con DNS assente → ripiego CineMap dichiarato | ✅ indiretta | errore DNS/`000`; CineMap 40 eventi |
+| 23 | Nuovo Cinema Carpine | Magione | PG | nessun sito (la pagina cinegatti è `404`) | — | nessuna fonte ufficiale → ripiego CineMap dichiarato | ✅ indiretta | CineMap 0 eventi: «nessuna programmazione osservata» |
+| 24 | Cinema Teatro Astra | San Giustino | PG | astrazioni.net | consentito | HTML WordPress con pagina `Programmazione` | ✅ da integrare | `200`; sede attiva, riaperta nel dicembre 2023; assente da CineMap |
+| 25 | Cinema Ed Lewis | Montone | PG | nessun sito (programma su social/WhatsApp) | — | attivo, ma solo canali social | 🟠 | eventi 2026 su montonein.it; nessuna fonte strutturata |
+| 26 | Palazzo del Monte Frumentario | Assisi | PG | nessun sito | — | progetto «Assisi in Pellicola», fonte comunale/Facebook | 🟠 | ≥2 proiezioni/settimana dichiarate; nessun sito ufficiale |
+| 27 | Sala multimediale | Cascia | PG | nessun sito | — | solo aggregatori (we-watch, mymovies) | 🟠 | identità e programmazione non confermabili da fonte ufficiale |
+| 28 | Cinema Carovana | Norcia | PG | nessun sito | — | solo OSM; nessuna traccia di sala permanente attiva | 🟠 | CineMap non ha una scheda a Norcia; restano eventi estivi all'aperto |
+| 29 | Cinema Eden | Città di Castello | PG | cinemaeden.it (da confermare) | — | voci discordanti di chiusura e riapertura | 🟠 | CineMap non lo elenca; nessuna programmazione corrente leggibile |
+| 30 | Cinema Pavone | Perugia | PG | — | — | attività cinematografica cessata | ⛔ | `latramontanaperugia.it`: la sala cessa l'attività, i Cinegatti se ne sono andati |
 
 ## Escluse con motivazione
 
 | Sala / voce | Motivo |
 |---|---|
+| **Cinema Pavone** (Perugia) | Attività cinematografica cessata: i Cinegatti hanno lasciato la sala e l'Accademia del Pavone non ha riaperto (`latramontanaperugia.it`). |
 | **Cinema Castello** (`cinemacastello.it`) | È a **Firenze** (via Reginaldo Giuliani 374), non in Umbria. Non va aggiunto. |
-| **CineTuscia Village** | Il link ANEC di Orvieto rimanda a un cinema di **Viterbo/Vitorchiano (Lazio)**. |
+| **CineTuscia Village** (Viterbo/Vitorchiano) | Il circuito è del Lazio. La sala umbra dello stesso circuito è **Multisala Corso di Orvieto**, che resta nel perimetro (riga 21). |
 | **Cinema Perla** | OSM lo marca **chiuso** (`disused:amenity=cinema`). |
 | **Spello** | Nessuna sala permanente: solo rassegne estive e il Festival del Cinema di Spello. |
 | **Passignano Super Cinema Estate** | Arena all'aperto **stagionale** (estate). |
 | **Frontone Cinema all'aperto** (cinegatti.it) | Arena **stagionale**. |
-| **Arene estive in genere** | Copertura sensata ma **dopo** le sale stabili. |
+| **Méliès en plein air** (cinegatti.it) | Arena **stagionale**. |
+| **Roccacinema** (CineMap, Castiglione del Lago) | Arena **stagionale** del Nuovo Cinema Caporali. |
+| **Arene estive in genere** | Fuori perimetro per decisione del brief: sono stagionali. |
 | **Multiplex 2000** (`multiplex2000.it`) | Comune non identificabile dal sito: da chiarire, probabilmente fuori Umbria. |
 
-## Comuni senza sala nota (71)
+## Comuni senza sala nota (75)
 
 Nessuna sala trovata in questi comuni con le tre fonti. Non è una prova definitiva di assenza
 (una sala senza sito web non è copribile comunque), ma è l'elenco da spuntare se si vuole
@@ -102,15 +114,20 @@ Montefranco, Montegabbione, Monteleone d'Orvieto, Monteleone di Spoleto, Nocera 
 Paciano, Panicale, Parrano, Penna in Teverina, Piegaro, Pietralunga, Poggiodomo, Polino, Porano,
 Preci, San Gemini, San Venanzo, Sant'Anatolia di Narco, Scheggia e Pascelupo, Scheggino, Sellano,
 Sigillo, Stroncone, Torgiano, Trevi, Tuoro sul Trasimeno, Valfabbrica, Vallo di Nera, Valtopina.
+Sono 71 voci storiche più i 4 comuni delle voci 🟠 (Montone, Assisi, Cascia, Norcia): 75.
 
 ## La scorciatoia che riduce il lavoro
 
 Le sale **Zenith, Nuovo Cinema Castello, Concordia e Metropolis** usano lo stesso vocabolario di
 dati: gli spettacoli sono marcati con [schema.org](https://schema.org/ScreeningEvent)
-`Movie` + `ScreeningEvent`. **Attenzione alla forma**, che non è unica (verificato 19/09/2026):
+`Movie` + `ScreeningEvent`. **Attenzione alla forma**, che non è unica (verificato 30/11/2026):
 Zenith e Castello espongono la settimana in **JSON-LD** `@graph` nella homepage; Concordia in
 **microdata** con `div[itemprop=startDate][content]`; Metropolis in **microdata** ma solo sulle
-pagine `/films/<slug>/` (la homepage non ha orari). Dettagli in [`connettori/`](connettori/README.md).
+pagine `/films/<slug>/`.
+
+Dalla ricognizione del 30/11/2026 la stessa forma `ScreeningEvent` copre anche **Esperia**,
+**Nido dell'Aquila**, **Méliès/Sant'Angelo** e **Caporali**: cinque sale nuove senza un parser
+nuovo, grazie a `SchemaOrgExtractor`.
 
 ```html
 <div itemscope itemtype="http://schema.org/Movie" itemid="https://.../film/<slug>/">
@@ -129,20 +146,17 @@ connettore parametrizzato copre più cinema (DRY) invece di N connettori quasi i
 
 ## Prossime ondate
 
-Le schede di implementazione pronte per una sessione nuova sono in
-[`connettori/`](connettori/README.md): una per ciascuna sala 🟢, con markup reale, URL,
-insidie e test da scrivere. **Ordine e file da allegare per ogni sessione:**
-[`connettori/README.md#ordine-di-esecuzione-obbligatorio`](connettori/README.md#ordine-di-esecuzione-obbligatorio).
-In sintesi: l'**ondata 0 (Zenith)** fa nascere l'estrattore `SchemaOrgExtractor` e va mergiata
-per prima; Castello, Concordia e Metropolis sono adattatori che la riusano; **The Space Terni**
-è indipendente e si può fare in qualsiasi momento.
+Le schede di implementazione sono in [`connettori/`](connettori/README.md). Ordine e file da
+allegare per ogni sessione: [`connettori/README.md#ordine-di-esecuzione-obbligatorio`](connettori/README.md#ordine-di-esecuzione-obbligatorio).
 
 | Ondata | Contenuto | Sale coperte dopo |
 |---|---|---|
 | **0** | Connettore "schema.org microdata" + Zenith come pilota, con test | 4 |
 | **1** | Stessa famiglia: Castello, Concordia, Metropolis — più The Space Terni (indipendente, refactor `thespace.py`) | 8 |
-| **2** | Analisi e connettori: Clarici ×2, Astra, Caporali, Esperia, Méliès, S. Angelo, Nido dell'Aquila, Monicelli, Sala Frau, Pegasus | 19 |
-| **3** | Chiarimento 🔵 (siti mancanti, sale comunali, fonti instabili) + comuni ancora senza sala | 19–25 |
+| **2** | Esperia, Nido dell'Aquila, Méliès, Sant'Angelo, Caporali (schema.org) | 13 |
+| **3** | Clarici ×2 (API `movies.json`), Astra Gubbio, Sala Frau, Monicelli, Astra San Giustino (HTML) | 19 |
+| **4** | Pegasus, Don Bosco, Multisala Corso, Lucioli, Carpine (CineMap o HTML CineTuscia) | 24 |
+| **5** | Voci 🟠 con una fonte leggibile (Ed Lewis, Assisi, Cascia, Carovana, Eden) | 24–29 |
 
 Ogni ondata: aggiornare **questo documento**, `scraper/scraper/config.py` (costanti e
 `CINEMA_LOCATIONS`), `scraper/scraper/main.py` (registrazione), aggiungere i test in

@@ -22,7 +22,7 @@ CINEMAS_JSON = OUTPUT_DIR / "cinemas.json"
 
 
 def test_cinemas_to_json_includes_maps_place_url_for_every_cinema():
-    """Tutti e 8 i cinema hanno una place URL che finisce intatta in cinemas.json.
+    """Tutti i cinema hanno una place URL che finisce intatta in cinemas.json.
 
     `cinemas_to_json` fa `{"slug": slug, **data}`: ogni chiave nuova in
     CINEMA_LOCATIONS si propaga da sola — il test lo garantisce, così nessuna
@@ -32,7 +32,7 @@ def test_cinemas_to_json_includes_maps_place_url_for_every_cinema():
 
     cinema_entries = result["cinemas"]
     slugs = [c["slug"] for c in cinema_entries]
-    assert len(cinema_entries) == 8
+    assert len(cinema_entries) == 25
     assert set(slugs) == set(CINEMA_LOCATIONS)
 
     for entry in cinema_entries:
