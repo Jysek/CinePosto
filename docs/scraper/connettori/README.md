@@ -1,6 +1,6 @@
 # Connettori — schede di implementazione
 
-> Verificato su `main` (`bca23b9`, `2026-11-30`): ricognizione dal vivo delle 25 sale attive,
+> Verificato su `main` (`e044657`, `2026-11-30`): ricognizione dal vivo delle 25 sale attive,
 > connettori e fixture registrati. Le schede storiche restano valide; le nuove sono quelle
 > dell'ondata 2-4.
 

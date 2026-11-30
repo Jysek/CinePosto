@@ -1,6 +1,6 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `bca23b9` (2026-11-30): audit di programmazione siti vs app; le voci restano quelle
+> Verificato su `e044657` (2026-11-30): audit di programmazione siti vs app; le voci restano quelle
 > aperte, più il titolo visibile che non segue la sala. La diagnosi The Space/CineMap resta valida.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora

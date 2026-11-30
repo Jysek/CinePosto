@@ -1,6 +1,6 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`bca23b9`, 2026-11-30): copertura estesa da 8 a **25 sale** dell'Umbria,
+> Verificato su `main` (`e044657`, 2026-11-30): copertura estesa da 8 a **25 sale** dell'Umbria,
 > connettori, fixture, test, healthcheck e registro allineati. Gate V: una run live con 25 cinema,
 > 50 film e 355 spettacoli, 0 errori. Backend 114 test, scraper 414 (più 1 xfail).
 
