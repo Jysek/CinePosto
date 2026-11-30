@@ -104,11 +104,11 @@ oppure refresh del solo `title` sul riuso — non un'altra regola di somiglianza
 
 ### La programmazione di San Giustino è coperta da un campione, non da una riga reale
 **Dove**: `scraper/tests/test_cinema_astra_san_giustino.py` · **Prova**: `GET https://www.astrazioni.net/programmazione/` del `2026-11-30` → la view `view-eventi-astra` è vuota (0 righe) · **Data**: `2026-11-30`
-Il connettore e i test funzionano, ma il ramo positivo usa un campione minimo di markup Views: quando il cinema pubblica la settimana, registrare la riga reale come fixture e sostituire il campione.
+Il connettore e i test funzionano, ma il ramo positivo usa un campione minimo di markup Views: quando il cinema pubblica la settimana, registrare la riga reale come fixture e sostituire il campione. **Rimandato**: piano dedicato dopo la chiusura della copertura (decisione 2026-12-01), non si chiude in `copertura-100-sale`.
 
 ### Ed Lewis ha una fonte eventi fragile e non paginata
 **Dove**: `scraper/scraper/connectors/cinema_ed_lewis.py` · **Prova**: `GET https://comune.montone.pg.it/eventi` del `2026-11-30` → il markup dichiara `total="205"` ma incorpora 6 eventi e `load-url` non è paginato · **Data**: `2026-11-30`
-La sala è attiva ma il programma esce su social/WhatsApp: il connettore legge solo la prima pagina di eventi comunali. Se il cinema pubblica con regolarità su un canale raggiungibile, sostituire la fonte.
+La sala è attiva ma il programma esce su social/WhatsApp: il connettore legge solo la prima pagina di eventi comunali. Se il cinema pubblica con regolarità su un canale raggiungibile, sostituire la fonte. **Rimandato**: piano dedicato dopo la chiusura della copertura (decisione 2026-12-01), non si chiude in `copertura-100-sale`.
 
 ### Overpass/OSM non è interrogabile: la verifica delle sale non ha la terza fonte
 **Dove**: `docs/scraper/copertura.md` §Metodo · **Prova**: `GET https://overpass-api.de/api/interpreter` e due mirror → timeout il `2026-11-30` · **Data**: `2026-11-30`
