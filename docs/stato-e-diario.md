@@ -2,7 +2,7 @@
 
 > Verificato su `fix/scraper-metadati-sale` (2026-11-30): copertine e trame arrivano dalle sale
 > (CineMap, pagine film schema.org, UCI), Wikidata non fornisce più trame, la sinossi nel DB è
-> testo semplice. Backend 110 test, scraper 290 (289 pass + 1 xfail).
+> testo semplice. Backend 110 test, scraper 295 (294 pass + 1 xfail).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -424,6 +424,6 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   da locandina. Il backend riduce la sinossi a testo semplice al seed, confronta sul testo semplice,
   aggiorna il titolo visibile quando la chiave naturale non cambia e non sovrascrive con
   `None`/stringa vuota. `scraper/.wikidata_cache.json` è escluso dal contesto Docker. Test: 110
-  backend, 290 scraper (289 pass + 1 `xfail`). Gate verdi (`make lint`, `make test`,
+  backend, 295 scraper (294 pass + 1 `xfail`). Gate verdi (`make lint`, `make test`,
   `make test-scraper`). Docs: `scraper/architecture.md`, schede connettori, `backend/schema-mapping.md`,
   `problemi-aperti.md`, `stato-e-diario.md`.
