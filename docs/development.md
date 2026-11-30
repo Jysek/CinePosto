@@ -1,7 +1,7 @@
 # Guida allo sviluppo
 
 > Verificato su `feat/scraper-cinemap-fallback` (`2026-11-29`): ripiego CineMap per The Space, conteggi
-> allineati (110 backend, 295 scraper di cui 1 `xfail`).
+> allineati (114 backend, 296 scraper di cui 1 `xfail`).
 > Precedente: `0908be7` (`2026-11-29`): `make deploy-test` e `deploy/` in `make lint`, test
 > dell'entrypoint e conteggi.
 > Precedente: `0af560a` (`2026-11-29`): `make health-sources` e test dell'entrypoint.
@@ -143,7 +143,7 @@ Swagger UI: `http://localhost:8000/docs`.
 ### Test
 
 ```bash
-python -m pytest tests/ -q       # 110 test (~2s)
+python -m pytest tests/ -q       # 114 test (~2s)
 python -m pytest tests/ -v       # verbose
 ```
 

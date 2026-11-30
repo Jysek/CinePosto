@@ -243,6 +243,63 @@ def test_upsert_does_not_overwrite_metadata_with_none_or_empty_string(session):
     assert found.poster_url is None  # nessun poster prima, nessun poster dopo
 
 
+def test_upsert_replaces_price_synopsis_with_a_truncated_real_text(session):
+    """Un prezzo in DB non vince contro una descrizione troncata ma di prosa."""
+    film_repo.upsert_from_scraper(session, {"title": "Look Back", "year": 2026, "synopsis": "$23"})
+    session.commit()
+
+    truncated = "Look Back. Altro meraviglioso film in concorso alla Mostra del Cinema di ..."
+    film_repo.upsert_from_scraper(session, {"title": "Look Back", "year": 2026, "synopsis": truncated})
+    session.commit()
+
+    found = film_repo.get_by_natural_key(session, "look back", 2026)
+    assert found.synopsis == truncated
+
+
+def test_upsert_clears_a_stale_wikidata_one_liner_when_no_synopsis_arrives(session):
+    """Un one-liner già persistito si bonifica anche se la run non porta una trama."""
+    film_repo.upsert_from_scraper(
+        session,
+        {"title": "Dio ride", "year": 2026, "synopsis": "del 2026 diretto da Giovanni Veronesi"},
+    )
+    session.commit()
+
+    film_repo.upsert_from_scraper(session, {"title": "Dio ride", "year": 2026, "synopsis": None})
+    session.commit()
+
+    found = film_repo.get_by_natural_key(session, "dio ride", 2026)
+    assert found.synopsis is None
+
+
+def test_upsert_clears_a_p18_cast_photo_when_no_poster_arrives(session):
+    """Un P18 che è una foto di cast/festival non resta come copertina."""
+    cast_photo = (
+        "https://commons.wikimedia.org/wiki/Special:FilePath/"
+        "Paolo Rossi, Giovanni Veronesi at 83rd Venice International Film Festival-32.jpg"
+    )
+    film_repo.upsert_from_scraper(session, {"title": "Dio ride", "year": 2026, "poster_url": cast_photo})
+    session.commit()
+
+    film_repo.upsert_from_scraper(session, {"title": "Dio ride", "year": 2026, "poster_url": None})
+    session.commit()
+
+    found = film_repo.get_by_natural_key(session, "dio ride", 2026)
+    assert found.poster_url is None
+
+
+def test_upsert_keeps_a_good_poster_when_no_poster_arrives(session):
+    """Un poster TMDb resta quando la run non ne porta uno nuovo."""
+    poster = "https://image.tmdb.org/t/p/w500/poster.jpg"
+    film_repo.upsert_from_scraper(session, {"title": "Dio ride", "year": 2026, "poster_url": poster})
+    session.commit()
+
+    film_repo.upsert_from_scraper(session, {"title": "Dio ride", "year": 2026, "poster_url": None})
+    session.commit()
+
+    found = film_repo.get_by_natural_key(session, "dio ride", 2026)
+    assert found.poster_url == poster
+
+
 def test_upsert_does_not_duplicate_when_only_the_year_is_null(session):
     """Un anno NULL nel JSON non crea una seconda riga se il film esiste già con l'anno.
 

@@ -130,6 +130,19 @@ METADATA_FIELDS = ("original_title", "runtime_minutes", "genres", "director", "p
 
 _TRUNCATED_SYNOPSIS_TAIL = re.compile(r"(\.{3}|…)\s*$")
 
+# Una riga da trama, non un prezzo o un one-liner Wikidata: serve anche a
+# bonificare le righe già nel DB senza toccare una trama breve ma vera.
+_PRICE_ONLY_SYNOPSIS_RE = re.compile(r"^\s*[$€£]?\s*\d+(?:[.,]\d{1,2})?\s*(?:€|\$|£)?\s*$")
+_ONE_LINER_SYNOPSIS_RE = re.compile(
+    r"^\s*(?:film\s+)?(?:del|dell['’])\s*(?:19|20)\d{2}\b.*\bdiretto da\b",
+    re.IGNORECASE,
+)
+
+# Un P18 di Wikimedia è una locandina solo se il nome file lo dice (stessa regola
+# dello scraper). Le foto di festival/cast non vanno mostrate come copertina.
+_POSTER_FILENAME_HINTS = ("poster", "locandina", "manifesto")
+_COMMONS_FILEPATH = "commons.wikimedia.org/wiki/Special:FilePath/"
+
 
 def _plain_text(value: str | None) -> str | None:
     """Riduce una sinossi HTML a testo semplice per confrontarne la lunghezza.
@@ -151,6 +164,29 @@ def _is_truncated_synopsis(text: str) -> bool:
     return bool(_TRUNCATED_SYNOPSIS_TAIL.search(text))
 
 
+def _is_synopsis_like(text: str | None) -> bool:
+    """True se il testo è una trama, non un prezzo o un one-liner Wikidata.
+
+    Non si usa una soglia di lunghezza: una trama breve ma vera resta valida; si
+    scartano solo i testi che non sono prosa (solo cifre/prezzo) e gli one-liner
+    «film del 2026 diretto da…», che non raccontano la storia.
+    """
+    plain = _plain_text(text) or ""
+    if not plain or not any(character.isalpha() for character in plain):
+        return False
+    if _PRICE_ONLY_SYNOPSIS_RE.match(plain):
+        return False
+    return not _ONE_LINER_SYNOPSIS_RE.match(plain)
+
+
+def _is_bad_wikidata_poster(url: str | None) -> bool:
+    """True se `url` è un P18 Commons che non è una locandina (foto di cast/festival)."""
+    if not url or _COMMONS_FILEPATH not in url:
+        return False
+    filename = url.rsplit("/", 1)[-1].lower()
+    return not any(hint in filename for hint in _POSTER_FILENAME_HINTS)
+
+
 def _pick_fuller_synopsis(current: str | None, new: str) -> str:
     """Sceglie fra la sinossi presente e quella nuova la più completa.
 
@@ -166,6 +202,12 @@ def _pick_fuller_synopsis(current: str | None, new: str) -> str:
         return new
     current_plain = _plain_text(current) or ""
     new_plain = _plain_text(new) or ""
+    # Una riga già in DB che non è una trama (prezzo, etichetta) non deve vincere
+    # solo perché la nuova è troncata: la si tratta come assente.
+    if not _is_synopsis_like(current_plain):
+        return new
+    if not _is_synopsis_like(new_plain):
+        return current
     truncated_current = _is_truncated_synopsis(current_plain)
     truncated_new = _is_truncated_synopsis(new_plain)
     if truncated_current != truncated_new:
@@ -187,6 +229,14 @@ def _update_metadata(film: Film, data: dict) -> None:
     new_synopsis = data.get("synopsis")
     if new_synopsis:
         film.synopsis = _pick_fuller_synopsis(film.synopsis, new_synopsis)
+    elif film.synopsis and not _is_synopsis_like(film.synopsis):
+        # Bonifica una riga vecchia che non è una trama, anche se questa run non
+        # ne porta una nuova: meglio vuoto che "$23".
+        film.synopsis = None
+    if not data.get("poster_url") and _is_bad_wikidata_poster(film.poster_url):
+        # Stessa bonifica per il P18-foto del cast: nessun poster nuovo, ma il
+        # vecchio non è una locandina e non deve restare.
+        film.poster_url = None
 
 
 def _refresh_title(film: Film, title: str, title_normalized: str) -> None:

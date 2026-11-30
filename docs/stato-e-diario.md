@@ -2,7 +2,7 @@
 
 > Verificato su `fix/scraper-metadati-sale` (2026-11-30): copertine e trame arrivano dalle sale
 > (CineMap, pagine film schema.org, UCI), Wikidata non fornisce più trame, la sinossi nel DB è
-> testo semplice. Backend 110 test, scraper 295 (294 pass + 1 xfail).
+> testo semplice. Backend 114 test, scraper 296 (295 pass + 1 xfail).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -16,7 +16,7 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 | Area | Stato | Dove |
 |---|---|---|
 | Scraper | 8 connettori attivi | `scraper/copertura.md` |
-| Backend | 12 endpoint REST, 110 test | `backend/api.md` |
+| Backend | 12 endpoint REST, 114 test | `backend/api.md` |
 | App | web + iOS + Android, dati dall'API | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
@@ -423,7 +423,14 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   dell'arricchimento, Wikidata non fornisce più `description` e il P18 vale solo se il nome file è
   da locandina. Il backend riduce la sinossi a testo semplice al seed, confronta sul testo semplice,
   aggiorna il titolo visibile quando la chiave naturale non cambia e non sovrascrive con
-  `None`/stringa vuota. `scraper/.wikidata_cache.json` è escluso dal contesto Docker. Test: 110
-  backend, 295 scraper (294 pass + 1 `xfail`). Gate verdi (`make lint`, `make test`,
+  `None`/stringa vuota. `scraper/.wikidata_cache.json` è escluso dal contesto Docker. Test: 114
+  backend, 296 scraper (295 pass + 1 `xfail`). Gate verdi (`make lint`, `make test`,
   `make test-scraper`). Docs: `scraper/architecture.md`, schede connettori, `backend/schema-mapping.md`,
   `problemi-aperti.md`, `stato-e-diario.md`.
+- **2026-11-30** — Produzione: deploy della `main` e run manuale. Scrape 39 film, 8 fonti fresche,
+  seed 245 spettacoli. Le schede film CineMap rispondono `403` a raffica dalla macchina Fly (dalla
+  rete residenziale `200`): aggiunti 0,6 s tra le schede e un retry dopo 3 s sul `403`. Il seed
+  bonifica anche i residui già nel DB: una sinossi-prezzo o un one-liner Wikidata viene ignorato nel
+  confronto e azzerato se non arriva una trama nuova; un P18 Commons non-locandina viene azzerato se
+  non arriva un poster nuovo. Resta che il PostMod espone per «Look Back» solo una meta description
+  troncata: la trama intera non esiste sulla pagina della sala.

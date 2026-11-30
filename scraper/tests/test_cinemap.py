@@ -16,6 +16,7 @@ import responses
 
 from scraper.config import CINEMAP_CORCIANO_URL
 from scraper.connectors.cinemap import (
+    _fetch_movie_page,
     clear_movie_cache,
     enrich_films_with_movie_pages,
     events_to_films,
@@ -332,6 +333,19 @@ def test_broken_movie_page_does_not_block_other_films(monkeypatch):
     assert broken.description is None
     assert ok.source_poster == "https://image.tmdb.org/t/p/original/dio-ride.jpg"
     assert ok.description == "Una trama vera."
+
+
+@responses.activate
+def test_movie_page_retries_once_on_the_intermittent_403(monkeypatch):
+    monkeypatch.setattr("scraper.connectors.cinemap.time.sleep", lambda *_: None)
+    url = "https://www.cinemap.it/corciano/film/dio-ride"
+    responses.add(responses.GET, url, status=403)
+    responses.add(responses.GET, url, body=_movie_html(_movie_node()), status=200)
+
+    response = _fetch_movie_page(requests.Session(), url)
+
+    assert response.status_code == 200
+    assert len(responses.calls) == 2
 
 
 @responses.activate

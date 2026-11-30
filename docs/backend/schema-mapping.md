@@ -160,6 +160,11 @@ Regole di dettaglio:
   testo semplice (`_pick_fuller_synopsis`), così una riga con tag non vince per la lunghezza grezza;
 - un campo `None` o una stringa vuota nel JSON non sovrascrive un metadato già presente
   (`_update_metadata`): l'assenza non è un'istruzione di cancellazione;
+- una sinossi già in DB che non è prosa (solo un prezzo come `"$23"`, solo cifre) o che è un
+  one-liner Wikidata («del 2026 diretto da…») viene ignorata nel confronto e, se la run non ne
+  porta una nuova, si azzera: meglio nessuna trama che un prezzo o un falso riassunto;
+- un `poster_url` che è un P18 Commons il cui nome file non parla di locandina (foto di cast o
+  festival) viene azzerato quando la run non porta un poster nuovo: non è una copertina;
 - il riuso via `wikidata_id` **non cambia la chiave naturale** (`title_normalized`, `year`) né
   `title`: se una run futura ripropone la forma vecchia senza wikidata, il lookup per chiave deve
   continuare a trovare quella riga — ogni cambio di chiave riapre la porta ai doppioni. La chiave

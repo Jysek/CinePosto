@@ -16,6 +16,7 @@ from collections.abc import Iterator
 from datetime import datetime
 import json
 import logging
+import time
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
@@ -36,6 +37,12 @@ _ALLOWED_URL_SCHEMES = {"http", "https"}
 # lasciare come `source_url` l'URL di prenotazione The Space: non è una scheda
 # film e interrogarla sarebbe una richiesta sprecata.
 _CINEMAP_HOST = "cinemap.it"
+
+# Cloudflare mette in fila le schede film quando si chiedono a raffica (403
+# intermittente solo dagli IP datacenter): si distanziano le richieste e, sul 403,
+# si riprova una volta dopo una pausa più lunga. È un arricchimento, non la run.
+_MOVIE_PAGE_DELAY_SECONDS = 0.6
+_MOVIE_PAGE_403_RETRY_DELAY_SECONDS = 3.0
 
 # CineMap rende la programmazione di oggi nella pagina senza query e un blocco
 # **lun–dom** quando l'URL porta un `date` qualsiasi dentro quel blocco: il parametro
@@ -387,6 +394,28 @@ def _apply_movie_metadata(film: Film, metadata: dict) -> None:
         film.year = metadata["year"]
 
 
+def _fetch_movie_page(session: requests.Session, url: str):
+    """GET della scheda film con pausa e un retry dedicato sul 403 di Cloudflare.
+
+    Il 403 sulle schede film è intermittente e legato alla raffica, non al singolo
+    URL: `retry_request` lo tratta come blocco permanente, quindi il retry breve
+    vive qui. Gli altri errori risalgono al chiamante, che li logga e prosegue.
+    """
+    last_exc: Exception | None = None
+    for attempt in range(2):
+        time.sleep(_MOVIE_PAGE_DELAY_SECONDS)
+        try:
+            return retry_request("get", url, session, label="CINEMAP")
+        except requests.HTTPError as exc:
+            last_exc = exc
+            if attempt == 0 and exc.response is not None and exc.response.status_code == 403:
+                logger.warning("CineMap: 403 sulla scheda film, riprovo tra 3s: %s", url)
+                time.sleep(_MOVIE_PAGE_403_RETRY_DELAY_SECONDS)
+                continue
+            raise
+    raise last_exc if last_exc else RuntimeError(f"CineMap: scheda film non leggibile {url}")
+
+
 def enrich_films_with_movie_pages(session: requests.Session, films: list[Film]) -> None:
     """Arricchisce i Film con i metadati della pagina film CineMap (JSON-LD `Movie`).
 
@@ -401,7 +430,7 @@ def enrich_films_with_movie_pages(session: requests.Session, films: list[Film]) 
             continue
         if slug not in _MOVIE_CACHE:
             try:
-                response = retry_request("get", url, session, label="CINEMAP")
+                response = _fetch_movie_page(session, url)
             except Exception as exc:
                 logger.warning("CineMap: pagina film non leggibile %s: %s", url, exc)
                 continue
