@@ -1,6 +1,8 @@
 # CinePosto — Panoramica del sistema
 
-> Verificato su `feat/scraper-cinemap-fallback` (`2026-11-29`): The Space ha un ripiego CineMap e le
+> Verificato su `main` (`c42a931`, `2026-11-30`): audit di programmazione siti vs app; conteggi dei
+> test 114 backend, 297 scraper (di cui 1 `xfail`).
+> Precedente: `feat/scraper-cinemap-fallback` (`2026-11-29`): The Space ha un ripiego CineMap e le
 > sue due sale non restano più mute; conteggi dei test 114 backend, 296 scraper.
 > La verifica completa del resto del documento resta quella di fase-7 (2026-10-03).
 
@@ -53,7 +55,7 @@ Le **8 sale** e la tecnica di ciascuna sono nel registro [`scraper/copertura.md`
 
 Dopo la raccolta: **normalizzazione titoli** (minuscole, via accenti e punteggiatura — serve a capire che "Dune – Parte 2" e "DUNE Parte 2" sono lo stesso film), **dedup**, **arricchimento Wikidata** (SPARQL, con cache locale per non ribombardare l'endpoint), **delta tracking** (un film che sparisce dalla programmazione viene marcato "rimosso" dopo 7 giorni, non cancellato subito).
 
-- Numeri: **296 test**, 8 connettori; l'output copre le 8 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
+- Numeri: **297 test**, 8 connettori; l'output copre le 8 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
 - Etica scraping: rispetto robots.txt, rate limiting, run notturna, User-Agent identificabile con contatto reale (RF-09/RNF-04).
 - Produzione: una macchina Fly.io con volume persistente; il run giornaliero è un thread dell'entrypoint che esegue `--once` e poi il seed (decisione L3: lo scraper resta `--once`, nessuno scheduler dentro il pacchetto).
 
@@ -120,7 +122,7 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 
 ## 7. Qualità
 
-- **410 test automatici** totali (296 scraper + 114 backend), lint ruff pulito su entrambi, CI a 2 job.
+- **411 test automatici** totali (297 scraper + 114 backend), lint ruff pulito su entrambi, CI a 2 job.
 - Seed **idempotente**: importare gli stessi JSON N volte produce sempre lo stesso DB.
 - Docstring complete su tutto il codice di produzione (backend, scraper, connettori).
 

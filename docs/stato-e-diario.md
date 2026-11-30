@@ -1,8 +1,11 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `fix/scraper-metadati-sale` (2026-11-30): copertine e trame arrivano dalle sale
-> (CineMap, pagine film schema.org, UCI), Wikidata non fornisce più trame, la sinossi nel DB è
-> testo semplice. Backend 114 test, scraper 296 (295 pass + 1 xfail).
+> Verificato su `main` (`c42a931`, 2026-11-30): copertine e trame arrivano dalle sale (CineMap,
+> pagine film schema.org, UCI), Wikidata non fornisce più trame. Verificata la programmazione delle
+> 8 sale contro i siti — referto in
+> [`reviews/verifica-programmazione-2026-11-30.md`](reviews/verifica-programmazione-2026-11-30.md) —
+> con un difetto P1 corretto (spettacolo fantasma del PostModernissimo). Backend 114 test, scraper
+> 297 (296 pass + 1 xfail).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -434,3 +437,15 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   confronto e azzerato se non arriva una trama nuova; un P18 Commons non-locandina viene azzerato se
   non arriva un poster nuovo. Resta che il PostMod espone per «Look Back» solo una meta description
   troncata: la trama intera non esiste sulla pagina della sala.
+
+- **2026-11-30** — Audit della programmazione: confrontate le 8 sale (siti ufficiali) con la
+  produzione `cineposto.fly.dev` sulle 7 date dell'app, e la passata UI su tutte le date e le sale.
+  416 voci sul sito contro 417 in app: sette sale identiche al sito; il PostModernissimo serviva un
+  *Look Back* 21:30 del 30/11 che il sito non pubblica. Causa: la voce `/extra/` di una Matinèe non ha
+  un proprio array `shows` e `_extract_shows` prendeva quello del film successivo (*Starlet*) —
+  corretto con il confine di record e test di regressione. La UI coincide con l'API in 56/56 coppie
+  sala/data, 0 errori in console. Tre delta di titolo P2 (Shrek perde «25MO ANNIVERSARIO», Scrooge e
+  Il re dei re con la forma di un'altra sala) restano in `problemi-aperti.md`: servono una decisione
+  di progetto, non un'altra regola di somiglianza. Referto:
+  `docs/reviews/verifica-programmazione-2026-11-30.md`. Test 114 backend, 297 scraper (296 pass + 1
+  `xfail`); `make lint`, `make test`, `make test-scraper`, `make check-console` verdi.
