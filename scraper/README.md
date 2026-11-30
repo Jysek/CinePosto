@@ -1,10 +1,10 @@
 # CinePosto — Scraper
 
-Scraper Python che raccoglie la programmazione di 8 sale dell'Umbria e produce JSON statici aggiornati ogni 24 ore. Componente del monorepo CinePosto.
+Scraper Python che raccoglie la programmazione di 25 sale dell'Umbria e produce JSON statici aggiornati ogni 24 ore. Componente del monorepo CinePosto.
 
 ## Sale supportate
 
-**8 sale** dell'Umbria, su famiglie tecniche diverse:
+**25 sale** dell'Umbria, su famiglie tecniche diverse:
 
 | Famiglia | Sale | Tecnica |
 |---|---|---|

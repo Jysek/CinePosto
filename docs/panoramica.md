@@ -1,14 +1,14 @@
 # CinePosto — Panoramica del sistema
 
 > Verificato su `main` (`c42a931`, `2026-11-30`): audit di programmazione siti vs app; conteggi dei
-> test 114 backend, 297 scraper (di cui 1 `xfail`).
+> test 114 backend, 415 scraper (di cui 1 `xfail`).
 > Precedente: `feat/scraper-cinemap-fallback` (`2026-11-29`): The Space ha un ripiego CineMap e le
 > sue due sale non restano più mute; conteggi dei test 114 backend, 296 scraper.
 > La verifica completa del resto del documento resta quella di fase-7 (2026-10-03).
 
 > **Il documento da leggere per capire il progetto da cima a fondo.** Spiega cosa fa ogni componente, come si parlano e perché sono stati fatti così. Per il dettaglio di ogni parte, i link alle aree tecniche sono in fondo a ogni sezione.
 
-**Cos'è**: aggregatore della programmazione dei cinema dell'Umbria. L'utente apre l'app e vede in un posto solo cosa danno stasera nelle **8 sale coperte**, con orari, scheda film e link per comprare il biglietto. L'elenco aggiornato delle sale sta in [`scraper/copertura.md`](scraper/copertura.md). Nessuna registrazione.
+**Cos'è**: aggregatore della programmazione dei cinema dell'Umbria. L'utente apre l'app e vede in un posto solo cosa danno stasera nelle **25 sale coperte**, con orari, scheda film e link per comprare il biglietto. L'elenco aggiornato delle sale sta in [`scraper/copertura.md`](scraper/copertura.md). Nessuna registrazione.
 
 ---
 
@@ -34,7 +34,7 @@ flowchart LR
     class SITI,APP api
 ```
 
-**Una notte tipo**: alle 03:00 il timer systemd sveglia lo scraper → gli 8 connettori raccolgono la programmazione dei prossimi 8 giorni → i titoli vengono normalizzati e deduplicati → Wikidata arricchisce ogni film (poster, regista, anno, sinossi) → escono 3 JSON "DB-ready" → il backend li importa nel DB SQLite (seed idempotente: le righe non più
+**Una notte tipo**: alle 03:00 il timer systemd sveglia lo scraper → i 25 connettori raccolgono la programmazione dei prossimi 8 giorni → i titoli vengono normalizzati e deduplicati → Wikidata arricchisce ogni film (poster, regista, anno, sinossi) → escono 3 JSON "DB-ready" → il backend li importa nel DB SQLite (seed idempotente: le righe non più
 presenti nei JSON si **archiviano** con `removed_at`, mai cancellate) → da quel momento l'app riceve
 dati freschi dall'API.
 
@@ -51,11 +51,11 @@ Ogni cinema ha il suo **connettore** (pattern Strategy: stessa interfaccia `scra
 | API non documentata | chiamate dirette all'API Cloud Run (ricostruita dal traffico di rete) |
 | schema.org | JSON-LD o microdata `Movie`+`ScreeningEvent`, con l'estrattore condiviso `SchemaOrgExtractor` |
 
-Le **8 sale** e la tecnica di ciascuna sono nel registro [`scraper/copertura.md`](scraper/copertura.md); le schede tecniche delle famiglie non banali stanno in [`scraper/connettori/README.md`](scraper/connettori/README.md).
+Le **25 sale** e la tecnica di ciascuna sono nel registro [`scraper/copertura.md`](scraper/copertura.md); le schede tecniche delle famiglie non banali stanno in [`scraper/connettori/README.md`](scraper/connettori/README.md).
 
 Dopo la raccolta: **normalizzazione titoli** (minuscole, via accenti e punteggiatura — serve a capire che "Dune – Parte 2" e "DUNE Parte 2" sono lo stesso film), **dedup**, **arricchimento Wikidata** (SPARQL, con cache locale per non ribombardare l'endpoint), **delta tracking** (un film che sparisce dalla programmazione viene marcato "rimosso" dopo 7 giorni, non cancellato subito).
 
-- Numeri: **297 test**, 8 connettori; l'output copre le 8 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
+- Numeri: **415 test**, 25 connettori; l'output copre le 25 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
 - Etica scraping: rispetto robots.txt, rate limiting, run notturna, User-Agent identificabile con contatto reale (RF-09/RNF-04).
 - Produzione: una macchina Fly.io con volume persistente; il run giornaliero è un thread dell'entrypoint che esegue `--once` e poi il seed (decisione L3: lo scraper resta `--once`, nessuno scheduler dentro il pacchetto).
 
@@ -117,12 +117,12 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 | L5 | Scope congelato dal 07/07 | ultima settimana solo fix e polish, zero feature nuove |
 | D1 | Wikidata-only per i metadati film | gratuito, senza API key, licenza aperta |
 | D3 | PK Film intera + UNIQUE naturale; PK Cinema = slug | titoli fragili come chiavi; slug stabili e parlanti |
-| D4 | SQLite anche in produzione | 8 sale e letture leggere: un DB server sarebbe sovradimensionato |
+| D4 | SQLite anche in produzione | 25 sale e letture leggere: un DB server sarebbe sovradimensionato |
 | D5 | App in JavaScript (`.js`), TS rimandato | priorità alla consegna; migrazione post-MVP |
 
 ## 7. Qualità
 
-- **411 test automatici** totali (297 scraper + 114 backend), lint ruff pulito su entrambi, CI a 2 job.
+- **528 test automatici** verdi (414 scraper + 114 backend, più 1 xfail), lint ruff pulito su entrambi, CI a 2 job.
 - Seed **idempotente**: importare gli stessi JSON N volte produce sempre lo stesso DB.
 - Docstring complete su tutto il codice di produzione (backend, scraper, connettori).
 

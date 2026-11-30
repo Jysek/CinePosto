@@ -1,6 +1,6 @@
 # Guida allo sviluppo
 
-> Verificato su `main` (`c42a931`, `2026-11-30`): conteggi allineati (114 backend, 297 scraper di
+> Verificato su `main` (`c42a931`, `2026-11-30`): conteggi allineati (114 backend, 415 scraper di
 > cui 1 `xfail`).
 > Precedente: `feat/scraper-cinemap-fallback` (`2026-11-29`): ripiego CineMap per The Space, conteggi
 > allineati (114 backend, 296 scraper di cui 1 `xfail`).

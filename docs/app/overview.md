@@ -145,7 +145,7 @@ SplashScreen
   (`onMessage` di `CinemaMap.js`, che valida la URL e chiama `Linking`, che passa
   per l'app Maps del sistema); dentro l'iframe web il browser segue
   l'`href target="_blank"` e apre una nuova scheda.
-  **I dati dei cinema arrivano dall'API** (`getCinemas()`, oggi 8 sale): slug, nome,
+  **I dati dei cinema arrivano dall'API** (`getCinemas()`, oggi 25 sale): slug, nome,
   indirizzo, coordinate e place URL non sono costanti dell'app. In
   `constants/cinemas.js` restano colore e logo (presentazione) più la
   riesportazione di `cinemaMapsUrl` per `mapHtml.js`.

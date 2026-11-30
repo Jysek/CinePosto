@@ -1,14 +1,14 @@
 # Connettori — schede di implementazione
 
-> Verificato su `09ae080` (2026-11-30): trama dalla pagina film quando l'homepage ne porta solo
-> una debole; helper condiviso `fill_synopses_from_film_pages`. Il markup dei siti resta quello
-> osservato nella ricognizione del 19/09/2026, non ri-verificato dal vivo.
+> Verificato su `main` (`bca23b9`, `2026-11-30`): ricognizione dal vivo delle 25 sale attive,
+> connettori e fixture registrati. Le schede storiche restano valide; le nuove sono quelle
+> dell'ondata 2-4.
 
 Schede pronte per essere passate a una **sessione nuova**: contengono lo studio fatto sul
 sito (piattaforma, markup reale, URL, insidie) e la specifica di implementazione per il
 connettore CinePosto.
 
-> Ricognizione siti: **19 settembre 2026**, con User-Agent identificabile del progetto
+> Ricognizione siti: **30 novembre 2026**, con User-Agent identificabile del progetto
 > `CinePosto/1.0 (+https://github.com/Jysek/CinePosto; 55837328+Jysek@users.noreply.github.com)`.
 > I markup citati sono stati letti dal vivo in quella data; se il sito cambia, i test
 > fixture vanno ri-registrati.
@@ -51,7 +51,7 @@ Una scheda dedicata serve quando la tecnica **non è banale** o va studiata prim
 codice (markup proprietario, microdata, API da ricostruire). Le sale coperte da connettori
 diretti — **The Space Cinema Corciano, UCI Cinemas Perugia** — sono descritte in
 [../architecture.md](../architecture.md); PostModernissimo ha una scheda sua perché il parser
-del payload RSC va conosciuto prima di toccarlo. L'elenco completo e aggiornato delle **8 sale
+del payload RSC va conosciuto prima di toccarlo. L'elenco completo e aggiornato delle **25 sale
 implementate** sta in [../copertura.md](../copertura.md).
 
 ## Indice
@@ -64,6 +64,21 @@ implementate** sta in [../copertura.md](../copertura.md).
 | Cinema Metropolis | [cinema-metropolis.md](cinema-metropolis.md) | schema.org microdata (tema `postmetro`) | homepage + N dettagli film |
 | PostModernissimo | [postmodernissimo.md](postmodernissimo.md) | Next.js RSC + HTML (connettore storico) | homepage RSC + N dettagli film |
 | The Space Cinema Terni | [the-space-terni.md](the-space-terni.md) | API REST microservice (come Corciano) | API, 1 richiesta/data |
+| Cinema Esperia | [cinema-esperia.md](cinema-esperia.md) | schema.org microdata | homepage, 1 richiesta |
+| Cinema Nido dell'Aquila | [cinema-nido-dell-aquila.md](cinema-nido-dell-aquila.md) | schema.org microdata | homepage, 1 richiesta |
+| Nuovo Cinema Méliès / Sant'Angelo | [cinegatti.md](cinegatti.md) | schema.org microdata (piattaforma cinegatti) | una pagina per sala |
+| Nuovo Cinema Caporali | [cinema-caporali.md](cinema-caporali.md) | schema.org microdata | homepage, 1 richiesta |
+| Multisala Politeama / Supercinema Clarici | [clarici.md](clarici.md) | API JSON ufficiale `/backend/movies.json` | una richiesta per entrambe le sale |
+| Cinema Astra (Gubbio) | [cinema-astra-gubbio.md](cinema-astra-gubbio.md) | HTML WordPress (orari in homepage) | homepage, 1 richiesta |
+| Cinema Sala Frau | [cinema-sala-frau.md](cinema-sala-frau.md) | HTML WordPress | categoria + una pagina per film |
+| Cinema Mario Monicelli | [cinema-monicelli.md](cinema-monicelli.md) | HTML WordPress (tabella orari) | homepage, 1 richiesta |
+| Multisala Corso (Orvieto) | [cinema-multisala-corso.md](cinema-multisala-corso.md) | HTML CineTuscia | home + una pagina per film |
+| Cinema Teatro Astra (San Giustino) | [cinema-astra-san-giustino.md](cinema-astra-san-giustino.md) | HTML Drupal (view eventi) | pagina `Programmazione` |
+| Sala Cinema Ed Lewis (Montone) | [cinema-ed-lewis.md](cinema-ed-lewis.md) | eventi del Comune di Montone | elenco eventi, filtro «Ed Lewis» |
+| Cinéma Sala Pegasus | [cinema-sala-pegasus.md](cinema-sala-pegasus.md) | fonte indiretta CineMap (`robots` `Disallow: /`) | scheda CineMap |
+| Cinema Teatro Don Bosco | [cinema-don-bosco.md](cinema-don-bosco.md) | fonte indiretta CineMap (Google Sites senza dati) | scheda CineMap |
+| Cityplex Politeama Lucioli | [politeama-lucioli.md](politeama-lucioli.md) | fonte indiretta CineMap (sito con DNS assente) | scheda CineMap |
+| Nuovo Cinema Carpine | [nuovo-cinema-carpine.md](nuovo-cinema-carpine.md) | fonte indiretta CineMap (nessun sito) | scheda CineMap |
 
 Le prime quattro condividono lo stesso vocabolario di dati ([schema.org](https://schema.org)
 `Movie` + `ScreeningEvent`) ma **tre forme diverse**:

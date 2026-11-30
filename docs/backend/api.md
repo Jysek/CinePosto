@@ -705,7 +705,7 @@ Le percentuali qui sotto sono una **misura storica al 2026-07-02** sul dataset d
 4. **`times` invece è già array**: `showing.times[0]` funziona direttamente, no parse
 5. **`date` è stringa ISO** `"2026-07-02"`: parsa con `new Date(showing.date)` per formattare
 6. **`year`, `original_title`, `phone`** → considerali sempre null di default, mostra solo se presenti
-7. **`maps_place_url`** → oggi è valorizzata per tutti gli 8 cinema (URL raccolte a mano il 2026-09-25), ma resta **nullable by design**: se è null apri la ricerca a coordinate (vedi `app/src/utils/mapsUrl.js`)
+7. **`maps_place_url`** → oggi è valorizzata per tutti i 25 cinema (URL raccolte a mano il 2026-09-25), ma resta **nullable by design**: se è null apri la ricerca a coordinate (vedi `app/src/utils/mapsUrl.js`)
 
 ### Esempio pattern React Native
 

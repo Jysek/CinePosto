@@ -1,6 +1,6 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `685b035` (2026-11-30): audit di programmazione siti vs app; le voci restano quelle
+> Verificato su `bca23b9` (2026-11-30): audit di programmazione siti vs app; le voci restano quelle
 > aperte, più il titolo visibile che non segue la sala. La diagnosi The Space/CineMap resta valida.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
@@ -101,3 +101,15 @@ arriva da `wikidata_id` la forma vecchia resta anche quando nessuna fonte la pub
 è cosmetico (P2): il film è quello giusto. Serve una decisione di progetto — titolo per sala
 oppure refresh del solo `title` sul riuso — non un'altra regola di somiglianza.
 
+
+### La programmazione di San Giustino è coperta da un campione, non da una riga reale
+**Dove**: `scraper/tests/test_cinema_astra_san_giustino.py` · **Prova**: `GET https://www.astrazioni.net/programmazione/` del `2026-11-30` → la view `view-eventi-astra` è vuota (0 righe) · **Data**: `2026-11-30`
+Il connettore e i test funzionano, ma il ramo positivo usa un campione minimo di markup Views: quando il cinema pubblica la settimana, registrare la riga reale come fixture e sostituire il campione.
+
+### Ed Lewis ha una fonte eventi fragile e non paginata
+**Dove**: `scraper/scraper/connectors/cinema_ed_lewis.py` · **Prova**: `GET https://comune.montone.pg.it/eventi` del `2026-11-30` → il markup dichiara `total="205"` ma incorpora 6 eventi e `load-url` non è paginato · **Data**: `2026-11-30`
+La sala è attiva ma il programma esce su social/WhatsApp: il connettore legge solo la prima pagina di eventi comunali. Se il cinema pubblica con regolarità su un canale raggiungibile, sostituire la fonte.
+
+### Overpass/OSM non è interrogabile: la verifica delle sale non ha la terza fonte
+**Dove**: `docs/scraper/copertura.md` §Metodo · **Prova**: `GET https://overpass-api.de/api/interpreter` e due mirror → timeout il `2026-11-30` · **Data**: `2026-11-30`
+La ricognizione si appoggia a CineMap, ANEC, siti ufficiali e ricerche web. OSM resta la fonte che può trovare una sala senza sito: ritentare quando gli endpoint tornano raggiungibili.

@@ -19,16 +19,35 @@
 | Comuni dell'Umbria | 92 |
 | Comuni con almeno una sala nota | 17 |
 | Comuni senza sala nota | 75 |
-| **Sale permanenti attive coperte dal piano** | **24** |
-| Sale implementate | 8 |
-| Sale pronte da integrare | 16 |
+| **Sale permanenti attive coperte dal piano** | **25** |
+| Sale implementate | 25 |
+| Sale pronte da integrare | 0 |
 | Sale attive ma senza fonte leggibile (🟠) | 5 |
 | Sale escluse con motivazione | 9 |
 
-Le 24 sale attive sono le 23 schede permanenti di CineMap più il **Cinema Teatro Astra di
-San Giustino**, attivo dal dicembre 2023 e assente da CineMap. Le 5 voci 🟠 sono sale o
-progetti attivi di cui oggi non esiste una fonte strutturata leggibile: restano documentate
-e non entrano nel perimetro finché una fonte non diventa leggibile.
+Le 25 sale attive sono le 23 schede permanenti di CineMap più il **Cinema Teatro Astra di
+San Giustino** (attivo dal dicembre 2023, assente da CineMap) e la **Sala Cinema Ed Lewis** di
+Montone (attiva, senza sito proprio). Le 5 voci 🟠 sono sale o progetti attivi di cui oggi non
+esiste una fonte strutturata leggibile: restano documentate e non entrano nel perimetro finché
+una fonte non diventa leggibile.
+
+### Gate V — run live del 2026-11-30
+
+Una sola run completa, autorizzata dal piano: **25 cinema, 50 film attivi, 355 spettacoli, 0
+errori**, `validate_output.py` senza errori critici. Hanno prodotto film 19 sale su 25. Le sei
+senza film nella finestra sono casi legittimi, non fonti rotte:
+
+| Sala | Esito della run | Perché |
+|---|---|---|
+| Cinema Astra (Gubbio) | 0 film | La homepage mostra ancora la settimana 23–29/11: nessuna data dentro 30/11–07/12 |
+| Sant'Angelo Cinematografo | 0 film | Stessa piattaforma del Méliès, nessun evento pubblicato questa settimana |
+| Cinema Teatro Don Bosco | 0 film | CineMap non ha eventi per la sala |
+| Nuovo Cinema Carpine | 0 film | CineMap non ha eventi per la sala |
+| Cinema Teatro Astra (San Giustino) | 0 film | La view della pagina `Programmazione` è vuota al 30/11 |
+| Sala Cinema Ed Lewis | 0 film | Il programma esce sui social, non sull'elenco eventi comunale |
+
+Questi sei esiti sono «fonte verificata, nessuna programmazione osservata (30/11/2026)»: il
+connettore è pronto e riprenderà i dati alla prima settimana pubblicata.
 
 ## Metodo
 
@@ -59,22 +78,22 @@ La colonna **Prova** riporta l'esito osservato il 2026-11-30 (stato HTTP, numero
 | 6 | Cinema Teatro Concordia | Marsciano | PG | cineconcordia.it | ok | microdata schema.org `startDate` | ✅ | già implementato |
 | 7 | Cinema Metropolis | Umbertide | PG | cinemametropolis.it | ok | microdata schema.org `startDate` (homepage → `/films/<slug>/`) | ✅ | già implementato |
 | 8 | The Space Cinema Terni | Terni | TR | thespacecinema.it | ok | API REST microservice (venue 1006) + ripiego CineMap | ✅ | già implementato |
-| 9 | Cinema Esperia | Bastia Umbra | PG | cinemaesperiabastia.it | `Disallow:` vuoto → ok | microdata schema.org: 10 `ScreeningEvent`, 37 `Movie` | ✅ da integrare | `200`, 126 KB, microdata |
-| 10 | Cinema Nido dell'Aquila | Todi | PG | cinemanidodellaquila.it | `Disallow:` vuoto → ok | microdata schema.org: 14 `ScreeningEvent`, 44 `Movie` | ✅ da integrare | `200`, 123 KB, microdata |
-| 11 | Nuovo Cinema Méliès | Perugia | PG | cinegatti.it/sale/cinema-melies/ | `Disallow:` vuoto → ok | microdata schema.org: 16 `ScreeningEvent` | ✅ da integrare | `200`, 221 KB; `/melies.asp` oggi `404` |
-| 12 | Sant'Angelo Cinematografo | Perugia | PG | cinegatti.it/sale/cinema-sant-angelo/ | `Disallow:` vuoto → ok | stessa piattaforma del Méliès, un connettore parametrizzato | ✅ da integrare | `200`, 130 KB, 0 `ScreeningEvent` questa settimana |
-| 13 | Multisala Politeama Clarici | Foligno | PG | cinemaclarici.it | `/kubrick/` escluso | SPA React su API ufficiale `/backend/movies.json` | ✅ da integrare | `200`; `movies.json` 13 film, orari per `Politeama`/`Supercinema` |
-| 14 | Multisala Supercinema Clarici | Foligno | PG | cinemaclarici.it | `/kubrick/` escluso | come il Politeama, stessa API, chiave di sala distinta | ✅ da integrare | come sopra |
-| 15 | Cinema Astra | Gubbio | PG | cinemaastra.com | `Disallow:` vuoto → ok | HTML WordPress: orari in homepage, dettagli in `/movies/` | ✅ da integrare | `200`, 63 KB; nessun dato strutturato |
-| 16 | Nuovo Cinema Caporali | Castiglione del Lago | PG | nuovocinemacaporali.it | `Disallow:` vuoto → ok | microdata schema.org: 9 `ScreeningEvent`, 65 elementi | ✅ da integrare | `200`, 162 KB, microdata |
-| 17 | Cinema Sala Frau | Spoleto | PG | cinemasalafrau.it (senza `www`: il certificato `www` è invalido) | `Disallow:` vuoto → ok | WordPress: `/category/in-programmazione/` + pagine film | ✅ da integrare | `200` senza `www`, 96 KB; con `www` errore TLS |
+| 9 | Cinema Esperia | Bastia Umbra | PG | cinemaesperiabastia.it | `Disallow:` vuoto → ok | microdata schema.org: 10 `ScreeningEvent`, 37 `Movie` | ✅ | `200`, 126 KB, microdata |
+| 10 | Cinema Nido dell'Aquila | Todi | PG | cinemanidodellaquila.it | `Disallow:` vuoto → ok | microdata schema.org: 14 `ScreeningEvent`, 44 `Movie` | ✅ | `200`, 123 KB, microdata |
+| 11 | Nuovo Cinema Méliès | Perugia | PG | cinegatti.it/sale/cinema-melies/ | `Disallow:` vuoto → ok | microdata schema.org: 16 `ScreeningEvent` | ✅ | `200`, 221 KB; `/melies.asp` oggi `404` |
+| 12 | Sant'Angelo Cinematografo | Perugia | PG | cinegatti.it/sale/cinema-sant-angelo/ | `Disallow:` vuoto → ok | stessa piattaforma del Méliès, un connettore parametrizzato | ✅ | `200`, 130 KB, 0 `ScreeningEvent` questa settimana |
+| 13 | Multisala Politeama Clarici | Foligno | PG | cinemaclarici.it | `/kubrick/` escluso | SPA React su API ufficiale `/backend/movies.json` | ✅ | `200`; `movies.json` 13 film, orari per `Politeama`/`Supercinema` |
+| 14 | Multisala Supercinema Clarici | Foligno | PG | cinemaclarici.it | `/kubrick/` escluso | come il Politeama, stessa API, chiave di sala distinta | ✅ | come sopra |
+| 15 | Cinema Astra | Gubbio | PG | cinemaastra.com | `Disallow:` vuoto → ok | HTML WordPress: orari in homepage, dettagli in `/movies/` | ✅ | `200`, 63 KB; nessun dato strutturato |
+| 16 | Nuovo Cinema Caporali | Castiglione del Lago | PG | nuovocinemacaporali.it | `Disallow:` vuoto → ok | microdata schema.org: 9 `ScreeningEvent`, 65 elementi | ✅ | `200`, 162 KB, microdata |
+| 17 | Cinema Sala Frau | Spoleto | PG | cinemasalafrau.it (senza `www`: il certificato `www` è invalido) | `Disallow:` vuoto → ok | WordPress: `/category/in-programmazione/` + pagine film | ✅ | `200` senza `www`, 96 KB; con `www` errore TLS |
 | 18 | Cinéma Sala Pegasus | Spoleto | PG | cinemasalapegasus.wordpress.com | **`Disallow: /`** | sito privato e non scansionabile → ripiego CineMap dichiarato | ✅ indiretta | robots vieta la scansione; pagina «Sito privato»; CineMap 6 eventi |
-| 19 | Cinema Mario Monicelli | Narni | TR | cinemanarni.com | solo `wp-admin` escluso | HTML WordPress: tabella orari in homepage + PDF mensile | ✅ da integrare | `200`, 30 KB, orari in tabella |
+| 19 | Cinema Mario Monicelli | Narni | TR | cinemanarni.com | solo `wp-admin` escluso | HTML WordPress: tabella orari in homepage + PDF mensile | ✅ | `200`, 30 KB, orari in tabella |
 | 20 | Cinema Teatro Don Bosco | Gualdo Tadino | PG | educareallavitabuona.it | consentito | Google Sites senza dati strutturati → ripiego CineMap dichiarato | ✅ indiretta | `200` (TLS tornato valido), 0 `ScreeningEvent`; CineMap 0 eventi |
-| 21 | Multisala Corso | Orvieto | TR | ferretticinema.it → cinetusciavillage.it/mco | consentito | HTML CineTuscia, nessun dato strutturato | ✅ da integrare | `ferretticinema.it` è un iframe verso CineTuscia; `mco` `200`, 44 KB |
+| 21 | Multisala Corso | Orvieto | TR | ferretticinema.it → cinetusciavillage.it/mco | consentito | HTML CineTuscia, nessun dato strutturato | ✅ | `ferretticinema.it` è un iframe verso CineTuscia; `mco` `200`, 44 KB |
 | 22 | Cityplex Politeama Lucioli | Terni | TR | cinematernipoliteama.it | — | sito con DNS assente → ripiego CineMap dichiarato | ✅ indiretta | errore DNS/`000`; CineMap 40 eventi |
 | 23 | Nuovo Cinema Carpine | Magione | PG | nessun sito (la pagina cinegatti è `404`) | — | nessuna fonte ufficiale → ripiego CineMap dichiarato | ✅ indiretta | CineMap 0 eventi: «nessuna programmazione osservata» |
-| 24 | Cinema Teatro Astra | San Giustino | PG | astrazioni.net | consentito | HTML WordPress con pagina `Programmazione` | ✅ da integrare | `200`; sede attiva, riaperta nel dicembre 2023; assente da CineMap |
+| 24 | Cinema Teatro Astra | San Giustino | PG | astrazioni.net | consentito | HTML WordPress con pagina `Programmazione` | ✅ | `200`; sede attiva, riaperta nel dicembre 2023; assente da CineMap |
 | 25 | Cinema Ed Lewis | Montone | PG | nessun sito (programma su social/WhatsApp) | — | attivo, ma solo canali social | 🟠 | eventi 2026 su montonein.it; nessuna fonte strutturata |
 | 26 | Palazzo del Monte Frumentario | Assisi | PG | nessun sito | — | progetto «Assisi in Pellicola», fonte comunale/Facebook | 🟠 | ≥2 proiezioni/settimana dichiarate; nessun sito ufficiale |
 | 27 | Sala multimediale | Cascia | PG | nessun sito | — | solo aggregatori (we-watch, mymovies) | 🟠 | identità e programmazione non confermabili da fonte ufficiale |
@@ -144,10 +163,9 @@ I temi CSS sono diversi (`zen25`, `postmetro`, `concordia`…) e le classi pure 
 `pw_show`): **il parser deve agganciarsi ai microdata, non alle classi del tema**. Così un solo
 connettore parametrizzato copre più cinema (DRY) invece di N connettori quasi identici.
 
-## Prossime ondate
+## Ondate concluse
 
-Le schede di implementazione sono in [`connettori/`](connettori/README.md). Ordine e file da
-allegare per ogni sessione: [`connettori/README.md#ordine-di-esecuzione-obbligatorio`](connettori/README.md#ordine-di-esecuzione-obbligatorio).
+Le schede di implementazione sono in [`connettori/`](connettori/README.md).
 
 | Ondata | Contenuto | Sale coperte dopo |
 |---|---|---|
@@ -155,8 +173,10 @@ allegare per ogni sessione: [`connettori/README.md#ordine-di-esecuzione-obbligat
 | **1** | Stessa famiglia: Castello, Concordia, Metropolis — più The Space Terni (indipendente, refactor `thespace.py`) | 8 |
 | **2** | Esperia, Nido dell'Aquila, Méliès, Sant'Angelo, Caporali (schema.org) | 13 |
 | **3** | Clarici ×2 (API `movies.json`), Astra Gubbio, Sala Frau, Monicelli, Astra San Giustino (HTML) | 19 |
-| **4** | Pegasus, Don Bosco, Multisala Corso, Lucioli, Carpine (CineMap o HTML CineTuscia) | 24 |
-| **5** | Voci 🟠 con una fonte leggibile (Ed Lewis, Assisi, Cascia, Carovana, Eden) | 24–29 |
+| **4** | Pegasus, Don Bosco, Multisala Corso, Lucioli, Carpine (CineMap o HTML CineTuscia), Ed Lewis | 25 |
+
+Le cinque voci 🟠 (Ed Lewis escluso: è nel perimetro, il resto sono Assisi, Cascia, Carovana,
+Eden e il progetto Monte Frumentario) restano fuori finché una fonte leggibile non esiste.
 
 Ogni ondata: aggiornare **questo documento**, `scraper/scraper/config.py` (costanti e
 `CINEMA_LOCATIONS`), `scraper/scraper/main.py` (registrazione), aggiungere i test in

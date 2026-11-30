@@ -1,11 +1,8 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`c42a931`, 2026-11-30): copertine e trame arrivano dalle sale (CineMap,
-> pagine film schema.org, UCI), Wikidata non fornisce più trame. Verificata la programmazione delle
-> 8 sale contro i siti — referto in
-> [`reviews/verifica-programmazione-2026-11-30.md`](reviews/verifica-programmazione-2026-11-30.md) —
-> con un difetto P1 corretto (spettacolo fantasma del PostModernissimo). Backend 114 test, scraper
-> 297 (296 pass + 1 xfail).
+> Verificato su `main` (`bca23b9`, 2026-11-30): copertura estesa da 8 a **25 sale** dell'Umbria,
+> connettori, fixture, test, healthcheck e registro allineati. Gate V: una run live con 25 cinema,
+> 50 film e 355 spettacoli, 0 errori. Backend 114 test, scraper 414 (più 1 xfail).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -18,16 +15,17 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 
 | Area | Stato | Dove |
 |---|---|---|
-| Scraper | 8 connettori attivi | `scraper/copertura.md` |
+| Scraper | 25 connettori attivi (22 classi, 3 parametrizzate su più sale) | `scraper/copertura.md` |
 | Backend | 12 endpoint REST, 114 test | `backend/api.md` |
 | App | web + iOS + Android, dati dall'API | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
-**In corso / prossimo passo**: estensione della copertura a tutte le sale dell'Umbria (8 connettori
-su 30 sale note, 11 con sito noto e tecnica da analizzare — vedi `scraper/copertura.md`). Resta
+**In corso / prossimo passo**: portare in produzione la copertura a 25 sale (deploy + seed:
+`make scrape` e `make seed` sono fuori dal perimetro di questo ciclo). Restano cinque voci 🟠
+senza una fonte strutturata leggibile (Ed Lewis è nel perimetro via eventi comunali; Assisi,
+Cascia, Carovana, Eden e il progetto Monte Frumentario sono documentati in `copertura.md`). Resta
 aperto che la fonte primaria di The Space non è leggibile dalla produzione (Cloudflare 403 sugli IP
-datacenter): le due sale sono coperte dal ripiego CineMap, vedi `problemi-aperti.md`. Buco
-principale di copertura: la provincia di Terni.
+datacenter): le due sale sono coperte dal ripiego CineMap, vedi `problemi-aperti.md`.
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
 
@@ -449,3 +447,18 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   di progetto, non un'altra regola di somiglianza. Referto:
   `docs/reviews/verifica-programmazione-2026-11-30.md`. Test 114 backend, 297 scraper (296 pass + 1
   `xfail`); `make lint`, `make test`, `make test-scraper`, `make check-console` verdi.
+
+- **2026-11-30** — Copertura completa delle sale dell'Umbria: da 8 a **25**. Ricognizione live
+  (CineMap 23 schede, ANEC, una GET per sito, Overpass irraggiungibile da due mirror) e chiusura
+  delle 7 voci incerte: San Giustino e Montone entrano nel perimetro, Pavone chiuso, Eden,
+  Carovana, Cascia, Assisi restano 🟠 documentati. Nuovi connettori: Esperia, Nido dell'Aquila,
+  Méliès/Sant'Angelo (cinegatti parametrizzato), Caporali su microdata schema.org; Clarici ×2
+  sull'API ufficiale `movies.json`; Astra Gubbio, Sala Frau, Monicelli, Multisala Corso, Astra
+  San Giustino, Ed Lewis su HTML; Pegasus, Don Bosco, Lucioli, Carpine su CineMap indiretto
+  dichiarato. `config.py` porta 25 voci in `CINEMA_LOCATIONS`; `healthcheck.py` 24 endpoint
+  (UA del progetto per le fonti nuove); `report.py` deriva l'ordine da `CINEMA_LOCATIONS`. Gate V
+  unica run live: 25 cinema, 50 film, 355 spettacoli, 0 errori, `validate_output.py` senza errori
+  critici; sei sale senza film nella settimana documentate come «nessuna programmazione
+  osservata». Seed su DB temporaneo: 25 cinema; export web ok. Test: 414 scraper (`+1 xfail`),
+  114 backend. Restano «in questo piano»: deploy e seed in produzione, e la riga reale di
+  Programmazione di San Giustino quando il cinema la pubblica (oggi la view è vuota).

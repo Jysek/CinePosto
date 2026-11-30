@@ -1,6 +1,6 @@
 # Sviluppo su Windows
 
-> Verificato su `main` (`c42a931`, `2026-11-30`): conteggi allineati (114 backend, 297 scraper,
+> Verificato su `main` (`c42a931`, `2026-11-30`): conteggi allineati (114 backend, 415 scraper,
 > di cui 1 `xfail`).
 > Precedente: `feat/scraper-cinemap-fallback` (`2026-11-29`): conteggi allineati (114 backend,
 > 296 scraper).
@@ -103,7 +103,7 @@ Con `make` (scorciatoia) o con il comando `docker compose` equivalente: sono la 
 | Log del backend | `make logs` | `docker compose logs -f backend` |
 | Stato container | `make ps` | `docker compose ps` |
 | Test backend (114) | `make test` | `docker compose run --rm backend python -m pytest tests/ -q` |
-| Test scraper (297) | `make test-scraper` | `docker compose run --rm scraper python -m pytest tests/ -q` |
+| Test scraper (415) | `make test-scraper` | `docker compose run --rm scraper python -m pytest tests/ -q` |
 | Test entrypoint job (7) | `make deploy-test` | `docker compose run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q` |
 | Lint (ruff check + format) | `make lint` | `ruff check` e `ruff format --check` su backend, scraper e deploy (6 comandi, vedi il target `lint` nel `Makefile`) |
 | Messaggi di console ASCII | `make check-console` | controlla che `Makefile`, `dev.cmd` e `scripts/*.sh` stampino solo ASCII (vedi §9) |

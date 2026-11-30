@@ -696,7 +696,7 @@ Una riga per combinazione (film, cinema, data). `film_id` FK→`films.id`, `cine
 Il campo `maps_place_url` è la place URL di Google Maps del luogo salvato, **raccolta a mano**
 (su Maps si apre il luogo e si prende l'URL risolto, senza i parametri di sessione `hl`/`entry`/
 `g_ep`, che scadono). Serve all'app per aprire la scheda del luogo — nome, foto, recensioni, orari —
-invece del pin di coordinate. Niente Places API di Google (chiave, costi, privacy): 8 cinema stabili
+invece del pin di coordinate. Niente Places API di Google (chiave, costi, privacy): 25 cinema
 curati a mano bastano ed è il dato "giusto". `validate_output.py` segnala un **warning** se un
 cinema non ce l'ha (il campo è opzionale) e un **errore** se una URL presente è malformata (non
 à `https://www.google.com/maps/place/…`: manderebbe l'utente da una parte sbagliata di Maps).
