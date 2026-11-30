@@ -18,8 +18,10 @@ schermate vuote né errori nuovi in console.
 | Esito | Conteggio |
 |---|---|
 | Coppie (sala, data) confrontate | 56 |
-| Coppie identiche (film, data, orari) | 39 |
-| Coppie con solo differenze di forma del titolo | 16 |
+| Coppie senza voci né sul sito né in app | 20 (5 sale × 4 date non pubblicate) |
+| Coppie identiche, titolo compreso | 3 |
+| Coppie con sole differenze di forma del titolo (maiuscole, trattino, apostrofo) | 17 |
+| Coppie con un delta di titolo sostanziale | 15 (3 gruppi, §6) |
 | Coppie con un difetto reale | 1 (PostModernissimo, `2026-11-30`) |
 | Finding P0 | 0 |
 | Finding P1 | 1 (corretto, test di regressione) |
@@ -67,7 +69,7 @@ Celle `sito/app`, numero di orari. `–` = né il sito né l'app pubblicano quel
 | Nuovo Cinema Castello | 6/6 | 6/6 | 6/6 | – | – | – | – | 18/18 |
 | Cinema Teatro Concordia | 2/2 | 2/2 | 2/2 | – | – | – | – | 6/6 |
 | Cinema Metropolis | 1/1 | 3/3 | 3/3 | – | – | – | – | 7/7 |
-| **Totale** | 111/112 | 111/111 | 112/112 | 20/20 | 20/20 | 21/21 | 23/23 | **416/417** |
+| **Totale** | 111/112 | 111/111 | 110/110 | 20/20 | 20/20 | 21/21 | 23/23 | **416/417** |
 
 PostModernissimo, Zenith, Castello, Concordia e Metropolis **non pubblicano** il 3-6 dicembre: la
 griglia settimanale copre al massimo tre giorni avanti e la pagina non offre settimane future. Per
@@ -86,8 +88,10 @@ Tutte le coppie non elencate qui hanno **zero** differenze: stesso insieme di (f
 | the-space-corciano, the-space-terni | 2026-12-03 … 12-06 | `titolo` | Sito «SHREK - 25MO ANNIVERSARIO» / app «Shrek». Orari identici; si perde il marcatore di riedizione. |
 
 Le forme di titolo con sole differenze di maiuscole, trattino/due punti o apostrofo tipografico
-(28 combinazioni, per esempio «HUNGER GAMES: L'ALBA SULLA MIETITURA» / «Hunger Games - L'alba sulla
-mietitura») sono **ok**: stessa identità, forma scelta dal fuso fra fonti (§6).
+(17 coppie, per esempio «HUNGER GAMES: L'ALBA SULLA MIETITURA» / «Hunger Games - L'alba sulla
+mietitura») sono **ok**: stessa identità, forma scelta dal fuso fra fonti (§6). Anche i gruppi di
+§4 con il titolo sostanziale diverso hanno film, date e orari identici: il delta è solo la stringa
+mostrata.
 
 ## 5. F1 — P1 — Spettacolo fantasma del PostModernissimo (corretto)
 
