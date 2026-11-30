@@ -18,12 +18,29 @@ import requests
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[0]))
 
 from scraper.config import (
+    ASTRA_GUBBIO_URL,
+    ASTRA_SAN_GIUSTINO_PROGRAMMAZIONE_URL,
+    CAPORALI_URL,
     CINEMA_ZENITH_URL,
+    CINEGATTI_MELIES_URL,
+    CINEGATTI_SANTANGELO_URL,
+    CINEMAP_CARPINE_URL,
+    CINEMAP_DON_BOSCO_URL,
+    CINEMAP_LUCIOLI_URL,
+    CINEMAP_PEGASUS_URL,
+    CLARICI_MOVIES_URL,
     CONCORDIA_URL,
     DEFAULT_USER_AGENT,
+    ED_LEWIS_EVENTI_URL,
+    ESPERIA_URL,
+    FRAU_URL,
     METROPOLIS_URL,
+    MONICELLI_URL,
+    MULTISALA_CORSO_URL,
+    NIDO_URL,
     NUOVO_CASTELLO_URL,
     POSTMOD_CINEMA_URL,
+    PROJECT_USER_AGENT,
     REQUEST_RETRY,
     REQUEST_TIMEOUT,
     RETRY_BACKOFF,
@@ -35,6 +52,9 @@ from scraper.config import (
 TIMEOUT = REQUEST_TIMEOUT  # lo stesso limite che i connettori usano davvero
 
 UA = DEFAULT_USER_AGENT
+# Le fonti nate nella ricognizione del 2026-11-30 usano lo User-Agent
+# identificabile del progetto, come i loro connettori.
+NEW_UA = {"User-Agent": PROJECT_USER_AGENT}
 
 
 @dataclass
@@ -110,6 +130,24 @@ def run_checks() -> list[CheckResult]:
         _get("Cinema Metropolis", METROPOLIS_URL),
         # --- The Space Terni: l'id venue si risolve da qui (il token è già coperto sopra) ---
         _get("The Space Terni (venue)", THE_SPACE_CINEMAS_URL),
+        # --- fonti nate nella ricognizione del 2026-11-30 (UA del progetto) ---
+        _get("Cinema Esperia", ESPERIA_URL, headers=NEW_UA),
+        _get("Cinema Nido dell'Aquila", NIDO_URL, headers=NEW_UA),
+        _get("Nuovo Cinema Méliès", CINEGATTI_MELIES_URL, headers=NEW_UA),
+        _get("Sant'Angelo Cinematografo", CINEGATTI_SANTANGELO_URL, headers=NEW_UA),
+        _get("Clarici (API movies.json)", CLARICI_MOVIES_URL, headers=NEW_UA),
+        _get("Cinema Astra Gubbio", ASTRA_GUBBIO_URL, headers=NEW_UA),
+        _get("Nuovo Cinema Caporali", CAPORALI_URL, headers=NEW_UA),
+        _get("Cinema Sala Frau", FRAU_URL, headers=NEW_UA),
+        _get("Cinema Mario Monicelli", MONICELLI_URL, headers=NEW_UA),
+        _get("Multisala Corso", MULTISALA_CORSO_URL, headers=NEW_UA),
+        _get("Cinema Teatro Astra San Giustino", ASTRA_SAN_GIUSTINO_PROGRAMMAZIONE_URL, headers=NEW_UA),
+        _get("Sala Ed Lewis (eventi)", ED_LEWIS_EVENTI_URL, headers=NEW_UA),
+        # --- ripieghi CineMap dichiarati (sito ufficiale illeggibile) ---
+        _get("Sala Pegasus (CineMap)", CINEMAP_PEGASUS_URL, headers=NEW_UA),
+        _get("Don Bosco (CineMap)", CINEMAP_DON_BOSCO_URL, headers=NEW_UA),
+        _get("Politeama Lucioli (CineMap)", CINEMAP_LUCIOLI_URL, headers=NEW_UA),
+        _get("Nuovo Cinema Carpine (CineMap)", CINEMAP_CARPINE_URL, headers=NEW_UA),
     ]
 
 

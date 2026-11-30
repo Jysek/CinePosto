@@ -14,9 +14,13 @@ from collections import defaultdict
 import json
 from pathlib import Path
 
+from scraper.config import CINEMA_LOCATIONS
+
 MOVIES_JSON = Path(__file__).resolve().parent / "output" / "movies.json"
 
-CINEMA_ORDER = ["postmodernissimo", "the-space-corciano", "uci-perugia"]
+# L'ordine del report segue il registro (`CINEMA_LOCATIONS`): aggiungere una sala
+# non richiede un secondo elenco da tenere allineato a mano.
+CINEMA_ORDER = list(CINEMA_LOCATIONS)
 
 
 def load() -> tuple[list[dict], str]:

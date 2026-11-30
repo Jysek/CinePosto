@@ -396,6 +396,10 @@ CINEGATTI_BASE_URL = "https://www.cinegatti.it"
 # Ogni sala ha la sua pagina: il connettore è parametrizzato sullo slug della sala.
 CINEGATTI_MELIES_URL = f"{CINEGATTI_BASE_URL}/sale/cinema-melies/"
 CINEGATTI_SANTANGELO_URL = f"{CINEGATTI_BASE_URL}/sale/cinema-sant-angelo/"
+MELIES_NAME = "Nuovo Cinema Méliès"
+MELIES_SLUG = "cinema-melies"
+SANTANGELO_NAME = "Sant'Angelo Cinematografo"
+SANTANGELO_SLUG = "sant-angelo-cinematografo"
 
 CAPORALI_NAME = "Nuovo Cinema Caporali"
 CAPORALI_SLUG = "cinema-caporali"
@@ -406,6 +410,10 @@ CAPORALI_URL = f"{CAPORALI_BASE_URL}/"
 # programmazione con la chiave di sala (`Politeama` / `Supercinema`).
 CLARICI_BASE_URL = "https://www.cinemaclarici.it"
 CLARICI_MOVIES_URL = f"{CLARICI_BASE_URL}/backend/movies.json"
+CLARICI_POLITEAMA_NAME = "Multisala Politeama Clarici"
+CLARICI_POLITEAMA_SLUG = "multisala-politeama-clarici"
+CLARICI_SUPERCINEMA_NAME = "Multisala Supercinema Clarici"
+CLARICI_SUPERCINEMA_SLUG = "multisala-supercinema-clarici"
 
 ASTRA_GUBBIO_NAME = "Cinema Astra"
 ASTRA_GUBBIO_SLUG = "cinema-astra-gubbio"

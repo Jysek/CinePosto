@@ -14,15 +14,25 @@ from typing import NamedTuple
 
 from scraper.config import (
     CACHE_DIR,
+    CINEGATTI_MELIES_URL,
+    CINEGATTI_SANTANGELO_URL,
     CINEMA_LOCATIONS,
     CINEMAP_CORCIANO_URL,
     CINEMAP_TERNI_URL,
     CINEMAS_JSON,
     CITY,
+    CLARICI_POLITEAMA_NAME,
+    CLARICI_POLITEAMA_SLUG,
+    CLARICI_SUPERCINEMA_NAME,
+    CLARICI_SUPERCINEMA_SLUG,
     FILMS_JSON,
     LOG_FORMAT,
     LOG_LEVEL,
+    MELIES_NAME,
+    MELIES_SLUG,
     MOVIES_JSON,
+    SANTANGELO_NAME,
+    SANTANGELO_SLUG,
     SCHEDULE_INTERVAL_HOURS,
     SCRAPER_LOG,
     SHOWINGS_JSON,
@@ -40,9 +50,24 @@ from scraper.config import (
 from scraper.config import (
     SCRAPER_RETRY_DELAY as RETRY_DELAY,
 )
+from scraper.connectors.cinegatti import CineGattiConnector
+from scraper.connectors.cinema_astra_gubbio import CinemaAstraGubbioConnector
+from scraper.connectors.cinema_astra_san_giustino import CinemaAstraSanGiustinoConnector
+from scraper.connectors.cinema_caporali import NuovoCinemaCaporaliConnector
+from scraper.connectors.cinema_don_bosco import CinemaDonBoscoConnector
+from scraper.connectors.cinema_ed_lewis import CinemaEdLewisConnector
+from scraper.connectors.cinema_esperia import CinemaEsperiaConnector
 from scraper.connectors.cinema_metropolis import CinemaMetropolisConnector
+from scraper.connectors.cinema_monicelli import CinemaMonicelliConnector
+from scraper.connectors.cinema_multisala_corso import MultisalaCorsoConnector
+from scraper.connectors.cinema_nido_dell_aquila import CinemaNidoDellAquilaConnector
+from scraper.connectors.cinema_nuovo_carpine import NuovoCinemaCarpineConnector
+from scraper.connectors.cinema_politeama_lucioli import PoliteamaLucioliConnector
+from scraper.connectors.cinema_sala_frau import CinemaSalaFrauConnector
+from scraper.connectors.cinema_sala_pegasus import CinemaSalaPegasusConnector
 from scraper.connectors.cinema_teatro_concordia import CinemaTeatroConcordiaConnector
 from scraper.connectors.cinema_zenith import CinemaZenithConnector
+from scraper.connectors.clarici import ClariciConnector
 from scraper.connectors.nuovo_cinema_castello import NuovoCinemaCastelloConnector
 from scraper.connectors.postmodernissimo import PostModernissimoConnector
 from scraper.connectors.thespace import TheSpaceConnector
@@ -204,6 +229,29 @@ def run_scraper() -> ScrapeSummary:
         NuovoCinemaCastelloConnector(),
         CinemaTeatroConcordiaConnector(),
         CinemaMetropolisConnector(),
+        # --- ricognizione del 2026-11-30: sale con schema.org ---
+        CinemaEsperiaConnector(),
+        CinemaNidoDellAquilaConnector(),
+        CineGattiConnector(MELIES_NAME, MELIES_SLUG, CINEGATTI_MELIES_URL),
+        CineGattiConnector(SANTANGELO_NAME, SANTANGELO_SLUG, CINEGATTI_SANTANGELO_URL),
+        NuovoCinemaCaporaliConnector(),
+        # --- Clarici: un solo backend, due sale distinte ---
+        ClariciConnector("Politeama", CLARICI_POLITEAMA_NAME, CLARICI_POLITEAMA_SLUG, label="CLARICI POLITEAMA"),
+        ClariciConnector(
+            "Supercinema", CLARICI_SUPERCINEMA_NAME, CLARICI_SUPERCINEMA_SLUG, label="CLARICI SUPERCINEMA"
+        ),
+        # --- HTML dedicato ---
+        CinemaAstraGubbioConnector(),
+        CinemaSalaFrauConnector(),
+        CinemaMonicelliConnector(),
+        MultisalaCorsoConnector(),
+        CinemaAstraSanGiustinoConnector(),
+        CinemaEdLewisConnector(),
+        # --- fonte indiretta CineMap dichiarata ---
+        CinemaSalaPegasusConnector(),
+        CinemaDonBoscoConnector(),
+        PoliteamaLucioliConnector(),
+        NuovoCinemaCarpineConnector(),
     ]
 
     all_films: list[Film] = []

@@ -22,6 +22,21 @@ CONNECTOR_CLASSES = (
     "NuovoCinemaCastelloConnector",
     "CinemaTeatroConcordiaConnector",
     "CinemaMetropolisConnector",
+    "CinemaEsperiaConnector",
+    "CinemaNidoDellAquilaConnector",
+    "CineGattiConnector",
+    "ClariciConnector",
+    "CinemaAstraGubbioConnector",
+    "NuovoCinemaCaporaliConnector",
+    "CinemaSalaFrauConnector",
+    "CinemaSalaPegasusConnector",
+    "CinemaMonicelliConnector",
+    "CinemaDonBoscoConnector",
+    "MultisalaCorsoConnector",
+    "PoliteamaLucioliConnector",
+    "NuovoCinemaCarpineConnector",
+    "CinemaAstraSanGiustinoConnector",
+    "CinemaEdLewisConnector",
 )
 
 
@@ -69,8 +84,9 @@ def test_run_scraper_returns_active_films_and_fresh_sources(stubbed_run):
     summary = main_module.run_scraper()
 
     assert summary.active_films == 2
-    # Otto istanze di connettore (TheSpaceConnector due volte): tutte producono film.
-    assert summary.fresh_sources == 8
+    # Venticinque istanze di connettore (TheSpaceConnector, CineGattiConnector e
+    # ClariciConnector due volte): tutte producono film.
+    assert summary.fresh_sources == 25
 
 
 def test_run_scraper_does_not_count_removed_films(stubbed_run):
