@@ -194,9 +194,10 @@ def _is_poster_filename(pic: str) -> bool:
 def _fetch_entity_details(entity_id: str) -> dict | None:
     """Estrae i metadati utili dall'entità Wikidata.
 
-    Property lette: P18 immagine → poster, P57 regista (con lookup ricorsivo
-    del nome), P2047 durata, P577 data di pubblicazione → year. Più label
-    it/en per titolo e original_title, e la prima description disponibile.
+    Property lette: P18 immagine → poster (solo se il nome file è da locandina),
+    P57 regista (con lookup ricorsivo del nome), P2047 durata, P577 data di
+    pubblicazione → year. Più label it/en per titolo e original_title. La
+    description NON viene estratta: la trama arriva solo dalle sale.
     """
     try:
         resp = requests.get(

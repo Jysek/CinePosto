@@ -164,7 +164,7 @@ def _year_from_dates(node: dict) -> int | None:
 def _movie_metadata_from_node(node: dict) -> dict:
     """Costruisce il dict dei metadati del film, omettendo i campi assenti."""
     metadata: dict = {}
-    poster = _image_url(node.get("image"))
+    poster = _safe_http_url(_image_url(node.get("image")))
     if poster:
         metadata["poster"] = poster
     description = _clean_text(node.get("description"))
@@ -358,8 +358,9 @@ def clear_movie_cache() -> None:
 
 
 def _is_cinemap_film_page(url: str) -> bool:
-    """True se l'URL è una scheda film CineMap (host, non URL di prenotazione)."""
-    return urlparse(url).netloc.lower().endswith(_CINEMAP_HOST)
+    """True se l'URL è una scheda film CineMap (host esatto o suo sottodominio)."""
+    host = (urlparse(url).hostname or "").lower()
+    return host == _CINEMAP_HOST or host.endswith("." + _CINEMAP_HOST)
 
 
 def _movie_slug(url: str) -> str | None:
@@ -401,10 +402,16 @@ def enrich_films_with_movie_pages(session: requests.Session, films: list[Film]) 
         if slug not in _MOVIE_CACHE:
             try:
                 response = retry_request("get", url, session, label="CINEMAP")
-                _MOVIE_CACHE[slug] = extract_movie_metadata(response.text)
             except Exception as exc:
                 logger.warning("CineMap: pagina film non leggibile %s: %s", url, exc)
                 continue
+            metadata = extract_movie_metadata(response.text)
+            # Una pagina 200 senza `Movie` (restyling, errore, challenge) non è un
+            # risultato: in `--loop` il processo resta vivo e non va cachata, o il
+            # film resterebbe senza metadati per tutta la vita del processo.
+            if not metadata:
+                continue
+            _MOVIE_CACHE[slug] = metadata
         _apply_movie_metadata(film, _MOVIE_CACHE[slug])
 
 

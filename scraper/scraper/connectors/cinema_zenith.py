@@ -68,7 +68,14 @@ class CinemaZenithConnector(BaseConnector):
 
         films = filter_films_to_dates(films, target_dates)
         # Le home page portano solo il one-liner: la trama vera sta nella pagina film.
-        fill_synopses_from_film_pages(session, films, cinema_name=self.cinema_name, label="ZENITH", errors=errors)
+        fill_synopses_from_film_pages(
+            session,
+            films,
+            cinema_name=self.cinema_name,
+            label="ZENITH",
+            base_url=CINEMA_ZENITH_BASE_URL,
+            errors=errors,
+        )
         return ScrapeResult(films=films, errors=errors)
 
     def _extract(self, page_html: str) -> list[Film]:

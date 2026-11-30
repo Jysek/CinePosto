@@ -6,11 +6,13 @@ from pathlib import Path
 import re
 from unittest import mock
 
+import requests
 import responses
 
-from scraper.config import CINEMA_ZENITH_URL, CINEMA_ZENITH_WEEK_URL, PROJECT_USER_AGENT
+from scraper.config import CINEMA_ZENITH_BASE_URL, CINEMA_ZENITH_URL, CINEMA_ZENITH_WEEK_URL, PROJECT_USER_AGENT
+from scraper.connectors.base import fill_synopses_from_film_pages
 from scraper.connectors.cinema_zenith import CinemaZenithConnector
-from scraper.models import Film
+from scraper.models import Film, Showing
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -238,3 +240,28 @@ def test_keeps_one_liner_when_film_page_fails():
     assert len(result.errors) == 1
     assert result.errors[0].phase == "detail"
     assert result.errors[0].url == ONE_LINER_FILM_URL
+
+
+@responses.activate
+def test_synopsis_helper_never_fetches_a_host_outside_the_cinema():
+    # `source_url` arriva dal markup della fonte: un `@id` ostile non deve far
+    # partire una GET verso la rete interna.
+    internal = "http://169.254.169.254/latest/meta-data/"
+    responses.add(responses.GET, internal, body="<article><p>Trama interna</p></article>", status=200)
+    film = Film(
+        title="Ostile",
+        title_normalized="ostile",
+        description=None,
+        present_in=[Showing(cinema="Cinema Zenith", cinema_slug="cinema-zenith", date=TODAY, source_url=internal)],
+    )
+
+    fill_synopses_from_film_pages(
+        requests.Session(),
+        [film],
+        cinema_name="Cinema Zenith",
+        label="ZENITH",
+        base_url=CINEMA_ZENITH_BASE_URL,
+    )
+
+    assert len(responses.calls) == 0
+    assert film.description is None

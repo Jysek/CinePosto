@@ -348,6 +348,44 @@ def test_enrichment_ignores_the_thespace_booking_url():
     assert film.description is None
 
 
+def test_extract_movie_metadata_rejects_non_http_poster():
+    for bad_poster in ("/relativo.jpg", "javascript:alert(1)", "data:image/png;base64,AAAA"):
+        node = _movie_node()
+        node["image"] = bad_poster
+        assert "poster" not in extract_movie_metadata(_movie_html(node))
+
+
+@responses.activate
+def test_enrichment_rejects_lookalike_cinemap_host():
+    # Suffisso tampone: `cinemap.it.evil.test` non è CineMap, anche se inizia per "cinemap.it".
+    lookalike = "https://www.cinemap.it.evil.test/film/dio-ride"
+    responses.add(responses.GET, lookalike, body=_movie_html(_movie_node()), status=200)
+
+    film = _film_with_source("Dio ride", lookalike)
+    enrich_films_with_movie_pages(requests.Session(), [film])
+
+    assert len(responses.calls) == 0
+    assert film.source_poster is None
+
+
+@responses.activate
+def test_empty_movie_page_is_not_cached():
+    url = "https://www.cinemap.it/corciano/film/dio-ride"
+    responses.add(responses.GET, url, body="<html></html>", status=200)
+    responses.add(responses.GET, url, body=_movie_html(_movie_node()), status=200)
+
+    first = _film_with_source("Dio ride", url)
+    enrich_films_with_movie_pages(requests.Session(), [first])
+    assert first.source_poster is None
+
+    # La pagina 200 senza `Movie` non è un risultato: la seconda volta si riprova.
+    second = _film_with_source("Dio ride", url)
+    enrich_films_with_movie_pages(requests.Session(), [second])
+
+    assert len(responses.calls) == 2
+    assert second.source_poster == "https://image.tmdb.org/t/p/original/dio-ride.jpg"
+
+
 @responses.activate
 def test_scrape_cinemap_fills_source_poster_and_description_from_movie_page():
     event = _event("Dio ride", "2026-11-29T16:45:00.000Z")
