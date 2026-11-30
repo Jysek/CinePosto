@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 import requests
 
+from scraper.errors import make_error
 from scraper.http import retry_request
 from scraper.models import Film, Showing
 from scraper.normalizer import normalize_duration, normalize_genres, normalize_title
@@ -336,16 +337,25 @@ def _fetch_events(session: requests.Session, url: str) -> list[dict]:
     return extract_screening_events(response.text)
 
 
-def _fetch_events_leniently(session: requests.Session, url: str) -> list[dict]:
+def _fetch_events_leniently(
+    session: requests.Session,
+    url: str,
+    errors: list | None = None,
+    cinema_name: str = "",
+) -> list[dict]:
     """Come `_fetch_events`, ma una pagina che fallisce non azzera quelle già lette.
 
     Se il blocco settimanale risponde 500 o va in timeout, i film di oggi sono già in
     mano: meglio una sala coperta per un giorno che una sala sparita per un errore di rete.
+    Il chiamante può passare `errors` per rendere l'errore visibile in `errors.json`
+    (i connettori a fonte indiretta lo fanno: la sala non ha un altro modo di segnalare).
     """
     try:
         return _fetch_events(session, url)
     except Exception as exc:
         logger.warning("CineMap: richiesta fallita per %s: %s", url, exc)
+        if errors is not None:
+            errors.append(make_error(cinema_name or "CineMap", exc, "scrape", url=url))
         return []
 
 
@@ -450,6 +460,7 @@ def scrape_cinemap(
     cinema_name: str,
     cinema_slug: str,
     dates: list[str],
+    errors: list | None = None,
 ) -> list[Film]:
     """Raccoglie la programmazione della finestra `dates` con una pagina «oggi» e i blocchi.
 
@@ -457,17 +468,25 @@ def scrape_cinemap(
     contiene quella data. Il ciclo chiede quindi la **prima** data ancora scoperta: con una
     finestra di otto giorni bastano al massimo due blocchi, e un blocco che non aggiunge
     nulla interrompe il giro (niente richieste ripetute sulla stessa settimana).
+
+    `errors`, se passato, raccoglie gli errori di rete delle pagine: utile alle sale che
+    usano CineMap come fonte indiretta e non hanno altro canale di segnalazione.
     """
     if not cinema_url:
         return []
 
-    events = _fetch_events_leniently(session, cinema_url)
+    events = _fetch_events_leniently(session, cinema_url, errors=errors, cinema_name=cinema_name)
     for _ in range(_BLOCK_FETCH_LIMIT):
         missing = [date for date in dates if date not in _covered_dates(events)]
         if not missing:
             break
         before = _covered_dates(events)
-        block = _fetch_events_leniently(session, f"{cinema_url}?{_WEEK_QUERY_PARAM}={missing[0]}")
+        block = _fetch_events_leniently(
+            session,
+            f"{cinema_url}?{_WEEK_QUERY_PARAM}={missing[0]}",
+            errors=errors,
+            cinema_name=cinema_name,
+        )
         if not block:
             break
         events.extend(block)

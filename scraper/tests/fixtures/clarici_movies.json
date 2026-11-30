@@ -1,0 +1,491 @@
+[
+    {
+        "id": "hexeilregnodellestreghe",
+        "title": "HEXE - IL REGNO DELLE STREGHE",
+        "duration": 103,
+        "cinemas": {
+            "Politeama": [
+                "Gio 26\/11: 16:30(4K) 18:45(4K)",
+                "Ven 27\/11: 16:30 18:45",
+                "Sab 28\/11: 15:00(4K) 17:15(4K) 19:30(4K)",
+                "Dom 29\/11: 15:00(4K) 17:15(4K) 19:30(4K)",
+                "Mar 01\/12: 16:30(4K) 18:45(4K)",
+                "Mer 02\/12: 16:30(4K)(5\u20ac) 18:45(4K)(5\u20ac)"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "1236",
+            "Supercinema": ""
+        },
+        "description": "Billie Doe, un'adolescente impulsiva e non convenzionale, scopre di avere abilit\u00e0 magiche che la portano dalla periferia a Hexe, un regno di streghe. Con la cauta madre Alice indaga sui segreti di famiglia legati al mondo delle streghe.",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-hexeilregnodellestreghe-27a6db20.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/d1SyM7yyiYpALoSZVwJtINGX3sa.jpg",
+        "genre": "Avventura \/ Animazione \/ Famiglia \/ Fantasy \/ Commedia",
+        "director": "Jason Hand",
+        "trailer": "3yTZi6aXTDo",
+        "isVisible": true,
+        "featured": true,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": false,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-11-26",
+        "order": 0,
+        "backdropFocus": 36
+    },
+    {
+        "id": "hungergameslalbasullamietitura",
+        "title": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
+        "duration": 158,
+        "cinemas": {
+            "Politeama": [
+                "Mer 25\/11: 17:30(4K)(5\u20ac) 21:00(4K)(5\u20ac)",
+                "Gio 26\/11: 17:30 21:00",
+                "Ven 27\/11: 17:30 21:00",
+                "Sab 28\/11: 15:00 18:00 21:00",
+                "Dom 29\/11: 15:00 18:00 21:00",
+                "Mar 01\/12: 17:30 21:00",
+                "Mer 02\/12: 17:30(5\u20ac) 21:00(5\u20ac)"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "1234",
+            "Supercinema": ""
+        },
+        "description": "",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-hungergameslalbasullamietitura-c3d52f42.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/v6qJrvLOIEvfKUAhy1xNUtruOs0.jpg",
+        "backdropFocus": 43,
+        "genre": "Fantascienza \/ Azione \/ Avventura",
+        "director": "Francis Lawrence",
+        "trailer": "Nr5M3PhPrEo",
+        "isVisible": true,
+        "featured": true,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": false,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-11-19",
+        "order": 1
+    },
+    {
+        "id": "scroogeeglispiritidelnatale",
+        "title": "SCROOGE E GLI SPIRITI DEL NATALE",
+        "duration": 115,
+        "cinemas": {
+            "Politeama": [
+                "Mer 25\/11: 16:45(5\u20ac) 19:00(5\u20ac) 21:15(5\u20ac)",
+                "Gio 26\/11: 17:00 19:15 21:30",
+                "Ven 27\/11: 21:30",
+                "Sab 28\/11: 15:15 17:30 19:45 22:00",
+                "Dom 29\/11: 15:15 17:30 19:45 22:00",
+                "Mar 01\/12: 21:30",
+                "Mer 02\/12: 17:00(5\u20ac) 19:15(5\u20ac) 21:30(5\u20ac)"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "1230",
+            "Supercinema": ""
+        },
+        "description": "",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-scroogeeglispiritidelnatale-abfde707.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/6VlTpWnm6DjNlK1NKFv1o4eMU33.jpg",
+        "genre": "Fantasy \/ Commedia",
+        "director": "Ti West",
+        "trailer": "FATCofGu-6k",
+        "isVisible": true,
+        "featured": false,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": false,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-11-12",
+        "order": 2,
+        "backdropFocus": 33
+    },
+    {
+        "id": "unweekendartificiale",
+        "title": "UN WEEKEND ARTIFICIALE",
+        "duration": 100,
+        "cinemas": {
+            "Politeama": [
+                "Mer 25\/11: 17:30(5\u20ac) 19:30(5\u20ac) 21:30(5\u20ac)",
+                "Gio 26\/11: 17:30 19:30 21:30",
+                "Ven 27\/11: 17:30 19:30",
+                "Sab 28\/11: 17:30 19:30 21:30",
+                "Dom 29\/11: 17:30 19:30 21:30",
+                "Mar 01\/12: 17:30 19:30",
+                "Mer 02\/12: 17:30(5\u20ac) 19:30(5\u20ac) 21:30(5\u20ac)"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "1229",
+            "Supercinema": ""
+        },
+        "description": "Leonardo, parrucchiere fiorentino, viene invitato insieme ad altri sei sconosciuti in una villa da sogno per partecipare a un esperimento senza precedenti: dovranno scoprire chi tra di loro \u00e8 un umanoide creato con l\u2019intelligenza artificiale. Un incasinatissimo weekend di sospetti, emozioni e colpi di scena\u2026 prima che siano i sentimenti e la vita vera a mandare tutti in tilt.",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-unweekendartificiale-5896b060.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/nVPP93B7w3hAq4LGRrgAv76ZS3R.jpg",
+        "backdropFocus": 31,
+        "genre": "Commedia",
+        "director": "Leonardo Pieraccioni",
+        "trailer": "FlfJ4uKGMuw",
+        "isVisible": true,
+        "featured": false,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": false,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-11-12",
+        "order": 3
+    },
+    {
+        "id": "ilgattocolcappello",
+        "title": "IL GATTO COL CAPPELLO",
+        "duration": 91,
+        "cinemas": {
+            "Politeama": [
+                "Mer 25\/11: 17:00(5\u20ac)",
+                "Sab 28\/11: 15:30",
+                "Dom 29\/11: 15:30"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "1228",
+            "Supercinema": ""
+        },
+        "description": "Scopri Il Gatto col Cappello come non l\u2019hai mai visto prima! Dal meraviglioso e stravagante mondo di Dr. Seuss, Il Gatto col Cappello arriva per la prima volta sul grande schermo da protagonista di un film d\u2019animazione: un\u2019avventura epica, inedita e piena di brio, dove regnano magia, caos e tanta allegria. Facendo ci\u00f2 che gli riesce meglio, il Gatto porta gioia ai bambini con il suo umorismo esilarante, unico e irriverente, trasportandoli in un viaggio fantastico verso un mondo mai visto prima.",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-ilgattocolcappello-4157a674.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/tqaEZxmZyzvN0bPXHRKmJHxXVVe.jpg",
+        "backdropFocus": 41,
+        "genre": "Animazione \/ Commedia \/ Avventura \/ Fantasy \/ Famiglia",
+        "director": "Erica Rivinoja",
+        "trailer": "bCZo-8YVjgs",
+        "isVisible": true,
+        "featured": false,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": false,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-11-05",
+        "order": 4
+    },
+    {
+        "id": "sedomaninontorno",
+        "title": "SE DOMANI NON TORNO",
+        "duration": 106,
+        "cinemas": {
+            "Politeama": [
+                "Mer 25\/11: 19:00(5\u20ac) 21:15(5\u20ac)"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "1226",
+            "Supercinema": ""
+        },
+        "description": "Giulia \u00e8 la figlia ideale. Studia, disegna, sogna di vivere in una brughiera, colleziona scatole e regala sorrisi dolcissimi. Poi una sera scompare, inghiottita da una morte assurda: un femminicidio. Travolto dal dolore pi\u00f9 atroce che un padre possa sopportare, Gino Cecchettin sceglie di non stare in silenzio, si interroga sugli esiti pi\u00f9 efferati di una cultura patriarcale che ancora ci riguarda e trova le parole per ricordare chi era Giulia e cosa ha imparato da lei. In questa lunga lettera scritta insieme a Marco Franzoso, Gino ripercorre la sua storia di padre, i giorni della gioia e quelli del dolore. Commuove e invita a \u201ccostruire un\u2019alleanza tra i sessi, anzich\u00e9 consolidare la prevaricazione di uno sull\u2019altro\u201d. Ci esorta ad ascoltare le giovani e i giovani del nostro Paese e a lavorare insieme per costruire relazioni fondate sull\u2019empatia e sul rispetto reciproco.",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-sedomaninontorno-96cc5e4c.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/uIztlFaiWBy0tOLPPmJtFeINliV.jpg",
+        "backdropFocus": 42,
+        "genre": "Dramma",
+        "director": "Paola Randi",
+        "trailer": "M4T73uO9VxQ",
+        "isVisible": true,
+        "featured": false,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": false,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-11-05",
+        "order": 5
+    },
+    {
+        "id": "lanottedellefragole",
+        "title": "LA NOTTE DELLE FRAGOLE",
+        "duration": 91,
+        "cinemas": {
+            "Supercinema": [
+                "Gio 26\/11: 17:30 19:30 21:30",
+                "Ven 27\/11: 17:30 19:30 21:30",
+                "Sab 28\/11: 15:30 17:30 19:30 21:30",
+                "Dom 29\/11: 15:30 17:30 19:30 21:30",
+                "Mar 01\/12: 17:30 19:30 21:30",
+                "Mer 02\/12: 17:30(5\u20ac) 19:30(5\u20ac) 21:30(5\u20ac)"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "",
+            "Supercinema": "798"
+        },
+        "description": "Valentino (Valentino Picone) ha una vita perfettamente organizzata, accanto alla moglie Elena (Anna Foglietta) e a Carolina (Giovanna Rosace), la figlia adolescente di lei. Il suo equilibrio viene per\u00f2 stravolto dall\u2019arrivo di Salvo (Salvo Ficarra), ex marito di Elena e padre di Carolina, un uomo impulsivo, disordinato e imprevedibile. Dopo una lite con la compagna Tania (Giulia Fiume), Salvo chiede ospitalit\u00e0 per una sola notte, ma finisce per stabilirsi in casa, scatenando una serie di equivoci, bugie e situazioni esilaranti. L\u2019arrivo di Francesca (Vittoria Puccini), la sua nuova fiamma, complica ulteriormente la situazione, mettendo a dura prova i gi\u00e0 fragili equilibri familiari. Tra convivenze impossibili, amori inattesi e seconde possibilit\u00e0, i protagonisti scopriranno che la vita, soprattutto in amore, raramente segue i piani prestabiliti.",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-lanottedellefragole-e6d51f35.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/yVBsmVBD5DKJRX1U5PVXlVL6L35.jpg",
+        "genre": "Commedia",
+        "director": "Alessandro Genovesi",
+        "trailer": "BaevOlsiAjI",
+        "isVisible": true,
+        "featured": true,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": false,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-11-26",
+        "order": 6,
+        "backdropFocus": 31
+    },
+    {
+        "id": "tipresentoifotter",
+        "title": "TI PRESENTO I FOTTER",
+        "duration": 105,
+        "cinemas": {
+            "Supercinema": [
+                "Gio 26\/11: 17:15 19:30 21:45",
+                "Ven 27\/11: 17:15 19:30 21:45",
+                "Sab 28\/11: 15:15 17:30 22:00",
+                "Dom 29\/11: 15:15 17:30 22:00",
+                "Mar 01\/12: 17:15 19:30 21:45",
+                "Mer 02\/12: 17:15(5\u20ac) 19:30(5\u20ac) 21:45(5\u20ac)"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "",
+            "Supercinema": "797"
+        },
+        "description": "Un giovane di nome Henry, figlio di Greg e Pam Focker, si ritrova ad affrontare il caos familiare quando decide di sposare una donna volitiva che sembra essere completamente diversa dalla sua fidanzata ideale.",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-tipresentoifotter-daab46ee.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/1zcCFBcqEQtAtXDh6EoBPy16RLR.jpg",
+        "backdropFocus": 25,
+        "genre": "Commedia \/ Romance",
+        "director": "John Hamburg",
+        "trailer": "qtqQVu0ReCY",
+        "isVisible": true,
+        "featured": false,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": false,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-11-26",
+        "order": 7
+    },
+    {
+        "id": "dioride",
+        "title": "DIO RIDE",
+        "duration": 114,
+        "cinemas": {
+            "Supercinema": [
+                "Mer 25\/11: 17:00(5\u20ac) 19:15(5\u20ac) 21:30(5\u20ac)",
+                "Gio 26\/11: 17:00 21:30",
+                "Ven 27\/11: 17:00 21:30",
+                "Sab 28\/11: 15:00 17:15 19:30",
+                "Dom 29\/11: 15:00 17:15 19:30",
+                "Mar 01\/12: 17:00 21:30",
+                "Mer 02\/12: 17:00(5\u20ac) 21:30(5\u20ac)"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "",
+            "Supercinema": "792"
+        },
+        "description": "Nel cuore del \u2018600, Frate Leopoldo da Casamacchia racconta il Vangelo con una gioia e una libert\u00e0 mai viste prima. Mentre la Chiesa parla in latino, lui parla alla gente di un Dio vicino, capace di portare sollievo, speranza e persino di ridere insieme agli uomini. La sua voce si diffonde di villaggio in villaggio, conquistando migliaia di persone e svuotando le chiese. L\u2019eco del suo messaggio arriva fino a Roma, dove il Papa affida il caso al cardinale Maculani, il pi\u00f9 autorevole inquisitore del tempo. Quello che nasce come un processo si trasforma in un confronto inatteso, capace di mettere in crisi convinzioni apparentemente incrollabili. Mentre il destino di Leopoldo sembra segnato, il dubbio comincia a cambiare anche chi lo giudica. Perch\u00e9 si pu\u00f2 spegnere una voce, ma non ci\u00f2 che quella voce ha lasciato negli altri.",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-dioride-e6276d5a.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/uceTF8vmIOkIFL98Y9ZGGZ0rAJt.jpg",
+        "genre": "Commedia \/ Dramma",
+        "director": "Giovanni Veronesi",
+        "trailer": "GyQz-5xlIsc",
+        "isVisible": true,
+        "featured": false,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": false,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-10-29",
+        "order": 8,
+        "backdropFocus": 19
+    },
+    {
+        "id": "ilrumoredellecosenuove",
+        "title": "IL RUMORE DELLE COSE NUOVE",
+        "duration": 113,
+        "cinemas": {
+            "Supercinema": [
+                "Mer 25\/11: 17:00(5\u20ac) 19:15(5\u20ac) 21:30(5\u20ac)",
+                "Gio 26\/11: 19:15",
+                "Ven 27\/11: 19:15",
+                "Sab 28\/11: 19:45 21:45",
+                "Dom 29\/11: 19:45 21:45",
+                "Mar 01\/12: 19:15",
+                "Mer 02\/12: 19:15(5\u20ac)"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "",
+            "Supercinema": "796"
+        },
+        "description": "Andrea \u00e8 un fotografo, Andreina un\u2019infermiera, e se oggi Andrea \u00e8 ancora vivo \u00e8 perch\u00e9 Andreina gli ha donato un pezzo di s\u00e9. Umberto al lavoro allevia il dolore e a casa lo infligge ad Alba, che aveva sogni semplici e ora ha smesso di sognare. Ralph di mestiere riproduce suoni, Viola \u00e8 un\u2019attrice che ha scelto di recitare anche nella vita. E poi c\u2019\u00e8 Mirko, che ha dieci anni ma fa tanto rumore. Tre famiglie, che per anni si sono sfiorate nelle strade di Milano senza conoscersi, trascorrono le loro esistenze fra rancori, bugie e momenti di felicit\u00e0 finch\u00e9 un incontro imprevisto non stravolge tutto. Allora il caos prende il sopravvento sul fragile equilibrio che le regge e rischia di spazzarle via.",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-ilrumoredellecosenuove-099bc536.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/2kTMqZFLJvIATtvfwoMk0OewkW7.jpg",
+        "genre": "Dramma",
+        "director": "Paolo Genovese",
+        "trailer": "KKWO4jLB24U",
+        "isVisible": true,
+        "featured": false,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": false,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-11-12",
+        "order": 9,
+        "backdropFocus": 23
+    },
+    {
+        "id": "shaunvitadapecoraoperazionezucca",
+        "title": "SHAUN, VITA DA PECORA - OPERAZIONE Z.U.C.C.A.",
+        "duration": 88,
+        "cinemas": {
+            "Supercinema": [
+                "Mer 25\/11: 17:15(5\u20ac)"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "1223",
+            "Supercinema": "793"
+        },
+        "description": "Halloween \u00e8 alle porte. Shaun e tutti gli animali della fattoria si preparano per festeggiarlo al meglio coltivando un magnifico campo di zucche. Ma quando tutto sembrava ormai pronto, il contadino misteriosamente scompare e arriva dal bosco uno spaventoso mostro. Sar\u00e0 compito di Shaun e i suoi amici salvare la fattoria dalla pelosa creatura e ritrovare l\u2019amato contadino in tempo per la grande festa. Tra esperimenti impazziti e colpi di scena inaspettati, sar\u00e0 un\u2019avventura a tutta pecora per tutta la famiglia.",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-shaunvitadapecoraoperazionezucca-2c5cfd76.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/wiknXwyB7PTpW8jInA4tZr7QYCe.jpg",
+        "backdropFocus": 52,
+        "genre": "Animazione \/ Commedia \/ Famiglia \/ Avventura \/ Horror",
+        "director": "Steve Cox",
+        "trailer": "oRhl9lMvpf4",
+        "isVisible": true,
+        "featured": false,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": false,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-10-29",
+        "order": 10
+    },
+    {
+        "id": "wildhorsenine",
+        "title": "WILD HORSE NINE",
+        "duration": 117,
+        "cinemas": {
+            "Supercinema": [
+                "Mer 25\/11: 19:15(5\u20ac) 21:30(5\u20ac)"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "",
+            "Supercinema": "794"
+        },
+        "description": "Cile, 1973. Chris e Lee sono due agenti della CIA distaccati in Sud America, costretti ad affrontare un complicato viaggio da Santiago all'Isola di Pasqua che metter\u00e0 a dura prova la loro fiducia reciproca.",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-wildhorsenine-8094ca08.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/3uLA0ujne91bkzFStZICCYeqhnt.jpg",
+        "backdropFocus": 71,
+        "genre": "Commedia \/ Crime \/ Thriller",
+        "director": "Martin McDonagh",
+        "trailer": "djscxQOf8bo",
+        "isVisible": true,
+        "featured": false,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": false,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-11-05",
+        "order": 11
+    },
+    {
+        "id": "yellowletters",
+        "title": "YELLOW LETTERS",
+        "duration": 128,
+        "cinemas": {
+            "Politeama": [
+                "Mar 01\/12: 17:30 20:15"
+            ]
+        },
+        "webticIds": {
+            "Politeama": "1238",
+            "Supercinema": ""
+        },
+        "description": "La vita di Derya e Aziz, una celebre coppia di artisti turchi, viene sconvolta all'indomani della prima del loro nuovo spettacolo. Improvvisamente finiti nel mirino dello Stato, Aziz, che \u00e8 anche professore all\u2019Universit\u00e0 di Ankara, riceve una \u201clettera gialla\u201d che lo informa del suo licenziamento. Costretti a trasferirsi a Istanbul, senza lavoro, i  due devono ridefinire il loro stile di vita e confrontarsi con un doloroso compromesso tra impegno politico e necessit\u00e0 di sopravvivenza.",
+        "image": "https:\/\/www.cinemaclarici.it\/backend\/media\/poster-hr-yellowletters-89a3acf2.jpg",
+        "backdrop": "https:\/\/image.tmdb.org\/t\/p\/w1280\/jF0cgfoBkmJyknP2nii2NdhChWs.jpg",
+        "genre": "Dramma",
+        "director": "\u0130lker \u00c7atak",
+        "trailer": "H7xL5HJqnQ4",
+        "isVisible": true,
+        "featured": false,
+        "isVM14": false,
+        "isVM18": false,
+        "isRassegna": true,
+        "isEvento": false,
+        "isTeatro": false,
+        "isVO": false,
+        "validFrom": "2026-11-25T00:00:00.000Z",
+        "validTo": "2026-12-02T23:59:59.999Z",
+        "notes": "",
+        "firstShow": "2026-12-01",
+        "order": 13,
+        "backdropFocus": 45
+    }
+]
