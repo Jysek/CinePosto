@@ -21,7 +21,7 @@ from scraper.config import (
     PROJECT_USER_AGENT,
     get_week_dates,
 )
-from scraper.connectors.base import BaseConnector
+from scraper.connectors.base import BaseConnector, fill_synopses_from_film_pages
 from scraper.connectors.schema_org import extract_screening_events, filter_films_to_dates
 from scraper.errors import make_error
 from scraper.http import retry_request
@@ -66,7 +66,17 @@ class CinemaZenithConnector(BaseConnector):
             errors.append(make_error(self.cinema_name, exc, "scrape", url=last_url))
             return ScrapeResult(errors=errors)
 
-        return ScrapeResult(films=filter_films_to_dates(films, target_dates), errors=errors)
+        films = filter_films_to_dates(films, target_dates)
+        # Le home page portano solo il one-liner: la trama vera sta nella pagina film.
+        fill_synopses_from_film_pages(
+            session,
+            films,
+            cinema_name=self.cinema_name,
+            label="ZENITH",
+            base_url=CINEMA_ZENITH_BASE_URL,
+            errors=errors,
+        )
+        return ScrapeResult(films=films, errors=errors)
 
     def _extract(self, page_html: str) -> list[Film]:
         """Delega all'estrattore condiviso, passando il contesto del cinema."""

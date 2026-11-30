@@ -1,10 +1,8 @@
 # PostModernissimo — scheda connettore
 
-> Verificato su `4c18aa7` (`2026-11-21`): la risoluzione del permalink `/extra/` cerca dentro il
-> record (brace-matching, con la finestra piatta come rete di sicurezza) e la fusione per slug
-> completa il permalink dalla voce `/films/` successiva quando la risoluzione fallisce (P1-P2 di
-> [`../../reviews/postmodernissimo-extra-route-20261120.md`](../../reviews/postmodernissimo-extra-route-20261120.md)).
-> Nessuna richiesta live in questa sessione; markup osservato in una run reale del 2026-11-20.
+> Verificato su `09ae080` (2026-11-30): il `content` RSC è accettato solo se è una trama, altrimenti
+> si ricade sulla pagina di dettaglio. La risoluzione del permalink `/extra/` resta quella verificata
+> su `4c18aa7` (`2026-11-21`); nessuna richiesta live, markup osservato in una run reale.
 
 > **Stato**: 🟢 in produzione, connettore storico · Perugia (PG) · Nessuna autenticazione.
 > Il comportamento tecnico generale è in [`../architecture.md`](../architecture.md#postmodernissimo);
@@ -38,7 +36,7 @@ finestre di ricerca, estrae:
 
 | Campo | Helper | Finestra | Contenuto |
 |---|---|---|---|
-| `content` | `_extract_content` | +3000 char | **sinossi intera**, stringa JSON |
+| `content` | `_extract_content` | +3000 char | **trama**, stringa JSON: accettata solo se ≥40 caratteri, con lettere e non un solo importo (es. `$23`) |
 | `details` | `_extract_details` | +3000 char | `genere`, `regia`, `durata`, `youtube_cover` |
 | `shows` | `_extract_shows` | +5000 / array +20000 char | `date` (`YYYYMMDD`), `orario`, `opzioni` |
 
@@ -80,7 +78,10 @@ senza link (vedi §3, route `/extra/`) viene saltato, non inseguito.
 
 1. **`content` del payload RSC** — la sinossi intera, dato strutturato (scelta preferita):
    prima quello della homepage, poi, se manca, quello della pagina di dettaglio (voce col
-   giusto slug, per non prendere un film correlato);
+   giusto slug, per non prendere un film correlato). Un `content` che non è una trama viene
+   **scartato**: meno di 40 caratteri, senza lettere o un solo importo (`$23`, `€ 12,50`). In
+   quel caso la ricerca scorre la finestra fino al primo candidato valido e, se non ce n'è,
+   si passa al punto 2;
 2. **primo paragrafo della pagina di dettaglio** (`article p, .film-content p, .description p`);
 3. **`<meta name="description">`** — il CMS la tronca a ~100 caratteri a metà parola: è
    l'ultima spiaggia, si usa così com'è, senza inventare il testo mancante.

@@ -72,6 +72,19 @@ def normalize_title(title: str) -> str:
     return t
 
 
+def strip_c_a_suffix(title: str) -> str:
+    """Rimuove il solo suffisso finale «C.A.»/«C.A» da un titolo mostrato.
+
+    UCI appende al titolo il marcatore «C.A.» che non fa parte del film: qui si
+    toglie la coda, lasciando intatto il resto (una «C.A.» dentro il titolo resta).
+    `normalize_title` usa lo stesso pattern per la chiave di dedup; questa
+    funzione serve al titolo mostrato all'utente.
+    """
+    if not title:
+        return ""
+    return _C_A_SUFFIX.sub("", title)
+
+
 def title_key(title: str) -> str:
     """Chiave di confronto aggressiva: minuscole, senza punteggiatura né spazi.
 

@@ -192,6 +192,35 @@ def test_seed_flags_active_rows_sharing_the_same_title_with_null_year(session, t
     assert len(_films(session)) == 2  # nessuna fusione automatica: possono essere remake con anno ignoto
 
 
+def test_seed_stores_synopsis_as_plain_text(session, tmp_path):
+    """Una sinossi HTML arriva al DB come testo semplice: nessun `<p>` nella colonna."""
+    _write_run(
+        tmp_path,
+        films=[_film_entry("Film", year=2026, synopsis="<p><strong>Trama</strong> vera</p>")],
+    )
+    seed_from_json(session, tmp_path)
+
+    film = _films(session)[0]
+    assert film.synopsis == "Trama vera"
+    assert "<" not in film.synopsis
+
+
+def test_seed_does_not_overwrite_metadata_with_none_or_empty_string(session, tmp_path):
+    """Una run successiva senza regia e con sinossi vuota non cancella i dati esistenti."""
+    _write_run(
+        tmp_path,
+        films=[_film_entry("Film", year=2026, director="Regista", synopsis="Trama vera")],
+    )
+    seed_from_json(session, tmp_path)
+
+    _write_run(tmp_path, films=[_film_entry("Film", year=2026, director="", synopsis="")])
+    seed_from_json(session, tmp_path)
+
+    film = _films(session)[0]
+    assert film.director == "Regista"
+    assert film.synopsis == "Trama vera"
+
+
 def test_second_seed_with_the_guard_changes_nothing(session, tmp_path):
     """Due run identiche su dati puliti: la seconda non cambia nulla e la guardia è silenziosa."""
     _write_run(tmp_path, films=[_film_entry("Uno", year=2024, wikidata_id="Q1"), _film_entry("Due", year=2025)])

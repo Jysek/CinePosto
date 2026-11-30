@@ -7,6 +7,7 @@ import json
 import logging
 
 from scraper.config import HISTORY_DIR, MOVIES_JSON, REMOVAL_THRESHOLD_DAYS
+from scraper.connectors.base import is_weak_synopsis
 from scraper.models import Film, Showing
 from scraper.normalizer import pick_fuller_description, title_key
 
@@ -100,8 +101,14 @@ def merge_films(new_films: list[Film], previous_data: list[dict], today: str) ->
             if not film.poster and prev.get("poster"):
                 film.poster = prev["poster"]
             # Non si declassa: una sinossi intera non si perde perché la nuova run
-            # porta la meta description tronca di un'altra fonte.
-            film.description = pick_fuller_description(film.description, prev.get("description"))
+            # porta la meta description tronca di un'altra fonte. Eccezione: una
+            # descrizione precedente debole (one-liner Wikidata, testo troncato) non
+            # deve battere la trama vera appena raccolta solo perché è più lunga; la
+            # si ignora solo quando la run ha davvero una descrizione nuova.
+            previous_description = prev.get("description")
+            if film.description and is_weak_synopsis(previous_description):
+                previous_description = None
+            film.description = pick_fuller_description(film.description, previous_description)
 
         else:
             film.history = [{"date": today, "action": "added"}]

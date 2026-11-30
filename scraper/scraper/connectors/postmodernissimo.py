@@ -29,6 +29,17 @@ logger = logging.getLogger(__name__)
 # Valore del campo `content` del payload RSC: stringa JSON con escape (\n, \u00e0…).
 _CONTENT_VALUE_RE = re.compile(r'"content":"((?:[^"\\]|\\.)*)"')
 
+# Finestra di ricerca di `content` dal match del film: oltre questa distanza il
+# campo appartiene a un altro record.
+_CONTENT_WINDOW = 3000
+
+# Soglia minima perché un `content` RSC sia una trama e non un prezzo, una riga di
+# servizio o un'etichetta: sotto questa lunghezza la pagina dettaglio è più affidabile.
+_MIN_SYNOPSIS_CHARS = 40
+
+# Un `content` che è solo un importo ("$23", "€ 12,50") non è una sinossi.
+_PRICE_ONLY_RE = re.compile(r"^\s*[$€£]?\s*\d+(?:[.,]\d{1,2})?\s*(?:€|\$|£)?\s*$")
+
 # Chunk del payload RSC di Next.js: `self.__next_f.push([1,"..."])`.
 _RSC_PUSH_RE = re.compile(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)', re.DOTALL)
 
@@ -52,6 +63,23 @@ _FALLBACK_WINDOW = 3000
 # payload porta ancora per le proiezioni fuori cartellone.
 _FILMS_ROUTE = "/films/"
 _EXTRA_ROUTE = "/extra/"
+
+
+def _is_synopsis_candidate(text: str) -> bool:
+    """True se `text` può essere una trama e non un prezzo o una riga troppo corta.
+
+    Il payload RSC mette in `"content"` anche importi (`"$23"`) e testi di servizio:
+    scartarli qui fa ricadere `fetch_film_detail` sulla pagina del film, che è la
+    fonte della trama vera.
+    """
+    if not text:
+        return False
+    candidate = text.strip()
+    if len(candidate) < _MIN_SYNOPSIS_CHARS:
+        return False
+    if not any(char.isalpha() for char in candidate):
+        return False
+    return not _PRICE_ONLY_RE.match(candidate)
 
 
 def _decode_html_entities(text: str) -> str:
@@ -361,24 +389,29 @@ class PostModernissimoConnector(BaseConnector):
         return ""
 
     def _extract_content(self, text: str, start: int) -> str:
-        """Estrae il campo `content` (sinossi intera) dell'oggetto film vicino al match.
+        """Estrae la prima sinossi valida nel campo `content` vicino al match.
 
         Il payload RSC porta la sinossi in `"content":"..."`: non è una chiave
         su cui fa match il regex dei film, quindi si cerca in una finestra e si
         scarta il valore se una nuova voce film (`{"id":`) è iniziata nel
-        frattempo. È una stringa JSON: `json.loads` ne scioglie gli escape
-        (`\\n`, `\\u00e0`).
+        frattempo. Il primo `content` può non essere una trama (un prezzo
+        `"$23"`, una riga di servizio): si scorre la finestra fino al primo
+        candidato valido e, se non ce n'è, si torna `""` così il chiamante
+        ricade sulla pagina di dettaglio. È una stringa JSON: `json.loads` ne
+        scioglie gli escape (`\\n`, `\\u00e0`).
         """
-        m = _CONTENT_VALUE_RE.search(text, start, start + 3000)
-        if not m:
-            return ""
         next_movie = text.find('{"id":', start + 1)
-        if 0 <= next_movie < m.start():
-            return ""
-        try:
-            return json.loads(f'"{m.group(1)}"')
-        except json.JSONDecodeError:
-            return m.group(1)
+        for m in _CONTENT_VALUE_RE.finditer(text, start, start + _CONTENT_WINDOW):
+            if 0 <= next_movie < m.start():
+                # Da qui in poi i `content` appartengono al film successivo.
+                break
+            try:
+                value = json.loads(f'"{m.group(1)}"')
+            except json.JSONDecodeError:
+                value = m.group(1)
+            if _is_synopsis_candidate(value):
+                return value
+        return ""
 
     def _extract_details(self, text: str, start: int) -> dict:
         """Estrae l'oggetto `details` (genere, regia, durata) vicino al match del film.

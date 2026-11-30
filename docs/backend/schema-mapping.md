@@ -1,8 +1,8 @@
 # Schema mapping — JSON scraper → DB backend
 
-> Verificato su `cd3804c` (2026-11-19): tabella `dataset_meta` (§3.1) e ordine del
-> seed (§4, §5).
-> Precedente: fase-19 (`2026-10-03`) — campo `maps_place_url` nel JSON e nella tabella `cinemas` (§1).
+> Verificato su `09ae080` (2026-11-30): sinossi ridotta a testo semplice al confine del seed,
+> confronto sul testo semplice, titolo visibile aggiornato a chiave naturale invariata e campi
+> vuoti che non sovrascrivono (§2). Restano validi `dataset_meta` (§3.1) e l'ordine del seed (§4, §5).
 
 > **Riferimento autorevole** per lo script di seed e per qualsiasi futura modifica al mapping.
 > Allineato alle decisioni L1-L5 e D1-D5 (tabella in [`panoramica.md`](../panoramica.md) §6).
@@ -97,7 +97,7 @@ Schema completamente in **inglese** (decisione L1+L2): tabelle DB e chiavi JSON 
 | JSON | DB column | Note |
 |------|-----------|------|
 | `"id"` (stringa) | ❌ NON usato come PK | Serve solo come **chiave di join** con `showings.json`. È il titolo normalizzato dello scraper (`title_normalized`) e **conserva le cifre finali**: «Amori e incantesimi 2» ha id «Amori e incantesimi 2», che è un altro film rispetto a «Amori e incantesimi». |
-| `title` | `title` | |
+| `title` | `title` | Se la riga esiste già e `normalize_title(title)` non è cambiato, il titolo **visibile** viene aggiornato alla forma nuova (`_refresh_title`); `title_normalized` e `year` restano quelli della riga |
 | `title_normalized` | `title_normalized` | ⚠️ **rinormalizzare nel backend** — la normalizzazione dello scraper può differire (em-dash). Meglio NON fidarsi del campo del JSON e ricalcolare via `normalize_title()`, che fonde anche **`&` → `e`** (UCI `AMORI & INCANTESIMI 2` = The Space `Amori e incantesimi 2`). |
 | `original_title` | `original_title` | nullable |
 | `year` | `year` | int, nullable. ⚠️ In SQL `NULL ≠ NULL`: con `year` NULL la `UNIQUE(title_normalized, year)` **non blocca duplicati a livello DB** — la dedup è garantita dal lookup applicativo in `get_by_natural_key`: un anno NULL è **jolly solo se il candidato è unico** e viene **adottato** (completato) quando incontra l'anno valorizzato. Con più candidati omonimi (remake) non si unisce nulla. |
@@ -105,7 +105,7 @@ Schema completamente in **inglese** (decisione L1+L2): tabelle DB e chiavi JSON 
 | `genres` (array) | `genres` (string CSV) | `",".join(genres)` |
 | `director` | `director` | nullable |
 | `poster` | `poster_url` | |
-| `description` | `synopsis` | In update si scrive solo se **più completa** di quella presente (`_pick_fuller_synopsis`): una meta description tronca a metà parola (finisce con `...`) non sovrascrive mai una sinossi intera, e una sinossi intera aggiorna sempre una tronca. |
+| `description` | `synopsis` | Al confine del seed il testo è ridotto a **testo semplice** (`_plain_text`): i tag HTML non entrano mai nel DB. In update si scrive solo se **più completa** di quella presente (`_pick_fuller_synopsis`), con il confronto sul testo semplice (una riga con tag non vince per la lunghezza grezza): una meta description tronca a metà parola (finisce con `...`) non sovrascrive mai una sinossi intera, e una sinossi intera aggiorna sempre una tronca |
 | `wikidata_id` | `wikidata_id` | UNIQUE, nullable. **Secondo segnale di identità** (dopo la chiave naturale): si scrive solo quando è libero, mai quando è già di un'altra riga — vedi la tabella dei casi sotto |
 | — | `id` (DB) | PK autoincrement, generato dal DB |
 | — | `created_at` | default `now()` |
@@ -126,7 +126,7 @@ per ogni record film nel JSON:
         "genres": ",".join(record.get("genres") or []),
         "director": record.get("director"),
         "poster_url": record.get("poster"),
-        "synopsis": record.get("description"),
+        "synopsis": _plain_text(record.get("description")),  # niente tag HTML nel DB
         "original_title": record.get("original_title"),
         "wikidata_id": record.get("wikidata_id"),
     }
@@ -154,10 +154,20 @@ per ogni record film nel JSON:
 
 Regole di dettaglio:
 
+- al confine del seed la sinossi passa da `_plain_text` (in `seed_from_json.py`): i tag di blocco
+  diventano spazio, i tag residui si tolgono, le entità si decodificano, gli spazi si collassano.
+  Il DB non contiene mai HTML; anche il confronto per decidere quale sinossi tenere avviene sul
+  testo semplice (`_pick_fuller_synopsis`), così una riga con tag non vince per la lunghezza grezza;
+- un campo `None` o una stringa vuota nel JSON non sovrascrive un metadato già presente
+  (`_update_metadata`): l'assenza non è un'istruzione di cancellazione;
 - il riuso via `wikidata_id` **non cambia la chiave naturale** (`title_normalized`, `year`) né
   `title`: se una run futura ripropone la forma vecchia senza wikidata, il lookup per chiave deve
   continuare a trovare quella riga — ogni cambio di chiave riapre la porta ai doppioni. La chiave
   è interna: la sua stabilità vale più del titolo corrente;
+- quando invece è la riga della chiave naturale a essere aggiornata, il solo `title` **visibile**
+  segue la forma nuova se `normalize_title` resta uguale (`_refresh_title`): «Mustang C.A.» e
+  «Mustang» hanno la stessa chiave, quindi il titolo mostrato può passare alla forma pulita senza
+  creare una riga nuova;
 - il conflitto di identità **non è un errore**: il seed continua, logga `WARNING` e conta.
   Mai `DELETE` nemmeno in conflitto: le due righe restano e la fusione è una decisione umana
   (`python -m app.maintenance.dedup_films --merge A:B`).

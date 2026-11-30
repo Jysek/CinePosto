@@ -151,14 +151,66 @@ def test_pick_fuller_description_prefers_text_without_ellipsis_cut():
 def test_extract_content_reads_the_field_even_when_details_come_first():
     """Il campo `content` non è ancorato all'ordine delle chiavi dell'oggetto."""
     connector = PostModernissimoConnector()
-    payload = '{"id":1,"details":{"durata":null},"content":"Sinossi dopo i dettagli"}'
+    synopsis = "Sinossi che arriva dopo i dettagli dell'oggetto."
+    payload = f'{{"id":1,"details":{{"durata":null}},"content":"{synopsis}"}}'
 
-    assert connector._extract_content(payload, 0) == "Sinossi dopo i dettagli"
+    assert connector._extract_content(payload, 0) == synopsis
 
 
 def test_extract_content_ignores_content_of_the_next_movie():
     """Un film senza content non si prende quello della voce successiva."""
     connector = PostModernissimoConnector()
     payload = '{"id":1,"title":"A"}{"id":2,"title":"B","content":"Di B"}'
+
+    assert connector._extract_content(payload, 0) == ""
+
+
+@responses.activate
+def test_price_content_is_discarded_and_detail_synopsis_takes_over():
+    """Un `content` che è solo un prezzo non è una trama: vince la pagina del film."""
+    responses.add(responses.GET, POSTMOD_CINEMA_URL, body=_homepage("$23"), status=200)
+    responses.add(
+        responses.GET,
+        PERMALINK,
+        body=_detail_html(f"<article><p>{FULL_SYNOPSIS}</p></article>"),
+        status=200,
+    )
+
+    result = PostModernissimoConnector().scrape("2026-06-12", dates=["2026-06-12"])
+
+    assert len(result.films) == 1
+    assert result.films[0].description == FULL_SYNOPSIS
+
+
+@responses.activate
+def test_real_synopsis_from_payload_is_not_replaced_by_detail():
+    """Una trama vera nella finestra resta intatta: il dettaglio non la sovrascrive."""
+    responses.add(responses.GET, POSTMOD_CINEMA_URL, body=_homepage(FULL_SYNOPSIS), status=200)
+    responses.add(
+        responses.GET,
+        PERMALINK,
+        body=_detail_html("<article><p>Testo diverso dalla homepage.</p></article>"),
+        status=200,
+    )
+
+    result = PostModernissimoConnector().scrape("2026-06-12", dates=["2026-06-12"])
+
+    assert result.films[0].description == FULL_SYNOPSIS
+
+
+def test_extract_content_skips_price_and_returns_later_synopsis():
+    """Nella stessa finestra il primo content può essere un prezzo: si prende il successivo valido."""
+    connector = PostModernissimoConnector()
+    payload = (
+        '{"id":1,"title":"A","content":"$23","details":{},'
+        '"content":"Una trama vera, abbastanza lunga da essere presa sul serio."}'
+    )
+
+    assert connector._extract_content(payload, 0) == "Una trama vera, abbastanza lunga da essere presa sul serio."
+
+
+def test_extract_content_returns_empty_when_only_a_price_is_present():
+    connector = PostModernissimoConnector()
+    payload = '{"id":1,"title":"A","content":"$23","details":{}}'
 
     assert connector._extract_content(payload, 0) == ""

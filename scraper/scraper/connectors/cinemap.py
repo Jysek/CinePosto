@@ -24,13 +24,18 @@ import requests
 
 from scraper.http import retry_request
 from scraper.models import Film, Showing
-from scraper.normalizer import normalize_title
+from scraper.normalizer import normalize_duration, normalize_genres, normalize_title
 
 logger = logging.getLogger(__name__)
 
 _ROME = ZoneInfo("Europe/Rome")
 _SCREENING_EVENT = "ScreeningEvent"
 _ALLOWED_URL_SCHEMES = {"http", "https"}
+
+# Le uniche pagine con metadati sono le schede film di CineMap. Il ripiego può
+# lasciare come `source_url` l'URL di prenotazione The Space: non è una scheda
+# film e interrogarla sarebbe una richiesta sprecata.
+_CINEMAP_HOST = "cinemap.it"
 
 # CineMap rende la programmazione di oggi nella pagina senza query e un blocco
 # **lun–dom** quando l'URL porta un `date` qualsiasi dentro quel blocco: il parametro
@@ -64,26 +69,133 @@ def _iter_ld_nodes(payload: object) -> Iterator[dict]:
             nodes.extend(node)
 
 
-def extract_screening_events(html: str) -> list[dict]:
-    """Estrae i `ScreeningEvent` da tutti i blocchi `application/ld+json` della pagina.
+def _iter_ld_payloads(html: str) -> Iterator[object]:
+    """Restituisce i payload JSON dei blocchi `application/ld+json` leggibili.
 
     Un blocco malformato non ferma gli altri: si logga e si prosegue, perché la pagina
     porta anche WebSite, MovieTheater e BreadcrumbList che non ci servono.
     """
-    events: list[dict] = []
     for script in BeautifulSoup(html, "lxml").select('script[type="application/ld+json"]'):
         raw = script.string or script.get_text()
         if not raw.strip():
             continue
         try:
-            payload = json.loads(raw)
+            yield json.loads(raw)
         except json.JSONDecodeError as exc:
             logger.warning("CineMap: blocco JSON-LD illeggibile (%s)", exc)
-            continue
+
+
+def extract_screening_events(html: str) -> list[dict]:
+    """Estrae i `ScreeningEvent` da tutti i blocchi `application/ld+json` della pagina."""
+    events: list[dict] = []
+    for payload in _iter_ld_payloads(html):
         for node in _iter_ld_nodes(payload):
             if node.get("@type") == _SCREENING_EVENT:
                 events.append(node)
     return events
+
+
+_MOVIE_TYPE = "Movie"
+
+
+def _node_types(node: dict) -> list[str]:
+    """Etichette `@type` di un nodo: stringa, lista oppure URL completo schema.org."""
+    raw = node.get("@type")
+    values = raw if isinstance(raw, list) else [raw]
+    types: list[str] = []
+    for value in values:
+        if isinstance(value, str) and value:
+            # schema.org accetta sia "Movie" sia "https://schema.org/Movie".
+            types.append(value.rsplit("/", 1)[-1].rsplit(":", 1)[-1])
+    return types
+
+
+def _is_movie_node(node: dict) -> bool:
+    """True se il nodo è un `Movie`; esclude `MovieTheater`, che contiene "Movie"."""
+    return _MOVIE_TYPE in _node_types(node)
+
+
+def _clean_text(value: object) -> str | None:
+    """Stringa ripulita, oppure None se il valore non è testo utile."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    return text or None
+
+
+def _image_url(value: object) -> str | None:
+    """URL del poster da `image`, che può essere stringa, oggetto o lista."""
+    if isinstance(value, str):
+        return value.strip() or None
+    if isinstance(value, dict):
+        for key in ("url", "contentUrl"):
+            url = _clean_text(value.get(key))
+            if url:
+                return url
+    if isinstance(value, list):
+        for item in value:
+            url = _image_url(item)
+            if url:
+                return url
+    return None
+
+
+def _person_name(value: object) -> str | None:
+    """Nome del regista: stringa, oggetto con `name`, o lista di persone."""
+    if isinstance(value, str):
+        return value.strip() or None
+    if isinstance(value, dict):
+        return _clean_text(value.get("name"))
+    if isinstance(value, list):
+        names = [name for name in (_person_name(item) for item in value) if name]
+        return ", ".join(names) or None
+    return None
+
+
+def _year_from_dates(node: dict) -> int | None:
+    """Anno dai primi 4 caratteri di `datePublished`/`dateCreated`."""
+    for key in ("datePublished", "dateCreated"):
+        raw = node.get(key)
+        if isinstance(raw, str) and len(raw) >= 4 and raw[:4].isdigit():
+            return int(raw[:4])
+    return None
+
+
+def _movie_metadata_from_node(node: dict) -> dict:
+    """Costruisce il dict dei metadati del film, omettendo i campi assenti."""
+    metadata: dict = {}
+    poster = _safe_http_url(_image_url(node.get("image")))
+    if poster:
+        metadata["poster"] = poster
+    description = _clean_text(node.get("description"))
+    if description:
+        metadata["description"] = description
+    director = _person_name(node.get("director"))
+    if director:
+        metadata["director"] = director
+    duration = normalize_duration(node.get("duration"))
+    if duration:
+        metadata["duration"] = duration
+    genres = normalize_genres(node.get("genre"))
+    if genres:
+        metadata["genres"] = genres
+    year = _year_from_dates(node)
+    if year:
+        metadata["year"] = year
+    return metadata
+
+
+def extract_movie_metadata(html: str) -> dict:
+    """Estrae i metadati del primo nodo `Movie` dai blocchi JSON-LD della pagina film.
+
+    Ritorna solo le chiavi valorizzate: `poster`, `description`, `director`,
+    `duration` ("N min"), `genres`, `year`. Pagina senza Movie o malformata → `{}`.
+    """
+    for payload in _iter_ld_payloads(html):
+        for node in _iter_ld_nodes(payload):
+            if _is_movie_node(node):
+                return _movie_metadata_from_node(node)
+    return {}
 
 
 def local_start(event: dict) -> datetime | None:
@@ -235,6 +347,74 @@ def _covered_dates(events: list[dict]) -> set[str]:
     return {start.strftime("%Y-%m-%d") for start in (local_start(e) for e in events) if start is not None}
 
 
+# Cache per slug: la pagina film è la stessa per Terni e Corciano (cambia solo il
+# segmento città nell'URL), quindi la seconda sala non rifà la richiesta.
+_MOVIE_CACHE: dict[str, dict] = {}
+
+
+def clear_movie_cache() -> None:
+    """Svuota la cache dei metadati film (isolamento nei test)."""
+    _MOVIE_CACHE.clear()
+
+
+def _is_cinemap_film_page(url: str) -> bool:
+    """True se l'URL è una scheda film CineMap (host esatto o suo sottodominio)."""
+    host = (urlparse(url).hostname or "").lower()
+    return host == _CINEMAP_HOST or host.endswith("." + _CINEMAP_HOST)
+
+
+def _movie_slug(url: str) -> str | None:
+    """Slug del film: ultimo segmento del path, senza query, in minuscolo."""
+    segments = [segment for segment in urlparse(url).path.split("/") if segment]
+    if not segments:
+        return None
+    return segments[-1].lower()
+
+
+def _apply_movie_metadata(film: Film, metadata: dict) -> None:
+    """Riempe solo i campi ancora vuoti: il dato della sala non viene sovrascritto."""
+    if not film.source_poster and metadata.get("poster"):
+        film.source_poster = metadata["poster"]
+    if not film.description and metadata.get("description"):
+        film.description = metadata["description"]
+    if not film.genres and metadata.get("genres"):
+        film.genres = list(metadata["genres"])
+    if not film.director and metadata.get("director"):
+        film.director = metadata["director"]
+    if not film.duration and metadata.get("duration"):
+        film.duration = metadata["duration"]
+    if film.year is None and metadata.get("year"):
+        film.year = metadata["year"]
+
+
+def enrich_films_with_movie_pages(session: requests.Session, films: list[Film]) -> None:
+    """Arricchisce i Film con i metadati della pagina film CineMap (JSON-LD `Movie`).
+
+    Una richiesta per slug, poi cache di modulo condivisa fra Terni e Corciano. Un
+    errore di rete o di parsing di una pagina è non fatale: si logga e si prosegue.
+    """
+    for film in films:
+        source_url = film.present_in[0].source_url if film.present_in else None
+        url = _safe_http_url(source_url)
+        slug = _movie_slug(url) if url else None
+        if not url or not slug or not _is_cinemap_film_page(url):
+            continue
+        if slug not in _MOVIE_CACHE:
+            try:
+                response = retry_request("get", url, session, label="CINEMAP")
+            except Exception as exc:
+                logger.warning("CineMap: pagina film non leggibile %s: %s", url, exc)
+                continue
+            metadata = extract_movie_metadata(response.text)
+            # Una pagina 200 senza `Movie` (restyling, errore, challenge) non è un
+            # risultato: in `--loop` il processo resta vivo e non va cachata, o il
+            # film resterebbe senza metadati per tutta la vita del processo.
+            if not metadata:
+                continue
+            _MOVIE_CACHE[slug] = metadata
+        _apply_movie_metadata(film, _MOVIE_CACHE[slug])
+
+
 def scrape_cinemap(
     session: requests.Session,
     cinema_url: str,
@@ -266,4 +446,6 @@ def scrape_cinemap(
             logger.warning("CineMap: il blocco per %s non ha aggiunto date, mi fermo", missing[0])
             break
 
-    return events_to_films(events, cinema_name, cinema_slug, dates)
+    films = events_to_films(events, cinema_name, cinema_slug, dates)
+    enrich_films_with_movie_pages(session, films)
+    return films

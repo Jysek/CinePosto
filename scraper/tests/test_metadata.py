@@ -62,7 +62,6 @@ def test_enrich_populates_all_fields_from_wikidata():
     film = _empty_film()
     wiki_data = {
         "poster": "https://wiki.com/p.jpg",
-        "description": "Wiki desc",
         "director": "Wiki Director",
         "duration": "120 min",
         "original_title": "Original Title",
@@ -70,10 +69,29 @@ def test_enrich_populates_all_fields_from_wikidata():
     with patch.object(meta, "_search_wikidata", return_value=wiki_data):
         enrich_film(film)
     assert film.poster == "https://wiki.com/p.jpg"
-    assert film.description == "Wiki desc"
     assert film.director == "Wiki Director"
     assert film.duration == "120 min"
     assert film.original_title == "Original Title"
+
+
+def test_enrich_skips_when_only_synopsis_missing():
+    """La trama non arriva da Wikidata: senza altri buchi non si interroga l'API."""
+    film = _complete_film()
+    film.description = None
+    with patch.object(meta, "_search_wikidata") as mock_search:
+        enrich_film(film)
+        mock_search.assert_not_called()
+    assert film.description is None
+
+
+def test_enrich_never_writes_description_from_wikidata():
+    """La trama arriva solo dalle sale: un one-liner Wikidata non deve entrare."""
+    film = _empty_film()
+    wiki_data = {"description": "film del 2026 diretto da Wikidatista"}
+    with patch.object(meta, "_search_wikidata", return_value=wiki_data) as mock_search:
+        enrich_film(film)
+    mock_search.assert_called()
+    assert film.description is None
 
 
 def test_enrich_does_not_overwrite_existing_fields():
@@ -101,6 +119,28 @@ def test_enrich_falls_back_to_normalized_title():
     with patch.object(meta, "_search_wikidata", side_effect=[None, {"poster": "https://p.jpg"}]):
         enrich_film(film)
     assert film.poster == "https://p.jpg"
+
+
+def test_source_poster_is_promoted_without_any_wikidata_query():
+    """Con poster della sala e altri campi pieni, Wikidata non viene interrogata."""
+    film = _complete_film()
+    film.poster = None
+    film.source_poster = "https://cinema.example/poster.jpg"
+    with patch.object(meta, "_search_wikidata") as mock_search:
+        enrich_film(film)
+        mock_search.assert_not_called()
+    assert film.poster == "https://cinema.example/poster.jpg"
+
+
+def test_source_poster_wins_over_wikidata_poster():
+    """Se mancano altri campi la query parte, ma il poster resta quello della sala."""
+    film = _empty_film()
+    film.source_poster = "https://cinema.example/poster.jpg"
+    wiki_data = {"poster": "https://wiki.com/p.jpg", "director": "Wiki Director"}
+    with patch.object(meta, "_search_wikidata", return_value=wiki_data):
+        enrich_film(film)
+    assert film.poster == "https://cinema.example/poster.jpg"
+    assert film.director == "Wiki Director"
 
 
 # --- _search_wikidata cache ---
@@ -172,3 +212,42 @@ def test_sparql_resets_failure_counter_on_success():
             result = meta._sparql_query("SELECT ?x WHERE { ?x ?y ?z }")
     assert meta._consecutive_failures == 0
     assert result == [{"x": "val"}]
+
+
+# --- _fetch_entity_details: P18 è una locandina? ---
+
+
+def _entity_response(entity_id: str, pic: str | None = None) -> object:
+    """Risposta finta di Special:EntityData con il solo P18 (e la label it)."""
+    claims: dict = {}
+    if pic is not None:
+        claims["P18"] = [{"mainsnak": {"datavalue": {"value": pic}}}]
+    entity = {"claims": claims, "labels": {"it": {"value": "Titolo"}}, "descriptions": {}}
+    return type(
+        "R",
+        (),
+        {
+            "status_code": 200,
+            "raise_for_status": lambda self: None,
+            "json": lambda self: {"entities": {entity_id: entity}},
+        },
+    )()
+
+
+def test_fetch_entity_details_discards_p18_that_is_not_a_poster():
+    """Una foto del festival non è una locandina: niente poster, altre property intatte."""
+    pic = "Cristian Mungiu at 2026 Cannes Film Festival 03.jpg"
+    with patch("scraper.metadata.requests.get", return_value=_entity_response("Q1", pic)):
+        result = meta._fetch_entity_details("Q1")
+    assert result is not None
+    assert "poster" not in result
+    assert result["wikidata_id"] == "Q1"
+    assert result["title"] == "Titolo"
+
+
+@pytest.mark.parametrize("pic", ["Film poster XYZ.jpg", "Locandina XYZ.jpg", "MANIFESTO XYZ.jpg"])
+def test_fetch_entity_details_accepts_p18_with_poster_filename(pic):
+    with patch("scraper.metadata.requests.get", return_value=_entity_response("Q1", pic)):
+        result = meta._fetch_entity_details("Q1")
+    assert result is not None
+    assert result["poster"] == f"https://commons.wikimedia.org/wiki/Special:FilePath/{pic}"

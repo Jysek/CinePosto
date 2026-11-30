@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 import html
+import json
 import logging
 import re
 
+from bs4 import BeautifulSoup
 import requests
 
 from scraper.config import (
@@ -19,14 +22,106 @@ from scraper.connectors.base import BaseConnector
 from scraper.errors import make_error
 from scraper.http import retry_request
 from scraper.models import CinemaError, Film, ScrapeResult, Showing
-from scraper.normalizer import normalize_genres, normalize_title
+from scraper.normalizer import normalize_duration, normalize_genres, normalize_title, strip_c_a_suffix
 
 logger = logging.getLogger(__name__)
+
+# Tag che nelle descrizioni HTML dell'API aprono un nuovo paragrafo.
+_BLOCK_BREAK_RE = re.compile(r"</p\s*>|<br\s*/?>|</div\s*>", re.IGNORECASE)
+# Etichetta promozionale che l'API antepone ad alcune trame.
+_ALT_CONTENT_PREFIX_RE = re.compile(r"^\s*CONTENUTO\s+ALTERNATIVO\s*[:\-]?\s*", re.IGNORECASE)
+# Coda fissa sugli ingressi in sala: non fa parte della trama.
+_MINUTES_WARNING_RE = re.compile(
+    r"\s*Si\s+ricorda\s+che\s+il\s+film\s+inizi\w*\s+(?:circa\s+)?\d+\s+minut[oi].*$",
+    re.IGNORECASE | re.DOTALL,
+)
+
+# schema.org: la pagina film porta un nodo `Movie` con durata ISO e regia.
+_MOVIE_TYPE = "Movie"
 
 
 def _strip_html(text: str) -> str:
     """Rimuove i tag HTML dalle descrizioni (l'API UCI le fornisce come HTML)."""
     return re.sub(r"<[^>]+>", "", html.unescape(text)).strip()
+
+
+def _clean_description(raw: str) -> str | None:
+    """Pulisce la descrizione HTML dell'API UCI.
+
+    I blocchi HTML diventano paragrafi separati da `\\n\\n`, si toglie
+    l'etichetta «CONTENUTO ALTERNATIVO» e la coda fissa sui minuti di
+    ingresso, poi si collassano gli spazi dentro ogni paragrafo. Testo vuoto
+    o di sola punteggiatura → None.
+    """
+    if not raw:
+        return None
+    text = _BLOCK_BREAK_RE.sub("\n\n", raw)
+    text = _strip_html(text)
+    text = _ALT_CONTENT_PREFIX_RE.sub("", text, count=1)
+    text = _MINUTES_WARNING_RE.sub("", text)
+    paragraphs = [re.sub(r"\s+", " ", paragraph).strip() for paragraph in text.split("\n\n")]
+    cleaned = "\n\n".join(paragraph for paragraph in paragraphs if paragraph)
+    return cleaned or None
+
+
+def _iter_ld_nodes(payload: object) -> Iterator[dict]:
+    """Cammina un payload JSON-LD gestendo liste e `@graph`."""
+    nodes = [payload]
+    while nodes:
+        node = nodes.pop()
+        if isinstance(node, dict):
+            graph = node.get("@graph")
+            if isinstance(graph, list):
+                nodes.extend(graph)
+            yield node
+        elif isinstance(node, list):
+            nodes.extend(node)
+
+
+def _node_is_movie(node: dict) -> bool:
+    """True se il nodo è un `Movie` (schema.org accetta anche l'URL completo)."""
+    raw = node.get("@type")
+    values = raw if isinstance(raw, list) else [raw]
+    return any(
+        isinstance(value, str) and value.rsplit("/", 1)[-1].rsplit(":", 1)[-1] == _MOVIE_TYPE for value in values
+    )
+
+
+def _director_name(value: object) -> str | None:
+    """Nome del regista da stringa, oggetto con `name` o lista di oggetti."""
+    if isinstance(value, list):
+        names = [name for name in (_director_name(item) for item in value) if name]
+        return ", ".join(names) or None
+    if isinstance(value, dict):
+        return _director_name(value.get("name"))
+    if isinstance(value, str):
+        return value.strip() or None
+    return None
+
+
+def _extract_detail_metadata(html_text: str) -> dict:
+    """Estrae durata e regia dal JSON-LD `Movie` della pagina film UCI.
+
+    L'API programming non porta né durata né regia: la pagina film le espone
+    in un nodo `Movie` (`duration` ISO `PT*`, `director` stringa o oggetto con
+    `name`). Poster e trama non servono qui. Ritorna `{}` se il markup manca o
+    è illeggibile: è un arricchimento, mai un errore fatale.
+    """
+    for script in BeautifulSoup(html_text, "lxml").select('script[type="application/ld+json"]'):
+        raw = script.string or script.get_text()
+        if not raw or not raw.strip():
+            continue
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        for node in _iter_ld_nodes(payload):
+            if _node_is_movie(node):
+                return {
+                    "duration": normalize_duration(node.get("duration")),
+                    "director": _director_name(node.get("director")),
+                }
+    return {}
 
 
 class UCIConnector(BaseConnector):
@@ -47,6 +142,10 @@ class UCIConnector(BaseConnector):
     def cinema_slug(self) -> str:
         """Slug stabile del cinema (da config)."""
         return UCI_CINEMA_SLUG
+
+    def __init__(self) -> None:
+        """Cache dei metadati pagina film: una richiesta per slug in tutta la run."""
+        self._detail_cache: dict[str, dict] = {}
 
     def scrape(self, today: str, dates: list[str] | None = None) -> ScrapeResult:
         """Interroga l'API programming per ogni data richiesta."""
@@ -100,12 +199,14 @@ class UCIConnector(BaseConnector):
     def _parse_programming_movie(self, data: dict, today: str) -> Film | None:
         """Costruisce un Film dal JSON dell'API; None se senza titolo o senza showings.
 
-        L'API non fornisce regista né durata (li completa Wikidata a valle).
-        Poster accettato solo se URL assoluto.
+        L'API non fornisce regista né durata: si leggono dalla pagina film, una
+        richiesta per slug. Il titolo arriva con il suffisso di sala «C.A.», che
+        non fa parte del titolo mostrato. Poster accettato solo se URL assoluto.
         """
-        title = data.get("title") or ""
-        if not title:
+        raw_title = data.get("title") or ""
+        if not raw_title:
             return None
+        title = strip_c_a_suffix(raw_title)
 
         slug = data.get("slug") or ""
         detail_url = f"{UCI_BASE_URL}/film/{slug}/" if slug else UCI_BASE_URL
@@ -116,26 +217,53 @@ class UCIConnector(BaseConnector):
 
         genres = normalize_genres(data.get("genres"))
 
-        description = data.get("description") or ""
-        if description:
-            description = _strip_html(description)
+        description = _clean_description(data.get("description") or "")
 
         showings = self._build_showings_from_screens(data.get("screens", []), today, detail_url)
 
         if not showings:
             return None
 
-        return Film(
+        film = Film(
             title=title,
             title_normalized=normalize_title(title),
             present_in=showings,
             poster=poster or None,
-            description=description or None,
+            description=description,
             genres=genres,
             duration=None,
             director=None,
             source_poster=poster or None,
         )
+        self._complete_from_detail(film, slug, detail_url)
+        return film
+
+    def _complete_from_detail(self, film: Film, slug: str, detail_url: str) -> None:
+        """Completa durata e regia dalla pagina film, solo sui campi vuoti.
+
+        La pagina film è la stessa per tutte le date: la cache per slug evita di
+        riscaricarla. Un errore qui è non fatale — si logga e la run prosegue.
+        """
+        if (film.duration and film.director) or not slug:
+            return
+        if slug not in self._detail_cache:
+            self._detail_cache[slug] = self._fetch_detail_metadata(detail_url)
+        metadata = self._detail_cache[slug]
+        if not film.duration:
+            film.duration = metadata.get("duration")
+        if not film.director:
+            film.director = metadata.get("director")
+
+    def _fetch_detail_metadata(self, detail_url: str) -> dict:
+        """Scarica la pagina film e ne estrae durata/regia; `{}` se non disponibili."""
+        try:
+            session = requests.Session()
+            session.headers.update({"User-Agent": DEFAULT_USER_AGENT, "Accept": "text/html"})
+            resp = retry_request("get", detail_url, session, label="UCI")
+            return _extract_detail_metadata(resp.text)
+        except Exception as exc:
+            logger.warning("UCI: metadati non disponibili da %s: %s", detail_url, exc)
+            return {}
 
     def _build_showings_from_screens(self, screens: list, today: str, detail_url: str) -> list[Showing]:
         """Appiattisce la struttura annidata `screens` dell'API in Showing.

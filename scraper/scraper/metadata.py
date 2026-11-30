@@ -1,4 +1,7 @@
-"""Wikidata enrichment: fetches poster, description, director, duration, original title, year, wikidata_id."""
+"""Wikidata enrichment: fetches poster, director, duration, original title, year, wikidata_id.
+
+La trama non arriva più da Wikidata: viene solo dai siti delle sale.
+"""
 
 from __future__ import annotations
 
@@ -27,6 +30,9 @@ _consecutive_failures: int = 0
 _MAX_CONSECUTIVE_FAILURES = 3
 _rate_limited_until: float = 0.0
 _MISS_SENTINEL = "__NOT_FOUND__"  # distinguishes "searched, not found" from "not yet searched" (absent key)
+# Il P18 è l'«immagine» della voce, non necessariamente la locandina: si accetta
+# solo un nome file Commons che parli di poster/locandina/manifesto.
+_POSTER_FILENAME_HINTS = ("poster", "locandina", "manifesto")
 
 
 def _load_cache() -> dict[str, dict]:
@@ -174,12 +180,24 @@ def _search_fuzzy(title: str) -> dict | None:
     return None
 
 
+def _is_poster_filename(pic: str) -> bool:
+    """True se il nome file Commons del P18 descrive una locandina.
+
+    Su Wikidata il P18 è spesso una foto del cast o del festival (es. «Cristian
+    Mungiu at 2026 Cannes Film Festival 03.jpg»): usarla come poster mostra la
+    persona sbagliata. Si accettano solo nomi file con poster/locandina/manifesto.
+    """
+    lowered = pic.lower()
+    return any(hint in lowered for hint in _POSTER_FILENAME_HINTS)
+
+
 def _fetch_entity_details(entity_id: str) -> dict | None:
     """Estrae i metadati utili dall'entità Wikidata.
 
-    Property lette: P18 immagine → poster, P57 regista (con lookup ricorsivo
-    del nome), P2047 durata, P577 data di pubblicazione → year. Più label
-    it/en per titolo e original_title, e la prima description disponibile.
+    Property lette: P18 immagine → poster (solo se il nome file è da locandina),
+    P57 regista (con lookup ricorsivo del nome), P2047 durata, P577 data di
+    pubblicazione → year. Più label it/en per titolo e original_title. La
+    description NON viene estratta: la trama arriva solo dalle sale.
     """
     try:
         resp = requests.get(
@@ -195,7 +213,7 @@ def _fetch_entity_details(entity_id: str) -> dict | None:
         claims = entity.get("claims", {})
         if "P18" in claims:
             pic = claims["P18"][0].get("mainsnak", {}).get("datavalue", {}).get("value", "")
-            if pic:
+            if pic and _is_poster_filename(pic):
                 result["poster"] = f"https://commons.wikimedia.org/wiki/Special:FilePath/{pic}"
 
         if "P57" in claims:
@@ -245,11 +263,9 @@ def _fetch_entity_details(entity_id: str) -> dict | None:
         if en_title and it_title and en_title.lower() != it_title.lower():
             result["original_title"] = en_title
 
-        desc_langs = entity.get("descriptions", {})
-        for lang in ["it", "en"]:
-            if lang in desc_langs:
-                result["description"] = desc_langs[lang].get("value", "")
-                break
+        # Niente description da Wikidata: la trama arriva solo dai siti delle sale.
+        # Un one-liner ("film del 2026 diretto da...") non è una sinossi e non va
+        # nemmeno messo in cache.
 
         if result:
             logger.info("Wikidata search match for entity %s: %s", entity_id, list(result.keys()))
@@ -264,12 +280,19 @@ def enrich_film(film) -> None:
 
     Riempe SOLO i campi vuoti: quanto raccolto dal sito del cinema ha
     priorità su Wikidata. Se il film ha già tutto, nessuna chiamata di rete.
+    Il poster della sala (`source_poster`) viene promosso prima del controllo
+    dei campi e prima di ogni query, così Wikidata non lo scavalca.
     Tenta prima col titolo originale, poi con quello normalizzato.
     """
     if not isinstance(film, Film):
         return
 
-    if all(getattr(film, attr, None) for attr in ("poster", "description", "director", "duration")):
+    if not film.poster and film.source_poster:
+        film.poster = film.source_poster
+
+    # `description` non è nella guardia: Wikidata non può più riempirla, quindi un
+    # film senza trama non deve pagare una query che non porterebbe nulla.
+    if all(getattr(film, attr, None) for attr in ("poster", "director", "duration")):
         return
 
     wiki_data = _search_wikidata(film.title)
@@ -281,8 +304,7 @@ def enrich_film(film) -> None:
     if not film.poster and "poster" in wiki_data:
         film.poster = wiki_data["poster"]
 
-    if not film.description and "description" in wiki_data:
-        film.description = wiki_data["description"]
+    # Niente description da Wikidata: la trama arriva solo dai siti delle sale.
 
     if not film.director and "director" in wiki_data:
         film.director = wiki_data["director"]

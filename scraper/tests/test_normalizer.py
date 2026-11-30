@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from scraper.normalizer import fuzzy_match, normalize_duration, normalize_title, title_key
+from scraper.normalizer import fuzzy_match, normalize_duration, normalize_title, strip_c_a_suffix, title_key
 
 
 def test_normalize_title():
@@ -22,6 +22,13 @@ def test_keeps_trailing_number_in_title():
 def test_still_removes_year_in_brackets():
     assert normalize_title("Dune (2021)") == "Dune"
     assert not normalize_title("Dune (2021)").endswith("2021")
+
+
+def test_strip_c_a_suffix_removes_only_the_trailing_marker():
+    assert strip_c_a_suffix("Mustang C.A.") == "Mustang"
+    assert strip_c_a_suffix("Mustang C.A") == "Mustang"
+    assert strip_c_a_suffix("C.A. dentro il titolo") == "C.A. dentro il titolo"
+    assert strip_c_a_suffix("") == ""
 
 
 def test_sequel_and_first_film_are_not_matched():

@@ -15,6 +15,7 @@ backend/data
 scraper/tests
 scraper/output
 scraper/.venv
+scraper/.wikidata_cache.json
 **/__pycache__
 **/.pytest_cache
 **/.ruff_cache

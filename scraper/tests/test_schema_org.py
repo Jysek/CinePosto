@@ -14,6 +14,7 @@ from scraper.connectors.schema_org import (
     extract_jsonld_graph,
     extract_microdata_items,
     extract_screening_events,
+    extract_synopsis_from_html,
     filter_films_to_dates,
 )
 from scraper.models import Film
@@ -235,3 +236,41 @@ def test_extract_microdata_items_returns_nested_screening_events():
     items = extract_microdata_items(html, "ScreeningEvent")
 
     assert len(items) == 1
+
+
+# --- trama dalla pagina film (passo 4: Zenith/Castello/Concordia) ---
+
+
+def test_extract_synopsis_prefers_first_non_empty_article_paragraph():
+    html = """
+    <html><body>
+      <article>
+        <p>   </p>
+        <p>La trama vera del film, raccontata per esteso.</p>
+        <p>Un secondo paragrafo che non deve vincere.</p>
+      </article>
+      <meta property="og:description" content="Trama da og"/>
+      <meta name="description" content="Trama da meta"/>
+    </body></html>
+    """
+
+    assert extract_synopsis_from_html(html) == "La trama vera del film, raccontata per esteso."
+
+
+def test_extract_synopsis_falls_back_to_og_description_without_article():
+    html = '<html><head><meta property="og:description" content="Trama da og:description"/></head></html>'
+
+    assert extract_synopsis_from_html(html) == "Trama da og:description"
+
+
+def test_extract_synopsis_falls_back_to_meta_description_last():
+    html = '<html><head><meta name="description" content="Trama dalla meta description"/></head></html>'
+
+    assert extract_synopsis_from_html(html) == "Trama dalla meta description"
+
+
+def test_extract_synopsis_returns_none_for_broken_or_empty_html():
+    # Mai eccezioni: la trama è un arricchimento, non un requisito del connettore.
+    assert extract_synopsis_from_html("") is None
+    assert extract_synopsis_from_html("<html><body><article><p") is None
+    assert extract_synopsis_from_html("<<<>>>\x00 testo non markup >><article><p></p>") is None

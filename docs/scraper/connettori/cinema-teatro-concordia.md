@@ -1,7 +1,8 @@
 # Cinema Teatro Concordia — scheda connettore
 
-> Verificato su `857c68b` (`2026-09-24`): costanti, connettore e test confrontati col codice;
-> il markup del sito osservato il 19/09/2026 non è stato ri-verificato.
+> Verificato su `09ae080` (2026-11-30): il connettore completa la trama debole dalla pagina film.
+> Costanti e test restano quelli della verifica su `857c68b` (`2026-09-24`); il markup del sito
+> osservato il 19/09/2026 non è stato ri-verificato.
 
 > **Stato**: 🟢 fonte verificata, pronta per il connettore · **Ondata 1** (famiglia schema.org,
 > variante **microdata**) · Ricognizione **19 settembre 2026**.
@@ -136,7 +137,12 @@ Da qui: **Genere** (split su virgola), **Titolo originale**, **Produzione** → 
      `div[itemprop=startDate][content]`;
    - filtro sulle `dates`;
    - errore → `ScrapeResult(errors=[…])`.
-3. `fetch_film_detail(url)` → opzionale: parse `div.film_data dl` per genere/titolo originale.
+3. `fetch_film_detail(url)` → `None`: i metadati umani del dettaglio non servono all'MVP.
+4. Trama: la homepage porta spesso solo un one-liner o una sinossi sbagliata. Per ogni film con
+   descrizione debole (vuota, sotto i 150 caratteri, troncata o one-liner)
+   `fill_synopses_from_film_pages` legge **una volta** la pagina film (`source_url` del primo
+   spettacolo) e prende il primo `article p`, poi `og:description`, poi la meta description. Un
+   errore sulla pagina è non fatale.
 
 **Costanti in `config.py`**:
 

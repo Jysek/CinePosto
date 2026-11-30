@@ -85,9 +85,11 @@ def test_fix_uci_filters_performances_by_day():
         status=200,
     )
 
+    # La pagina film viene consultata per durata/regia: risposta vuota, niente retry.
+    responses.add(responses.GET, "https://ucicinemas.it/film/disclosure-day/", body="<html></html>", status=200)
+
     connector = UCIConnector()
     result = connector.scrape(target_date, dates=[target_date])
-
     assert len(result.films) == 1
     times = sorted(result.films[0].present_in[0].times)
     assert times == ["20:20", "21:30", "22:00"], f"BUG: day filter non applicato, trovati {times} (atteso solo 16/06)"
@@ -145,6 +147,8 @@ def test_fix_uci_skips_not_today_true():
         },
         status=200,
     )
+
+    responses.add(responses.GET, "https://ucicinemas.it/film/dd/", body="<html></html>", status=200)
 
     result = UCIConnector().scrape(target_date, dates=[target_date])
     titles = [f.title for f in result.films]
