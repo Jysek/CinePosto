@@ -1,8 +1,10 @@
 # PostModernissimo — scheda connettore
 
-> Verificato su `09ae080` (2026-11-30): il `content` RSC è accettato solo se è una trama, altrimenti
-> si ricade sulla pagina di dettaglio. La risoluzione del permalink `/extra/` resta quella verificata
-> su `4c18aa7` (`2026-11-21`); nessuna richiesta live, markup osservato in una run reale.
+> Verificato su `685b035` (2026-11-30): il `content` RSC è accettato solo se è una trama, altrimenti
+> si ricade sulla pagina di dettaglio. `shows` non esce più dal record della voce film (audit di
+> programmazione 2026-11-30: la voce `/extra/` di una Matinèe prendeva gli orari del film successivo).
+> La risoluzione del permalink `/extra/` resta quella verificata su `4c18aa7` (`2026-11-21`);
+> nessuna richiesta live, markup osservato in una run reale.
 
 > **Stato**: 🟢 in produzione, connettore storico · Perugia (PG) · Nessuna autenticazione.
 > Il comportamento tecnico generale è in [`../architecture.md`](../architecture.md#postmodernissimo);
@@ -38,10 +40,16 @@ finestre di ricerca, estrae:
 |---|---|---|---|
 | `content` | `_extract_content` | +3000 char | **trama**, stringa JSON: accettata solo se ≥40 caratteri, con lettere e non un solo importo (es. `$23`) |
 | `details` | `_extract_details` | +3000 char | `genere`, `regia`, `durata`, `youtube_cover` |
-| `shows` | `_extract_shows` | +5000 / array +20000 char | `date` (`YYYYMMDD`), `orario`, `opzioni` |
+| `shows` | `_extract_shows` | +5000 / array +20000 char, **dentro il record** | `date` (`YYYYMMDD`), `orario`, `opzioni` |
 
 Lo stesso `permalink` può comparire più volte nello stream: gli show si accumulano senza
 duplicati e, per la `content`, si tiene la variante **più completa** (mai una più corta o tronca).
+
+`shows` ha anche il confine di record: se prima dell'array inizia un'altra voce film
+(`{"id":`), l'array non è di questo record e si scarta. Serve per le voci `/extra/` delle
+rassegne, che non hanno un proprio `shows`: senza il confine prendevano quelli del film
+successivo e gli attribuivano uno spettacolo che non era suo (audit 2026-11-30: la Matinèe di
+*Look Back* assorbiva il 21:30 di *Starlet*).
 
 **Route `/extra/` (dal 2026-11-10 circa non esiste più).** Il sito espone le proiezioni delle
 rassegne anche sotto `…/extra/<slug>`, che risponde 404, dentro un record che porta un oggetto

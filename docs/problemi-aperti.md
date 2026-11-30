@@ -1,7 +1,7 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `09ae080` (2026-11-30): le voci restano quelle aperte; il ciclo sui metadati delle
-> sale non ne ha chiusa nessuna. La diagnosi The Space/CineMap resta valida.
+> Verificato su `685b035` (2026-11-30): audit di programmazione siti vs app; le voci restano quelle
+> aperte, più il titolo visibile che non segue la sala. La diagnosi The Space/CineMap resta valida.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
 coperto, con la prova che lo dimostra. Quando un problema si risolve, **la voce si cancella**:
@@ -82,7 +82,22 @@ pagamento (licenza CloakBrowser, proxy residenziale) sono state scartate per sce
 `_fetch_detail_shows`) · **Prova**: `grep -n "_EXTRA_ROUTE" scraper/scraper/connectors/postmodernissimo.py`
 → solo in `_parse_rsc_payload` · **Data**: `2026-11-21`
 Nessuna richiesta verso la route morta parte oggi, perché il permalink è già filtrato a monte (e
-`_fetch_detail_shows` ha il guard gemello per `/eventi/`). La promessa “mai una GET verso
-`/extra/`” dipende da quel solo punto: una futura modifica che conservi un permalink `/extra/`
+`_fetch_detail_shows` ha il guard gemello per `/eventi/`). La promessa "mai una GET verso
+`/extra/`" dipende da quel solo punto: una futura modifica che conservi un permalink `/extra/`
 farebbe partire una 404 registrata come errore `detail`. Fix: le due righe gemelle del guard
 `/eventi/`.
+
+### Il titolo visibile è unico per film e non segue la forma della sala
+**Dove**: `backend/app/repositories/film_repo.py` (ramo "riuso via `wikidata_id`", `return owner`
+senza `_refresh_title`) e `scraper/scraper/main.py` (`_choose_master_title`: preferisce la prima
+forma non urlata) · **Prova**: il 2026-11-30 `GET https://cineposto.fly.dev/api/v1/film/25` → `title`
+`"Shrek"` mentre The Space pubblica `SHREK - 25MO ANNIVERSARIO` per il 3-6 dicembre; `film/42` →
+`"Il re dei re - La più grande storia mai raccontata"` mentre UCI pubblica `"Il re dei re"`;
+`film/34` → `"Scrooge e gli spiriti del Natale"` mentre UCI pubblica `"Scrooge: Gli spiriti del
+Natale"` · **Data**: `2026-11-30`
+Il film fuso ha un solo titolo: quando due sale usano forme diverse, vince la prima non urlata
+(edizione persa: la riedizione del 25° anniversario di *Shrek* diventa *Shrek*), e se l'identità
+arriva da `wikidata_id` la forma vecchia resta anche quando nessuna fonte la pubblica più. Il delta
+è cosmetico (P2): il film è quello giusto. Serve una decisione di progetto — titolo per sala
+oppure refresh del solo `title` sul riuso — non un'altra regola di somiglianza.
+

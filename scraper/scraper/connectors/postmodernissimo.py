@@ -445,9 +445,19 @@ class PostModernissimoConnector(BaseConnector):
 
         Stessa tecnica di _extract_details, con finestre più ampie perché
         l'array degli show può essere lungo (una voce per proiezione).
+
+        La ricerca si ferma al record successivo: una voce `/extra/` (Matinèe,
+        rassegna) non ha un proprio array `shows`, e senza questa guardia prende
+        quello del film che la segue, attribuendogli uno spettacolo che non è suo
+        (audit 2026-11-30: la Matinèe di *Look Back* assorbiva il 21:30 di
+        *Starlet*). Stesso confine usato da `_extract_content`.
         """
         shows_idx = text.find('"shows":[', start)
         if shows_idx < 0 or shows_idx - start > 5000:
+            return []
+
+        next_movie = text.find('{"id":', start + 1)
+        if 0 <= next_movie < shows_idx:
             return []
 
         arr_start = text.find("[", shows_idx)

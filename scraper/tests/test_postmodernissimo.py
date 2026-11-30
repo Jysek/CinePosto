@@ -471,6 +471,70 @@ def test_extra_record_without_film_page_keeps_shows_without_source_url():
 
 
 @responses.activate
+def test_extra_record_without_own_shows_does_not_borrow_next_film_shows():
+    # Arrange: il payload reale del 2026-11-30 porta la voce /extra/ della Matinèe
+    # con `programmazione` vuota e nessun array `shows`, seguita da un altro film.
+    # Senza confine di record la voce prende l'array del film successivo e gli
+    # attribuisce uno spettacolo che non è suo (Look Back assorbiva il 21:30 di Starlet).
+    extra_record = {
+        "id": 41226,
+        "title": "Look Back",
+        "slug": "look-back",
+        "permalink": "https://www.postmodernissimo.com/extra/look-back",
+        "content": "",
+        "details": {"regia": "Hirokazu Kore'eda", "genere": "Drammatico", "durata": "100"},
+        "programmazione": {"dal": "20261128", "al": "20261128", "spettacoli": []},
+        "movie": {
+            "id": 41903,
+            "title": "Look Back",
+            "slug": "look-back",
+            "permalink": "https://www.postmodernissimo.com/films/look-back",
+            "details": {"durata": 100},
+        },
+    }
+    films_record = {
+        "id": 41903,
+        "title": "Look Back",
+        "slug": "look-back",
+        "permalink": "https://www.postmodernissimo.com/films/look-back",
+        "content": "Sinossi del film.",
+        "details": {"regia": "Hirokazu Kore'eda", "genere": "Drammatico", "durata": "100"},
+        "programmazione": {"spazio_prog": "postmod", "shows": [_show("20261130", "18:45")]},
+    }
+    starlet_record = {
+        "id": 41943,
+        "title": "Starlet",
+        "slug": "starlet",
+        "permalink": "https://www.postmodernissimo.com/films/starlet",
+        "content": "Sinossi del film.",
+        "details": {"regia": "Sean Baker", "genere": "Drammatico", "durata": "103"},
+        "programmazione": {"spazio_prog": "postmod", "shows": [_show("20261130", "21:30")]},
+    }
+    rsc_push = _build_rsc_push([films_record, extra_record, starlet_record])
+    homepage_html = f"<html><body><script>{rsc_push}</script></body></html>"
+    responses.add(responses.GET, POSTMOD_CINEMA_URL, body=homepage_html, status=200)
+    for permalink in (
+        "https://www.postmodernissimo.com/films/look-back",
+        "https://www.postmodernissimo.com/films/starlet",
+    ):
+        responses.add(
+            responses.GET,
+            permalink,
+            body="<html><body><article><p>Sinossi dalla pagina del film.</p></article></body></html>",
+            status=200,
+        )
+
+    # Act
+    connector = PostModernissimoConnector()
+    result = connector.scrape("2026-11-30", dates=["2026-11-30"])
+
+    # Assert: ogni film tiene solo i propri orari, la voce /extra/ non ne aggiunge.
+    by_title = {film.title: film for film in result.films}
+    assert [s.times for s in by_title["Look Back"].present_in] == [["18:45"]]
+    assert [s.times for s in by_title["Starlet"].present_in] == [["21:30"]]
+
+
+@responses.activate
 def test_event_permalink_is_still_discarded():
     # Arrange: record sotto /eventi/, con un titolo senza parole-spia da evento.
     rsc_push = _build_rsc_push(
