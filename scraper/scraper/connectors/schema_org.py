@@ -229,6 +229,12 @@ def _jsonld_event_movie_data(event: dict, movies: dict[str, dict], base_url: str
         data["title"] = _jsonld_text(work) if not isinstance(work, dict) else None
     if not data.get("title"):
         data["title"] = _jsonld_text(event.get("name"))
+    # Alcune fonti mettono la sinossi sull'evento invece che sul film (Cinema al
+    # Ridotto, verificato il 2026-12-01): senza questo ripiego la trama andrebbe
+    # persa e resterebbe solo l'arricchimento Wikidata. Riempie un vuoto, non
+    # sovrascrive: dove il `Movie` ha già la descrizione non cambia nulla.
+    if not data.get("description"):
+        data["description"] = _jsonld_text(event.get("description"))
     location = event.get("location")
     data["location_name"] = _jsonld_text(location.get("name")) if isinstance(location, dict) else None
     return data
