@@ -63,6 +63,7 @@ from scraper.connectors.cinema_multisala_corso import MultisalaCorsoConnector
 from scraper.connectors.cinema_nido_dell_aquila import CinemaNidoDellAquilaConnector
 from scraper.connectors.cinema_nuovo_carpine import NuovoCinemaCarpineConnector
 from scraper.connectors.cinema_politeama_lucioli import PoliteamaLucioliConnector
+from scraper.connectors.cinema_ridotto_assisi import CinemaRidottoAssisiConnector
 from scraper.connectors.cinema_sala_frau import CinemaSalaFrauConnector
 from scraper.connectors.cinema_sala_pegasus import CinemaSalaPegasusConnector
 from scraper.connectors.cinema_teatro_concordia import CinemaTeatroConcordiaConnector
@@ -247,6 +248,8 @@ def run_scraper() -> ScrapeSummary:
         MultisalaCorsoConnector(),
         CinemaAstraSanGiustinoConnector(),
         CinemaEdLewisConnector(),
+        # --- ricognizione del 2026-12-01: sala con JSON-LD schema.org ---
+        CinemaRidottoAssisiConnector(),
         # --- fonte indiretta CineMap dichiarata ---
         CinemaSalaPegasusConnector(),
         CinemaDonBoscoConnector(),

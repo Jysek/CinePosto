@@ -22,7 +22,7 @@ from scraper.config import (
 )
 
 # una voce per ogni connettore registrato in scraper/scraper/main.py
-EXPECTED_SOURCES = 24
+EXPECTED_SOURCES = 25
 
 
 def _mock_response(status_code: int) -> MagicMock:

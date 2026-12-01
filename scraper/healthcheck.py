@@ -21,9 +21,9 @@ from scraper.config import (
     ASTRA_GUBBIO_URL,
     ASTRA_SAN_GIUSTINO_PROGRAMMAZIONE_URL,
     CAPORALI_URL,
-    CINEMA_ZENITH_URL,
     CINEGATTI_MELIES_URL,
     CINEGATTI_SANTANGELO_URL,
+    CINEMA_ZENITH_URL,
     CINEMAP_CARPINE_URL,
     CINEMAP_DON_BOSCO_URL,
     CINEMAP_LUCIOLI_URL,
@@ -44,6 +44,7 @@ from scraper.config import (
     REQUEST_RETRY,
     REQUEST_TIMEOUT,
     RETRY_BACKOFF,
+    RIDOTTO_URL,
     THE_SPACE_AUTH_URL,
     THE_SPACE_CINEMAS_URL,
     UCI_PROGRAMMING_URL,
@@ -143,6 +144,8 @@ def run_checks() -> list[CheckResult]:
         _get("Multisala Corso", MULTISALA_CORSO_URL, headers=NEW_UA),
         _get("Cinema Teatro Astra San Giustino", ASTRA_SAN_GIUSTINO_PROGRAMMAZIONE_URL, headers=NEW_UA),
         _get("Sala Ed Lewis (eventi)", ED_LEWIS_EVENTI_URL, headers=NEW_UA),
+        # --- sala nata dalla ricognizione del 2026-12-01 ---
+        _get("Cinema al Ridotto Assisi", RIDOTTO_URL, headers=NEW_UA),
         # --- ripieghi CineMap dichiarati (sito ufficiale illeggibile) ---
         _get("Sala Pegasus (CineMap)", CINEMAP_PEGASUS_URL, headers=NEW_UA),
         _get("Don Bosco (CineMap)", CINEMAP_DON_BOSCO_URL, headers=NEW_UA),
