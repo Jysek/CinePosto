@@ -58,17 +58,17 @@ EXPO_PUBLIC_API_BASE="http://<IP-LAN>:8000/api/v1" npx expo start
 
 ## Stato e roadmap
 
-**Funziona end-to-end**: scraping delle 25 sale coperte, backend, app su web, iOS e Android. La CI testa
+**Funziona end-to-end**: scraping delle 26 sale coperte, backend, app su web, iOS e Android. La CI testa
 backend, scraper e build web a ogni push.
 
 - ✅ Scraper, backend e app completi e collegati
 - ✅ Ricerca in-app, mappa delle sale, orari per data
 - ✅ Avviso "dati non aggiornati" nell'app (banner sulla home, `GET /api/v1/dataset`)
 - ✅ Docker per sviluppo e produzione, CI, deploy online su Fly.io (`cineposto.fly.dev`)
-- 🔄 **Estensione a tutte le sale dell'Umbria**: quelle implementate sono 8 su 30 sale note
-  (21 comuni con almeno una sala), come tracciato in
-  [`docs/scraper/copertura.md`](docs/scraper/copertura.md). Un connettore alla volta, con
-  una tabella di copertura che dichiara per ogni sala se ha una fonte leggibile
+- ✅ **Copertura dell'Umbria chiusa al 100%** (2026-12-01): 26 sale permanenti su 19 comuni,
+  tutti i 92 comuni con una verifica scritta (fonte e data) in
+  [`docs/scraper/copertura.md`](docs/scraper/copertura.md). Le arene estive restano fuori
+  perimetro con una regola stagionale esplicita
 - ❌ Fuori scope per scelta: account utente, acquisto biglietti in-app, notifiche
 
 ## Documentazione

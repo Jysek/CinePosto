@@ -1,8 +1,8 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`e044657`, 2026-11-30): copertura estesa da 8 a **25 sale** dell'Umbria,
-> connettori, fixture, test, healthcheck e registro allineati. Gate V: una run live con 25 cinema,
-> 50 film e 355 spettacoli, 0 errori. Backend 114 test, scraper 414 (più 1 xfail).
+> Verificato su `main` (`347b4a1`, 2026-12-01): copertura chiusa al **100%** dei 92 comuni, **26
+> sale** permanenti (nuova: Cinema al Ridotto di Assisi). Gate V: una run live con 26 cinema, 53
+> film e 506 spettacoli, 0 errori. Backend 114 test, scraper 451 (più 1 xfail).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -15,15 +15,15 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 
 | Area | Stato | Dove |
 |---|---|---|
-| Scraper | 25 connettori attivi (22 classi, 3 parametrizzate su più sale) | `scraper/copertura.md` |
+| Scraper | 26 connettori attivi (23 classi, 3 parametrizzate su più sale) | `scraper/copertura.md` |
 | Backend | 12 endpoint REST, 114 test | `backend/api.md` |
 | App | web + iOS + Android, dati dall'API | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
-**In corso / prossimo passo**: portare in produzione la copertura a 25 sale (deploy + seed:
-`make scrape` e `make seed` sono fuori dal perimetro di questo ciclo). Restano cinque voci 🟠
-senza una fonte strutturata leggibile (Ed Lewis è nel perimetro via eventi comunali; Assisi,
-Cascia, Carovana, Eden e il progetto Monte Frumentario sono documentati in `copertura.md`). Resta
+**In corso / prossimo passo**: portare in produzione la copertura a 26 sale (deploy + seed:
+`make scrape` e `make seed` sono fuori dal perimetro di questo ciclo). Restano tre voci 🟠 chiuse
+con prova e senza fonte (Cascia, Cinema Impero di Norcia, Cinema Eden di Città di Castello) più
+Ed Lewis, che è nel perimetro ma con una fonte fragile. Resta
 aperto che la fonte primaria di The Space non è leggibile dalla produzione (Cloudflare 403 sugli IP
 datacenter): le due sale sono coperte dal ripiego CineMap, vedi `problemi-aperti.md`.
 
@@ -462,3 +462,23 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   osservata». Seed su DB temporaneo: 25 cinema; export web ok. Test: 414 scraper (`+1 xfail`),
   114 backend. Restano «in questo piano»: deploy e seed in produzione, e la riga reale di
   Programmazione di San Giustino quando il cinema la pubblica (oggi la view è vuota).
+
+- **2026-12-01** — Copertura chiusa al **100%**: tutti i 92 comuni umbri hanno una verifica
+  scritta (fonte, esito, data) e il registro passa da 25 a **26 sale** con il **Cinema al Ridotto**
+  di Assisi (sedici:noni, JSON-LD `ScreeningEvent` su `16noniassisi.it`). Ricognizione a cinque
+  fonti: CineMap (26 schede umbre, 23 permanenti), ANEC (26 sale, 15 permanenti), elenco MiC delle
+  sale storiche (9 righe `11-UMBRIA`, una mal classificata a Formia), decreti del Piano
+  potenziamento 2024/2025 (0 beneficiari umbri), Overpass ancora fuori uso (502 e due timeout).
+  Corretti due errori del registro: la lista dei comuni senza sala ne enumerava 73, non 75
+  (mancavano Spello e Passignano), e comprendeva Montone e Assisi, che una sala ce l'hanno; i
+  comuni senza sala permanente sono 73, quelli con una sala 19. Le quattro voci non implementabili
+  sono chiuse con prova: Assisi si sposta al Ridotto (il Palazzo del Monte Frumentario non è una
+  sala), Cascia è un cantiere avviato ad aprile 2026, Norcia è il Cinema Impero chiuso dal
+  terremoto (non «Carovana»), Eden non ha fonte: `cinemaeden.it` è un omonimo a Giarre (CT) e
+  `cinemaeden.net` non risolve. L'estrattore condiviso ora recupera la sinossi anche dal nodo
+  evento. Gate V unica run: 26 cinema, 53 film, 506 spettacoli, 0 errori, 19 fonti fresche;
+  `validate_output.py` senza errori critici (3 avvisi poster), `healthcheck.py` 26 endpoint a 200.
+  Seed su DB temporaneo 26 cinema e su quello di sviluppo, export web pulito, filtro con 26 sale.
+  Test: 451 scraper (450 pass + 1 `xfail`), 114 backend, 7 entrypoint; `make lint`,
+  `make check-console` verdi. Rimandati a un piano dedicato: qualità della fonte di San Giustino
+  e di Ed Lewis, e indirizzo della Sala Frau (sito e scheda non coincidono).

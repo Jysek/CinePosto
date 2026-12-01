@@ -1,7 +1,8 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `e044657` (2026-11-30): audit di programmazione siti vs app; le voci restano quelle
-> aperte, più il titolo visibile che non segue la sala. La diagnosi The Space/CineMap resta valida.
+> Verificato su `347b4a1` (2026-12-01): chiusura della copertura (26 sale, 92 comuni spuntati).
+> Overpass/OSM resta non interrogabile: la voce è aggiornata con la prova del 2026-12-01. I debiti
+> San Giustino/Ed Lewis sono rimandati a un piano dedicato.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
 coperto, con la prova che lo dimostra. Quando un problema si risolve, **la voce si cancella**:
@@ -16,6 +17,13 @@ non è una roadmap: le cose da fare che non sono difetti stanno in `README.md` (
 Una o due righe: cosa dovrebbe succedere e cosa succede invece.
 
 ## Voci aperte
+
+### La Sala Frau dichiara un indirizzo diverso da quello della scheda
+**Dove**: `scraper/scraper/config.py` (`cinema-sala-frau`, `address`) · **Prova**:
+`GET https://cinemasalafrau.it/` del `2026-12-01` → «DOVE SIAMO Vicolo San Filippo 19, Spoleto
+(PG)», mentre la scheda dice «Via Saffi 13» (fonte CineMap) · **Data**: `2026-12-01`
+Due indirizzi per la stessa sala: il sito ufficiale e la place URL di Maps vanno riallineati
+all'indirizzo vero, altrimenti l'app porta l'utente nel posto sbagliato.
 
 ### Un sequel con numero romano può essere fuso con il primo film
 **Dove**: `scraper/scraper/normalizer.py` (`fuzzy_match`, ramo di contenimento) · **Prova**:

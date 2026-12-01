@@ -1,6 +1,6 @@
 # Cinema in Umbria — registro di copertura e progresso
 
-> Verificato su `main` (`8c7dd44`) il `2026-12-01` con ricognizione live delle fonti
+> Verificato su `main` (`347b4a1`) il `2026-12-01` con ricognizione live delle fonti
 > pubbliche (CineMap, ANEC Umbria, elenco MiC delle sale storiche, decreti MiC del Piano
 > potenziamento sale, Overpass) e una GET per sito ufficiale. Contatori confrontati col
 > codice (connettori in `main.py`).
@@ -44,8 +44,8 @@ senza connettore e senza fonte social fragile.
 | Comuni con almeno una sala permanente | 19 |
 | Comuni senza sala permanente | 73 |
 | **Sale permanenti nel perimetro** | **26** |
-| Sale implementate | 25 |
-| Sale in implementazione | 1 (Cinema al Ridotto, Assisi) |
+| Sale implementate | 26 |
+| Sale in implementazione | 0 |
 | Voci non implementabili con prova | 3 (Cascia, Impero di Norcia, Eden) |
 | Voci chiuse perché non sono una sala | 1 (Palazzo del Monte Frumentario) |
 | Sale escluse con motivazione | 11 |
@@ -121,13 +121,15 @@ Note sulle fonti:
 
 ### Confronto fra l'unione delle fonti e il registro
 
-L'unione delle fonti produce **25 sale permanenti** (tutte già nel registro) e **12 arene o
-occasioni stagionali** (fuori perimetro). Nessuna sala permanente nuova, nessuna sala del
-registro scomparsa dalle fonti.
+L'unione delle fonti commerciali e istituzionali produce **25 sale permanenti** (tutte già nel
+registro) e **12 arene o occasioni stagionali** (fuori perimetro). Nessuna sala del registro
+scompare dalle fonti. La sala nuova di questo ciclo non arriva da qui: è la **spunta dei comuni**
+che trova il Cinema al Ridotto di Assisi, assente da CineMap, ANEC e MiC.
 
 | Voce dell'unione | Comune | Fonti | Stato |
 |---|---|---|---|
-| Le 25 sale permanenti del registro | 17 comuni | CineMap (23), ANEC (15), MiC storiche (8) | implementate, righe 1-25 della tabella |
+| Le 25 sale permanenti del registro | 18 comuni | CineMap (23), ANEC (15), MiC storiche (8) | implementate, righe 1-25 della tabella |
+| Cinema al Ridotto | Assisi | sito ufficiale `16noniassisi.it` (fuori da CineMap/ANEC/MiC) | implementato, riga 26 della tabella |
 | Roccacinema | Castiglione del Lago | CineMap, ANEC | arena estiva del Caporali, fuori perimetro |
 | Frontone Cinema all'aperto | Perugia | CineMap, ANEC | arena estiva, fuori perimetro |
 | Méliès en plein air | Perugia | CineMap | arena estiva, fuori perimetro |
@@ -359,7 +361,9 @@ pagine `/films/<slug>/`.
 
 Dalla ricognizione del 30/11/2026 la stessa forma `ScreeningEvent` copre anche **Esperia**,
 **Nido dell'Aquila**, **Méliès/Sant'Angelo** e **Caporali**: cinque sale nuove senza un parser
-nuovo, grazie a `SchemaOrgExtractor`.
+nuovo, grazie a `SchemaOrgExtractor`. Il **Cinema al Ridotto** di Assisi (2026-12-01) è la sesta:
+JSON-LD `@graph` con la sinossi sull'evento invece che sul film, recuperata dall'estrattore
+condiviso.
 
 ```html
 <div itemscope itemtype="http://schema.org/Movie" itemid="https://.../film/<slug>/">
@@ -387,9 +391,12 @@ Le schede di implementazione sono in [`connettori/`](connettori/README.md).
 | **2** | Esperia, Nido dell'Aquila, Méliès, Sant'Angelo, Caporali (schema.org) | 13 |
 | **3** | Clarici ×2 (API `movies.json`), Astra Gubbio, Sala Frau, Monicelli, Astra San Giustino (HTML) | 19 |
 | **4** | Pegasus, Don Bosco, Multisala Corso, Lucioli, Carpine (CineMap o HTML CineTuscia), Ed Lewis | 25 |
+| **5** | Cinema al Ridotto di Assisi (JSON-LD `@graph`), dalla chiusura della copertura del 2026-12-01 | 26 |
 
-Le cinque voci 🟠 (Ed Lewis escluso: è nel perimetro, il resto sono Assisi, Cascia, Carovana,
-Eden e il progetto Monte Frumentario) restano fuori finché una fonte leggibile non esiste.
+Le voci 🟠 restano fuori perimetro con la prova: Cascia (cantiere), Cinema Impero di Norcia
+(chiuso dal terremoto), Cinema Eden di Città di Castello (nessuna fonte). Ed Lewis è nel
+perimetro: la sala è coperta, il debito è la qualità della fonte. Il Palazzo del Monte
+Frumentario è chiuso: non è una sala.
 
 Ogni ondata: aggiornare **questo documento**, `scraper/scraper/config.py` (costanti e
 `CINEMA_LOCATIONS`), `scraper/scraper/main.py` (registrazione), aggiungere i test in

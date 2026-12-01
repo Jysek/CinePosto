@@ -1,6 +1,8 @@
 # App — React Native + Expo
 
-> Verificato su `b27b223` (2026-11-29): Home, Cerca e dettaglio film ricontrollati sul codice —
+> Verificato su `347b4a1` (2026-12-01): 26 sale coperte, nuova entrata il Cinema al Ridotto
+> di Assisi; conteggi dei test 114 backend, 451 scraper (1 `xfail`).
+> Precedente: `b27b223` (2026-11-29): Home, Cerca e dettaglio film ricontrollati sul codice —
 > 3, 2 e 1 richiesta per schermata, nessun fan-out per cinema; `getShowings` passa `date` oppure
 > `date_from`/`date_to`; il dettaglio legge gli orari da `GET /film/{id}`.
 > Precedente: `247a42d` (`2026-11-23`): stack allineato a Expo SDK 58 (React Native 0.88.1,
@@ -145,7 +147,7 @@ SplashScreen
   (`onMessage` di `CinemaMap.js`, che valida la URL e chiama `Linking`, che passa
   per l'app Maps del sistema); dentro l'iframe web il browser segue
   l'`href target="_blank"` e apre una nuova scheda.
-  **I dati dei cinema arrivano dall'API** (`getCinemas()`, oggi 25 sale): slug, nome,
+  **I dati dei cinema arrivano dall'API** (`getCinemas()`, oggi 26 sale): slug, nome,
   indirizzo, coordinate e place URL non sono costanti dell'app. In
   `constants/cinemas.js` restano colore e logo (presentazione) più la
   riesportazione di `cinemaMapsUrl` per `mapHtml.js`.

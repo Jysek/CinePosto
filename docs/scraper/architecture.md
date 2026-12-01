@@ -1,6 +1,8 @@
 # DOCS — Documentazione tecnica CinePosto Scraper
 
-> Verificato su `09ae080` (2026-11-30): metadati film presi dalle pagine delle sale (CineMap,
+> Verificato su `347b4a1` (2026-12-01): 26 sale coperte, nuova entrata il Cinema al Ridotto
+> di Assisi; conteggi dei test 114 backend, 451 scraper (1 `xfail`).
+> Precedente: `09ae080` (2026-11-30): metadati film presi dalle pagine delle sale (CineMap,
 > pagine film schema.org, UCI), trama solo dalle sale, poster della sala prima di Wikidata e
 > sinossi ridotta a testo semplice al seed.
 
@@ -197,7 +199,8 @@ def fetch_film_detail(self, film_url: str) -> Optional[dict]
 
 Questa pagina descrive i **connettori storici** (PostModernissimo, The Space, UCI). Le sale
 basate su **schema.org** (Zenith, Nuovo Cinema Castello, Cinema Teatro Concordia, Cinema
-Metropolis) e The Space Terni usano connettori costruiti sull'estrattore condiviso
+Metropolis, Esperia, Nido dell'Aquila, Méliès, Sant'Angelo, Caporali, Cinema al Ridotto di
+Assisi) e The Space Terni usano connettori costruiti sull'estrattore condiviso
 `SchemaOrgExtractor`: schede e contratto stanno in [connettori/](connettori/README.md).
 L'elenco aggiornato delle sale implementate è in [copertura.md](copertura.md).
 
@@ -696,7 +699,7 @@ Una riga per combinazione (film, cinema, data). `film_id` FK→`films.id`, `cine
 Il campo `maps_place_url` è la place URL di Google Maps del luogo salvato, **raccolta a mano**
 (su Maps si apre il luogo e si prende l'URL risolto, senza i parametri di sessione `hl`/`entry`/
 `g_ep`, che scadono). Serve all'app per aprire la scheda del luogo — nome, foto, recensioni, orari —
-invece del pin di coordinate. Niente Places API di Google (chiave, costi, privacy): 25 cinema
+invece del pin di coordinate. Niente Places API di Google (chiave, costi, privacy): 26 cinema
 curati a mano bastano ed è il dato "giusto". `validate_output.py` segnala un **warning** se un
 cinema non ce l'ha (il campo è opzionale) e un **errore** se una URL presente è malformata (non
 à `https://www.google.com/maps/place/…`: manderebbe l'utente da una parte sbagliata di Maps).

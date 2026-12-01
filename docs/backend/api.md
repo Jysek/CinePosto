@@ -1,6 +1,8 @@
 # CinePosto — Contratto API (v1)
 
-> Verificato su `0af560a` (2026-11-29): `GET /dataset` espone `sources[]` con i conteggi per sala,
+> Verificato su `347b4a1` (2026-12-01): 26 sale coperte, nuova entrata il Cinema al Ridotto
+> di Assisi; conteggi dei test 114 backend, 451 scraper (1 `xfail`).
+> Precedente: `0af560a` (2026-11-29): `GET /dataset` espone `sources[]` con i conteggi per sala,
 > mute comprese (§4.10).
 > Precedente: `b27b223` (2026-11-29): `GET /showings` accetta `date` oppure `date_from`/`date_to`
 > (§4.8), `GET /cinema/{slug}/showings` risponde 422 sul range invertito con il 404 che scatta prima
@@ -705,7 +707,7 @@ Le percentuali qui sotto sono una **misura storica al 2026-07-02** sul dataset d
 4. **`times` invece è già array**: `showing.times[0]` funziona direttamente, no parse
 5. **`date` è stringa ISO** `"2026-07-02"`: parsa con `new Date(showing.date)` per formattare
 6. **`year`, `original_title`, `phone`** → considerali sempre null di default, mostra solo se presenti
-7. **`maps_place_url`** → oggi è valorizzata per tutti i 25 cinema (URL raccolte a mano il 2026-09-25), ma resta **nullable by design**: se è null apri la ricerca a coordinate (vedi `app/src/utils/mapsUrl.js`)
+7. **`maps_place_url`** → oggi è valorizzata per tutti i 26 cinema (URL raccolte a mano il 2026-09-25), ma resta **nullable by design**: se è null apri la ricerca a coordinate (vedi `app/src/utils/mapsUrl.js`)
 
 ### Esempio pattern React Native
 

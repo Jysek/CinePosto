@@ -1,8 +1,8 @@
 # Connettori — schede di implementazione
 
-> Verificato su `main` (`e044657`, `2026-11-30`): ricognizione dal vivo delle 25 sale attive,
-> connettori e fixture registrati. Le schede storiche restano valide; le nuove sono quelle
-> dell'ondata 2-4.
+> Verificato su `main` (`347b4a1`, `2026-12-01`): ricognizione dal vivo delle 26 sale attive,
+> connettori e fixture registrati. Le schede storiche restano valide; l'ultima entrata è il
+> Cinema al Ridotto di Assisi.
 
 Schede pronte per essere passate a una **sessione nuova**: contengono lo studio fatto sul
 sito (piattaforma, markup reale, URL, insidie) e la specifica di implementazione per il
@@ -51,7 +51,7 @@ Una scheda dedicata serve quando la tecnica **non è banale** o va studiata prim
 codice (markup proprietario, microdata, API da ricostruire). Le sale coperte da connettori
 diretti — **The Space Cinema Corciano, UCI Cinemas Perugia** — sono descritte in
 [../architecture.md](../architecture.md); PostModernissimo ha una scheda sua perché il parser
-del payload RSC va conosciuto prima di toccarlo. L'elenco completo e aggiornato delle **25 sale
+del payload RSC va conosciuto prima di toccarlo. L'elenco completo e aggiornato delle **26 sale
 implementate** sta in [../copertura.md](../copertura.md).
 
 ## Indice
@@ -65,6 +65,7 @@ implementate** sta in [../copertura.md](../copertura.md).
 | PostModernissimo | [postmodernissimo.md](postmodernissimo.md) | Next.js RSC + HTML (connettore storico) | homepage RSC + N dettagli film |
 | The Space Cinema Terni | [the-space-terni.md](the-space-terni.md) | API REST microservice (come Corciano) | API, 1 richiesta/data |
 | Cinema Esperia | [cinema-esperia.md](cinema-esperia.md) | schema.org microdata | homepage, 1 richiesta |
+| Cinema al Ridotto (Assisi) | [cinema-ridotto-assisi.md](cinema-ridotto-assisi.md) | schema.org JSON-LD (`@graph`) | pagina `programmazione`, 1 richiesta |
 | Cinema Nido dell'Aquila | [cinema-nido-dell-aquila.md](cinema-nido-dell-aquila.md) | schema.org microdata | homepage, 1 richiesta |
 | Nuovo Cinema Méliès / Sant'Angelo | [cinegatti.md](cinegatti.md) | schema.org microdata (piattaforma cinegatti) | una pagina per sala |
 | Nuovo Cinema Caporali | [cinema-caporali.md](cinema-caporali.md) | schema.org microdata | homepage, 1 richiesta |

@@ -1,16 +1,16 @@
 # CinePosto — Scraper
 
-Scraper Python che raccoglie la programmazione di 25 sale dell'Umbria e produce JSON statici aggiornati ogni 24 ore. Componente del monorepo CinePosto.
+Scraper Python che raccoglie la programmazione di 26 sale dell'Umbria e produce JSON statici aggiornati ogni 24 ore. Componente del monorepo CinePosto.
 
 ## Sale supportate
 
-**25 sale** dell'Umbria, su famiglie tecniche diverse:
+**26 sale** dell'Umbria, su famiglie tecniche diverse:
 
 | Famiglia | Sale | Tecnica |
 |---|---|---|
 | HTML / payload RSC | PostModernissimo | parsing del payload RSC (Next.js) |
 | API proprietaria | The Space (Corciano, Terni), UCI Perugia | REST OAuth2 / microservice / Cloud Run |
-| schema.org | Zenith, Nuovo Cinema Castello, Metropolis, Concordia | estrattore condiviso `SchemaOrgExtractor` (JSON-LD + microdata) |
+| schema.org | Zenith, Nuovo Cinema Castello, Metropolis, Concordia, Esperia, Nido dell'Aquila, Méliès, Sant'Angelo, Caporali, Cinema al Ridotto (Assisi) | estrattore condiviso `SchemaOrgExtractor` (JSON-LD + microdata) |
 
 L'elenco completo, con stato e fonte di ogni sala, sta in
 [`docs/scraper/copertura.md`](../docs/scraper/copertura.md); le schede di implementazione in
@@ -54,7 +54,7 @@ python3 -m pytest tests/ -v
 python3 healthcheck.py
 ```
 
-`healthcheck.py` esegue un ping alle 8 fonti primarie dei connettori (una per sala: homepage schema.org di Zenith, Nuovo Cinema Castello, Metropolis e Concordia; auth e venue di The Space; PostModernissimo home; UCI programming API) con lo stesso timeout e la stessa tolleranza ai transienti di rete degli scrapers, e ritorna exit code 0 se tutte rispondono, 1 in caso contrario. **Copre tutte le 8 fonti**: se si aggiunge un connettore nuovo, `tests/test_healthcheck.py` fallisce finché non si aggiunge anche il suo check. Utile per monitoring esterno (cron, Uptime Kuma, ecc.).
+`healthcheck.py` esegue un ping alla fonte primaria di ogni sala (25 controlli: token e venue di The Space valgono per le sue due sale) con lo stesso timeout e la stessa tolleranza ai transienti di rete degli scraper, e ritorna exit code 0 se tutte rispondono, 1 in caso contrario. Il conteggio è fissato in `tests/test_healthcheck.py` (`EXPECTED_SOURCES = 25`): se si aggiunge un connettore senza il suo check, il test fallisce. Utile per monitoring esterno (cron, Uptime Kuma, ecc.).
 
 ## Output
 
