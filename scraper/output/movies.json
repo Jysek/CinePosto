@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T23:20:34.831892+01:00",
+  "generated_at": "2026-12-01T02:36:29.257975+01:00",
   "city": "Perugia",
   "films": [
     {
@@ -64,6 +64,15 @@
           "source_url": "https://www.postmodernissimo.com/films/kiki-consegne-a-domicilio"
         },
         {
+          "cinema": "PostModernissimo",
+          "cinema_slug": "postmodernissimo",
+          "date": "2026-12-08",
+          "times": [
+            "21:30"
+          ],
+          "source_url": "https://www.postmodernissimo.com/films/kiki-consegne-a-domicilio"
+        },
+        {
           "cinema": "The Space Cinema Corciano",
           "cinema_slug": "the-space-corciano",
           "date": "2026-12-03",
@@ -147,12 +156,33 @@
             "ITALIANO",
             "2D"
           ]
+        },
+        {
+          "cinema": "The Space Cinema Corciano",
+          "cinema_slug": "the-space-corciano",
+          "date": "2026-12-08",
+          "times": [
+            "19:20"
+          ],
+          "screen": "Sala 4",
+          "source_url": "https://www.thespacecinema.it/film/kiki-consegne-a-domicilio",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "BACK ON THE BIG SCREEN",
+            "EXTRA",
+            "ITALIANO",
+            "2D"
+          ]
         }
       ],
       "history": [
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -230,6 +260,18 @@
           "source_url": "https://www.postmodernissimo.com/films/succedera-questa-notte"
         },
         {
+          "cinema": "PostModernissimo",
+          "cinema_slug": "postmodernissimo",
+          "date": "2026-12-08",
+          "times": [
+            "15:30",
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.postmodernissimo.com/films/succedera-questa-notte"
+        },
+        {
           "cinema": "The Space Cinema Corciano",
           "cinema_slug": "the-space-corciano",
           "date": "2026-12-03",
@@ -305,6 +347,21 @@
           ]
         },
         {
+          "cinema": "The Space Cinema Corciano",
+          "cinema_slug": "the-space-corciano",
+          "date": "2026-12-08",
+          "times": [
+            "20:50"
+          ],
+          "screen": "Sala 2",
+          "source_url": "https://www.thespacecinema.it/film/succedera-questa-notte",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "ITALIANO",
+            "2D"
+          ]
+        },
+        {
           "cinema": "The Space Cinema Terni",
           "cinema_slug": "the-space-terni",
           "date": "2026-12-03",
@@ -380,6 +437,21 @@
           ]
         },
         {
+          "cinema": "The Space Cinema Terni",
+          "cinema_slug": "the-space-terni",
+          "date": "2026-12-08",
+          "times": [
+            "20:50"
+          ],
+          "screen": "Sala 1",
+          "source_url": "https://www.thespacecinema.it/film/succedera-questa-notte",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "ITALIANO",
+            "2D"
+          ]
+        },
+        {
           "cinema": "UCI Cinemas Perugia",
           "cinema_slug": "uci-perugia",
           "date": "2026-12-03",
@@ -435,6 +507,130 @@
           "language": "ITA"
         },
         {
+          "cinema": "UCI Cinemas Perugia",
+          "cinema_slug": "uci-perugia",
+          "date": "2026-12-08",
+          "times": [
+            "19:00"
+          ],
+          "screen": "2D",
+          "source_url": "https://ucicinemas.it/film/succedera-questa-notte/",
+          "language": "ITA"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-03",
+          "times": [
+            "17:30",
+            "21:15"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/succedera-questa-notte/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-04",
+          "times": [
+            "17:00",
+            "19:00",
+            "21:15"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/succedera-questa-notte/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-05",
+          "times": [
+            "15:30",
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/succedera-questa-notte/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-06",
+          "times": [
+            "15:30",
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/succedera-questa-notte/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-07",
+          "times": [
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/succedera-questa-notte/"
+        },
+        {
+          "cinema": "Cinema Metropolis",
+          "cinema_slug": "cinema-metropolis",
+          "date": "2026-12-03",
+          "times": [
+            "21:00"
+          ],
+          "source_url": "https://www.cinemametropolis.it/films/succedera-questa-notte/"
+        },
+        {
+          "cinema": "Cinema Metropolis",
+          "cinema_slug": "cinema-metropolis",
+          "date": "2026-12-04",
+          "times": [
+            "21:00"
+          ],
+          "source_url": "https://www.cinemametropolis.it/films/succedera-questa-notte/"
+        },
+        {
+          "cinema": "Cinema Metropolis",
+          "cinema_slug": "cinema-metropolis",
+          "date": "2026-12-05",
+          "times": [
+            "18:30",
+            "21:00"
+          ],
+          "source_url": "https://www.cinemametropolis.it/films/succedera-questa-notte/"
+        },
+        {
+          "cinema": "Cinema Metropolis",
+          "cinema_slug": "cinema-metropolis",
+          "date": "2026-12-06",
+          "times": [
+            "18:30",
+            "21:00"
+          ],
+          "source_url": "https://www.cinemametropolis.it/films/succedera-questa-notte/"
+        },
+        {
+          "cinema": "Cinema Metropolis",
+          "cinema_slug": "cinema-metropolis",
+          "date": "2026-12-07",
+          "times": [
+            "21:00"
+          ],
+          "source_url": "https://www.cinemametropolis.it/films/succedera-questa-notte/"
+        },
+        {
+          "cinema": "Cinema Metropolis",
+          "cinema_slug": "cinema-metropolis",
+          "date": "2026-12-08",
+          "times": [
+            "18:30",
+            "21:00"
+          ],
+          "source_url": "https://www.cinemametropolis.it/films/succedera-questa-notte/"
+        },
+        {
           "cinema": "Cinema Nido dell'Aquila",
           "cinema_slug": "cinema-nido-dell-aquila",
           "date": "2026-12-03",
@@ -472,6 +668,86 @@
             "21:15"
           ],
           "source_url": "https://www.cinemanidodellaquila.it/films/succedera-questa-notte/"
+        },
+        {
+          "cinema": "Cinema Nido dell'Aquila",
+          "cinema_slug": "cinema-nido-dell-aquila",
+          "date": "2026-12-07",
+          "times": [
+            "18:30",
+            "21:15"
+          ],
+          "source_url": "https://www.cinemanidodellaquila.it/films/succedera-questa-notte/"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-03",
+          "times": [
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-04",
+          "times": [
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-05",
+          "times": [
+            "15:30",
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-06",
+          "times": [
+            "15:30",
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-07",
+          "times": [
+            "15:30",
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-08",
+          "times": [
+            "15:30",
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
         },
         {
           "cinema": "Cinema Mario Monicelli",
@@ -520,6 +796,17 @@
           "cinema": "Cinema Mario Monicelli",
           "cinema_slug": "cinema-monicelli",
           "date": "2026-12-07",
+          "times": [
+            "17:00",
+            "19:00",
+            "21:00"
+          ],
+          "source_url": "https://www.comingsoon.it/film/succedera-questa-notte/67475/scheda/"
+        },
+        {
+          "cinema": "Cinema Mario Monicelli",
+          "cinema_slug": "cinema-monicelli",
+          "date": "2026-12-08",
           "times": [
             "17:00",
             "19:00",
@@ -532,6 +819,10 @@
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -550,16 +841,6 @@
       "year": 2026,
       "wikidata_id": null,
       "present_in": [
-        {
-          "cinema": "PostModernissimo",
-          "cinema_slug": "postmodernissimo",
-          "date": "2026-11-30",
-          "times": [
-            "16:15",
-            "21:30"
-          ],
-          "source_url": "https://www.postmodernissimo.com/films/fjord"
-        },
         {
           "cinema": "PostModernissimo",
           "cinema_slug": "postmodernissimo",
@@ -632,6 +913,16 @@
           "source_url": "https://www.postmodernissimo.com/films/fjord"
         },
         {
+          "cinema": "PostModernissimo",
+          "cinema_slug": "postmodernissimo",
+          "date": "2026-12-08",
+          "times": [
+            "16:00",
+            "21:15"
+          ],
+          "source_url": "https://www.postmodernissimo.com/films/fjord"
+        },
+        {
           "cinema": "The Space Cinema Terni",
           "cinema_slug": "the-space-terni",
           "date": "2026-12-01",
@@ -645,15 +936,6 @@
             "ITALIANO",
             "2D"
           ]
-        },
-        {
-          "cinema": "Nuovo Cinema Castello",
-          "cinema_slug": "nuovo-cinema-castello",
-          "date": "2026-11-30",
-          "times": [
-            "20:30"
-          ],
-          "source_url": "https://www.nuovocinemacastello.it/film/fjord/"
         },
         {
           "cinema": "Nuovo Cinema Castello",
@@ -672,15 +954,6 @@
             "18:30"
           ],
           "source_url": "https://www.nuovocinemacastello.it/film/fjord/"
-        },
-        {
-          "cinema": "Nuovo Cinema Caporali",
-          "cinema_slug": "cinema-caporali",
-          "date": "2026-11-30",
-          "times": [
-            "16:00",
-            "21:00"
-          ]
         },
         {
           "cinema": "Nuovo Cinema Caporali",
@@ -732,6 +1005,10 @@
         {
           "date": "2026-11-30",
           "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -760,9 +1037,34 @@
           "source_url": "https://www.postmodernissimo.com/films/rocky"
         },
         {
+          "cinema": "PostModernissimo",
+          "cinema_slug": "postmodernissimo",
+          "date": "2026-12-08",
+          "times": [
+            "19:00"
+          ],
+          "source_url": "https://www.postmodernissimo.com/films/rocky"
+        },
+        {
           "cinema": "The Space Cinema Corciano",
           "cinema_slug": "the-space-corciano",
           "date": "2026-12-07",
+          "times": [
+            "21:10"
+          ],
+          "screen": "Sala 6",
+          "source_url": "https://www.thespacecinema.it/film/rocky-4k-50mo-anniversario",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "EXTRA",
+            "ITALIANO",
+            "2D"
+          ]
+        },
+        {
+          "cinema": "The Space Cinema Corciano",
+          "cinema_slug": "the-space-corciano",
+          "date": "2026-12-08",
           "times": [
             "21:10"
           ],
@@ -790,12 +1092,32 @@
             "ITALIANO",
             "2D"
           ]
+        },
+        {
+          "cinema": "The Space Cinema Terni",
+          "cinema_slug": "the-space-terni",
+          "date": "2026-12-08",
+          "times": [
+            "21:10"
+          ],
+          "screen": "Sala 3",
+          "source_url": "https://www.thespacecinema.it/film/rocky-4k-50mo-anniversario",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "EXTRA",
+            "ITALIANO",
+            "2D"
+          ]
         }
       ],
       "history": [
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -814,16 +1136,6 @@
       "year": 2026,
       "wikidata_id": null,
       "present_in": [
-        {
-          "cinema": "PostModernissimo",
-          "cinema_slug": "postmodernissimo",
-          "date": "2026-11-30",
-          "times": [
-            "16:00",
-            "21:15"
-          ],
-          "source_url": "https://www.postmodernissimo.com/films/lessere-amato"
-        },
         {
           "cinema": "PostModernissimo",
           "cinema_slug": "postmodernissimo",
@@ -892,6 +1204,15 @@
           "source_url": "https://www.postmodernissimo.com/films/lessere-amato"
         },
         {
+          "cinema": "PostModernissimo",
+          "cinema_slug": "postmodernissimo",
+          "date": "2026-12-08",
+          "times": [
+            "16:00"
+          ],
+          "source_url": "https://www.postmodernissimo.com/films/lessere-amato"
+        },
+        {
           "cinema": "Cinéma Sala Pegasus",
           "cinema_slug": "cinema-sala-pegasus",
           "date": "2026-12-01",
@@ -906,6 +1227,10 @@
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -924,16 +1249,6 @@
       "year": 2026,
       "wikidata_id": null,
       "present_in": [
-        {
-          "cinema": "PostModernissimo",
-          "cinema_slug": "postmodernissimo",
-          "date": "2026-11-30",
-          "times": [
-            "16:00",
-            "18:45"
-          ],
-          "source_url": "https://www.postmodernissimo.com/films/wild-horse-nine"
-        },
         {
           "cinema": "PostModernissimo",
           "cinema_slug": "postmodernissimo",
@@ -1000,6 +1315,15 @@
           "source_url": "https://www.postmodernissimo.com/films/wild-horse-nine"
         },
         {
+          "cinema": "PostModernissimo",
+          "cinema_slug": "postmodernissimo",
+          "date": "2026-12-08",
+          "times": [
+            "18:45"
+          ],
+          "source_url": "https://www.postmodernissimo.com/films/wild-horse-nine"
+        },
+        {
           "cinema": "Cityplex Politeama Lucioli",
           "cinema_slug": "politeama-lucioli",
           "date": "2026-12-02",
@@ -1030,6 +1354,10 @@
         {
           "date": "2026-11-30",
           "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -1048,15 +1376,6 @@
       "year": 2026,
       "wikidata_id": null,
       "present_in": [
-        {
-          "cinema": "PostModernissimo",
-          "cinema_slug": "postmodernissimo",
-          "date": "2026-11-30",
-          "times": [
-            "18:45"
-          ],
-          "source_url": "https://www.postmodernissimo.com/films/look-back"
-        },
         {
           "cinema": "PostModernissimo",
           "cinema_slug": "postmodernissimo",
@@ -1116,38 +1435,10 @@
         {
           "date": "2026-11-30",
           "action": "updated"
-        }
-      ]
-    },
-    {
-      "title": "Starlet",
-      "title_normalized": "Starlet",
-      "poster": "https://api.anonimaimpresasociale.com/images/movie-21.webp?width=1024&height=683",
-      "description": "<p><strong><em>Starlet</em></strong><em>. In concorso al </em><strong><em>Locarno Film Festival 65</em></strong><em>, </em><strong><em>Sean Baker</em></strong><em> mette in scena un rapporto che va oltre ogni pregiudizio e convenzione sociale.</em></p><p><strong>Introduzione critica, in videocollegamento, a cura di Carlo Valeri (Sentieri Selvaggi)</strong></p><p>Jane è una giovane di ventun anni che conduce un’esistenza apparentemente senza direzione insieme ai suoi problematici coinquilini, mentre Sadie è un’anziana vedova solitaria che trascorre le giornate occupandosi del proprio giardino. Le loro vite si incrociano quando Jane acquista a un mercatino un vecchio thermos appartenente a Sadie e scopre al suo interno 10.000 dollari. Spinta dal senso di colpa e dalla curiosità, Jane cerca di avvicinarsi alla donna senza rivelarle immediatamente il ritrovamento. Tra diffidenza, incomprensioni e segreti nasce progressivamente un’improbabile e intensa amicizia intergenerazionale, capace di cambiare entrambe.</p>",
-      "genres": [
-        "Drammatico"
-      ],
-      "status": "in_programmazione",
-      "director": "Sean Baker",
-      "original_title": null,
-      "duration": "103 min",
-      "year": null,
-      "wikidata_id": null,
-      "present_in": [
+        },
         {
-          "cinema": "PostModernissimo",
-          "cinema_slug": "postmodernissimo",
-          "date": "2026-11-30",
-          "times": [
-            "21:30"
-          ],
-          "source_url": "https://www.postmodernissimo.com/films/starlet"
-        }
-      ],
-      "history": [
-        {
-          "date": "2026-11-23",
-          "action": "added"
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -1169,15 +1460,6 @@
         {
           "cinema": "PostModernissimo",
           "cinema_slug": "postmodernissimo",
-          "date": "2026-11-30",
-          "times": [
-            "19:00"
-          ],
-          "source_url": "https://www.postmodernissimo.com/films/bellissima"
-        },
-        {
-          "cinema": "PostModernissimo",
-          "cinema_slug": "postmodernissimo",
           "date": "2026-12-01",
           "times": [
             "21:15"
@@ -1192,14 +1474,6 @@
             "21:15"
           ],
           "source_url": "https://www.postmodernissimo.com/films/bellissima"
-        },
-        {
-          "cinema": "Nuovo Cinema Caporali",
-          "cinema_slug": "cinema-caporali",
-          "date": "2026-11-30",
-          "times": [
-            "18:15"
-          ]
         },
         {
           "cinema": "Nuovo Cinema Caporali",
@@ -1219,15 +1493,6 @@
           "source_url": "https://www.cinemap.it/spoleto/film/bellissima-43372"
         },
         {
-          "cinema": "Cinéma Sala Pegasus",
-          "cinema_slug": "cinema-sala-pegasus",
-          "date": "2026-11-30",
-          "times": [
-            "21:00"
-          ],
-          "source_url": "https://www.cinemap.it/spoleto/film/bellissima-43372"
-        },
-        {
           "cinema": "Cityplex Politeama Lucioli",
           "cinema_slug": "politeama-lucioli",
           "date": "2026-12-02",
@@ -1241,6 +1506,10 @@
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -1564,7 +1833,7 @@
           "cinema_slug": "uci-perugia",
           "date": "2026-12-02",
           "times": [
-            "16:20",
+            "16:00",
             "16:40",
             "21:30"
           ],
@@ -1577,20 +1846,11 @@
           "cinema_slug": "uci-perugia",
           "date": "2026-12-02",
           "times": [
-            "19:00"
+            "18:30"
           ],
           "screen": "2D",
           "source_url": "https://ucicinemas.it/film/hexe-il-regno-delle-streghe/",
           "language": "ENG"
-        },
-        {
-          "cinema": "Nuovo Cinema Castello",
-          "cinema_slug": "nuovo-cinema-castello",
-          "date": "2026-11-30",
-          "times": [
-            "16:30"
-          ],
-          "source_url": "https://www.nuovocinemacastello.it/film/hexe-il-regno-delle-streghe/"
         },
         {
           "cinema": "Nuovo Cinema Castello",
@@ -1607,6 +1867,33 @@
           "date": "2026-12-02",
           "times": [
             "16:30"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/hexe-il-regno-delle-streghe/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-04",
+          "times": [
+            "17:00"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/hexe-il-regno-delle-streghe/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-05",
+          "times": [
+            "15:30"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/hexe-il-regno-delle-streghe/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-06",
+          "times": [
+            "15:30"
           ],
           "source_url": "https://www.nuovocinemacastello.it/film/hexe-il-regno-delle-streghe/"
         },
@@ -1625,6 +1912,24 @@
           "date": "2026-12-02",
           "times": [
             "18:30"
+          ],
+          "source_url": "https://www.cinemametropolis.it/films/hexe-il-regno-delle-streghe/"
+        },
+        {
+          "cinema": "Cinema Metropolis",
+          "cinema_slug": "cinema-metropolis",
+          "date": "2026-12-06",
+          "times": [
+            "16:30"
+          ],
+          "source_url": "https://www.cinemametropolis.it/films/hexe-il-regno-delle-streghe/"
+        },
+        {
+          "cinema": "Cinema Metropolis",
+          "cinema_slug": "cinema-metropolis",
+          "date": "2026-12-08",
+          "times": [
+            "16:30"
           ],
           "source_url": "https://www.cinemametropolis.it/films/hexe-il-regno-delle-streghe/"
         },
@@ -1674,15 +1979,86 @@
           ]
         },
         {
-          "cinema": "Cinema Sala Frau",
-          "cinema_slug": "cinema-sala-frau",
-          "date": "2026-11-30",
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-03",
           "times": [
             "16:30",
-            "18:30",
-            "21:00"
+            "18:45"
           ],
-          "source_url": "https://cinemasalafrau.it/hexe/"
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json",
+          "session_attributes": [
+            "4K"
+          ]
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-04",
+          "times": [
+            "16:30",
+            "18:45"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json",
+          "session_attributes": [
+            "4K"
+          ]
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-05",
+          "times": [
+            "15:00",
+            "17:15",
+            "19:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json",
+          "session_attributes": [
+            "4K"
+          ]
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-06",
+          "times": [
+            "15:00",
+            "17:15",
+            "19:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json",
+          "session_attributes": [
+            "4K"
+          ]
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-07",
+          "times": [
+            "15:00",
+            "17:15",
+            "19:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json",
+          "session_attributes": [
+            "4K"
+          ]
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-08",
+          "times": [
+            "15:00",
+            "17:15",
+            "19:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json",
+          "session_attributes": [
+            "4K"
+          ]
         },
         {
           "cinema": "Multisala Corso",
@@ -1737,6 +2113,10 @@
         },
         {
           "date": "2026-11-30",
+          "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
           "action": "updated"
         }
       ]
@@ -1945,7 +2325,7 @@
           "cinema_slug": "uci-perugia",
           "date": "2026-12-02",
           "times": [
-            "16:20",
+            "16:15",
             "17:40",
             "18:40",
             "19:10",
@@ -1960,15 +2340,6 @@
         {
           "cinema": "Nuovo Cinema Castello",
           "cinema_slug": "nuovo-cinema-castello",
-          "date": "2026-11-30",
-          "times": [
-            "16:30"
-          ],
-          "source_url": "https://www.nuovocinemacastello.it/film/la-notte-delle-fragole/"
-        },
-        {
-          "cinema": "Nuovo Cinema Castello",
-          "cinema_slug": "nuovo-cinema-castello",
           "date": "2026-12-01",
           "times": [
             "18:30"
@@ -1976,14 +2347,22 @@
           "source_url": "https://www.nuovocinemacastello.it/film/la-notte-delle-fragole/"
         },
         {
-          "cinema": "Cinema Teatro Concordia",
-          "cinema_slug": "cinema-teatro-concordia",
-          "date": "2026-11-30",
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-05",
           "times": [
-            "18:30",
-            "21:15"
+            "17:30"
           ],
-          "source_url": "https://www.cineconcordia.it/films/la-notte-delle-fragole/"
+          "source_url": "https://www.nuovocinemacastello.it/film/la-notte-delle-fragole/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-06",
+          "times": [
+            "19:45"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/la-notte-delle-fragole/"
         },
         {
           "cinema": "Cinema Teatro Concordia",
@@ -2023,6 +2402,15 @@
           "source_url": "https://www.cineconcordia.it/films/la-notte-delle-fragole/"
         },
         {
+          "cinema": "Cinema Teatro Concordia",
+          "cinema_slug": "cinema-teatro-concordia",
+          "date": "2026-12-07",
+          "times": [
+            "21:15"
+          ],
+          "source_url": "https://www.cineconcordia.it/films/la-notte-delle-fragole/"
+        },
+        {
           "cinema": "Cinema Esperia",
           "cinema_slug": "cinema-esperia",
           "date": "2026-12-01",
@@ -2041,14 +2429,6 @@
             "21:30"
           ],
           "source_url": "https://www.cinemaesperiabastia.it/films/la-notte-delle-fragole/"
-        },
-        {
-          "cinema": "Nuovo Cinema Caporali",
-          "cinema_slug": "cinema-caporali",
-          "date": "2026-11-30",
-          "times": [
-            "21:15"
-          ]
         },
         {
           "cinema": "Nuovo Cinema Caporali",
@@ -2082,6 +2462,76 @@
           "session_attributes": [
             "5€"
           ]
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-03",
+          "times": [
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-04",
+          "times": [
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-05",
+          "times": [
+            "15:30",
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-06",
+          "times": [
+            "15:30",
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-07",
+          "times": [
+            "15:30",
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-08",
+          "times": [
+            "15:30",
+            "17:30",
+            "19:30",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
         },
         {
           "cinema": "Multisala Corso",
@@ -2137,6 +2587,10 @@
         },
         {
           "date": "2026-11-30",
+          "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
           "action": "updated"
         }
       ]
@@ -2326,22 +2780,13 @@
           "cinema_slug": "uci-perugia",
           "date": "2026-12-02",
           "times": [
-            "16:50",
+            "16:20",
+            "17:00",
             "22:30"
           ],
           "screen": "2D",
           "source_url": "https://ucicinemas.it/film/scrooge-gli-spiriti-del-natale/",
           "language": "ITA"
-        },
-        {
-          "cinema": "Nuovo Cinema Méliès",
-          "cinema_slug": "cinema-melies",
-          "date": "2026-11-30",
-          "times": [
-            "18:30",
-            "21:30"
-          ],
-          "source_url": "https://www.cinegatti.it/films/scrooge-e-gli-spiriti-del-natale/"
         },
         {
           "cinema": "Nuovo Cinema Méliès",
@@ -2376,6 +2821,64 @@
           ]
         },
         {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-03",
+          "times": [
+            "17:00",
+            "19:15",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-04",
+          "times": [
+            "17:00",
+            "19:15",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-05",
+          "times": [
+            "15:15",
+            "17:30",
+            "19:45",
+            "22:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-06",
+          "times": [
+            "15:15",
+            "17:30",
+            "19:45",
+            "22:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-07",
+          "times": [
+            "15:15",
+            "17:30",
+            "19:45",
+            "22:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
           "cinema": "Multisala Corso",
           "cinema_slug": "multisala-corso",
           "date": "2026-12-01",
@@ -2406,6 +2909,10 @@
         {
           "date": "2026-11-30",
           "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -2413,7 +2920,7 @@
       "title": "Ti Presento i Fotter",
       "title_normalized": "Ti Presento i Fotter",
       "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/11/ti-presento-i-fotter/locandina_tipresentoifotter.jpg?rev=7872ce8b628a4f8f82491fae9b177983",
-      "description": "Questo autunno, l’icona della commedia e vincitore di Emmy Ben Stiller e il due volte premio Oscar® Robert De Niro tornano a collaborare, affiancati dalla vincitrice di Grammy e candidata all’Oscar® Ariana Grande, in Ti presento i Fotter, un nuovo capitolo della fortunata saga Ti presento i miei.Si ricorda che il film inizia circa 25 minuti dopo l’orario di inizio proiezione comunicato",
+      "description": "A distanza di molti anni dalle disavventure che hanno accompagnato il suo ingresso nella famiglia Byrnes, Greg Fotter è ormai un marito e un padre di famiglia. Sposato con Pam , ha costruito una vita apparentemente tranquilla, riuscendo finalmente a conquistare la fiducia del temibile suocero Jack Byrnes . Tuttavia, una nuova occasione familiare è destinata a sconvolgere gli equilibri raggiunti con tanta fatica: il figlio Henry , ormai adulto, ha deciso di sposarsi.",
       "genres": [
         "commedia"
       ],
@@ -2628,6 +3135,15 @@
           "language": "ITA"
         },
         {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-07",
+          "times": [
+            "19:45"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/ti-presento-i-fotter/"
+        },
+        {
           "cinema": "Multisala Supercinema Clarici",
           "cinema_slug": "multisala-supercinema-clarici",
           "date": "2026-12-01",
@@ -2651,6 +3167,66 @@
           "session_attributes": [
             "5€"
           ]
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-03",
+          "times": [
+            "17:00",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-04",
+          "times": [
+            "17:00",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-05",
+          "times": [
+            "17:45",
+            "22:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-06",
+          "times": [
+            "17:45",
+            "22:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-07",
+          "times": [
+            "17:45",
+            "22:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-08",
+          "times": [
+            "17:45",
+            "22:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
         }
       ],
       "history": [
@@ -2664,6 +3240,10 @@
         },
         {
           "date": "2026-11-30",
+          "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
           "action": "updated"
         }
       ]
@@ -2840,10 +3420,11 @@
           "cinema_slug": "uci-perugia",
           "date": "2026-12-02",
           "times": [
-            "17:00",
+            "16:50",
             "18:20",
             "19:15",
-            "22:00"
+            "21:00",
+            "22:10"
           ],
           "screen": "2D",
           "source_url": "https://ucicinemas.it/film/hunger-games-lalba-sulla-mietitura/",
@@ -2889,6 +3470,70 @@
           "session_attributes": [
             "5€"
           ]
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-03",
+          "times": [
+            "17:30",
+            "21:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-04",
+          "times": [
+            "17:30",
+            "21:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-05",
+          "times": [
+            "15:00",
+            "18:00",
+            "21:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-06",
+          "times": [
+            "15:00",
+            "18:00",
+            "21:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-07",
+          "times": [
+            "15:00",
+            "18:00",
+            "21:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-08",
+          "times": [
+            "15:00",
+            "18:00",
+            "21:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
         }
       ],
       "history": [
@@ -2902,6 +3547,10 @@
         },
         {
           "date": "2026-11-30",
+          "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
           "action": "updated"
         }
       ]
@@ -3024,15 +3673,6 @@
         {
           "cinema": "Cinema Zenith",
           "cinema_slug": "cinema-zenith",
-          "date": "2026-11-30",
-          "times": [
-            "21:00"
-          ],
-          "source_url": "https://cinemazenith.it/film/lorenzo-lincredibile-avventura-di-jovanotti/"
-        },
-        {
-          "cinema": "Cinema Zenith",
-          "cinema_slug": "cinema-zenith",
           "date": "2026-12-01",
           "times": [
             "17:45"
@@ -3047,16 +3687,6 @@
             "19:30"
           ],
           "source_url": "https://cinemazenith.it/film/lorenzo-lincredibile-avventura-di-jovanotti/"
-        },
-        {
-          "cinema": "Nuovo Cinema Castello",
-          "cinema_slug": "nuovo-cinema-castello",
-          "date": "2026-11-30",
-          "times": [
-            "18:30",
-            "21:00"
-          ],
-          "source_url": "https://www.nuovocinemacastello.it/film/lorenzo-lincredibile-avventura-di-jovanotti/"
         },
         {
           "cinema": "Nuovo Cinema Castello",
@@ -3097,14 +3727,6 @@
         {
           "cinema": "Nuovo Cinema Caporali",
           "cinema_slug": "cinema-caporali",
-          "date": "2026-11-30",
-          "times": [
-            "18:30"
-          ]
-        },
-        {
-          "cinema": "Nuovo Cinema Caporali",
-          "cinema_slug": "cinema-caporali",
           "date": "2026-12-01",
           "times": [
             "21:15"
@@ -3122,6 +3744,10 @@
         },
         {
           "date": "2026-11-30",
+          "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
           "action": "updated"
         }
       ]
@@ -3322,7 +3948,7 @@
           "cinema_slug": "uci-perugia",
           "date": "2026-12-02",
           "times": [
-            "19:30"
+            "19:40"
           ],
           "screen": "2D",
           "source_url": "https://ucicinemas.it/film/se-domani-non-torno/",
@@ -3347,14 +3973,13 @@
           "source_url": "https://www.cineconcordia.it/films/se-domani-non-torno/"
         },
         {
-          "cinema": "Cinema Mario Monicelli",
-          "cinema_slug": "cinema-monicelli",
-          "date": "2026-11-30",
+          "cinema": "Cinema Teatro Concordia",
+          "cinema_slug": "cinema-teatro-concordia",
+          "date": "2026-12-07",
           "times": [
-            "17:00",
-            "19:00"
+            "18:30"
           ],
-          "source_url": "https://www.mymovies.it/film/2026/se-domani-non-torno/"
+          "source_url": "https://www.cineconcordia.it/films/se-domani-non-torno/"
         },
         {
           "cinema": "Cinema Mario Monicelli",
@@ -3388,6 +4013,10 @@
         },
         {
           "date": "2026-11-30",
+          "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
           "action": "updated"
         }
       ]
@@ -3669,6 +4298,10 @@
         {
           "date": "2026-11-30",
           "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -3803,6 +4436,10 @@
         },
         {
           "date": "2026-11-30",
+          "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
           "action": "updated"
         }
       ]
@@ -3990,7 +4627,7 @@
           "cinema_slug": "uci-perugia",
           "date": "2026-12-02",
           "times": [
-            "16:00"
+            "16:10"
           ],
           "screen": "2D",
           "source_url": "https://ucicinemas.it/film/un-weekend-artificiale/",
@@ -4033,14 +4670,18 @@
         {
           "date": "2026-11-30",
           "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
     {
-      "title": "BUDDY",
+      "title": "Buddy",
       "title_normalized": "BUDDY",
       "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/12/buddy/locandina_buddy.jpg?rev=49379a20fb6e4d0ea9084cf95e3cba0c",
-      "description": "Benvenuti nel fantastico mondo di Buddy! dove un gruppo di bambini trascorre le giornate cantando, ballando e imparando insieme al suo amatissimo protagonista. Qui c’è sempre una canzone da cantare, una lezione da imparare. Tutti sono amici. E nessuno dovrebbe mai smettere di sorridere. Quando un bambino decide di non seguire le regole, però, il mondo perfetto di Buddy comincia a mostrare qualche crepa. ",
+      "description": "Ve lo ricordate Buddy? Un unicorno arancione, la star di un classico programma per bambini che faceva divertire i bambini e insegnava loro qualcosa sulla vita.\n\nNel mondo coloratissimo di Buddy! un gruppo di bambini passa le giornate a cantare, ballare e aiutare Buddy a diffondere il buonumore. Quando un bambino del gruppo si rifiuta di stare al gioco, l’unicorno la prende molto male. E in quel mondo all’apparenza perfetto cominciano ad aprirsi le prime crepe.",
       "genres": [
         "horror"
       ],
@@ -4080,12 +4721,27 @@
             "ITALIANO",
             "2D"
           ]
+        },
+        {
+          "cinema": "UCI Cinemas Perugia",
+          "cinema_slug": "uci-perugia",
+          "date": "2026-12-02",
+          "times": [
+            "22:40"
+          ],
+          "screen": "2D",
+          "source_url": "https://ucicinemas.it/film/buddy/",
+          "language": "ITA"
         }
       ],
       "history": [
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -4180,6 +4836,21 @@
           ]
         },
         {
+          "cinema": "The Space Cinema Corciano",
+          "cinema_slug": "the-space-corciano",
+          "date": "2026-12-08",
+          "times": [
+            "19:35"
+          ],
+          "screen": "Sala 11",
+          "source_url": "https://www.thespacecinema.it/film/behemoth-una-vita-da-ricomporre",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "ITALIANO",
+            "2D"
+          ]
+        },
+        {
           "cinema": "The Space Cinema Terni",
           "cinema_slug": "the-space-terni",
           "date": "2026-12-03",
@@ -4255,6 +4926,21 @@
           ]
         },
         {
+          "cinema": "The Space Cinema Terni",
+          "cinema_slug": "the-space-terni",
+          "date": "2026-12-08",
+          "times": [
+            "19:35"
+          ],
+          "screen": "Sala 7",
+          "source_url": "https://www.thespacecinema.it/film/behemoth-una-vita-da-ricomporre",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "ITALIANO",
+            "2D"
+          ]
+        },
+        {
           "cinema": "Cinema Zenith",
           "cinema_slug": "cinema-zenith",
           "date": "2026-12-03",
@@ -4297,12 +4983,147 @@
             "21:00"
           ],
           "source_url": "https://cinemazenith.it/film/behemoth-una-vita-da-ricomporre/"
+        },
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-07",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "source_url": "https://cinemazenith.it/film/behemoth-una-vita-da-ricomporre/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-03",
+          "times": [
+            "21:15"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/behemoth-una-vita-da-ricomporre/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-04",
+          "times": [
+            "19:00"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/behemoth-una-vita-da-ricomporre/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-05",
+          "times": [
+            "19:15",
+            "21:30"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/behemoth-una-vita-da-ricomporre/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-06",
+          "times": [
+            "17:30",
+            "21:30"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/behemoth-una-vita-da-ricomporre/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-07",
+          "times": [
+            "17:30",
+            "21:30"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/behemoth-una-vita-da-ricomporre/"
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-03",
+          "times": [
+            "21:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json",
+          "session_attributes": [
+            "4K"
+          ]
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-04",
+          "times": [
+            "21:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json",
+          "session_attributes": [
+            "4K"
+          ]
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-05",
+          "times": [
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json",
+          "session_attributes": [
+            "4K"
+          ]
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-06",
+          "times": [
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json",
+          "session_attributes": [
+            "4K"
+          ]
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-07",
+          "times": [
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json",
+          "session_attributes": [
+            "4K"
+          ]
+        },
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-08",
+          "times": [
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json",
+          "session_attributes": [
+            "4K"
+          ]
         }
       ],
       "history": [
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -4417,6 +5238,22 @@
           ]
         },
         {
+          "cinema": "The Space Cinema Corciano",
+          "cinema_slug": "the-space-corciano",
+          "date": "2026-12-08",
+          "times": [
+            "17:30",
+            "21:00"
+          ],
+          "screen": "Sala 3",
+          "source_url": "https://www.thespacecinema.it/film/spider-man-brand-new-brand-new-day",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "ITALIANO",
+            "2D"
+          ]
+        },
+        {
           "cinema": "The Space Cinema Terni",
           "cinema_slug": "the-space-terni",
           "date": "2026-12-03",
@@ -4512,6 +5349,22 @@
           ]
         },
         {
+          "cinema": "The Space Cinema Terni",
+          "cinema_slug": "the-space-terni",
+          "date": "2026-12-08",
+          "times": [
+            "17:30",
+            "21:00"
+          ],
+          "screen": "Sala 5",
+          "source_url": "https://www.thespacecinema.it/film/spider-man-brand-new-brand-new-day",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "ITALIANO",
+            "2D"
+          ]
+        },
+        {
           "cinema": "UCI Cinemas Perugia",
           "cinema_slug": "uci-perugia",
           "date": "2026-12-03",
@@ -4570,12 +5423,28 @@
           "screen": "2D",
           "source_url": "https://ucicinemas.it/film/spider-man-brand-new-brand-new-day/",
           "language": "ITA"
+        },
+        {
+          "cinema": "UCI Cinemas Perugia",
+          "cinema_slug": "uci-perugia",
+          "date": "2026-12-08",
+          "times": [
+            "19:10",
+            "21:20"
+          ],
+          "screen": "2D",
+          "source_url": "https://ucicinemas.it/film/spider-man-brand-new-brand-new-day/",
+          "language": "ITA"
         }
       ],
       "history": [
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -4680,6 +5549,23 @@
           ]
         },
         {
+          "cinema": "The Space Cinema Corciano",
+          "cinema_slug": "the-space-corciano",
+          "date": "2026-12-08",
+          "times": [
+            "19:00"
+          ],
+          "screen": "Sala 9",
+          "source_url": "https://www.thespacecinema.it/film/shrek-25mo-anniversario",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "BACK ON THE BIG SCREEN",
+            "EXTRA",
+            "ITALIANO",
+            "2D"
+          ]
+        },
+        {
           "cinema": "The Space Cinema Terni",
           "cinema_slug": "the-space-terni",
           "date": "2026-12-03",
@@ -4765,6 +5651,23 @@
           ]
         },
         {
+          "cinema": "The Space Cinema Terni",
+          "cinema_slug": "the-space-terni",
+          "date": "2026-12-08",
+          "times": [
+            "19:00"
+          ],
+          "screen": "Sala 9",
+          "source_url": "https://www.thespacecinema.it/film/shrek-25mo-anniversario",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "BACK ON THE BIG SCREEN",
+            "EXTRA",
+            "ITALIANO",
+            "2D"
+          ]
+        },
+        {
           "cinema": "UCI Cinemas Perugia",
           "cinema_slug": "uci-perugia",
           "date": "2026-12-03",
@@ -4823,12 +5726,28 @@
           "screen": "2D",
           "source_url": "https://ucicinemas.it/film/shrek/",
           "language": "ITA"
+        },
+        {
+          "cinema": "UCI Cinemas Perugia",
+          "cinema_slug": "uci-perugia",
+          "date": "2026-12-08",
+          "times": [
+            "17:20",
+            "19:40"
+          ],
+          "screen": "2D",
+          "source_url": "https://ucicinemas.it/film/shrek/",
+          "language": "ITA"
         }
       ],
       "history": [
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -4928,6 +5847,22 @@
           ]
         },
         {
+          "cinema": "The Space Cinema Corciano",
+          "cinema_slug": "the-space-corciano",
+          "date": "2026-12-08",
+          "times": [
+            "17:00"
+          ],
+          "screen": "Sala 11",
+          "source_url": "https://www.thespacecinema.it/film/il-re-dei-re-la-piu-grande-storia-mai-raccontata",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "EXTRA",
+            "ITALIANO",
+            "2D"
+          ]
+        },
+        {
           "cinema": "The Space Cinema Terni",
           "cinema_slug": "the-space-terni",
           "date": "2026-12-03",
@@ -5008,6 +5943,22 @@
           ]
         },
         {
+          "cinema": "The Space Cinema Terni",
+          "cinema_slug": "the-space-terni",
+          "date": "2026-12-08",
+          "times": [
+            "17:00"
+          ],
+          "screen": "Sala 7",
+          "source_url": "https://www.thespacecinema.it/film/il-re-dei-re-la-piu-grande-storia-mai-raccontata",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "EXTRA",
+            "ITALIANO",
+            "2D"
+          ]
+        },
+        {
           "cinema": "UCI Cinemas Perugia",
           "cinema_slug": "uci-perugia",
           "date": "2026-12-03",
@@ -5057,6 +6008,17 @@
           "cinema": "UCI Cinemas Perugia",
           "cinema_slug": "uci-perugia",
           "date": "2026-12-07",
+          "times": [
+            "17:00"
+          ],
+          "screen": "2D",
+          "source_url": "https://ucicinemas.it/film/il-re-dei-re/",
+          "language": "ITA"
+        },
+        {
+          "cinema": "UCI Cinemas Perugia",
+          "cinema_slug": "uci-perugia",
+          "date": "2026-12-08",
           "times": [
             "17:00"
           ],
@@ -5069,6 +6031,10 @@
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -5161,12 +6127,91 @@
             "ITALIANO",
             "2D"
           ]
+        },
+        {
+          "cinema": "The Space Cinema Corciano",
+          "cinema_slug": "the-space-corciano",
+          "date": "2026-12-08",
+          "times": [
+            "22:00"
+          ],
+          "screen": "Sala 4",
+          "source_url": "https://www.thespacecinema.it/film/un-altra-notte-violenta-e-silenziosa",
+          "language": "ITALIANO",
+          "session_attributes": [
+            "ITALIANO",
+            "2D"
+          ]
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-03",
+          "times": [
+            "19:00",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-04",
+          "times": [
+            "19:00",
+            "21:30"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-05",
+          "times": [
+            "19:30",
+            "21:45"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-06",
+          "times": [
+            "19:30",
+            "21:45"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-07",
+          "times": [
+            "19:30",
+            "21:45"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-08",
+          "times": [
+            "19:30",
+            "21:45"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
         }
       ],
       "history": [
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -5328,6 +6373,24 @@
           "source_url": "https://cinemazenith.it/film/mustang/"
         },
         {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-03",
+          "times": [
+            "17:30"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/mustang/"
+        },
+        {
+          "cinema": "Nuovo Cinema Castello",
+          "cinema_slug": "nuovo-cinema-castello",
+          "date": "2026-12-04",
+          "times": [
+            "21:15"
+          ],
+          "source_url": "https://www.nuovocinemacastello.it/film/mustang/"
+        },
+        {
           "cinema": "Cinema Teatro Concordia",
           "cinema_slug": "cinema-teatro-concordia",
           "date": "2026-12-03",
@@ -5376,6 +6439,10 @@
         {
           "date": "2026-11-30",
           "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -5415,6 +6482,67 @@
       ]
     },
     {
+      "title": "Club kid",
+      "title_normalized": "Club kid",
+      "poster": "https://cinemazenith.it/wp-content/uploads/2026/11/IWP_CLUBKID_poster_web-scaled-1.jpg",
+      "description": "Peter Green è un trentenne che vive immerso nella scena underground queer di New York , dove organizza feste e serate nei club più esclusivi della città. La sua esistenza è scandita dalla musica, dagli eccessi e dalle amicizie, in un universo notturno nel quale le responsabilità sembrano avere ben poco spazio. Dietro questa apparente libertà, tuttavia, si nasconde una crescente difficoltà nel trovare una direzione alla propria vita.",
+      "genres": null,
+      "status": "in_programmazione",
+      "director": "Jordan Firstman",
+      "original_title": null,
+      "duration": "121 min",
+      "year": null,
+      "wikidata_id": null,
+      "present_in": [
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-03",
+          "times": [
+            "21:00"
+          ],
+          "source_url": "https://cinemazenith.it/film/club-kid/"
+        },
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-05",
+          "times": [
+            "18:30"
+          ],
+          "source_url": "https://cinemazenith.it/film/club-kid/"
+        },
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-06",
+          "times": [
+            "21:00"
+          ],
+          "source_url": "https://cinemazenith.it/film/club-kid/"
+        },
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-07",
+          "times": [
+            "16:00"
+          ],
+          "source_url": "https://cinemazenith.it/film/club-kid/"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-11-30",
+          "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
+        }
+      ]
+    },
+    {
       "title": "Il fuoco che ti porti dentro",
       "title_normalized": "fuoco che ti porti dentro",
       "poster": "https://cinemazenith.it/wp-content/uploads/2026/11/ftftft.jpg",
@@ -5429,15 +6557,6 @@
       "year": 2026,
       "wikidata_id": null,
       "present_in": [
-        {
-          "cinema": "Cinema Zenith",
-          "cinema_slug": "cinema-zenith",
-          "date": "2026-11-30",
-          "times": [
-            "16:00"
-          ],
-          "source_url": "https://cinemazenith.it/film/il-fuoco-che-ti-porti-dentro/"
-        },
         {
           "cinema": "Cinema Zenith",
           "cinema_slug": "cinema-zenith",
@@ -5459,13 +6578,40 @@
           "source_url": "https://cinemazenith.it/film/il-fuoco-che-ti-porti-dentro/"
         },
         {
-          "cinema": "Nuovo Cinema Castello",
-          "cinema_slug": "nuovo-cinema-castello",
-          "date": "2026-11-30",
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-04",
+          "times": [
+            "16:00"
+          ],
+          "source_url": "https://cinemazenith.it/film/il-fuoco-che-ti-porti-dentro/"
+        },
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-05",
+          "times": [
+            "16:00"
+          ],
+          "source_url": "https://cinemazenith.it/film/il-fuoco-che-ti-porti-dentro/"
+        },
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-06",
           "times": [
             "18:30"
           ],
-          "source_url": "https://www.nuovocinemacastello.it/film/il-fuoco-che-ti-porti-dentro/"
+          "source_url": "https://cinemazenith.it/film/il-fuoco-che-ti-porti-dentro/"
+        },
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-07",
+          "times": [
+            "21:00"
+          ],
+          "source_url": "https://cinemazenith.it/film/il-fuoco-che-ti-porti-dentro/"
         },
         {
           "cinema": "Nuovo Cinema Castello",
@@ -5556,6 +6702,10 @@
         {
           "date": "2026-11-30",
           "action": "updated"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -5579,17 +6729,6 @@
         {
           "cinema": "Cinema Zenith",
           "cinema_slug": "cinema-zenith",
-          "date": "2026-11-30",
-          "times": [
-            "16:00",
-            "18:30",
-            "21:00"
-          ],
-          "source_url": "https://cinemazenith.it/film/storie-parallele/"
-        },
-        {
-          "cinema": "Cinema Zenith",
-          "cinema_slug": "cinema-zenith",
           "date": "2026-12-01",
           "times": [
             "18:30"
@@ -5604,6 +6743,51 @@
             "16:00",
             "18:30",
             "21:00"
+          ],
+          "source_url": "https://cinemazenith.it/film/storie-parallele/"
+        },
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-03",
+          "times": [
+            "16:00"
+          ],
+          "source_url": "https://cinemazenith.it/film/storie-parallele/"
+        },
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-04",
+          "times": [
+            "18:30"
+          ],
+          "source_url": "https://cinemazenith.it/film/storie-parallele/"
+        },
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-05",
+          "times": [
+            "21:00"
+          ],
+          "source_url": "https://cinemazenith.it/film/storie-parallele/"
+        },
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-06",
+          "times": [
+            "16:00"
+          ],
+          "source_url": "https://cinemazenith.it/film/storie-parallele/"
+        },
+        {
+          "cinema": "Cinema Zenith",
+          "cinema_slug": "cinema-zenith",
+          "date": "2026-12-07",
+          "times": [
+            "18:30"
           ],
           "source_url": "https://cinemazenith.it/film/storie-parallele/"
         },
@@ -5632,6 +6816,10 @@
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -5651,15 +6839,6 @@
         {
           "cinema": "Cinema Zenith",
           "cinema_slug": "cinema-zenith",
-          "date": "2026-11-30",
-          "times": [
-            "18:30"
-          ],
-          "source_url": "https://cinemazenith.it/film/la-gradiva/"
-        },
-        {
-          "cinema": "Cinema Zenith",
-          "cinema_slug": "cinema-zenith",
           "date": "2026-12-01",
           "times": [
             "21:00"
@@ -5680,54 +6859,10 @@
         {
           "date": "2026-11-30",
           "action": "added"
-        }
-      ]
-    },
-    {
-      "title": "Club kid",
-      "title_normalized": "Club kid",
-      "poster": "https://cinemazenith.it/wp-content/uploads/2026/11/IWP_CLUBKID_poster_web-scaled-1.jpg",
-      "description": "Peter Green è un trentenne che vive immerso nella scena underground queer di New York , dove organizza feste e serate nei club più esclusivi della città. La sua esistenza è scandita dalla musica, dagli eccessi e dalle amicizie, in un universo notturno nel quale le responsabilità sembrano avere ben poco spazio. Dietro questa apparente libertà, tuttavia, si nasconde una crescente difficoltà nel trovare una direzione alla propria vita.",
-      "genres": null,
-      "status": "in_programmazione",
-      "director": "Jordan Firstman",
-      "original_title": null,
-      "duration": "121 min",
-      "year": null,
-      "wikidata_id": null,
-      "present_in": [
-        {
-          "cinema": "Cinema Zenith",
-          "cinema_slug": "cinema-zenith",
-          "date": "2026-12-03",
-          "times": [
-            "21:00"
-          ],
-          "source_url": "https://cinemazenith.it/film/club-kid/"
         },
         {
-          "cinema": "Cinema Zenith",
-          "cinema_slug": "cinema-zenith",
-          "date": "2026-12-05",
-          "times": [
-            "18:30"
-          ],
-          "source_url": "https://cinemazenith.it/film/club-kid/"
-        },
-        {
-          "cinema": "Cinema Zenith",
-          "cinema_slug": "cinema-zenith",
-          "date": "2026-12-06",
-          "times": [
-            "21:00"
-          ],
-          "source_url": "https://cinemazenith.it/film/club-kid/"
-        }
-      ],
-      "history": [
-        {
-          "date": "2026-11-30",
-          "action": "added"
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -5808,15 +6943,6 @@
         {
           "cinema": "Cinema Metropolis",
           "cinema_slug": "cinema-metropolis",
-          "date": "2026-11-30",
-          "times": [
-            "19:00"
-          ],
-          "source_url": "https://www.cinemametropolis.it/films/fatherland/"
-        },
-        {
-          "cinema": "Cinema Metropolis",
-          "cinema_slug": "cinema-metropolis",
           "date": "2026-12-01",
           "times": [
             "21:00"
@@ -5837,6 +6963,10 @@
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     },
@@ -6117,6 +7247,40 @@
       ]
     },
     {
+      "title": "L'AMORE CHE RIMANE",
+      "title_normalized": "L'AMORE CHE RIMANE",
+      "poster": "https://www.cinemaclarici.it/backend/media/poster-hr-lamorecherimane-8203800a.jpg",
+      "description": "Anna e Magnus, detto Maggi, si stanno separando: è un processo graduale, che la coppia porta avanti trascorrendo ancora del tempo insieme ai tre figli, in escursioni o in cene a casa. Mentre l'unità coniugale si va sfaldando, Anna si concentra sul suo lavoro di artista, anche se i riconoscimenti tardano ad arrivare; Maggi, invece, lavora su un peschereccio ed è quasi sempre in mare aperto. Quando i genitori non ci sono, i figli si dedicano a passatempi curiosi: in particolare i due gemelli, che tendono a creare giochi bizzarri e talora pericolosi per la loro incolumità.",
+      "genres": [
+        "Dramma",
+        "Commedia"
+      ],
+      "status": "in_programmazione",
+      "director": "Hlynur Pálmason",
+      "original_title": null,
+      "duration": "109 min",
+      "year": null,
+      "wikidata_id": null,
+      "present_in": [
+        {
+          "cinema": "Multisala Politeama Clarici",
+          "cinema_slug": "multisala-politeama-clarici",
+          "date": "2026-12-08",
+          "times": [
+            "17:30",
+            "20:15"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "action": "added"
+        }
+      ]
+    },
+    {
       "title": "YELLOW LETTERS",
       "title_normalized": "YELLOW LETTERS",
       "poster": "https://www.cinemaclarici.it/backend/media/poster-hr-yellowletters-89a3acf2.jpg",
@@ -6150,6 +7314,89 @@
       ]
     },
     {
+      "title": "NOVEMBRE 1963 - L’ASSASSINIO DI J.F. KENNEDY",
+      "title_normalized": "NOVEMBRE 1963 - L'ASSASSINIO DI J.F. KENNEDY",
+      "poster": "https://www.cinemaclarici.it/backend/media/poster-hr-novembre1963lassassiniodijfkennedy-13e10348.jpg",
+      "description": "Il film narra le 48 ore successive all'assassinio del presidente John F. Kennedy, l'ipotetico coinvolgimento di Sam Giancana e della \"Chicago Outfit\", e una presunta promessa non mantenuta dopo che la mafia aveva contribuito all'elezione di Kennedy.",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Dramma"
+      ],
+      "status": "in_programmazione",
+      "director": "Roland Joffé",
+      "original_title": null,
+      "duration": "106 min",
+      "year": null,
+      "wikidata_id": null,
+      "present_in": [
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-03",
+          "times": [
+            "19:15"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-04",
+          "times": [
+            "19:15"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-05",
+          "times": [
+            "15:45",
+            "20:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-06",
+          "times": [
+            "15:45",
+            "20:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-07",
+          "times": [
+            "15:45",
+            "20:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        },
+        {
+          "cinema": "Multisala Supercinema Clarici",
+          "cinema_slug": "multisala-supercinema-clarici",
+          "date": "2026-12-08",
+          "times": [
+            "15:45",
+            "20:00"
+          ],
+          "source_url": "https://www.cinemaclarici.it/backend/movies.json"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "action": "added"
+        }
+      ]
+    },
+    {
       "title": "LA BAMBOLA",
       "title_normalized": "BAMBOLA",
       "poster": null,
@@ -6162,15 +7409,6 @@
       "year": null,
       "wikidata_id": null,
       "present_in": [
-        {
-          "cinema": "Cinema Mario Monicelli",
-          "cinema_slug": "cinema-monicelli",
-          "date": "2026-11-30",
-          "times": [
-            "21:00"
-          ],
-          "source_url": "https://www.mymovies.it/film/2026/la-bambola/"
-        },
         {
           "cinema": "Cinema Mario Monicelli",
           "cinema_slug": "cinema-monicelli",
@@ -6202,6 +7440,73 @@
       "history": [
         {
           "date": "2026-11-30",
+          "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
+        }
+      ]
+    },
+    {
+      "title": "As bestas",
+      "title_normalized": "As bestas",
+      "poster": "https://www.16noniassisi.it/wp-content/uploads/2026/10/As-bestas-1024x576.jpg",
+      "description": "Una coppia francese in un villaggio della Galizia e il conflitto con i vicini: un thriller rurale sull'odio che cresce in silenzio.",
+      "genres": [
+        "Thriller",
+        "Drammatico"
+      ],
+      "status": "in_programmazione",
+      "director": "Rodrigo Sorogoyen",
+      "original_title": null,
+      "duration": "137 min",
+      "year": 2022,
+      "wikidata_id": null,
+      "present_in": [
+        {
+          "cinema": "Cinema al Ridotto",
+          "cinema_slug": "cinema-ridotto-assisi",
+          "date": "2026-12-02",
+          "times": [
+            "21:15"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "action": "added"
+        }
+      ]
+    },
+    {
+      "title": "Sedici Ignoti",
+      "title_normalized": "Sedici Ignoti",
+      "poster": null,
+      "description": "Il film della serata del 6 dicembre lo sceglie il pubblico, tra due candidati: American Psycho e The Neon Demon. Titolo da confermare a chiusura sondaggio.",
+      "genres": [
+        "Sondaggio del pubblico"
+      ],
+      "status": "in_programmazione",
+      "director": "Sondaggio a cura di sedici:noni",
+      "original_title": null,
+      "duration": "110 min",
+      "year": 2026,
+      "wikidata_id": null,
+      "present_in": [
+        {
+          "cinema": "Cinema al Ridotto",
+          "cinema_slug": "cinema-ridotto-assisi",
+          "date": "2026-12-06",
+          "times": [
+            "17:00"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
           "action": "added"
         }
       ]
@@ -6278,6 +7583,10 @@
         {
           "date": "2026-11-30",
           "action": "added"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "updated"
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T23:20:34.839170+01:00",
+  "generated_at": "2026-12-01T02:36:29.266941+01:00",
   "films": [
     {
       "id": "Kiki - Consegne a domicilio",
@@ -17,7 +17,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Succederà questa notte",
@@ -35,7 +35,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Fjord",
@@ -53,7 +53,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Rocky",
@@ -71,7 +71,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "L'essere amato",
@@ -89,7 +89,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Wild Horse Nine",
@@ -107,7 +107,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Look Back",
@@ -125,25 +125,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "id": "Starlet",
-      "title": "Starlet",
-      "title_normalized": "Starlet",
-      "original_title": null,
-      "poster": "https://api.anonimaimpresasociale.com/images/movie-21.webp?width=1024&height=683",
-      "description": "<p><strong><em>Starlet</em></strong><em>. In concorso al </em><strong><em>Locarno Film Festival 65</em></strong><em>, </em><strong><em>Sean Baker</em></strong><em> mette in scena un rapporto che va oltre ogni pregiudizio e convenzione sociale.</em></p><p><strong>Introduzione critica, in videocollegamento, a cura di Carlo Valeri (Sentieri Selvaggi)</strong></p><p>Jane è una giovane di ventun anni che conduce un’esistenza apparentemente senza direzione insieme ai suoi problematici coinquilini, mentre Sadie è un’anziana vedova solitaria che trascorre le giornate occupandosi del proprio giardino. Le loro vite si incrociano quando Jane acquista a un mercatino un vecchio thermos appartenente a Sadie e scopre al suo interno 10.000 dollari. Spinta dal senso di colpa e dalla curiosità, Jane cerca di avvicinarsi alla donna senza rivelarle immediatamente il ritrovamento. Tra diffidenza, incomprensioni e segreti nasce progressivamente un’improbabile e intensa amicizia intergenerazionale, capace di cambiare entrambe.</p>",
-      "genres": [
-        "Drammatico"
-      ],
-      "director": "Sean Baker",
-      "duration": "103 min",
-      "year": null,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-11-23",
-      "last_seen": "2026-11-23"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Bellissima",
@@ -161,7 +143,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Ritorno al tratturo",
@@ -197,7 +179,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "NOTTE DELLE FRAGOLE",
@@ -215,7 +197,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "SCROOGE E GLI SPIRITI DEL NATALE",
@@ -233,7 +215,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Ti Presento i Fotter",
@@ -241,7 +223,7 @@
       "title_normalized": "Ti Presento i Fotter",
       "original_title": null,
       "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/11/ti-presento-i-fotter/locandina_tipresentoifotter.jpg?rev=7872ce8b628a4f8f82491fae9b177983",
-      "description": "Questo autunno, l’icona della commedia e vincitore di Emmy Ben Stiller e il due volte premio Oscar® Robert De Niro tornano a collaborare, affiancati dalla vincitrice di Grammy e candidata all’Oscar® Ariana Grande, in Ti presento i Fotter, un nuovo capitolo della fortunata saga Ti presento i miei.Si ricorda che il film inizia circa 25 minuti dopo l’orario di inizio proiezione comunicato",
+      "description": "A distanza di molti anni dalle disavventure che hanno accompagnato il suo ingresso nella famiglia Byrnes, Greg Fotter è ormai un marito e un padre di famiglia. Sposato con Pam , ha costruito una vita apparentemente tranquilla, riuscendo finalmente a conquistare la fiducia del temibile suocero Jack Byrnes . Tuttavia, una nuova occasione familiare è destinata a sconvolgere gli equilibri raggiunti con tanta fatica: il figlio Henry , ormai adulto, ha deciso di sposarsi.",
       "genres": [
         "commedia"
       ],
@@ -251,7 +233,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Hunger Games - L'alba sulla mietitura",
@@ -269,7 +251,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "LORENZO - L'INCREDIBILE AVVENTURA DI JOVANOTTI",
@@ -287,7 +269,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "SE DOMANI NON TORNO",
@@ -305,7 +287,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "GATTO COL CAPPELLO",
@@ -360,7 +342,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-10-03",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "RUMORE DELLE COSE NUOVE",
@@ -378,7 +360,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "UN WEEKEND ARTIFICIALE",
@@ -396,15 +378,15 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "BUDDY",
-      "title": "BUDDY",
+      "title": "Buddy",
       "title_normalized": "BUDDY",
       "original_title": null,
       "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/12/buddy/locandina_buddy.jpg?rev=49379a20fb6e4d0ea9084cf95e3cba0c",
-      "description": "Benvenuti nel fantastico mondo di Buddy! dove un gruppo di bambini trascorre le giornate cantando, ballando e imparando insieme al suo amatissimo protagonista. Qui c’è sempre una canzone da cantare, una lezione da imparare. Tutti sono amici. E nessuno dovrebbe mai smettere di sorridere. Quando un bambino decide di non seguire le regole, però, il mondo perfetto di Buddy comincia a mostrare qualche crepa. ",
+      "description": "Ve lo ricordate Buddy? Un unicorno arancione, la star di un classico programma per bambini che faceva divertire i bambini e insegnava loro qualcosa sulla vita.\n\nNel mondo coloratissimo di Buddy! un gruppo di bambini passa le giornate a cantare, ballare e aiutare Buddy a diffondere il buonumore. Quando un bambino del gruppo si rifiuta di stare al gioco, l’unicorno la prende molto male. E in quel mondo all’apparenza perfetto cominciano ad aprirsi le prime crepe.",
       "genres": [
         "horror"
       ],
@@ -414,7 +396,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "BEHEMOTH! UNA VITA. DA RICOMPORRE",
@@ -432,7 +414,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "SPIDER-MAN: (BRAND NEW) BRAND NEW DAY",
@@ -450,7 +432,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "SHREK - 25MO ANNIVERSARIO",
@@ -468,7 +450,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "RE DEI RE. LA PIÙ GRANDE STORIA MAI RACCONTATA",
@@ -486,7 +468,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "UN'ALTRA NOTTE VIOLENTA E SILENZIOSA",
@@ -504,7 +486,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "TADDEO - L'ESPLORATORE E LA LAMPADA MAGICA",
@@ -560,7 +542,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Wildwood: I Segreti del Bosco Proibito",
@@ -582,6 +564,22 @@
       "last_seen": "2026-11-30"
     },
     {
+      "id": "Club kid",
+      "title": "Club kid",
+      "title_normalized": "Club kid",
+      "original_title": null,
+      "poster": "https://cinemazenith.it/wp-content/uploads/2026/11/IWP_CLUBKID_poster_web-scaled-1.jpg",
+      "description": "Peter Green è un trentenne che vive immerso nella scena underground queer di New York , dove organizza feste e serate nei club più esclusivi della città. La sua esistenza è scandita dalla musica, dagli eccessi e dalle amicizie, in un universo notturno nel quale le responsabilità sembrano avere ben poco spazio. Dietro questa apparente libertà, tuttavia, si nasconde una crescente difficoltà nel trovare una direzione alla propria vita.",
+      "genres": [],
+      "director": "Jordan Firstman",
+      "duration": "121 min",
+      "year": null,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-01"
+    },
+    {
       "id": "fuoco che ti porti dentro",
       "title": "Il fuoco che ti porti dentro",
       "title_normalized": "fuoco che ti porti dentro",
@@ -597,7 +595,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Storie parallele",
@@ -617,7 +615,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Gradiva",
@@ -633,23 +631,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "id": "Club kid",
-      "title": "Club kid",
-      "title_normalized": "Club kid",
-      "original_title": null,
-      "poster": "https://cinemazenith.it/wp-content/uploads/2026/11/IWP_CLUBKID_poster_web-scaled-1.jpg",
-      "description": "Peter Green è un trentenne che vive immerso nella scena underground queer di New York , dove organizza feste e serate nei club più esclusivi della città. La sua esistenza è scandita dalla musica, dagli eccessi e dalle amicizie, in un universo notturno nel quale le responsabilità sembrano avere ben poco spazio. Dietro questa apparente libertà, tuttavia, si nasconde una crescente difficoltà nel trovare una direzione alla propria vita.",
-      "genres": [],
-      "director": "Jordan Firstman",
-      "duration": "121 min",
-      "year": null,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Tic, Toc",
@@ -697,7 +679,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     },
     {
       "id": "NOTTE FRAGOLE",
@@ -812,6 +794,25 @@
       "last_seen": "2026-11-30"
     },
     {
+      "id": "L'AMORE CHE RIMANE",
+      "title": "L'AMORE CHE RIMANE",
+      "title_normalized": "L'AMORE CHE RIMANE",
+      "original_title": null,
+      "poster": "https://www.cinemaclarici.it/backend/media/poster-hr-lamorecherimane-8203800a.jpg",
+      "description": "Anna e Magnus, detto Maggi, si stanno separando: è un processo graduale, che la coppia porta avanti trascorrendo ancora del tempo insieme ai tre figli, in escursioni o in cene a casa. Mentre l'unità coniugale si va sfaldando, Anna si concentra sul suo lavoro di artista, anche se i riconoscimenti tardano ad arrivare; Maggi, invece, lavora su un peschereccio ed è quasi sempre in mare aperto. Quando i genitori non ci sono, i figli si dedicano a passatempi curiosi: in particolare i due gemelli, che tendono a creare giochi bizzarri e talora pericolosi per la loro incolumità.",
+      "genres": [
+        "Dramma",
+        "Commedia"
+      ],
+      "director": "Hlynur Pálmason",
+      "duration": "109 min",
+      "year": null,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
       "id": "YELLOW LETTERS",
       "title": "YELLOW LETTERS",
       "title_normalized": "YELLOW LETTERS",
@@ -830,6 +831,26 @@
       "last_seen": "2026-11-30"
     },
     {
+      "id": "NOVEMBRE 1963 - L'ASSASSINIO DI J.F. KENNEDY",
+      "title": "NOVEMBRE 1963 - L’ASSASSINIO DI J.F. KENNEDY",
+      "title_normalized": "NOVEMBRE 1963 - L'ASSASSINIO DI J.F. KENNEDY",
+      "original_title": null,
+      "poster": "https://www.cinemaclarici.it/backend/media/poster-hr-novembre1963lassassiniodijfkennedy-13e10348.jpg",
+      "description": "Il film narra le 48 ore successive all'assassinio del presidente John F. Kennedy, l'ipotetico coinvolgimento di Sam Giancana e della \"Chicago Outfit\", e una presunta promessa non mantenuta dopo che la mafia aveva contribuito all'elezione di Kennedy.",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Dramma"
+      ],
+      "director": "Roland Joffé",
+      "duration": "106 min",
+      "year": null,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
       "id": "BAMBOLA",
       "title": "LA BAMBOLA",
       "title_normalized": "BAMBOLA",
@@ -843,7 +864,44 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "As bestas",
+      "title": "As bestas",
+      "title_normalized": "As bestas",
+      "original_title": null,
+      "poster": "https://www.16noniassisi.it/wp-content/uploads/2026/10/As-bestas-1024x576.jpg",
+      "description": "Una coppia francese in un villaggio della Galizia e il conflitto con i vicini: un thriller rurale sull'odio che cresce in silenzio.",
+      "genres": [
+        "Thriller",
+        "Drammatico"
+      ],
+      "director": "Rodrigo Sorogoyen",
+      "duration": "137 min",
+      "year": 2022,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "Sedici Ignoti",
+      "title": "Sedici Ignoti",
+      "title_normalized": "Sedici Ignoti",
+      "original_title": null,
+      "poster": null,
+      "description": "Il film della serata del 6 dicembre lo sceglie il pubblico, tra due candidati: American Psycho e The Neon Demon. Titolo da confermare a chiusura sondaggio.",
+      "genres": [
+        "Sondaggio del pubblico"
+      ],
+      "director": "Sondaggio a cura di sedici:noni",
+      "duration": "110 min",
+      "year": 2026,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
     },
     {
       "id": "Vda: i Figli della Scimmia",
@@ -877,7 +935,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-01"
     }
   ]
 }

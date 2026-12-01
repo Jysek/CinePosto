@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T23:20:34.847211+01:00",
+  "generated_at": "2026-12-01T02:36:29.276267+01:00",
   "cinemas": [
     {
       "slug": "postmodernissimo",
@@ -275,6 +275,17 @@
       "lon": 12.3264425,
       "website": "https://montonein.it",
       "maps_place_url": "https://www.google.com/maps/place/Montone/@43.3623727,12.3264425,17z"
+    },
+    {
+      "slug": "cinema-ridotto-assisi",
+      "name": "Cinema al Ridotto",
+      "address": "Piazzetta Verdi, 06081 Assisi PG",
+      "city": "Assisi",
+      "region": "Umbria",
+      "lat": 43.071598,
+      "lon": 12.6123285,
+      "website": "https://www.16noniassisi.it",
+      "maps_place_url": "https://www.google.com/maps/place/Teatro+Metastasio+di+Assisi/@43.071598,12.6123285,17z/data=!3m1!4b1!4m6!3m5!1s0x132e9d37b823c211:0x63c4f15dbea1377!8m2!3d43.071598!4d12.6123285!16s%2Fg%2F11b5wmp7ds"
     }
   ]
 }

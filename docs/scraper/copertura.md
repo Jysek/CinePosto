@@ -57,23 +57,26 @@ Montone (senza sito proprio) e il **Cinema al Ridotto** di Assisi, entrato il 20
 sito ufficiale `16noniassisi.it`. Ed Lewis resta 🟠: la sala è nel perimetro, la sua fonte è
 fragile e il debito è rimandato a un piano dedicato.
 
-### Gate V — run live del 2026-11-30
+### Gate V — run live del 2026-12-01
 
-Una sola run completa, autorizzata dal piano: **25 cinema, 50 film attivi, 355 spettacoli, 0
-errori**, `validate_output.py` senza errori critici. Hanno prodotto film 19 sale su 25. Le sei
-senza film nella finestra sono casi legittimi, non fonti rotte:
+Una sola run completa, autorizzata dal piano: **26 cinema, 53 film attivi, 506 spettacoli, 0
+errori**, `validate_output.py` senza errori critici (3 avvisi di poster mancante),
+`healthcheck.py` con tutti i 26 endpoint a `200`. Hanno prodotto film 19 sale su 26. Le sette
+senza film nella finestra 01–08/12 sono casi legittimi, non fonti rotte:
 
 | Sala | Esito della run | Perché |
 |---|---|---|
-| Cinema Astra (Gubbio) | 0 film | La homepage mostra ancora la settimana 23–29/11: nessuna data dentro 30/11–07/12 |
+| Cinema Astra (Gubbio) | 0 film | La homepage mostra un'altra settimana: nessuna data dentro 01–08/12 |
 | Sant'Angelo Cinematografo | 0 film | Stessa piattaforma del Méliès, nessun evento pubblicato questa settimana |
 | Cinema Teatro Don Bosco | 0 film | CineMap non ha eventi per la sala |
 | Nuovo Cinema Carpine | 0 film | CineMap non ha eventi per la sala |
-| Cinema Teatro Astra (San Giustino) | 0 film | La view della pagina `Programmazione` è vuota al 30/11 |
+| Cinema Teatro Astra (San Giustino) | 0 film | La view della pagina `Programmazione` è vuota |
+| Cinema Sala Frau | 0 film | La categoria `in-programmazione` ha solo un post del marzo 2025: nessuna settimana pubblicata |
 | Sala Cinema Ed Lewis | 0 film | Il programma esce sui social, non sull'elenco eventi comunale |
 
-Questi sei esiti sono «fonte verificata, nessuna programmazione osservata (30/11/2026)»: il
-connettore è pronto e riprenderà i dati alla prima settimana pubblicata.
+Questi sette esiti sono «fonte verificata, nessuna programmazione osservata (01/12/2026)»: il
+connettore è pronto e riprenderà i dati alla prima settimana pubblicata. Nel run non è stato
+scritto `errors.json`: zero errori di scraping.
 
 ## Metodo
 
