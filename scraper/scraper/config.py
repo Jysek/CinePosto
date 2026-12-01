@@ -295,6 +295,19 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "website": "https://montonein.it",
         "maps_place_url": "https://www.google.com/maps/place/Montone/@43.3623727,12.3264425,17z",
     },
+    "cinema-ridotto-assisi": {
+        "name": "Cinema al Ridotto",
+        # Ridotto del Teatro Metastasio, gestito dall'associazione sedici:noni.
+        # Indirizzo e coordinate letti su Google Maps il 2026-12-01: il Ridotto non
+        # ha una scheda propria, quindi il place URL punta al teatro che lo ospita.
+        "address": "Piazzetta Verdi, 06081 Assisi PG",
+        "city": "Assisi",
+        "region": "Umbria",
+        "lat": 43.071598,
+        "lon": 12.6123285,
+        "website": "https://www.16noniassisi.it",
+        "maps_place_url": "https://www.google.com/maps/place/Teatro+Metastasio+di+Assisi/@43.071598,12.6123285,17z/data=!3m1!4b1!4m6!3m5!1s0x132e9d37b823c211:0x63c4f15dbea1377!8m2!3d43.071598!4d12.6123285!16s%2Fg%2F11b5wmp7ds",
+    },
 }
 SCRAPER_LOG = BASE_DIR / "scraper.log"
 WIKIDATA_CACHE = BASE_DIR / ".wikidata_cache.json"
@@ -405,6 +418,17 @@ CAPORALI_NAME = "Nuovo Cinema Caporali"
 CAPORALI_SLUG = "cinema-caporali"
 CAPORALI_BASE_URL = "https://www.nuovocinemacaporali.it"
 CAPORALI_URL = f"{CAPORALI_BASE_URL}/"
+
+# --- Sale della ricognizione del 2026-12-01 ---------------------------------
+# Cinema al Ridotto (Assisi), gestito dall'associazione sedici:noni. La pagina
+# `/programmazione/` espone un JSON-LD `@graph` con `ScreeningEvent` +
+# `workPresented` come le sale della famiglia schema.org, quindi il connettore
+# riusa lo stesso estrattore. Il sito è WordPress con Yoast: `robots.txt`
+# consente la scansione.
+RIDOTTO_NAME = "Cinema al Ridotto"
+RIDOTTO_SLUG = "cinema-ridotto-assisi"
+RIDOTTO_BASE_URL = "https://www.16noniassisi.it"
+RIDOTTO_URL = f"{RIDOTTO_BASE_URL}/programmazione/"
 
 # I due Clarici condividono un solo backend PHP: `movies.json` espone la
 # programmazione con la chiave di sala (`Politeama` / `Supercinema`).

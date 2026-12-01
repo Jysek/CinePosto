@@ -32,7 +32,7 @@ def test_cinemas_to_json_includes_maps_place_url_for_every_cinema():
 
     cinema_entries = result["cinemas"]
     slugs = [c["slug"] for c in cinema_entries]
-    assert len(cinema_entries) == 25
+    assert len(cinema_entries) == 26
     assert set(slugs) == set(CINEMA_LOCATIONS)
 
     for entry in cinema_entries:
