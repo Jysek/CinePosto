@@ -228,6 +228,24 @@ Toscana) e non entrano nella tabella.
 | `node 1480423640` | Cinema Eden | Città di Castello | non implementabile | nessuna fonte leggibile; tag OSM non prova attività |
 | `way 952021179` | (senza nome, `open_air=yes`) | Castiglione del Lago | arena, fuori perimetro | arena estiva del Caporali, **Roccacinema** (ANEC) |
 
+### Riverifica delle voci chiuse e delle arene — 2026-12-01
+
+Riverifica con una GET al sito ufficiale dove esiste, con l'UA del progetto. Ogni esito è
+definitivo e datato: nessuna voce torna «da verificare».
+
+| Voce | Esito 2026-12-01 | Prova |
+|---|---|---|
+| Palazzo del Monte Frumentario (Assisi) | Non implementabile: non è una sala (definitivo) | Nessun sito ufficiale e nessuna programmazione; il cinema di Assisi è al **Ridotto** (`16noniassisi.it`, riga 26 del registro). Il Palazzo non è un esercizio cinematografico. |
+| Sala multimediale di Cascia | Non implementabile nel 2026; ricontrollo a fine lavori (2027) | Nessun sito ufficiale. Cantiere da 560.000 € avviato ad aprile 2026 per trasformare l'ex cinema in un luogo di aggregazione (Corriere dell'Umbria, 9/4/2026): nel 2026 non c'è sala né programmazione. |
+| Cinema Impero di Norcia | Non implementabile (definitivo) | Nessun sito ufficiale; sala chiusa dopo il terremoto, MYmovies 20407 senza film in programmazione, nessuna scheda CineMap. |
+| Cinema Eden di Città di Castello | Non implementabile (definitivo) | `cinemaeden.net` → DNS **NXDOMAIN** il 2026-12-01; `cinemaeden.it` → HTTP `200`, 20.132 byte, ma è l'**Eden Cinema di Giarre (CT)** (meta description «Sala cinema di Giarre in provincia di Catania»): un omonimo, non la sala umbra. |
+| Arena estiva Giardini del Frontone (Perugia) | Fuori perimetro, arena stagionale | `https://www.umbriacinema.it/sale/giardini-del-frontone-cinema-allaperto/` → HTTP `200`, 37.035 byte, «Cinema all'aperto … Arena estiva»; presente anche nel PDF MiC giugno 2026. |
+| Cinema in Piattaforma di Umbertide | Fuori perimetro, arena stagionale | `https://www.umbriacinema.it/sale/cinema-in-piattaforma/` → HTTP `200`, 38.777 byte, «durante i mesi estivi l'attività del Cinema Metropolis si sposta nei luoghi del centro storico»; presente anche nel PDF MiC giugno 2026. |
+
+Nessuna di queste voci ha una fonte leggibile, quindi nessun connettore nuovo: le 4 voci
+restano 🟠/chiuse con la prova datata e le 2 arene restano fuori perimetro con la regola
+stagionale.
+
 ## Sale dell'Umbria — stato di implementazione
 
 La colonna **Prova** riporta l'esito osservato il 2026-11-30 (stato HTTP, numero di
@@ -282,6 +300,10 @@ leggibile, la voce resta «non implementabile» con prova datata, senza connetto
 
 Nessuna delle quattro ha una fonte leggibile: nessuna entra nel perimetro, nessuna ha un
 connettore. Restano 🟠 nel registro con la prova, così un ricontrollo non riparte da zero.
+
+> Riverifica del 2026-12-01 di queste 4 voci e delle 2 arene del MiC giugno 2026: vedi la
+> sottosezione «Riverifica delle voci chiuse e delle arene — 2026-12-01» nella sezione
+> «Doppio check 2026-12-01».
 
 ## Escluse con motivazione
 
