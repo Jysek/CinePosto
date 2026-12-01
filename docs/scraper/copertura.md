@@ -9,28 +9,53 @@
 > connettori, e a tracciare cosa è implementato e cosa no. Va aggiornato **nello stesso commit**
 > in cui si aggiunge o si toglie una sala (regola di `AGENTS.md`).
 >
-> Ultima ricognizione: **30 novembre 2026**.
+> Ultima ricognizione: **1 dicembre 2026** (fonti pubbliche e spunta dei 92 comuni).
 > Legenda stato: ✅ implementato o pronto per il connettore · 🟠 fonte nota ma non ancora
 > implementabile · ⛔ escluso (motivo indicato).
+
+## Perimetro
+
+Due categorie, una regola per ciascuna.
+
+**1. Sale permanenti — in perimetro.** Esercizi cinematografici attivi durante l'anno: cinema,
+multisala e cine-teatri, compresi quelli che programmano a rassegne invece che tutti i giorni
+(il **Cinema al Ridotto** di Assisi fa due o tre serate a settimana). Sono le sale della tabella
+successiva. Criterio d'ingresso: una **fonte leggibile** — sito ufficiale, oppure ripiego
+CineMap dichiarato con la prova che il sito ufficiale manca o non è leggibile.
+
+**2. Arene, rassegne e luoghi occasionali — fuori perimetro.** Proiezioni che esistono solo
+dentro una stagione: arene estive, festival, rassegne itineranti, cineforum senza calendario
+pubblicato. **Regola stagionale**: lo scope dedicato alle arene si apre ogni anno almeno
+**30 giorni prima dell'apertura** della stagione (aprile-maggio, per le arene che partono a
+giugno) e si chiude a settembre; fino ad allora non si scrive codice per queste voci. Le arene
+note sono 12 e stanno nella tabella «Confronto fra l'unione delle fonti e il registro»; i
+comuni con sole arene o rassegne sono segnati nella tabella della spunta.
+
+**3. Voci non implementabili — fuori perimetro con prova.** Sale chiuse o senza alcuna fonte
+leggibile: restano documentate con URL tentati e data in
+[«Voci non implementabili — esito definitivo»](#voci-non-implementabili--esito-definitivo-2026-12-01),
+senza connettore e senza fonte social fragile.
 
 ## Riepilogo
 
 | Metrica | Valore |
 |---|---|
 | Comuni dell'Umbria | 92 |
-| Comuni con almeno una sala nota | 17 |
-| Comuni senza sala nota | 75 |
-| **Sale permanenti attive coperte dal piano** | **25** |
+| Comuni con almeno una sala permanente | 19 |
+| Comuni senza sala permanente | 73 |
+| **Sale permanenti nel perimetro** | **26** |
 | Sale implementate | 25 |
-| Sale pronte da integrare | 0 |
-| Sale attive ma senza fonte leggibile (🟠) | 5 |
-| Sale escluse con motivazione | 9 |
+| Sale in implementazione | 1 (Cinema al Ridotto, Assisi) |
+| Voci non implementabili con prova | 3 (Cascia, Impero di Norcia, Eden) |
+| Voci chiuse perché non sono una sala | 1 (Palazzo del Monte Frumentario) |
+| Sale escluse con motivazione | 11 |
+| Arene e rassegne note, fuori perimetro | 12 |
 
-Le 25 sale attive sono le 23 schede permanenti di CineMap più il **Cinema Teatro Astra di
-San Giustino** (attivo dal dicembre 2023, assente da CineMap) e la **Sala Cinema Ed Lewis** di
-Montone (attiva, senza sito proprio). Le 5 voci 🟠 sono sale o progetti attivi di cui oggi non
-esiste una fonte strutturata leggibile: restano documentate e non entrano nel perimetro finché
-una fonte non diventa leggibile.
+Le 26 sale del perimetro sono le 23 schede permanenti di CineMap, il **Cinema Teatro Astra di
+San Giustino** (attivo dal dicembre 2023, assente da CineMap), la **Sala Cinema Ed Lewis** di
+Montone (senza sito proprio) e il **Cinema al Ridotto** di Assisi, entrato il 2026-12-01 con il
+sito ufficiale `16noniassisi.it`. Ed Lewis resta 🟠: la sala è nel perimetro, la sua fonte è
+fragile e il debito è rimandato a un piano dedicato.
 
 ### Gate V — run live del 2026-11-30
 
@@ -116,7 +141,8 @@ registro scomparsa dalle fonti.
 ## Sale dell'Umbria — stato di implementazione
 
 La colonna **Prova** riporta l'esito osservato il 2026-11-30 (stato HTTP, numero di
-`ScreeningEvent`, forma del dato). Una GET per pagina, con l'UA del progetto.
+`ScreeningEvent`, forma del dato), tranne la riga 26, letta il 2026-12-01. Una GET per pagina,
+con l'UA del progetto.
 
 | # | Sala | Comune | Prov. | Sito ufficiale | robots.txt | Fonte / tecnica | Stato | Prova (2026-11-30) |
 |---|---|---|---|---|---|---|---|---|
