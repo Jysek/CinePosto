@@ -1,6 +1,8 @@
 # Deploy
 
-> Verificato su `0908be7` (`2026-11-29`): job notturno con `uvicorn.run` nella thread principale
+> Verificato su `dbec7fc` (`2026-12-01`): copertura a 26 sale in produzione, caricata con deploy
+> più run manuale sul volume (53 film, 451 spettacoli); sette sale mute come nella run locale.
+> Precedente: `0908be7` (`2026-11-29`): job notturno con `uvicorn.run` nella thread principale
 > (niente `exec`), retry unico, seed solo dopo uno scrape riuscito, sentinella `prod-health`
 > (anche con tutte le sale a 0) e `make health-sources`.
 > Precedente: `0af560a` (`2026-11-29`): retry, sentinella e `sources[]`.
@@ -137,6 +139,11 @@ fly deploy --ha=false
 ```
 
 Nessun bind mount: l'immagine nuova sostituisce la vecchia, il volume resta.
+
+Se il deploy porta **connettori nuovi**, il dataset in produzione non li vede prima delle 03:00:
+lancia subito la sequenza di §Primo popolamento (`scrape` + `seed` via `fly ssh console`), come
+fatto il 2026-12-01 per le 26 sale. Il seed manuale importa l'output dell'ultima run: se l'ultima
+notte è stata rossa, controlla prima `GET /api/v1/dataset`.
 
 ## Costi e limiti
 

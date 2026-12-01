@@ -1,8 +1,9 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`347b4a1`, 2026-12-01): copertura chiusa al **100%** dei 92 comuni, **26
-> sale** permanenti (nuova: Cinema al Ridotto di Assisi). Gate V: una run live con 26 cinema, 53
-> film e 506 spettacoli, 0 errori. Backend 114 test, scraper 451 (più 1 xfail).
+> Verificato su `main` (`dbec7fc`, 2026-12-01): copertura chiusa al **100%** dei 92 comuni, **26
+> sale** permanenti (nuova: Cinema al Ridotto di Assisi) e **26 sale in produzione** dal deploy,
+> scrape e seed manuale del 2026-12-01 (53 film, 451 spettacoli in DB). Backend 114 test, scraper
+> 451 (più 1 xfail).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -20,12 +21,13 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 | App | web + iOS + Android, dati dall'API | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
-**In corso / prossimo passo**: portare in produzione la copertura a 26 sale (deploy + seed:
-`make scrape` e `make seed` sono fuori dal perimetro di questo ciclo). Restano tre voci 🟠 chiuse
-con prova e senza fonte (Cascia, Cinema Impero di Norcia, Cinema Eden di Città di Castello) più
-Ed Lewis, che è nel perimetro ma con una fonte fragile. Resta
-aperto che la fonte primaria di The Space non è leggibile dalla produzione (Cloudflare 403 sugli IP
-datacenter): le due sale sono coperte dal ripiego CineMap, vedi `problemi-aperti.md`.
+**In corso / prossimo passo**: nessun intervento aperto. La produzione serve le **26 sale** dal
+2026-12-01 (deploy di `dbec7fc`, poi scrape e seed manuali sul volume: 26 cinema, 53 film, 451
+spettacoli; sette sale mute, le stesse della run locale dello stesso giorno). Restano tre voci 🟠
+chiuse con prova e senza fonte (Cascia, Cinema Impero di Norcia, Cinema Eden di Città di Castello)
+più Ed Lewis, che è nel perimetro ma con una fonte fragile. Resta aperto che la fonte primaria di
+The Space non è leggibile dalla produzione (Cloudflare 403 sugli IP datacenter): le due sale sono
+coperte dal ripiego CineMap, vedi `problemi-aperti.md`.
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
 
@@ -482,3 +484,13 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   Test: 451 scraper (450 pass + 1 `xfail`), 114 backend, 7 entrypoint; `make lint`,
   `make check-console` verdi. Rimandati a un piano dedicato: qualità della fonte di San Giustino
   e di Ed Lewis, e indirizzo della Sala Frau (sito e scheda non coincidono).
+
+- **2026-12-01** — Copertura a 26 sale portata in **produzione**. Deploy di `dbec7fc` su Fly
+  (`fly deploy --ha=false`, immagine `deployment-01M8R5NPWZ1NWEH1QGWTKGJ1JV`), poi run manuale sul
+  volume `/data` come da `deploy.md`: `python -m scraper.main --once` → 53 film attivi, 19 fonti
+  fresche, 1 errore (timeout di `astrazioni.net`), e `python -m app.seed_from_json` → 26 cinema,
+  53 film, 451 spettacoli (1 film archiviato, 2 spettacoli archiviati), nessun conflitto di
+  identità. Verifiche: `/health` ok, `/api/v1/cinema` 26 sale, `/api/v1/dataset` 26 fonti e 583
+  spettacoli, web 200. Sette sale a 0 spettacoli (Astra Gubbio, Sala Frau, Astra San Giustino, Don
+  Bosco, Carpine, Ed Lewis, Sant'Angelo): sono le stesse della run locale di oggi, non una
+  regressione. Nessuna modifica al codice; `AGENTS.md` e i comandi non cambiano.
