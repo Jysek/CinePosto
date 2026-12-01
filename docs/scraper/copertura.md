@@ -184,6 +184,50 @@ Esito: `200`, 12.565 byte, ~8,9 secondi, **47 elementi** `node`/`way`/`relation`
 giorno (`overpass-api.de` 406/timeout, `z.overpass-api.de` 502, `overpass.private.coffee`
 timeout): il fallback non è stato necessario.
 
+**Riconciliazione con il registro.** I **25 elementi umbri** sono **24 cinema** — 21 righe del
+registro, più il Pavone (escluso), la sala multimediale di Cascia e il Cinema Eden (non
+implementabili) — e **1 arena** taggata `open_air=yes`, l'arena estiva del Caporali
+(**Roccacinema**). Gli altri **22 elementi** dei 47 ricadono fuori dall'Umbria (Marche, Lazio,
+Toscana) e non entrano nella tabella.
+
+- Le **5 sale del registro assenti da OSM** sono l'**Esperia** di Bastia Umbra (riga 9), il
+  **Nido dell'Aquila** di Todi (riga 10), il **Don Bosco** di Gualdo Tadino (riga 20), il
+  **Carpine** di Magione (riga 23) e il **Ridotto** di Assisi (riga 26).
+- La voce OSM «Cinema Corso» di Orvieto è la **Multisala Corso** (riga 21 del registro).
+- **Nessun candidato nuovo** e nessun elemento resta «da verificare». La presenza in OSM non
+  prova che una sala sia attiva: Pavone, Eden e Cascia sono taggate ma chiuse o non attive.
+- Nota di conteggio: il [`plan-brief.md`](../../briefs/copertura-verifica-osm/plan-brief.md)
+  parla di «24 elementi umbri»; sono i **24 cinema**, il venticinquesimo elemento è l'arena
+  `open_air`.
+
+| Elemento OSM | Nome OSM | Comune | Esito | Riga del registro / nota |
+|---|---|---|---|---|
+| `node 3366294910` | PostModernissimo | Perugia | registro | riga 1 |
+| `node 1737773293` | The Space Cinema | Corciano | registro | riga 2 |
+| `node 1514200378` | UCI Cinemas | Perugia | registro | riga 3 |
+| `node 1731560125` | Zenith | Perugia | registro | riga 4 |
+| `node 3833641114` | Nuovo Cinema Castello | Città di Castello | registro | riga 5 |
+| `node 3227768173` | Cinema Concordia | Marsciano | registro | riga 6 |
+| `node 1664061614` | Metropolis cinema | Umbertide | registro | riga 7 |
+| `way 86257887` | The Space Cinema | Terni | registro | riga 8 |
+| `node 2494949679` | Nuovo Cinema Méliès | Perugia | registro | riga 11 |
+| `node 1728788965` | Sant'Angelo Cinematografo Teatro | Perugia | registro | riga 12 |
+| `node 5117036310` | Multisala Politeama Clarici | Foligno | registro | riga 13 |
+| `node 2616045820` | Multisala Supercinema Clarici | Foligno | registro | riga 14 |
+| `node 3154005232` | Cinema Astra | Gubbio | registro | riga 15 |
+| `node 6173256429` | Cinema Teatro Cesare Caporali | Castiglione del Lago | registro | riga 16 |
+| `node 4748438540` | Sala Frau | Spoleto | registro | riga 17 |
+| `node 6722954603` | Sala Pegasus | Spoleto | registro | riga 18 |
+| `way 1282915872` | Mario Monicelli | Narni | registro | riga 19 |
+| `node 1449350664` | Cinema Corso | Orvieto | registro | riga 21 — è la **Multisala Corso** |
+| `node 12409850301` | Cityplex Politeama Lucioli | Terni | registro | riga 22 |
+| `node 5203142521` | Cinema Teatro Astra | San Giustino | registro | riga 24 |
+| `node 13620289065` | Cinema Ed Lewis | Montone | registro | riga 25 |
+| `node 1942098827` | Cinema Pavone | Perugia | escluso | attività cinematografica cessata; la presenza in OSM non prova che sia attivo |
+| `node 6899472873` | Sala multimediale | Cascia | non implementabile | cantiere; vedi voce chiusa |
+| `node 1480423640` | Cinema Eden | Città di Castello | non implementabile | nessuna fonte leggibile; tag OSM non prova attività |
+| `way 952021179` | (senza nome, `open_air=yes`) | Castiglione del Lago | arena, fuori perimetro | arena estiva del Caporali, **Roccacinema** (ANEC) |
+
 ## Sale dell'Umbria — stato di implementazione
 
 La colonna **Prova** riporta l'esito osservato il 2026-11-30 (stato HTTP, numero di
