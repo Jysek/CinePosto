@@ -111,5 +111,5 @@ Il connettore e i test funzionano, ma il ramo positivo usa un campione minimo di
 La sala è attiva ma il programma esce su social/WhatsApp: il connettore legge solo la prima pagina di eventi comunali. Se il cinema pubblica con regolarità su un canale raggiungibile, sostituire la fonte. **Rimandato**: piano dedicato dopo la chiusura della copertura (decisione 2026-12-01), non si chiude in `copertura-100-sale`.
 
 ### Overpass/OSM non è interrogabile: la verifica delle sale non ha la terza fonte
-**Dove**: `docs/scraper/copertura.md` §Metodo · **Prova**: `GET https://overpass-api.de/api/interpreter` e due mirror → timeout il `2026-11-30` · **Data**: `2026-11-30`
-La ricognizione si appoggia a CineMap, ANEC, siti ufficiali e ricerche web. OSM resta la fonte che può trovare una sala senza sito: ritentare quando gli endpoint tornano raggiungibili.
+**Dove**: `docs/scraper/copertura.md` §Metodo · **Prova**: `GET https://overpass-api.de/api/interpreter` → `502` e due mirror (`overpass.kumi.systems`, `overpass.private.coffee`) → timeout, il `2026-12-01`; stesso esito il `2026-11-30` · **Data**: `2026-12-01`
+La ricognizione si appoggia a CineMap, ANEC, MiC (sale storiche e Piano potenziamento) e ricerche web. OSM resta la fonte che può trovare una sala senza sito: ritentare quando gli endpoint tornano raggiungibili.

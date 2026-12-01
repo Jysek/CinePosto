@@ -1,8 +1,9 @@
 # Cinema in Umbria — registro di copertura e progresso
 
-> Verificato su `main` (`1acabe7`) il `2026-11-30` con ricognizione live: CineMap
-> (23 schede cinema), ANEC Umbria, Overpass (due mirror, entrambi in errore) e una GET
-> per sito ufficiale. Contatori confrontati col codice (connettori in `main.py`).
+> Verificato su `main` (`8c7dd44`) il `2026-12-01` con ricognizione live delle fonti
+> pubbliche (CineMap, ANEC Umbria, elenco MiC delle sale storiche, decreti MiC del Piano
+> potenziamento sale, Overpass) e una GET per sito ufficiale. Contatori confrontati col
+> codice (connettori in `main.py`).
 
 > **Documento di lavoro.** Serve a sapere *tutte* le sale dell'Umbria prima di scrivere i
 > connettori, e a tracciare cosa è implementato e cosa no. Va aggiornato **nello stesso commit**
@@ -51,17 +52,66 @@ connettore è pronto e riprenderà i dati alla prima settimana pubblicata.
 
 ## Metodo
 
-1. **Elenco sale**: unione di tre fonti incrociate — CineMap (sitemap, 23 schede permanenti),
-   [ANEC Umbria](https://www.umbriacinema.it/) (sale associate), ricerche web per le voci
-   incerte. **OpenStreetMap/Overpass** non è interrogabile il 2026-11-30 (endpoint pubblico e
-   due mirror in timeout): la verifica OSM resta da ritentare e oggi non ha contribuito.
-2. **Elenco comuni**: confini amministrativi `admin_level=8` da OSM → 92 comuni (elenco
-   ufficiale usato nell'ultima sezione).
+1. **Elenco sale**: unione di fonti pubbliche incrociate — CineMap (sitemap e schede),
+   [ANEC Umbria](https://www.umbriacinema.it/) (sale associate), elenco MiC delle sale
+   storiche attive, decreti MiC del Piano per il potenziamento del circuito delle sale,
+   ricerche web per le voci incerte. **OpenStreetMap/Overpass** non è interrogabile
+   (2026-11-30 e 2026-12-01): la verifica OSM resta da ritentare e oggi non ha contribuito.
+2. **Elenco comuni**: 92 comuni (59 in provincia di Perugia, 33 in provincia di Terni),
+   elenco amministrativo verificato il 2026-12-01. Con OSM fuori uso i confini
+   `admin_level=8` non sono stati riletti: la ripartizione è quella ufficiale dei comuni
+   umbri, non un dato OSM.
 3. **Verifica per ogni sala**: raggiungibilità del sito, `robots.txt`, tipo di fonte (HTML,
    microdata schema.org, JSON-LD, API), sempre con lo User-Agent identificabile del progetto:
    `CinePosto/1.0 (+https://github.com/Jysek/CinePosto; 55837328+Jysek@users.noreply.github.com)`.
 4. **Nessuno scraping ripetuto**: una GET per pagina per la ricognizione e per le fixture;
    1 req/s per host; nessun ciclo.
+
+### Fonti consultate nella ricognizione del 2026-12-01
+
+| Fonte | URL consultato | Esito | Sale viste in Umbria |
+|---|---|---|---|
+| CineMap, sitemap | `https://www.cinemap.it/sitemap.xml` | `200`, 1,7 MB, 9.427 URL di cui 1.204 schede cinema | 26 schede in Umbria |
+| CineMap, schede cinema | le 26 schede `/cinema/` dei comuni umbri | `200` su 26, tutte con JSON-LD `MovieTheater` | 23 permanenti + 3 arene estive |
+| ANEC Umbria, sale associate | `https://www.umbriacinema.it/sale-sitemap.xml` | `200`, 26 schede | 15 permanenti + 11 arene e occasioni |
+| MiC, elenco sale storiche attive (6° aggiornamento, 3/11/2025) | `https://cinema.cultura.gov.it/wp-content/uploads/2025/11/Elenco-Sale-Storiche-Attive_aggiornamento6.pdf` | `200`, 16 pagine | 9 righe marcate `11-UMBRIA`: 8 in Umbria, 1 mal classificata |
+| MiC, Piano potenziamento sale, anno 2024 linee A-D (D.D. 336, 337, 510, 1491 del 2026) | 4 PDF degli allegati "Elenco beneficiari" | `200` | 0 beneficiari in Umbria |
+| MiC, Piano potenziamento sale, anno 2025 linea E (D.D. 3375 del 6/11/2026) | 1 PDF | `200` | 0 beneficiari in Umbria |
+| OpenStreetMap/Overpass | `overpass-api.de`, `overpass.kumi.systems`, `overpass.private.coffee` | `502`, timeout, timeout | non disponibile |
+
+Note sulle fonti:
+
+- Il PDF MiC delle sale storiche contiene una riga **Arena Santo Janni — Formia (Latina)**
+  marcata `11-UMBRIA`: è un errore del registro ministeriale, la sala è in Lazio. Non
+  entra nel perimetro.
+- Le 8 sale storiche umbre dell'elenco MiC (Caporali, Clarici ×2, Don Bosco, Astra Gubbio,
+  Frau, Zenith, Multisala Corso) sono **tutte già nel registro**: la fonte non aggiunge sale.
+- I decreti del Piano potenziamento non elencano alcuna sala umbra tra i beneficiari:
+  nessuna sala nuova arriva da lì.
+- CineMap elenca 23 schede permanenti in Umbria: le stesse 23 del registro. Astra di San
+  Giustino e Ed Lewis di Montone non hanno scheda CineMap, come già documentato.
+
+### Confronto fra l'unione delle fonti e il registro
+
+L'unione delle fonti produce **25 sale permanenti** (tutte già nel registro) e **12 arene o
+occasioni stagionali** (fuori perimetro). Nessuna sala permanente nuova, nessuna sala del
+registro scomparsa dalle fonti.
+
+| Voce dell'unione | Comune | Fonti | Stato |
+|---|---|---|---|
+| Le 25 sale permanenti del registro | 17 comuni | CineMap (23), ANEC (15), MiC storiche (8) | implementate, righe 1-25 della tabella |
+| Roccacinema | Castiglione del Lago | CineMap, ANEC | arena estiva del Caporali, fuori perimetro |
+| Frontone Cinema all'aperto | Perugia | CineMap, ANEC | arena estiva, fuori perimetro |
+| Méliès en plein air | Perugia | CineMap | arena estiva, fuori perimetro |
+| Arena Perugia (itinerante: Pila, Ponte S. Giovanni, S. Martino in Campo, Ponte Pattoli, Pian di Massiano, Monteluce) | Perugia | ANEC | arena estiva dei quattro cinema cittadini, fuori perimetro |
+| Il Cinema in Giardino | Marsciano | ANEC | arena estiva del Concordia, fuori perimetro |
+| Cinema in Piattaforma | Umbertide | ANEC, CineMap (scheda Metropolis) | arena estiva del Metropolis, fuori perimetro |
+| Spazio Collicola | Spoleto | ANEC | "cinema e spettacoli in cortile", fuori perimetro |
+| Cinema con vista (Ninfeo di Villa Fabri) | Trevi | ANEC | rassegna estiva, fuori perimetro |
+| Cinelido Esperia | Bastia Umbra | ANEC | arena estiva dell'Esperia, fuori perimetro |
+| Arena del Nido dell'Aquila | Todi | ANEC | arena estiva, fuori perimetro |
+| Arena Supercinema | Foligno | ANEC | arena estiva del Clarici, fuori perimetro |
+| Nuova Arena Castello | Città di Castello | ANEC | arena estiva del Castello, fuori perimetro |
 
 ## Sale dell'Umbria — stato di implementazione
 
