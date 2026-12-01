@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T02:36:29.270738+01:00",
+  "generated_at": "2026-12-01T10:34:24.016104+01:00",
   "date_from": "2026-12-01",
   "date_to": "2026-12-08",
   "showings": [
@@ -637,6 +637,56 @@
         "21:15"
       ],
       "source_url": "https://www.cinemanidodellaquila.it/films/succedera-questa-notte/"
+    },
+    {
+      "film_id": "Succederà questa notte",
+      "cinema_slug": "cinema-caporali",
+      "date": "2026-12-03",
+      "times": [
+        "18:15",
+        "21:15"
+      ]
+    },
+    {
+      "film_id": "Succederà questa notte",
+      "cinema_slug": "cinema-caporali",
+      "date": "2026-12-04",
+      "times": [
+        "18:15",
+        "21:15"
+      ]
+    },
+    {
+      "film_id": "Succederà questa notte",
+      "cinema_slug": "cinema-caporali",
+      "date": "2026-12-05",
+      "times": [
+        "15:30",
+        "17:30",
+        "19:30",
+        "21:30"
+      ]
+    },
+    {
+      "film_id": "Succederà questa notte",
+      "cinema_slug": "cinema-caporali",
+      "date": "2026-12-06",
+      "times": [
+        "15:30",
+        "17:30",
+        "19:30",
+        "21:30"
+      ]
+    },
+    {
+      "film_id": "Succederà questa notte",
+      "cinema_slug": "cinema-caporali",
+      "date": "2026-12-07",
+      "times": [
+        "17:00",
+        "19:00",
+        "21:15"
+      ]
     },
     {
       "film_id": "Succederà questa notte",
@@ -1673,6 +1723,22 @@
         "18:30"
       ],
       "source_url": "https://www.cinemaesperiabastia.it/films/hexe/"
+    },
+    {
+      "film_id": "HEXE: il Regno delle Streghe",
+      "cinema_slug": "cinema-caporali",
+      "date": "2026-12-05",
+      "times": [
+        "15:30"
+      ]
+    },
+    {
+      "film_id": "HEXE: il Regno delle Streghe",
+      "cinema_slug": "cinema-caporali",
+      "date": "2026-12-06",
+      "times": [
+        "15:30"
+      ]
     },
     {
       "film_id": "HEXE: il Regno delle Streghe",
@@ -5525,6 +5591,22 @@
         "18:30"
       ],
       "source_url": "https://www.cinemametropolis.it/films/mustang/"
+    },
+    {
+      "film_id": "Mustang",
+      "cinema_slug": "cinema-caporali",
+      "date": "2026-12-03",
+      "times": [
+        "18:15"
+      ]
+    },
+    {
+      "film_id": "Mustang",
+      "cinema_slug": "cinema-caporali",
+      "date": "2026-12-04",
+      "times": [
+        "21:15"
+      ]
     },
     {
       "film_id": "Wildwood: I Segreti del Bosco Proibito",
