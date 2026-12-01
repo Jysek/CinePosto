@@ -1,8 +1,8 @@
 # Cinema in Umbria — registro di copertura e progresso
 
-> Verificato su `main` (`347b4a1`) il `2026-12-01` con ricognizione live delle fonti
+> Verificato su `main` (`f85581b`) il `2026-12-01` con ricognizione live delle fonti
 > pubbliche (CineMap, ANEC Umbria, elenco MiC delle sale storiche, decreti MiC del Piano
-> potenziamento sale, Overpass) e una GET per sito ufficiale. Contatori confrontati col
+> potenziamento sale, OSM via mirror) e una GET per sito ufficiale. Contatori confrontati col
 > codice (connettori in `main.py`).
 
 > **Documento di lavoro.** Serve a sapere *tutte* le sale dell'Umbria prima di scrivere i

@@ -1,8 +1,8 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `347b4a1` (2026-12-01): chiusura della copertura (26 sale, 92 comuni spuntati).
-> Overpass/OSM resta non interrogabile: la voce è aggiornata con la prova del 2026-12-01. I debiti
-> San Giustino/Ed Lewis sono rimandati a un piano dedicato.
+> Verificato su `f85581b` (2026-12-01): chiusura della copertura (26 sale, 92 comuni spuntati).
+> OSM è stato interrogato il 2026-12-01 via mirror (`maps.mail.ru`): la voce sulla terza fonte
+> è stata chiusa. I debiti San Giustino/Ed Lewis sono rimandati a un piano dedicato.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
 coperto, con la prova che lo dimostra. Quando un problema si risolve, **la voce si cancella**:
@@ -117,7 +117,3 @@ Il connettore e i test funzionano, ma il ramo positivo usa un campione minimo di
 ### Ed Lewis ha una fonte eventi fragile e non paginata
 **Dove**: `scraper/scraper/connectors/cinema_ed_lewis.py` · **Prova**: `GET https://comune.montone.pg.it/eventi` del `2026-11-30` → il markup dichiara `total="205"` ma incorpora 6 eventi e `load-url` non è paginato · **Data**: `2026-11-30`
 La sala è attiva ma il programma esce su social/WhatsApp: il connettore legge solo la prima pagina di eventi comunali. Se il cinema pubblica con regolarità su un canale raggiungibile, sostituire la fonte. **Rimandato**: piano dedicato dopo la chiusura della copertura (decisione 2026-12-01), non si chiude in `copertura-100-sale`.
-
-### Overpass/OSM non è interrogabile: la verifica delle sale non ha la terza fonte
-**Dove**: `docs/scraper/copertura.md` §Metodo · **Prova**: `GET https://overpass-api.de/api/interpreter` → `502` e due mirror (`overpass.kumi.systems`, `overpass.private.coffee`) → timeout, il `2026-12-01`; stesso esito il `2026-11-30` · **Data**: `2026-12-01`
-La ricognizione si appoggia a CineMap, ANEC, MiC (sale storiche e Piano potenziamento) e ricerche web. OSM resta la fonte che può trovare una sala senza sito: ritentare quando gli endpoint tornano raggiungibili.

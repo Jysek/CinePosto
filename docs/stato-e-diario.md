@@ -1,9 +1,9 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`dbec7fc`, 2026-12-01): copertura chiusa al **100%** dei 92 comuni, **26
+> Verificato su `main` (`f85581b`, 2026-12-01): copertura chiusa al **100%** dei 92 comuni, **26
 > sale** permanenti (nuova: Cinema al Ridotto di Assisi) e **26 sale in produzione** dal deploy,
-> scrape e seed manuale del 2026-12-01 (53 film, 451 spettacoli in DB). Backend 114 test, scraper
-> 451 (più 1 xfail).
+> scrape e seed manuale del 2026-12-01 (26 cinema, 53 film, 515 righe di showings, 460 record nel
+> DB). Backend 114 test, scraper 451 (più 1 xfail).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -22,8 +22,9 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
 **In corso / prossimo passo**: nessun intervento aperto. La produzione serve le **26 sale** dal
-2026-12-01 (deploy di `dbec7fc`, poi scrape e seed manuali sul volume: 26 cinema, 53 film, 451
-spettacoli; sette sale mute, le stesse della run locale dello stesso giorno). Restano tre voci 🟠
+2026-12-01 (deploy di `dbec7fc`, poi scrape e seed manuali sul volume: 26 cinema, 53 film, 515
+righe di showings, 460 record; sette sale mute, le stesse della run locale dello stesso giorno).
+Restano tre voci 🟠
 chiuse con prova e senza fonte (Cascia, Cinema Impero di Norcia, Cinema Eden di Città di Castello)
 più Ed Lewis, che è nel perimetro ma con una fonte fragile. Resta aperto che la fonte primaria di
 The Space non è leggibile dalla produzione (Cloudflare 403 sugli IP datacenter): le due sale sono
@@ -494,3 +495,18 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   spettacoli, web 200. Sette sale a 0 spettacoli (Astra Gubbio, Sala Frau, Astra San Giustino, Don
   Bosco, Carpine, Ed Lewis, Sant'Angelo): sono le stesse della run locale di oggi, non una
   regressione. Nessuna modifica al codice; `AGENTS.md` e i comandi non cambiano.
+
+- **2026-12-01** — Doppio check dell'inventario sale, indipendente dal registro: CineMap (`200`,
+  9.885 URL, 26 schede umbre: 23 permanenti + 3 arene), ANEC (`200`, 26 schede: 15 permanenti +
+  11 arene), MiC giugno 2026 (`200`, 19 pagine, 21 righe `11-UMBRIA`: 19 permanenti + 2 arene) e
+  OSM via mirror `maps.mail.ru` (`200`, 47 elementi, 25 in Umbria: 24 cinema = 21 del registro +
+  Pavone, Cascia, Eden, più 1 arena `open_air` = Roccacinema). Nessuna sala nuova: 5 sale del
+  registro assenti da OSM (Esperia, Nido dell'Aquila, Don Bosco, Carpine, Ridotto), zero
+  candidati. Il MiC passa dal 6° aggiornamento del 3/11/2025 a giugno 2026. Run live **seconda
+  della giornata come eccezione esplicita autorizzata**, eseguita una sola volta alle 10:30
+  locali: 26 cinema, 53 film attivi, 515 righe di showings, 460 record nel DB, 0 errori, 19 fonti
+  fresche; `errors.json` assente, `validate_output.py` pulito con 3 avvisi poster (LA BAMBOLA,
+  Sedici Ignoti, Vda: i Figli della Scimmia), `make health-sources` senza fonti mute nuove (le
+  stesse sette sale). Seed 26/53/460, export web pulito, filtro con 26 sale (+ «Tutti i cinema»)
+  e sala muta con stato esplicito «Nessun film trovato»; 114 test backend verdi, `npx expo-doctor`
+  20/20.
