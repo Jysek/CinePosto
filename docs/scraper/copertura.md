@@ -101,19 +101,27 @@ scritto `errors.json`: zero errori di scraping.
 |---|---|---|---|
 | CineMap, sitemap | `https://www.cinemap.it/sitemap.xml` | `200`, 1,7 MB, 9.427 URL di cui 1.204 schede cinema | 26 schede in Umbria |
 | CineMap, schede cinema | le 26 schede `/cinema/` dei comuni umbri | `200` su 26, tutte con JSON-LD `MovieTheater` | 23 permanenti + 3 arene estive |
-| ANEC Umbria, sale associate | `https://www.umbriacinema.it/sale-sitemap.xml` | `200`, 26 schede | 15 permanenti + 11 arene e occasioni |
-| MiC, elenco sale storiche attive (6° aggiornamento, 3/11/2025) | `https://cinema.cultura.gov.it/wp-content/uploads/2025/11/Elenco-Sale-Storiche-Attive_aggiornamento6.pdf` | `200`, 16 pagine | 9 righe marcate `11-UMBRIA`: 8 in Umbria, 1 mal classificata |
+| ANEC Umbria, sale associate | `https://www.umbriacinema.it/sale-sitemap.xml` | `200`, 9.274 byte, 26 schede | 15 permanenti + 11 arene e rassegne |
+| MiC, elenco sale storiche attive (giugno 2026, pubblicato il 15/07/2026) | `https://cinema.cultura.gov.it/wp-content/uploads/2026/07/Elenco-Sale-Storiche-Attive_06-26.pdf` | `200`, 19 pagine | 21 righe marcate `11-UMBRIA`: 19 permanenti (tutte in registro) + 2 arene |
 | MiC, Piano potenziamento sale, anno 2024 linee A-D (D.D. 336, 337, 510, 1491 del 2026) | 4 PDF degli allegati "Elenco beneficiari" | `200` | 0 beneficiari in Umbria |
 | MiC, Piano potenziamento sale, anno 2025 linea E (D.D. 3375 del 6/11/2026) | 1 PDF | `200` | 0 beneficiari in Umbria |
 | OpenStreetMap/Overpass | `overpass-api.de`, `overpass.kumi.systems`, `overpass.private.coffee` | `502`, timeout, timeout | non disponibile |
 
 Note sulle fonti:
 
-- Il PDF MiC delle sale storiche contiene una riga **Arena Santo Janni — Formia (Latina)**
-  marcata `11-UMBRIA`: è un errore del registro ministeriale, la sala è in Lazio. Non
-  entra nel perimetro.
-- Le 8 sale storiche umbre dell'elenco MiC (Caporali, Clarici ×2, Don Bosco, Astra Gubbio,
-  Frau, Zenith, Multisala Corso) sono **tutte già nel registro**: la fonte non aggiunge sale.
+- Il PDF MiC delle sale storiche, edizione **giugno 2026** (19 pagine), elenca **21 righe
+  `11-UMBRIA`**: **19 sale permanenti**, tutte già nel registro (Esperia, Caporali, Castello,
+  Clarici ×2, Don Bosco, Astra Gubbio, Concordia, Méliès, Sant'Angelo, PostModernissimo,
+  Zenith, Frau, Pegasus, Nido dell'Aquila, Metropolis, Monicelli, Multisala Corso, Cityplex
+  Politeama), e **2 arene** — Arena estiva Giardini del Frontone (Perugia) e Piattaforma
+  (Umbertide) — fuori perimetro per la regola stagionale.
+- L'edizione precedente (6° aggiornamento, 3/11/2025) è superata. Il vecchio elenco marcava
+  `11-UMBRIA` **Arena Santo Janni — Formia (Latina)**: era un errore di classificazione del
+  registro ministeriale, e il PDF di giugno 2026 lo corregge in **`12-LAZIO`**. La sala non è
+  mai entrata nel perimetro.
+- L'elenco è delle sale **storiche**: non comprende i multiplex UCI e The Space né le sale
+  Astra di San Giustino, Ed Lewis di Montone e Ridotto di Assisi, che restano documentate da
+  altre fonti.
 - I decreti del Piano potenziamento non elencano alcuna sala umbra tra i beneficiari:
   nessuna sala nuova arriva da lì.
 - CineMap elenca 23 schede permanenti in Umbria: le stesse 23 del registro. Astra di San
@@ -148,11 +156,13 @@ che trova il Cinema al Ridotto di Assisi, assente da CineMap, ANEC e MiC.
 Verifica indipendente dell'inventario delle sale umbre condotta il **2026-12-01** sulle fonti
 del ciclo — CineMap, ANEC, MiC giugno 2026 e OSM. Per ogni fonte si registrano URL, data,
 esito HTTP e sale viste in Umbria; la tabella si completa man mano che la fonte viene
-interrogata (ANEC, MiC giugno 2026 e OSM nei passi successivi dello stesso ciclo).
+interrogata (OSM nel passo successivo dello stesso ciclo).
 
 | Fonte | URL | Data | Esito HTTP | Sale viste in Umbria | Note |
 |---|---|---|---|---|---|
 | CineMap, sitemap e schede cinema | `https://www.cinemap.it/sitemap.xml` | `2026-12-01` | `200`, 1.793.092 byte | 26 schede `/cinema/` (23 permanenti + 3 arene) | 9.885 URL `<loc>` totali, di cui 1.204 schede cinema; una GET per pagina con l'UA del progetto. Le 23 permanenti coincidono con 23 delle 26 sale del registro; le 3 del registro senza scheda CineMap sono Astra di San Giustino, Ed Lewis di Montone e Cinema al Ridotto di Assisi. Le 3 arene (Roccacinema, Frontone, Méliès en plein air) sono fuori perimetro. Tutte e 26 le schede umbre hanno risposto `200` con JSON-LD `MovieTheater`. |
+| ANEC Umbria, sitemap sale | `https://www.umbriacinema.it/sale-sitemap.xml` | `2026-12-01` | `200`, 9.274 byte | 26 schede (15 permanenti + 11 arene e rassegne) | 27 `<loc>`: 1 indice `/sale/` + 26 schede sala; una GET con l'UA del progetto. Le 11 arene e rassegne stagionali restano fuori perimetro. |
+| MiC, elenco sale storiche attive giugno 2026 | `https://cinema.cultura.gov.it/wp-content/uploads/2026/07/Elenco-Sale-Storiche-Attive_06-26.pdf` | `2026-12-01` | `200`, 478.931 byte | 21 righe `11-UMBRIA` (19 permanenti + 2 arene) | 19 pagine, pubblicato il 15/07/2026. Le 19 permanenti sono tutte già nel registro; le 2 arene (Arena estiva Giardini del Frontone a Perugia, Piattaforma di Umbertide) sono fuori perimetro. |
 
 ## Sale dell'Umbria — stato di implementazione
 
