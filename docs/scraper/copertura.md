@@ -83,12 +83,13 @@ scritto `errors.json`: zero errori di scraping.
 1. **Elenco sale**: unione di fonti pubbliche incrociate — CineMap (sitemap e schede),
    [ANEC Umbria](https://www.umbriacinema.it/) (sale associate), elenco MiC delle sale
    storiche attive, decreti MiC del Piano per il potenziamento del circuito delle sale,
-   ricerche web per le voci incerte. **OpenStreetMap/Overpass** non è interrogabile
-   (2026-11-30 e 2026-12-01): la verifica OSM resta da ritentare e oggi non ha contribuito.
+   ricerche web per le voci incerte. **OpenStreetMap/Overpass** è stato interrogato il
+   `2026-12-01` via mirror `maps.mail.ru` (47 elementi `amenity=cinema`, 25 in Umbria); le
+   istanze ufficiali restano in errore.
 2. **Elenco comuni**: 92 comuni (59 in provincia di Perugia, 33 in provincia di Terni),
-   elenco amministrativo verificato il 2026-12-01. Con OSM fuori uso i confini
-   `admin_level=8` non sono stati riletti: la ripartizione è quella ufficiale dei comuni
-   umbri, non un dato OSM.
+   elenco amministrativo verificato il 2026-12-01. La query OSM del 2026-12-01 copre solo
+   `amenity=cinema`: i confini `admin_level=8` non sono stati riletti, quindi la ripartizione
+   resta quella ufficiale dei comuni umbri, non un dato OSM.
 3. **Verifica per ogni sala**: raggiungibilità del sito, `robots.txt`, tipo di fonte (HTML,
    microdata schema.org, JSON-LD, API), sempre con lo User-Agent identificabile del progetto:
    `CinePosto/1.0 (+https://github.com/Jysek/CinePosto; 55837328+Jysek@users.noreply.github.com)`.
@@ -105,7 +106,7 @@ scritto `errors.json`: zero errori di scraping.
 | MiC, elenco sale storiche attive (giugno 2026, pubblicato il 15/07/2026) | `https://cinema.cultura.gov.it/wp-content/uploads/2026/07/Elenco-Sale-Storiche-Attive_06-26.pdf` | `200`, 19 pagine | 21 righe marcate `11-UMBRIA`: 19 permanenti (tutte in registro) + 2 arene |
 | MiC, Piano potenziamento sale, anno 2024 linee A-D (D.D. 336, 337, 510, 1491 del 2026) | 4 PDF degli allegati "Elenco beneficiari" | `200` | 0 beneficiari in Umbria |
 | MiC, Piano potenziamento sale, anno 2025 linea E (D.D. 3375 del 6/11/2026) | 1 PDF | `200` | 0 beneficiari in Umbria |
-| OpenStreetMap/Overpass | `overpass-api.de`, `overpass.kumi.systems`, `overpass.private.coffee` | `502`, timeout, timeout | non disponibile |
+| OpenStreetMap/Overpass | `https://maps.mail.ru/osm/tools/overpass/api/interpreter` (mirror VK Maps) | `200`, 12.565 byte, ~8,9 s (1 tentativo) | 47 elementi `amenity=cinema`, 25 in Umbria; le istanze ufficiali restano in errore |
 
 Note sulle fonti:
 
@@ -155,14 +156,33 @@ che trova il Cinema al Ridotto di Assisi, assente da CineMap, ANEC e MiC.
 
 Verifica indipendente dell'inventario delle sale umbre condotta il **2026-12-01** sulle fonti
 del ciclo — CineMap, ANEC, MiC giugno 2026 e OSM. Per ogni fonte si registrano URL, data,
-esito HTTP e sale viste in Umbria; la tabella si completa man mano che la fonte viene
-interrogata (OSM nel passo successivo dello stesso ciclo).
+esito HTTP e sale viste in Umbria.
 
 | Fonte | URL | Data | Esito HTTP | Sale viste in Umbria | Note |
 |---|---|---|---|---|---|
 | CineMap, sitemap e schede cinema | `https://www.cinemap.it/sitemap.xml` | `2026-12-01` | `200`, 1.793.092 byte | 26 schede `/cinema/` (23 permanenti + 3 arene) | 9.885 URL `<loc>` totali, di cui 1.204 schede cinema; una GET per pagina con l'UA del progetto. Le 23 permanenti coincidono con 23 delle 26 sale del registro; le 3 del registro senza scheda CineMap sono Astra di San Giustino, Ed Lewis di Montone e Cinema al Ridotto di Assisi. Le 3 arene (Roccacinema, Frontone, Méliès en plein air) sono fuori perimetro. Tutte e 26 le schede umbre hanno risposto `200` con JSON-LD `MovieTheater`. |
 | ANEC Umbria, sitemap sale | `https://www.umbriacinema.it/sale-sitemap.xml` | `2026-12-01` | `200`, 9.274 byte | 26 schede (15 permanenti + 11 arene e rassegne) | 27 `<loc>`: 1 indice `/sale/` + 26 schede sala; una GET con l'UA del progetto. Le 11 arene e rassegne stagionali restano fuori perimetro. |
 | MiC, elenco sale storiche attive giugno 2026 | `https://cinema.cultura.gov.it/wp-content/uploads/2026/07/Elenco-Sale-Storiche-Attive_06-26.pdf` | `2026-12-01` | `200`, 478.931 byte | 21 righe `11-UMBRIA` (19 permanenti + 2 arene) | 19 pagine, pubblicato il 15/07/2026. Le 19 permanenti sono tutte già nel registro; le 2 arene (Arena estiva Giardini del Frontone a Perugia, Piattaforma di Umbertide) sono fuori perimetro. |
+| OpenStreetMap/Overpass | `https://maps.mail.ru/osm/tools/overpass/api/interpreter` (mirror VK Maps) | `2026-12-01` | `200`, 12.565 byte, ~8,9 s | 47 elementi (25 in Umbria) | 1 tentativo su un massimo di due. Query nodi+way+relation `amenity=cinema` nel bbox `(42.3,11.8,43.7,13.3)`; fallback `overpass-api.de` non usato perché le istanze ufficiali restano in errore. |
+
+### OSM/Overpass — 2026-12-01
+
+Endpoint `https://maps.mail.ru/osm/tools/overpass/api/interpreter` (mirror VK Maps), **1
+tentativo** su un massimo di due, con lo User-Agent del progetto. Bbox `(42.3,11.8,43.7,13.3)`,
+il rettangolo che contiene l'Umbria.
+
+```text
+[out:json][timeout:90];
+(node["amenity"="cinema"](42.3,11.8,43.7,13.3);
+way["amenity"="cinema"](42.3,11.8,43.7,13.3);
+relation["amenity"="cinema"](42.3,11.8,43.7,13.3););
+out center tags;
+```
+
+Esito: `200`, 12.565 byte, ~8,9 secondi, **47 elementi** `node`/`way`/`relation` taggati
+`amenity=cinema`, di cui **25 in Umbria**. Le istanze ufficiali restano in errore lo stesso
+giorno (`overpass-api.de` 406/timeout, `z.overpass-api.de` 502, `overpass.private.coffee`
+timeout): il fallback non è stato necessario.
 
 ## Sale dell'Umbria — stato di implementazione
 
@@ -367,9 +387,8 @@ Note sulla spunta:
 
 Controprova aggregata (non prova, indizio): nessuno dei 73 comuni compare nell'elenco ANEC
 delle sale associate, nell'elenco MiC delle sale storiche attive, né nelle directory
-OrariCinema/ComingSoon consultate. **Limite dichiarato**: con Overpass fuori uso l'assenza non
-è verificata su `amenity=cinema` in OSM; una sala senza sito e senza tracce online può sfuggire
-a tutte le fonti qui usate.
+OrariCinema/ComingSoon consultate. La verifica OSM è stata fatta il `2026-12-01` e non ha
+trovato sale nuove; restano i limiti noti di OSM, dove una sala non mappata può sfuggire.
 
 ## La scorciatoia che riduce il lavoro
 
