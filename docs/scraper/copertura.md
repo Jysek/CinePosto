@@ -99,7 +99,7 @@ scritto `errors.json`: zero errori di scraping.
 
 | Fonte | URL consultato | Esito | Sale viste in Umbria |
 |---|---|---|---|
-| CineMap, sitemap | `https://www.cinemap.it/sitemap.xml` | `200`, 1,7 MB, 9.427 URL di cui 1.204 schede cinema | 26 schede in Umbria |
+| CineMap, sitemap | `https://www.cinemap.it/sitemap.xml` | `200`, 1.793.092 byte, 9.885 URL di cui 1.204 schede cinema | 26 schede in Umbria |
 | CineMap, schede cinema | le 26 schede `/cinema/` dei comuni umbri | `200` su 26, tutte con JSON-LD `MovieTheater` | 23 permanenti + 3 arene estive |
 | ANEC Umbria, sale associate | `https://www.umbriacinema.it/sale-sitemap.xml` | `200`, 9.274 byte, 26 schede | 15 permanenti + 11 arene e rassegne |
 | MiC, elenco sale storiche attive (giugno 2026, pubblicato il 15/07/2026) | `https://cinema.cultura.gov.it/wp-content/uploads/2026/07/Elenco-Sale-Storiche-Attive_06-26.pdf` | `200`, 19 pagine | 21 righe marcate `11-UMBRIA`: 19 permanenti (tutte in registro) + 2 arene |
@@ -136,7 +136,7 @@ che trova il Cinema al Ridotto di Assisi, assente da CineMap, ANEC e MiC.
 
 | Voce dell'unione | Comune | Fonti | Stato |
 |---|---|---|---|
-| Le 25 sale permanenti del registro | 18 comuni | CineMap (23), ANEC (15), MiC storiche (8) | implementate, righe 1-25 della tabella |
+| Le 25 sale permanenti del registro | 18 comuni | CineMap (23), ANEC (15), MiC storiche (19) | implementate, righe 1-25 della tabella |
 | Cinema al Ridotto | Assisi | sito ufficiale `16noniassisi.it` (fuori da CineMap/ANEC/MiC) | implementato, riga 26 della tabella |
 | Roccacinema | Castiglione del Lago | CineMap, ANEC | arena estiva del Caporali, fuori perimetro |
 | Frontone Cinema all'aperto | Perugia | CineMap, ANEC | arena estiva, fuori perimetro |
