@@ -143,6 +143,17 @@ che trova il Cinema al Ridotto di Assisi, assente da CineMap, ANEC e MiC.
 | Arena Supercinema | Foligno | ANEC | arena estiva del Clarici, fuori perimetro |
 | Nuova Arena Castello | Città di Castello | ANEC | arena estiva del Castello, fuori perimetro |
 
+## Doppio check 2026-12-01
+
+Verifica indipendente dell'inventario delle sale umbre condotta il **2026-12-01** sulle fonti
+del ciclo — CineMap, ANEC, MiC giugno 2026 e OSM. Per ogni fonte si registrano URL, data,
+esito HTTP e sale viste in Umbria; la tabella si completa man mano che la fonte viene
+interrogata (ANEC, MiC giugno 2026 e OSM nei passi successivi dello stesso ciclo).
+
+| Fonte | URL | Data | Esito HTTP | Sale viste in Umbria | Note |
+|---|---|---|---|---|---|
+| CineMap, sitemap e schede cinema | `https://www.cinemap.it/sitemap.xml` | `2026-12-01` | `200`, 1.793.092 byte | 26 schede `/cinema/` (23 permanenti + 3 arene) | 9.885 URL `<loc>` totali, di cui 1.204 schede cinema; una GET per pagina con l'UA del progetto. Le 23 permanenti coincidono con 23 delle 26 sale del registro; le 3 del registro senza scheda CineMap sono Astra di San Giustino, Ed Lewis di Montone e Cinema al Ridotto di Assisi. Le 3 arene (Roccacinema, Frontone, Méliès en plein air) sono fuori perimetro. Tutte e 26 le schede umbre hanno risposto `200` con JSON-LD `MovieTheater`. |
+
 ## Sale dell'Umbria — stato di implementazione
 
 La colonna **Prova** riporta l'esito osservato il 2026-11-30 (stato HTTP, numero di
