@@ -145,11 +145,27 @@ La colonna **Prova** riporta l'esito osservato il 2026-11-30 (stato HTTP, numero
 | 23 | Nuovo Cinema Carpine | Magione | PG | nessun sito (la pagina cinegatti è `404`) | — | nessuna fonte ufficiale → ripiego CineMap dichiarato | ✅ indiretta | CineMap 0 eventi: «nessuna programmazione osservata» |
 | 24 | Cinema Teatro Astra | San Giustino | PG | astrazioni.net | consentito | HTML WordPress con pagina `Programmazione` | ✅ | `200`; sede attiva, riaperta nel dicembre 2023; assente da CineMap |
 | 25 | Cinema Ed Lewis | Montone | PG | nessun sito (programma su social/WhatsApp) | — | attivo, ma solo canali social | 🟠 | eventi 2026 su montonein.it; nessuna fonte strutturata |
-| 26 | Palazzo del Monte Frumentario | Assisi | PG | nessun sito | — | progetto «Assisi in Pellicola», fonte comunale/Facebook | 🟠 | ≥2 proiezioni/settimana dichiarate; nessun sito ufficiale |
-| 27 | Sala multimediale | Cascia | PG | nessun sito | — | solo aggregatori (we-watch, mymovies) | 🟠 | identità e programmazione non confermabili da fonte ufficiale |
-| 28 | Cinema Carovana | Norcia | PG | nessun sito | — | solo OSM; nessuna traccia di sala permanente attiva | 🟠 | CineMap non ha una scheda a Norcia; restano eventi estivi all'aperto |
-| 29 | Cinema Eden | Città di Castello | PG | cinemaeden.it (da confermare) | — | voci discordanti di chiusura e riapertura | 🟠 | CineMap non lo elenca; nessuna programmazione corrente leggibile |
-| 30 | Cinema Pavone | Perugia | PG | — | — | attività cinematografica cessata | ⛔ | `latramontanaperugia.it`: la sala cessa l'attività, i Cinegatti se ne sono andati |
+| 26 | Cinema al Ridotto | Assisi | PG | 16noniassisi.it | `Disallow:` vuoto → ok | JSON-LD schema.org `ScreeningEvent` su `/programmazione/` | ✅ | `200`, 53 KB; 2 `ScreeningEvent` letti, calendario fino a gennaio 2027 |
+| 27 | Palazzo del Monte Frumentario | Assisi | PG | nessun sito | — | progetto «Assisi in Pellicola», fonte comunale/Facebook | 🟠 | chiuso il 2026-12-01: il cinema di Assisi è al Ridotto (riga 26), il Palazzo non è una sala |
+| 28 | Ex cinema | Cascia | PG | nessun sito | — | cantiere avviato ad aprile 2026 per farne un luogo di aggregazione | 🟠 | chiuso il 2026-12-01: non implementabile, da ricontrollare a fine lavori (2027) |
+| 29 | Cinema Impero | Norcia | PG | nessun sito | — | sala chiusa dopo il terremoto | 🟠 | chiuso il 2026-12-01: MYmovies 20407 senza film; nessuna scheda CineMap |
+| 30 | Cinema Eden | Città di Castello | PG | `cinemaeden.net` (DNS assente) | — | nessuna fonte leggibile | 🟠 | chiuso il 2026-12-01: il dominio `cinemaeden.it` è un omonimo a Giarre (CT), il sito giusto non risolve |
+| 31 | Cinema Pavone | Perugia | PG | — | — | attività cinematografica cessata | ⛔ | `latramontanaperugia.it`: la sala cessa l'attività, i Cinegatti se ne sono andati |
+
+## Voci non implementabili — esito definitivo (2026-12-01)
+
+Le quattro voci chiuse con prova. Regola (brief, decisione 3): se il sito ufficiale manca o non è
+leggibile, la voce resta «non implementabile» con prova datata, senza connettore.
+
+| Voce | Esito | Prova del 2026-12-01 |
+|---|---|---|
+| **Palazzo del Monte Frumentario** (Assisi) | Chiusa: non è una sala | Il cinema è tornato ad Assisi in un'altra sede, il **Ridotto del Teatro Metastasio** gestito da sedici:noni, con sito ufficiale e JSON-LD (riga 26). Il Palazzo non ha sito, non ha programmazione e non è un esercizio cinematografico. |
+| **Sala multimediale** (Cascia) | Non implementabile, da ricontrollare nel 2027 | Cantiere da 560.000 € avviato ad aprile 2026 per trasformare l'ex cinema in un luogo di aggregazione (Corriere dell'Umbria, 9/4/2026): nel 2026 non c'è sala né programmazione. |
+| **Cinema Impero** (Norcia) | Non implementabile | La sala si chiama **Impero** (corso Sertorio 54), non «Carovana»: è chiusa dopo il terremoto per dichiarazione della famiglia che la gestiva, MYmovies non ha film in programmazione e CineMap non ha scheda. |
+| **Cinema Eden** (Città di Castello) | Non implementabile | Il dominio `cinemaeden.it`, citato come «da confermare», è un **omonimo**: la pagina Contatti indica Via A. De Gasperi 45, 95014 **Giarre (CT)**. Il dominio che MYmovies indica come sito ufficiale, `cinemaeden.net`, non ha record DNS. MYmovies e ComingSoon elencano la sala senza alcun film in programmazione. |
+
+Nessuna delle quattro ha una fonte leggibile: nessuna entra nel perimetro, nessuna ha un
+connettore. Restano 🟠 nel registro con la prova, così un ricontrollo non riparte da zero.
 
 ## Escluse con motivazione
 
@@ -158,7 +174,7 @@ La colonna **Prova** riporta l'esito osservato il 2026-11-30 (stato HTTP, numero
 | **Cinema Pavone** (Perugia) | Attività cinematografica cessata: i Cinegatti hanno lasciato la sala e l'Accademia del Pavone non ha riaperto (`latramontanaperugia.it`). |
 | **Cinema Castello** (`cinemacastello.it`) | È a **Firenze** (via Reginaldo Giuliani 374), non in Umbria. Non va aggiunto. |
 | **CineTuscia Village** (Viterbo/Vitorchiano) | Il circuito è del Lazio. La sala umbra dello stesso circuito è **Multisala Corso di Orvieto**, che resta nel perimetro (riga 21). |
-| **Cinema Perla** | OSM lo marca **chiuso** (`disused:amenity=cinema`). |
+| **Cinema Perla** (Amelia) | OSM lo marca **chiuso** (`disused:amenity=cinema`); il sito non pubblica programmazione e MYmovies riporta la scheda senza film (2026-12-01). |
 | **Spello** | Nessuna sala permanente: solo rassegne estive e il Festival del Cinema di Spello. |
 | **Passignano Super Cinema Estate** | Arena all'aperto **stagionale** (estate). |
 | **Frontone Cinema all'aperto** (cinegatti.it) | Arena **stagionale**. |
@@ -167,23 +183,141 @@ La colonna **Prova** riporta l'esito osservato il 2026-11-30 (stato HTTP, numero
 | **Arene estive in genere** | Fuori perimetro per decisione del brief: sono stagionali. |
 | **Multiplex 2000** (`multiplex2000.it`) | Comune non identificabile dal sito: da chiarire, probabilmente fuori Umbria. |
 
-## Comuni senza sala nota (75)
+## Spunta dei comuni — 2026-12-01
 
-Nessuna sala trovata in questi comuni con le tre fonti. Non è una prova definitiva di assenza
-(una sala senza sito web non è copribile comunque), ma è l'elenco da spuntare se si vuole
-chiudere la ricognizione al 100%:
+L'Umbria ha **92 comuni** (59 in provincia di Perugia, 33 in provincia di Terni). **19** hanno
+almeno una sala permanente: i 17 già noti, più **Montone** (Ed Lewis, riga 25) e **Assisi**
+(cinema al Ridotto, riga 26, entrato il 2026-12-01). Gli altri **73** sono stati spuntati uno
+per uno, comune per comune; per ognuno la tabella riporta esito, fonte e data.
 
-Acquasparta, Allerona, Alviano, Amelia, Arrone, Attigliano, Avigliano Umbro, Baschi, Bettona,
-Bevagna, Calvi dell'Umbria, Campello sul Clitunno, Cannara, Castel Giorgio, Castel Ritaldi,
-Castel Viscardo, Cerreto di Spoleto, Citerna, Città della Pieve, Collazzone, Costacciaro, Deruta,
-Fabro, Ferentillo, Ficulle, Fossato di Vico, Fratta Todina, Giano dell'Umbria, Giove,
-Gualdo Cattaneo, Guardea, Lisciano Niccone, Lugnano in Teverina, Massa Martana,
-Monte Castello di Vibio, Monte Santa Maria Tiberina, Montecastrilli, Montecchio, Montefalco,
-Montefranco, Montegabbione, Monteleone d'Orvieto, Monteleone di Spoleto, Nocera Umbra, Otricoli,
-Paciano, Panicale, Parrano, Penna in Teverina, Piegaro, Pietralunga, Poggiodomo, Polino, Porano,
-Preci, San Gemini, San Venanzo, Sant'Anatolia di Narco, Scheggia e Pascelupo, Scheggino, Sellano,
-Sigillo, Stroncone, Torgiano, Trevi, Tuoro sul Trasimeno, Valfabbrica, Vallo di Nera, Valtopina.
-Sono 71 voci storiche più i 4 comuni delle voci 🟠 (Montone, Assisi, Cascia, Norcia): 75.
+La spunta ha corretto due errori del registro precedente: l'elenco «75 comuni senza sala nota»
+enumerava in realtà **73 nomi** (mancavano Spello e Passignano sul Trasimeno) e comprendeva
+Montone e Assisi, che una sala ce l'hanno. I comuni senza sala permanente sono **73**.
+
+Legenda: **sala permanente** = esercizio attivo tutto l'anno, mappato a una riga della tabella
+sale · **nessuna sala** = nessun esercizio cinematografico nel comune · **arena/rassegna
+stagionale** = proiezioni solo dentro arene, festival, rassegne o stagioni teatrali ·
+**sala chiusa** = sala esistita e oggi non attiva.
+
+| Comune | Esito | Fonte consultata | Data |
+|---|---|---|---|
+| Acquasparta | nessuna sala | MYmovies, scheda senza film; ANEC assente | 2026-12-01 |
+| Allerona | nessuna sala | ANEC assente; ricerca web senza sale | 2026-12-01 |
+| Alviano | arena/rassegna stagionale | proiezioni estive all'Oasi WWF; ANEC assente | 2026-12-01 |
+| Amelia | nessuna sala | MYmovies 6387, Cinema Perla senza film | 2026-12-01 |
+| Arrone | nessuna sala | MYmovies 6557, Cinema Teatro Valnerina senza film | 2026-12-01 |
+| Assisi | sala permanente | sito ufficiale `16noniassisi.it` (sala nuova, vedi riga 26) | 2026-12-01 |
+| Attigliano | nessuna sala | ANEC assente; ricerca web senza sale | 2026-12-01 |
+| Avigliano Umbro | nessuna sala | MYmovies 21669, Castello di Sismano senza film | 2026-12-01 |
+| Baschi | nessuna sala | ricerca web; ANEC assente | 2026-12-01 |
+| Bastia Umbra | sala permanente | riga 9 della tabella sale | 2026-12-01 |
+| Bettona | arena/rassegna stagionale | MYmovies: Arena di Santa Caterina; Teatro Excelsior fa prosa | 2026-12-01 |
+| Bevagna | arena/rassegna stagionale | MYmovies: Cinemadivino, rassegna itinerante | 2026-12-01 |
+| Calvi dell'Umbria | arena/rassegna stagionale | Umbriatourism: Calvi Festival; rassegna ANPI al Monastero | 2026-12-01 |
+| Campello sul Clitunno | nessuna sala | Art Bonus: auditorium comunale senza programmazione | 2026-12-01 |
+| Cannara | nessuna sala | cannara.info e sito del Comune, nessuna sala | 2026-12-01 |
+| Cascia | sala chiusa | Corriere dell'Umbria 9/4/2026: ex cinema in lavori | 2026-12-01 |
+| Castel Giorgio | nessuna sala | Umbriatourism; corriere.it locale | 2026-12-01 |
+| Castel Ritaldi | nessuna sala | castelritaldi.eu, nessuna sala | 2026-12-01 |
+| Castel Viscardo | nessuna sala | Umbriatourism; corriere.it locale | 2026-12-01 |
+| Castiglione del Lago | sala permanente | riga 16 della tabella sale | 2026-12-01 |
+| Cerreto di Spoleto | nessuna sala | OrariCinema, nessuna sala | 2026-12-01 |
+| Citerna | nessuna sala | Umbriatourism; OrariCinema | 2026-12-01 |
+| Citt├á della Pieve | nessuna sala | PagineGialle; Teatro Avvaloranti fa prosa | 2026-12-01 |
+| Citt├á di Castello | sala permanente | riga 5 della tabella sale | 2026-12-01 |
+| Collazzone | nessuna sala | Umbriatourism; corriere.it locale | 2026-12-01 |
+| Corciano | sala permanente | riga 2 della tabella sale | 2026-12-01 |
+| Costacciaro | arena/rassegna stagionale | ANSA: Tito Film Festival all'auditorium San Marco | 2026-12-01 |
+| Deruta | nessuna sala | postounicoderuta.it: teatro, cinema non confermato | 2026-12-01 |
+| Fabro | arena/rassegna stagionale | Corriere dell'Umbria: Kinocaravan estivo in piazza | 2026-12-01 |
+| Ferentillo | nessuna sala | prolocoferentillo.it, nessuna sala | 2026-12-01 |
+| Ficulle | nessuna sala | corriere.it locale, nessuna sala | 2026-12-01 |
+| Foligno | sala permanente | righe 13-14 della tabella sale | 2026-12-01 |
+| Fossato di Vico | arena/rassegna stagionale | Suoni Controvento: proiezione estiva in piazza | 2026-12-01 |
+| Fratta Todina | nessuna sala | comune.frattatodina.pg.it, nessuna sala | 2026-12-01 |
+| Giano dell'Umbria | nessuna sala | umbriaonline.com, solo eventi | 2026-12-01 |
+| Giove | arena/rassegna stagionale | FilmFreeway: Giove Short Film Festival alla Sala San Giovanni | 2026-12-01 |
+| Gualdo Cattaneo | nessuna sala | corriere.it locale, nessuna sala | 2026-12-01 |
+| Gualdo Tadino | sala permanente | riga 20 della tabella sale | 2026-12-01 |
+| Guardea | nessuna sala | comune.guardea.tr.it, nessuna sala | 2026-12-01 |
+| Gubbio | sala permanente | riga 15 della tabella sale | 2026-12-01 |
+| Lisciano Niccone | nessuna sala | ComingSoon provincia PG, nessuna sala | 2026-12-01 |
+| Lugnano in Teverina | arena/rassegna stagionale | OrvietoNews: Animare Cartoon Film Festival | 2026-12-01 |
+| Magione | sala permanente | riga 23 della tabella sale | 2026-12-01 |
+| Marsciano | sala permanente | riga 6 della tabella sale | 2026-12-01 |
+| Massa Martana | arena/rassegna stagionale | Soulplace Film Festival al Teatro Consortium | 2026-12-01 |
+| Monte Castello di Vibio | nessuna sala | Umbriatourism: Teatro della Concordia fa prosa | 2026-12-01 |
+| Monte Santa Maria Tiberina | nessuna sala | Umbria Film Festival ┬½Fuori Festival┬╗, Palazzo chiuso | 2026-12-01 |
+| Montecastrilli | nessuna sala | ComingSoon provincia TR, nessuna sala | 2026-12-01 |
+| Montecchio | nessuna sala | Umbriatourism, nessuna sala | 2026-12-01 |
+| Montefalco | arena/rassegna stagionale | Strada del Sagrantino: proiezioni nella stagione teatrale | 2026-12-01 |
+| Montefranco | nessuna sala | ComingSoon provincia TR, nessuna sala | 2026-12-01 |
+| Montegabbione | nessuna sala | Italy for Movies: La Scarzuola ├¿ una location, non una sala | 2026-12-01 |
+| Monteleone d'Orvieto | nessuna sala | Corriere dell'Umbria: Teatro dei Rustici chiuso dal 2016 | 2026-12-01 |
+| Monteleone di Spoleto | arena/rassegna stagionale | comune: Teatro Innocenzi, proiezioni occasionali | 2026-12-01 |
+| Montone | sala permanente | riga 25 della tabella sale (Ed Lewis) | 2026-12-01 |
+| Narni | sala permanente | riga 19 della tabella sale | 2026-12-01 |
+| Nocera Umbra | nessuna sala | MYmovies 22517, senza film | 2026-12-01 |
+| Norcia | sala chiusa | MYmovies 20407: Cinema Impero chiuso dopo il terremoto | 2026-12-01 |
+| Orvieto | sala permanente | riga 21 della tabella sale | 2026-12-01 |
+| Otricoli | nessuna sala | PagineGialle, nessuna sala | 2026-12-01 |
+| Paciano | nessuna sala | UmbriaBimbo: Teatro Ex Cinema fa teatro per famiglie | 2026-12-01 |
+| Panicale | arena/rassegna stagionale | Umbria24: Sagra del cinema on the road | 2026-12-01 |
+| Parrano | nessuna sala | parrano.it, nessuna sala | 2026-12-01 |
+| Passignano sul Trasimeno | nessuna sala | MYmovies 6700: Auditorium Urbani senza film | 2026-12-01 |
+| Penna in Teverina | nessuna sala | Virgilio: il Cinema Tevere ├¿ a Castiglione in Teverina (VT) | 2026-12-01 |
+| Perugia | sala permanente | righe 1, 3, 4, 11, 12 della tabella sale | 2026-12-01 |
+| Piegaro | arena/rassegna stagionale | Umbria24: Sagra del cinema on the road | 2026-12-01 |
+| Pietralunga | arena/rassegna stagionale | eventiok.it: rassegna ┬½Ciak... si mangia┬╗ | 2026-12-01 |
+| Poggiodomo | nessuna sala | PagineBianche, nessuna sala | 2026-12-01 |
+| Polino | nessuna sala | PagineGialle, nessuna sala | 2026-12-01 |
+| Porano | nessuna sala | bellaumbria: Teatro Santa Cristina fa teatro | 2026-12-01 |
+| Preci | nessuna sala | MYmovies: la sala pi├╣ vicina ├¿ ad Arrone | 2026-12-01 |
+| San Gemini | arena/rassegna stagionale | ┬½Cinema sotto le stelle┬╗ estivo; multisalagemini.it ├¿ a Brescia | 2026-12-01 |
+| San Giustino | sala permanente | riga 24 della tabella sale | 2026-12-01 |
+| San Venanzo | arena/rassegna stagionale | kissinggorbaciov.com: proiezioni estive al castello | 2026-12-01 |
+| Sant'Anatolia di Narco | arena/rassegna stagionale | PerugiaToday: rassegna estiva in piazza San Rufo | 2026-12-01 |
+| Scheggia e Pascelupo | nessuna sala | educareallavitabuona.it: il cinema ├¿ a Gualdo Tadino | 2026-12-01 |
+| Scheggino | nessuna sala | teatro.it: sala polivalente, non cinema | 2026-12-01 |
+| Sellano | nessuna sala | PagineGialle, nessuna sala | 2026-12-01 |
+| Sigillo | nessuna sala | comune.sigillo.pg.it; ANEC assente | 2026-12-01 |
+| Spello | arena/rassegna stagionale | MYmovies: Teatro Subasio senza film; rassegna ┬½Sotto il cielo di Spello┬╗ | 2026-12-01 |
+| Spoleto | sala permanente | righe 17-18 della tabella sale | 2026-12-01 |
+| Stroncone | arena/rassegna stagionale | TerniToday: Borghi in Cinema, proiezioni estive | 2026-12-01 |
+| Terni | sala permanente | righe 8 e 22 della tabella sale | 2026-12-01 |
+| Todi | sala permanente | riga 10 della tabella sale | 2026-12-01 |
+| Torgiano | nessuna sala | Regione Umbria: CineClub 8┬¢ alla sala Sant'Antonio, nessuna programmazione online | 2026-12-01 |
+| Trevi | arena/rassegna stagionale | comune.trevi.pg.it: ┬½Nuovo Cinema Trevi┬╗ e Cinema con Vista al Ninfeo | 2026-12-01 |
+| Tuoro sul Trasimeno | nessuna sala | Teatro Stabile dell'Umbria: Teatro dell'Accademia fa prosa | 2026-12-01 |
+| Umbertide | sala permanente | riga 7 della tabella sale | 2026-12-01 |
+| Valfabbrica | nessuna sala | comune.valfabbrica.pg.it, nessuna sala | 2026-12-01 |
+| Vallo di Nera | nessuna sala | comune.vallodinera.pg.it, nessuna sala | 2026-12-01 |
+| Valtopina | nessuna sala | comune.valtopina.pg.it, nessuna sala | 2026-12-01 |
+
+Note sulla spunta:
+
+- **Cascia**: l'ex cinema è un cantiere da 560.000 € avviato ad aprile 2026 per diventare un
+  luogo di aggregazione (Corriere dell'Umbria, 9/4/2026). Da ricontrollare a fine lavori.
+- **Norcia**: il Cinema Impero (corso Sertorio 54) è chiuso dopo il terremoto; MYmovies non ha
+  film in programmazione. Non è il «Cinema Carovana» delle voci precedenti: il nome corretto
+  della sala è Impero.
+- **Torgiano**: il CineClub 8½ tiene cicli di film in lingua originale alla sala Sant'Antonio,
+  ma non pubblica un calendario online: senza una fonte leggibile resta fuori dal perimetro.
+- **Trevi**: «Nuovo Cinema Trevi» (novembre 2026, ingresso libero, chiesa di San Francesco) e
+  «Cinema con Vista» al Ninfeo di Villa Fabri sono rassegne, non una sala.
+- **Spello**: il Teatro Subasio è un teatro di prosa (MYmovies lo censisce senza film); il
+  cinema è solo la rassegna estiva «Sotto il cielo di Spello».
+- **Tuoro sul Trasimeno**: il Teatro dell'Accademia è un ex cine-teatro oggi gestito dal Teatro
+  Stabile dell'Umbria come teatro di prosa; nessun titolo o orario 2026.
+- **Deruta**: l'ex cinema è oggi l'associazione Posto Unico (teatro); proiezioni non confermate.
+- **San Gemini**: attenzione all'omonimia, `multisalagemini.it` è un cinema della provincia di
+  Brescia.
+
+Controprova aggregata (non prova, indizio): nessuno dei 73 comuni compare nell'elenco ANEC
+delle sale associate, nell'elenco MiC delle sale storiche attive, né nelle directory
+OrariCinema/ComingSoon consultate. **Limite dichiarato**: con Overpass fuori uso l'assenza non
+è verificata su `amenity=cinema` in OSM; una sala senza sito e senza tracce online può sfuggire
+a tutte le fonti qui usate.
 
 ## La scorciatoia che riduce il lavoro
 
