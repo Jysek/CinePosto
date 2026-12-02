@@ -1,9 +1,11 @@
 # CinePosto — Panoramica del sistema
 
-> Verificato su `main` (`59e5705`, `2026-12-02`): copertura chiusa al 100% dei 92 comuni, 26 sale
+> Verificato su `main` (`a74b403`, `2026-12-02`): copertura chiusa al 100% dei 92 comuni, 26 sale
 > permanenti (Cinema al Ridotto di Assisi è la nuova entrata); run di produzione con 26 cinema,
-> 55 film e 994 spettacoli attivi, fonti ufficiali per Pegasus, Lucioli e Carpine; conteggi dei
-> test 114 backend, 469 scraper (di cui 1 `xfail`).
+> 54 film e 1.042 spettacoli attivi, fonti ufficiali per Pegasus, Lucioli e Carpine; conteggi dei
+> test 114 backend, 471 scraper (di cui 1 `xfail`).
+> Precedente: `59e5705` (`2026-12-02`): deploy delle fonti ufficiali di Pegasus, Lucioli e Carpine,
+> 55 film e 994 spettacoli, stessi 469 test.
 > Precedente: `c42a931` (`2026-11-30`): audit di programmazione siti vs app; 25 sale.
 > La verifica completa del resto del documento resta quella di fase-7 (2026-10-03).
 
@@ -56,7 +58,7 @@ Le **26 sale** e la tecnica di ciascuna sono nel registro [`scraper/copertura.md
 
 Dopo la raccolta: **normalizzazione titoli** (minuscole, via accenti e punteggiatura — serve a capire che "Dune – Parte 2" e "DUNE Parte 2" sono lo stesso film), **dedup**, **arricchimento Wikidata** (SPARQL, con cache locale per non ribombardare l'endpoint), **delta tracking** (un film che sparisce dalla programmazione viene marcato "rimosso" dopo 7 giorni, non cancellato subito).
 
-- Numeri: **469 test**, 26 connettori; l'output copre le 26 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
+- Numeri: **471 test**, 26 connettori; l'output copre le 26 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
 - Etica scraping: rispetto robots.txt, rate limiting, run notturna, User-Agent identificabile con contatto reale (RF-09/RNF-04).
 - Produzione: una macchina Fly.io con volume persistente; il run giornaliero è un thread dell'entrypoint che esegue `--once` e poi il seed (decisione L3: lo scraper resta `--once`, nessuno scheduler dentro il pacchetto).
 
@@ -123,7 +125,7 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 
 ## 7. Qualità
 
-- **590 test automatici** verdi (469 scraper di cui 1 `xfail`, 114 backend, 7 entrypoint), lint ruff pulito su entrambi, CI a 2 job.
+- **592 test automatici** verdi (471 scraper di cui 1 `xfail`, 114 backend, 7 entrypoint), lint ruff pulito su entrambi, CI a 2 job.
 - Seed **idempotente**: importare gli stessi JSON N volte produce sempre lo stesso DB.
 - Docstring complete su tutto il codice di produzione (backend, scraper, connettori).
 

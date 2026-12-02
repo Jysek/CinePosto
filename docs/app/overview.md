@@ -1,7 +1,7 @@
 # App — React Native + Expo
 
 > Verificato su `8d8323a` (2026-12-02): 26 sale coperte, nuova entrata il Cinema al Ridotto
-> di Assisi; conteggi dei test 114 backend, 469 scraper (1 `xfail`).
+> di Assisi; conteggi dei test 114 backend, 471 scraper (1 `xfail`).
 > Precedente: `b27b223` (2026-11-29): Home, Cerca e dettaglio film ricontrollati sul codice —
 > 3, 2 e 1 richiesta per schermata, nessun fan-out per cinema; `getShowings` passa `date` oppure
 > `date_from`/`date_to`; il dettaglio legge gli orari da `GET /film/{id}`.

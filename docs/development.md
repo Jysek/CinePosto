@@ -1,6 +1,6 @@
 # Guida allo sviluppo
 
-> Verificato su `main` (`8d8323a`, `2026-12-02`): conteggi allineati (114 backend, 469 scraper di
+> Verificato su `main` (`8d8323a`, `2026-12-02`): conteggi allineati (114 backend, 471 scraper di
 > cui 1 `xfail`).
 > Precedente: `c42a931` (`2026-11-30`): 25 sale, 415 scraper.
 > Precedente: `0908be7` (`2026-11-29`): `make deploy-test` e `deploy/` in `make lint`, test

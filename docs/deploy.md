@@ -1,6 +1,12 @@
 # Deploy
 
-> Verificato su `59e5705` (`2026-12-02`): deploy delle fonti ufficiali di Pegasus, Lucioli e
+> Verificato su `a74b403` (`2026-12-02`): deploy dell'immagine
+> `deployment-01M8W5QT42MNB7BJ64E80JWE7C` con le correzioni scraper del pomeriggio (locandina del
+> Monicelli, fusione del doppione «La notte delle fragole») e refresh del volume con i JSON della
+> run delle 20:03, caricati senza ri-scrape: 26 cinema, 54 film, 754 righe di showings, 1.042
+> spettacoli attivi, 22 fonti fresche, 0 errori; quattro sale mute (Astra di San Giustino, Don
+> Bosco, Ed Lewis, Sant'Angelo).
+> Precedente: `59e5705` (`2026-12-02`): deploy delle fonti ufficiali di Pegasus, Lucioli e
 > Carpine più run manuale sul volume (26 cinema, 55 film, 760 righe di showings, 994 spettacoli
 > attivi, 22 fonti fresche, 1 errore); quattro sale mute.
 > Precedente: `dbec7fc` (`2026-12-01`): copertura a 26 sale in produzione, caricata con deploy
@@ -147,6 +153,23 @@ Se il deploy porta **connettori nuovi**, il dataset in produzione non li vede pr
 lancia subito la sequenza di §Primo popolamento (`scrape` + `seed` via `fly ssh console`), come
 fatto il 2026-12-01 per le 26 sale. Il seed manuale importa l'output dell'ultima run: se l'ultima
 notte è stata rossa, controlla prima `GET /api/v1/dataset`.
+
+Se i JSON sono già stati prodotti e validati in locale (`validate_output.py`), si possono portare
+sul volume **senza ripetere le richieste ai siti**: `fly sftp` non sovrascrive i file esistenti,
+quindi si carica in una cartella di transito e si sposta sopra l'output.
+
+```bash
+fly ssh console -C "mkdir -p /data/incoming"
+for f in cinemas films movies showings; do
+  fly sftp put scraper/output/$f.json /data/incoming/$f.json
+  fly ssh console -C "cp -f /data/incoming/$f.json /data/output/$f.json"
+done
+fly ssh console -C "python -m app.seed_from_json"
+```
+
+Il seed legge `/data/output` e riscrive il DB: l'API serve i dati nuovi subito, senza aspettare le
+03:00. I JSON caricati devono essere una run reale e completa (quattro file dello stesso giro),
+altrimenti si importa un palinsesto misto.
 
 ## Costi e limiti
 

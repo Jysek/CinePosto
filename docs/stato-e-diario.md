@@ -1,9 +1,9 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`59e5705`, 2026-12-02): copertura chiusa al **100%** dei 92 comuni, **26
+> Verificato su `main` (`a74b403`, 2026-12-02): copertura chiusa al **100%** dei 92 comuni, **26
 > sale** permanenti, tutte e **26 in produzione** con le fonti ufficiali di Pegasus, Lucioli e
-> Carpine (deploy + run manuale del 2026-12-02: 26 cinema, 55 film, 760 righe di showings, 994
-> spettacoli attivi, 4 sale mute). Backend 114 test, scraper 469 (di cui 1 xfail).
+> Carpine (deploy `v10` + refresh del volume del 2026-12-02: 26 cinema, 54 film, 754 righe di
+> showings, 1.042 spettacoli attivi, 4 sale mute). Backend 114 test, scraper 471 (di cui 1 xfail).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -21,10 +21,10 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 | App | web + iOS + Android, dati dall'API | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
-**In corso / prossimo passo**: il ciclo P2 è chiuso e deployato (`59e5705`, immagine
-`deployment-01M8VX56Y1YNRDQ06PJGMFT5W3`). La run manuale del 2026-12-02 ha portato in produzione
-le fonti ufficiali di Pegasus (3 film), Lucioli (20 film) e Carpine (1 film): 26 cinema, 55 film,
-760 righe di showings, 22 fonti fresche, 1 errore (timeout di `astrazioni.net`). Le sale mute sono
+**In corso / prossimo passo**: il ciclo di correzioni scraper è chiuso e deployato (`v10`, immagine
+`deployment-01M8W5QT42MNB7BJ64E80JWE7C`). Il volume è stato rinfrescato con i JSON della run delle
+20:03, caricati senza ri-scrape: 26 cinema, 54 film, 754 righe di showings, 1.042 spettacoli, 22
+fonti fresche, 0 errori. Le sale mute sono
 quattro: Astra di San Giustino, Don Bosco, Ed Lewis e Sant'Angelo. Restano tre voci 🟠 chiuse con
 prova e senza fonte (Cascia, Cinema Impero di Norcia, Cinema Eden di Città di Castello) più Ed
 Lewis, che è nel perimetro ma con una fonte fragile. Resta aperto che la fonte primaria di The
@@ -563,3 +563,15 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   mentre il progetto era fermo alla 58.1.0. Patch allineata (`package.json` + lockfile), 20/20
   controlli e export web verdi. Nessuna modifica di comportamento dell'app.
 - **2026-12-02** — verifica siti delle sale vs app (docs/reviews/verifica-siti-vs-app-2026-12-02.md): 26 sale × 7 date, 1369 tuple lette dai siti contro 1402 in produzione. 22 sale con conteggi identici; i delta sono la giornata odierna parziale, il drift serale di The Space dopo le 17:42 e titoli cosmetici. Un caso Esperia (HOME/Hexe il 3-4/12) resta da verificare. Locandine: 52/53 valide; corretto il poster mancante di «LA BAMBOLA» (Monicelli) e fuso il doppione «LA NOTTE FRAGOLE»/«La notte delle fragole». UI: 182/182 celle, 53/53 dettagli, 3/3 ricerche, 0 errori console. Scraper +2 test (471, 1 xfail).
+
+- **2026-12-02** — run live serale, seed e deploy `v10` dell'immagine
+  `deployment-01M8W5QT42MNB7BJ64E80JWE7C`: scrape 26 cinema, 54 film attivi, 22 fonti fresche, 0
+  errori; seed locale 26 cinema, 54 film, 754 righe di showings; JSON di output committati come
+  fixture (`a74b403`). Il volume `/data` è stato rinfrescato caricando quegli stessi JSON (upload in
+  `/data/incoming` e `cp` sopra l'output, procedura ora in `deploy.md`) più
+  `python -m app.seed_from_json`: 26 cinema, 54 film, 754 showings (3 film e 59 showings archiviati,
+  5 showings riattivati), nessuna seconda visita ai siti nella stessa giornata. Verifiche:
+  `/health` ok, `/api/v1/dataset` 1.042 spettacoli con
+  `is_stale=false` e 26 fonti, web e `/api/v1/cinema` 200. Sale mute: quattro (Astra di San
+  Giustino, Don Bosco, Ed Lewis, Sant'Angelo). Conteggi dei test allineati a 471 scraper in
+  `AGENTS.md`, `README.md` e `docs/`.

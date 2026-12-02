@@ -1,7 +1,7 @@
 # DOCS — Documentazione tecnica CinePosto Scraper
 
 > Verificato su `8d8323a` (2026-12-02): 26 sale coperte, nuova entrata il Cinema al Ridotto
-> di Assisi; conteggi dei test 114 backend, 469 scraper (1 `xfail`).
+> di Assisi; conteggi dei test 114 backend, 471 scraper (1 `xfail`).
 > Precedente: `09ae080` (2026-11-30): metadati film presi dalle pagine delle sale (CineMap,
 > pagine film schema.org, UCI), trama solo dalle sale, poster della sala prima di Wikidata e
 > sinossi ridotta a testo semplice al seed.
