@@ -6,7 +6,7 @@ import abc
 from dataclasses import replace
 import logging
 import re
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import requests
 
@@ -41,6 +41,22 @@ def is_weak_synopsis(text: str | None) -> bool:
     if is_truncated_description(stripped):
         return True
     return _ONE_LINER_RE.match(stripped) is not None
+
+
+def safe_url(href: str | None, base_url: str) -> str | None:
+    """URL http(s) assoluto, o None se non è un link utilizzabile.
+
+    Condivisa dai connettori HTML che leggono link dal markup della fonte: il
+    valore arriva da un confine non fidato, quindi si accettano solo schemi
+    http(s) con un host. Il filtro sull'host del cinema resta a `_host_matches`.
+    """
+    if not href or not href.strip():
+        return None
+    absolute = urljoin(base_url, href.strip())
+    parsed = urlparse(absolute)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return None
+    return absolute
 
 
 def fill_synopses_from_film_pages(

@@ -1,9 +1,10 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`f85581b`, 2026-12-01): copertura chiusa al **100%** dei 92 comuni, **26
+> Verificato su `main` (`8d8323a`, 2026-12-02): copertura chiusa al **100%** dei 92 comuni, **26
 > sale** permanenti (nuova: Cinema al Ridotto di Assisi) e **26 sale in produzione** dal deploy,
 > scrape e seed manuale del 2026-12-01 (26 cinema, 53 film, 515 righe di showings, 460 record nel
-> DB). Backend 114 test, scraper 451 (più 1 xfail).
+> DB). Backend 114 test, scraper 469 (di cui 1 xfail). Nel pomeriggio del 2026-12-01 sono state
+> corrette le fonti di Pegasus, Lucioli e Carpine (sito ufficiale invece di CineMap).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -21,10 +22,12 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 | App | web + iOS + Android, dati dall'API | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
-**In corso / prossimo passo**: nessun intervento aperto. La produzione serve le **26 sale** dal
-2026-12-01 (deploy di `dbec7fc`, poi scrape e seed manuali sul volume: 26 cinema, 53 film, 515
-righe di showings, 460 record; sette sale mute, le stesse della run locale dello stesso giorno).
-Restano tre voci 🟠
+**In corso / prossimo passo**: le fonti di Pegasus, Lucioli e Carpine sono state corrette nel
+codice (sito ufficiale invece di CineMap) e verificate con una run live il 2026-12-01; manca il
+deploy in produzione, che avverrà col prossimo ciclo. La produzione serve ancora le **26 sale**
+con il codice precedente dal 2026-12-01 (deploy di `dbec7fc`, poi scrape e seed manuali sul
+volume: 26 cinema, 53 film, 515 righe di showings, 460 record; sette sale mute, le stesse della
+run locale dello stesso giorno). Restano tre voci 🟠
 chiuse con prova e senza fonte (Cascia, Cinema Impero di Norcia, Cinema Eden di Città di Castello)
 più Ed Lewis, che è nel perimetro ma con una fonte fragile. Resta aperto che la fonte primaria di
 The Space non è leggibile dalla produzione (Cloudflare 403 sugli IP datacenter): le due sale sono
@@ -510,3 +513,40 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   stesse sette sale). Seed 26/53/460, export web pulito, filtro con 26 sale (+ «Tutti i cinema»)
   e sala muta con stato esplicito «Nessun film trovato»; 114 test backend verdi, `npx expo-doctor`
   20/20.
+
+- **2026-12-01** — **Fonti corrette per tre sale che CineMap copriva per una premessa
+  sbagliata.** Verifica a partire da una segnalazione dell'utente sul Carpine: la ricognizione
+  del 2026-11-30 aveva classificato Pegasus, Lucioli e Carpine come «sito ufficiale
+  illeggibile o assente» e le aveva affidate a CineMap. Le premesse non reggevano. Pegasus: il
+  sito è `cinemasalapegasus.it`, non `cinemasalapegasus.wordpress.com` (il `Disallow: /` era
+  dell'host sbagliato). Lucioli: il dominio è `cinemapoliteamaterni.it`, quello dichiarato era
+  un refuso. Carpine: è sulla piattaforma CineGatti come Méliès e Sant'Angelo, con pagina
+  `/sale/nuovo-cinema-carpine/`. Nuovi connettori: Pegasus HTML (blocchi Visual Composer, righe
+  `GIO. 26 NOVEMBRE - 18:00`, trame dalle schede film), Lucioli due passaggi (indice
+  `index.php` + una scheda per film, date esplicite `DD/MM/YYYY`), Carpine adattatore sottile
+  su `CineGattiConnector`. `config.py` corretto nelle `website`, `healthcheck.py` pinga le fonti
+  nuove, CineMap resta solo per Don Bosco: verificato che il suo sito (`educareallavitabuona.it`)
+  non pubblica orari e che i due omonimi `cineteatro-donbosco.it` (Marsala) e
+  `cineteatrodonbosco.net` (Carugate) non sono la sala di Gualdo Tadino. Fixture registrate
+  (home Pegasus, indice e due schede Lucioli, pagina sala Carpine), test riscritti. Run live di
+  controllo, una sola volta: Pegasus 4 film, Lucioli 10 film, Carpine 0 (la pagina ufficiale
+  segna «IN ALLESTIMENTO» per l'1-7 dicembre), 0 errori. Test: 465 scraper (464 pass + 1
+  `xfail`), 114 backend, 7 entrypoint; `ruff` pulito. Deploy non eseguito: la produzione serve
+  ancora il codice precedente. Docs: schede connettori, `copertura.md`, `connettori/README.md`,
+  conteggi in `AGENTS.md`, `README.md`, `panoramica.md`, `development*.md`, intestazioni.
+
+- **2026-12-01** — applicati i due P1 del referto
+  `docs/reviews/fonti-ufficiali-pegasus-lucioli-carpine-20261201.md` sul connettore Lucioli: le
+  schede dell'indice il cui host non è quello del cinema vengono scartate con `_host_matches` prima
+  della GET (una pagina indice compromessa non fa più partire richieste verso host arbitrari con lo
+  User-Agent del progetto), e una scheda senza `.movie_title` non fa più sparire il film (fallback
+  al titolo letto dall'indice). Due test nuovi, verificati mutanti: senza le fix falliscono. Test
+  scraper: 466 pass + 1 `xfail` (467), `ruff check` e `ruff format --check` puliti. Aggiornata la
+  scheda `docs/scraper/connettori/politeama-lucioli.md`. Restano gli 11 P2 del referto.
+
+- **2026-12-02** — chiusi gli 11 P2 del referto `fonti-ufficiali-pegasus-lucioli-carpine-20261201.md`:
+  `_safe_url` condivisa in `connectors/base.py`, nome e slug di Pegasus/Lucioli/Carpine in
+  `config.py`, apostrofo tipografico normalizzato e righe di continuazione ancorate a un orario
+  (niente «Ingresso 6.00 €» letto come spettacolo), docstring CineMap ridotta a Don Bosco, test
+  estesi ai metadati delle schede, dump `_prod_*.json` escluso da git. Test scraper 469 (468 pass
+  + 1 `xfail`), `ruff` pulito; conteggi allineati in `AGENTS.md`, README e `docs/`.

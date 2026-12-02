@@ -1,8 +1,8 @@
 # CinePosto — Panoramica del sistema
 
-> Verificato su `main` (`347b4a1`, `2026-12-01`): copertura chiusa al 100% dei 92 comuni, 26 sale
+> Verificato su `main` (`8d8323a`, `2026-12-02`): copertura chiusa al 100% dei 92 comuni, 26 sale
 > permanenti (Cinema al Ridotto di Assisi è la nuova entrata), run Gate V con 26 cinema e 53 film;
-> conteggi dei test 114 backend, 451 scraper (di cui 1 `xfail`).
+> conteggi dei test 114 backend, 469 scraper (di cui 1 `xfail`).
 > Precedente: `c42a931` (`2026-11-30`): audit di programmazione siti vs app; 25 sale.
 > La verifica completa del resto del documento resta quella di fase-7 (2026-10-03).
 
@@ -55,7 +55,7 @@ Le **26 sale** e la tecnica di ciascuna sono nel registro [`scraper/copertura.md
 
 Dopo la raccolta: **normalizzazione titoli** (minuscole, via accenti e punteggiatura — serve a capire che "Dune – Parte 2" e "DUNE Parte 2" sono lo stesso film), **dedup**, **arricchimento Wikidata** (SPARQL, con cache locale per non ribombardare l'endpoint), **delta tracking** (un film che sparisce dalla programmazione viene marcato "rimosso" dopo 7 giorni, non cancellato subito).
 
-- Numeri: **451 test**, 26 connettori; l'output copre le 26 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
+- Numeri: **469 test**, 26 connettori; l'output copre le 26 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
 - Etica scraping: rispetto robots.txt, rate limiting, run notturna, User-Agent identificabile con contatto reale (RF-09/RNF-04).
 - Produzione: una macchina Fly.io con volume persistente; il run giornaliero è un thread dell'entrypoint che esegue `--once` e poi il seed (decisione L3: lo scraper resta `--once`, nessuno scheduler dentro il pacchetto).
 
@@ -122,7 +122,7 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 
 ## 7. Qualità
 
-- **565 test automatici** verdi (451 scraper + 114 backend, più 1 xfail), lint ruff pulito su entrambi, CI a 2 job.
+- **590 test automatici** verdi (469 scraper di cui 1 `xfail`, 114 backend, 7 entrypoint), lint ruff pulito su entrambi, CI a 2 job.
 - Seed **idempotente**: importare gli stessi JSON N volte produce sempre lo stesso DB.
 - Docstring complete su tutto il codice di produzione (backend, scraper, connettori).
 

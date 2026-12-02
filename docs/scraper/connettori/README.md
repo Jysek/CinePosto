@@ -2,7 +2,8 @@
 
 > Verificato su `main` (`347b4a1`, `2026-12-01`): ricognizione dal vivo delle 26 sale attive,
 > connettori e fixture registrati. Le schede storiche restano valide; l'ultima entrata è il
-> Cinema al Ridotto di Assisi.
+> Cinema al Ridotto di Assisi. Nel pomeriggio del 2026-12-01 sono state corrette le fonti di
+> Pegasus, Lucioli e Carpine (sito ufficiale invece di CineMap).
 
 Schede pronte per essere passate a una **sessione nuova**: contengono lo studio fatto sul
 sito (piattaforma, markup reale, URL, insidie) e la specifica di implementazione per il
@@ -76,10 +77,10 @@ implementate** sta in [../copertura.md](../copertura.md).
 | Multisala Corso (Orvieto) | [cinema-multisala-corso.md](cinema-multisala-corso.md) | HTML CineTuscia | home + una pagina per film |
 | Cinema Teatro Astra (San Giustino) | [cinema-astra-san-giustino.md](cinema-astra-san-giustino.md) | HTML Drupal (view eventi) | pagina `Programmazione` |
 | Sala Cinema Ed Lewis (Montone) | [cinema-ed-lewis.md](cinema-ed-lewis.md) | eventi del Comune di Montone | elenco eventi, filtro «Ed Lewis» |
-| Cinéma Sala Pegasus | [cinema-sala-pegasus.md](cinema-sala-pegasus.md) | fonte indiretta CineMap (`robots` `Disallow: /`) | scheda CineMap |
-| Cinema Teatro Don Bosco | [cinema-don-bosco.md](cinema-don-bosco.md) | fonte indiretta CineMap (Google Sites senza dati) | scheda CineMap |
-| Cityplex Politeama Lucioli | [politeama-lucioli.md](politeama-lucioli.md) | fonte indiretta CineMap (sito con DNS assente) | scheda CineMap |
-| Nuovo Cinema Carpine | [nuovo-cinema-carpine.md](nuovo-cinema-carpine.md) | fonte indiretta CineMap (nessun sito) | scheda CineMap |
+| Cinéma Sala Pegasus | [cinema-sala-pegasus.md](cinema-sala-pegasus.md) | HTML Visual Composer (homepage ufficiale) | homepage, 1 richiesta + pagina film per trame deboli |
+| Cinema Teatro Don Bosco | [cinema-don-bosco.md](cinema-don-bosco.md) | fonte indiretta CineMap (il sito ufficiale non pubblica orari) | scheda CineMap |
+| Cityplex Politeama Lucioli | [politeama-lucioli.md](politeama-lucioli.md) | HTML ufficiale (indice + schede film) | indice + una scheda per film |
+| Nuovo Cinema Carpine | [nuovo-cinema-carpine.md](nuovo-cinema-carpine.md) | schema.org microdata (piattaforma cinegatti) | una pagina per sala |
 
 Le prime quattro condividono lo stesso vocabolario di dati ([schema.org](https://schema.org)
 `Movie` + `ScreeningEvent`) ma **tre forme diverse**:

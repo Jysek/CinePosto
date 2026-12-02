@@ -21,24 +21,24 @@ from scraper.config import (
     ASTRA_GUBBIO_URL,
     ASTRA_SAN_GIUSTINO_PROGRAMMAZIONE_URL,
     CAPORALI_URL,
+    CINEGATTI_CARPINE_URL,
     CINEGATTI_MELIES_URL,
     CINEGATTI_SANTANGELO_URL,
     CINEMA_ZENITH_URL,
-    CINEMAP_CARPINE_URL,
     CINEMAP_DON_BOSCO_URL,
-    CINEMAP_LUCIOLI_URL,
-    CINEMAP_PEGASUS_URL,
     CLARICI_MOVIES_URL,
     CONCORDIA_URL,
     DEFAULT_USER_AGENT,
     ED_LEWIS_EVENTI_URL,
     ESPERIA_URL,
     FRAU_URL,
+    LUCIOLI_INDEX_URL,
     METROPOLIS_URL,
     MONICELLI_URL,
     MULTISALA_CORSO_URL,
     NIDO_URL,
     NUOVO_CASTELLO_URL,
+    PEGASUS_URL,
     POSTMOD_CINEMA_URL,
     PROJECT_USER_AGENT,
     REQUEST_RETRY,
@@ -146,11 +146,12 @@ def run_checks() -> list[CheckResult]:
         _get("Sala Ed Lewis (eventi)", ED_LEWIS_EVENTI_URL, headers=NEW_UA),
         # --- sala nata dalla ricognizione del 2026-12-01 ---
         _get("Cinema al Ridotto Assisi", RIDOTTO_URL, headers=NEW_UA),
-        # --- ripieghi CineMap dichiarati (sito ufficiale illeggibile) ---
-        _get("Sala Pegasus (CineMap)", CINEMAP_PEGASUS_URL, headers=NEW_UA),
+        # --- fonti ufficiali rivalutate il 2026-12-01 (erano ripieghi CineMap) ---
+        _get("Sala Pegasus", PEGASUS_URL, headers=NEW_UA),
+        _get("Politeama Lucioli", LUCIOLI_INDEX_URL, headers=NEW_UA),
+        _get("Nuovo Cinema Carpine", CINEGATTI_CARPINE_URL, headers=NEW_UA),
+        # --- fonte indiretta CineMap dichiarata: sito ufficiale senza orari ---
         _get("Don Bosco (CineMap)", CINEMAP_DON_BOSCO_URL, headers=NEW_UA),
-        _get("Politeama Lucioli (CineMap)", CINEMAP_LUCIOLI_URL, headers=NEW_UA),
-        _get("Nuovo Cinema Carpine (CineMap)", CINEMAP_CARPINE_URL, headers=NEW_UA),
     ]
 
 

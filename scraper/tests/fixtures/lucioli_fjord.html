@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Cinema Politeama Terni - Via Largo Stanislao Flachi, 3. Vieni a scoprire i migliori appuntamenti al cinema.">
+
+
+
+
+
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/media-style.css">
+    <!-- FINE CUSTOM CSS -->
+
+    <!-- BOOTSTRAP -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    <!-- FINE BOOTSTRAP -->
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" referrerpolicy="no-referrer" />
+
+    <!-- JQUERY -->
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <!-- SPLIDE -->
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@latest/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@latest/dist/css/splide.min.css">
+
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Politeama</title>
+
+</head>
+
+<body>
+
+
+
+    <!DOCTYPE html>
+<html lang="it">
+    <head>
+<script type="text/javascript" src="https://embeds.iubenda.com/widgets/9eaae6a8-6db6-11ee-8bfc-5ad8d8c564c0.js"></script>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="Cache-control" content="public" />
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+        />
+        <link
+            rel="icon"
+            type="image/x-icon"
+            href="../img/cinema politeama terni - favicon.svg"
+        />
+        <script src="./scripts/app.js"></script>
+
+        <title>Header</title>
+        <meta
+            http-equiv="Cache-Control"
+            content="no-cache, no-store, must-revalidate"
+        />
+        <meta http-equiv="Pragma" content="no-cache" />
+        <meta http-equiv="Expires" content="0" />
+    </head>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, sans-serif;
+            text-decoration: none;
+        }
+
+        .header {
+            background-color: white;
+            width: 100%;
+            display: flex;
+            min-height: 10vh;
+            height: auto;
+            flex-wrap: wrap;
+            /* flex-basis: 50%; */
+        }
+
+        .logoContainer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 2;
+        }
+
+        .logoContainer img {
+            display: flex;
+            justify-self: center;
+            align-self: center;
+            width: 40%;
+            height: 80%;
+            cursor: pointer;
+        }
+
+        .header nav {
+            display: flex;
+            flex-direction: row;
+            flex-basis: 50%;
+            flex: 3;
+            flex-wrap: wrap;
+            list-style-type: none;
+            justify-content: space-evenly;
+            align-items: center;
+            /* border: 2px solid red;   */
+            width: max-content;
+            /* max-width: 50%; */
+            justify-content: flex-end;
+            gap: 2rem;
+            padding-inline: 2rem;
+            padding-right: 10rem;
+        }
+
+        .header nav li {
+            width: fit-content;
+            cursor: pointer;
+            font-weight: 500;
+            color: #101010;
+            font-weight: 500;
+        }
+
+        .header nav li:hover {
+            color: #6b0000;
+        }
+
+        .bookButton {
+            background-color: #6b0000;
+            padding: 0.5rem 1.5rem;
+        }
+
+        .hamburgerContainer {
+            display: none;
+            list-style-type: none;
+        }
+
+        #check {
+            display: none;
+        }
+        /* MEDIA FOR DEVICE < 1200PX */
+
+        @media (max-width: 1200px) {
+            .header {
+                display: flex;
+                flex-wrap: wrap;
+                margin: 5rem 0rem;
+                margin: auto;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            }
+            .hamburgerContainer {
+                display: flex;
+                flex: 2;
+                justify-self: center;
+                align-self: center;
+                justify-content: center;
+                align-items: center;
+                order: 2;
+                color: black;
+                flex-basis: 30vw;
+                font-size: 1.6rem;
+            }
+            .header nav {
+                display: flex;
+                flex: 1;
+                flex-wrap: wrap;
+                order: 1;
+                justify-self: center;
+                align-self: center;
+                justify-content: center;
+                align-items: center;
+                margin: 0;
+                padding: 1rem 0rem;
+                flex-direction: column;
+                order: 3;
+                flex-basis: 600px;
+                min-height: 30vh;
+                box-shadow: rgba(0, 0, 0, 0.1) 0px 5px 12px;
+                display: none;
+            }
+            .header nav li {
+                justify-self: center;
+                align-self: center;
+                padding: 1rem 2rem;
+                /* margin: 1rem 1rem; */
+                width: 100vw;
+                text-align: left;
+            }
+            .logoContainer {
+                display: flex;
+                margin: 3rem auto;
+                flex: 2;
+                flex-basis: 70vw;
+            }
+            .logoContainer img {
+                transform: scale(1.6);
+            }
+            .bookButton {
+                display: none;
+            }
+            .open {
+                display: flex !important;
+            }
+        }
+    </style>
+
+    <body>
+        <header class="header">
+            <div onclick="Homepage()" class="logoContainer">
+                <img src="./img/logo-cinema-politeama.svg" alt="" />
+            </div>
+            <nav id="navBar">
+                <a href="./index.php">
+                    <li>Programmazione</li>
+                </a>
+                <a href="./biglietteria.php">
+                    <li>Biglietteria</li>
+                </a>
+                <a href="./sicurezza-covid.php">
+                    <li>Sicurezza Covid</li>
+                </a>
+                <a href="./infocinema.php">
+                    <li>Info e contatti</li>
+                </a>
+
+                <a
+                    target="_blank"
+                    href="https://www.2tickets.it/titoliese.aspx?ide=54&set=C"
+                >
+                    <li class="bookButton" style="color: white">Prenota</li>
+                </a>
+            </nav>
+
+            <a onclick="ShowNavbar()" class="hamburgerContainer">
+                <li><i style="color: #101010" class="fas fa-bars"></i></li>
+            </a>
+        </header>
+
+        <script>
+            function Homepage() {
+                window.location.href = "./index.php";
+            }
+
+            function ShowNavbar() {
+                $(document).ready(function () {
+                    // $('#navBar').toggleClass('open');
+                    $("#navBar").toggle();
+                });
+            }
+        </script>
+        <script
+            type="text/javascript"
+            src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+        ></script>
+    </body>
+</html>
+
+
+
+    <section class="main_container">
+        <img src="https://www.cinemapoliteamaterni.it/img/831021598_1419370559522603_6554660399543461727_n.jfif" alt="" class="movie_image">
+        <div class="movie_details">
+            <h1 class="movie_title">Fjord</h1>
+            <span class="movie_category">
+                Drammatico            </span>
+            <span class="movie_duration"><img class="icon" src="../img/clock.svg" alt="">126 min</span>
+            <p class="movie_description">Fjord, il film diretto da Cristian Mungiu, racconta l’incontro e il progressivo scontro tra due famiglie che vivono in un remoto villaggio norvegese immerso nella natura dove i rapporti umani sono molto complessi. Da una parte ci sono Mihai (Sebastian Stan), immigrato rumeno, e Lisbet (Renate Reinsve), la sua compagna norvegese. Dall’altra Mats, norvegese, e Mia, svedese. I loro figli sono coetanei e frequentano la stessa scuola. All’inizio sembra nascere un’amicizia spontanea tra le due coppie, unite da esperienze simili e dalla vita in una comunità isolata. Ma l’ apparente armonia si incrina quando iniziano a emergere differenze profonde, tra cui convinzioni culturali divergenti, modi opposti di intendere l’educazione, la famiglia e il concetto stesso di libertà individuale. L’idea che Mihai e Lisbet possano avere una cattiva influenza sui ragazzi porta le autorità norvegesi a intraprendere delle indagini approfondite mettendo la famiglia immigrata al centro dell’attenzione e del giudizio collettivo. Il film esplora con intensità e sensibilità i fragili equilibri tra identità personale e pressioni sociali, tra integrazione e pregiudizio, mettendo in discussione i limiti della tolleranza, della privacy e della libertà in una società che si vuole accogliente, ma che spesso esige conformità.</p>
+            <div class="turns_container">
+                <span class="turn">GIO 26/11/2026 20:45</span><span class="turn">VEN 27/11/2026 20:45</span><span class="turn">SAB 28/11/2026 20:45</span><span class="turn">DOM 29/11/2026 20:45</span><span class="turn">MAR 01/12/2026 20:45</span><span class="turn">MER 02/12/2026 20:45</span>            </div>
+            <a href="https://www.2tickets.it/biglietto/Acquisto/Checkout/22778/54?settore=C">Acquista biglietto</a>
+            <div class="warnings_box">
+                <div class="warnings_headers"><img class="icon" src="../img/warning.svg" alt="Avvertenze"><span>Avvertenze</span>
+                </div>
+                <p>Nessuna</p>            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+
+    <!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Footer</title>
+    </head>
+
+    <style>
+        .body,
+        * {
+            /* all: initial; */
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            font-family: Poppins, sans-serif;
+            max-width: 100vw;
+        }
+
+        a {
+            color: inherit;
+            transition: all 0.2s ease-in-out;
+        }
+
+        a:hover,
+        li:hover {
+            opacity: 0.8;
+        }
+        /* .footerCustom {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        background-color: #101010;
+        max-width: 100%;
+        min-width: 100%;
+        height: auto;
+        min-height: 20vh;
+        width: 100%;
+        color: white;
+        font-family: Poppins, sans-serif;
+        justify-content: space-around;
+        align-items: top;
+        padding: 3rem 0rem;
+    } */
+
+        footer {
+            display: flex;
+            flex-wrap: wrap;
+            width: 100%;
+            height: auto;
+            min-height: 20vh;
+            color: white;
+            background-color: #101010;
+            justify-content: space-between;
+            flex-basis: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        footer > * {
+            justify-self: center;
+            width: 100%;
+            height: auto;
+        }
+
+        .col-1,
+        .col-2,
+        .col-3 {
+            background-color: transparent;
+            list-style-type: none;
+            text-align: justify;
+            width: auto;
+            /* margin: 1rem 0rem; */
+            padding: 1rem;
+        }
+
+        .col-1 {
+            width: 300px !important;
+        }
+
+        .col-1 img {
+            padding: 0.2rem;
+            align-items: center;
+            justify-content: center;
+            width: 300px;
+        }
+
+        .infobar {
+            background-color: #101010;
+            color: grey;
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 100vw;
+            width: 100%;
+            padding: 2rem;
+            height: auto;
+            margin: -1rem 0rem;
+            justify-content: space-between;
+        }
+
+        .infobar * {
+            margin: 1rem;
+        }
+
+        #europa-cinema {
+            height: 10vh;
+            width: auto;
+        }
+
+        .socialContainer {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            justify-content: start;
+            margin: 1rem;
+        }
+
+        .socialContainer img {
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            margin-right: 1rem;
+            opacity: 0.4;
+        }
+        /* INIZIO NUOVO STILE */
+
+        .customFooter {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            min-height: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            background-color: #101010;
+        }
+
+        .footerColumn {
+            display: inline-block;
+            margin: auto;
+            color: white !important;
+            align-items: flex-start;
+            align-content: flex-start;
+            height: auto;
+            min-height: auto;
+            margin-top: 50px;
+        }
+
+        .footerColumn > * {
+            hyphens: auto;
+        }
+
+        .footerPage a {
+            text-decoration: none;
+            color: white;
+            transition: all 0.8s ease;
+        }
+
+        .footerPage a:hover {
+            opacity: 0.4;
+        }
+
+        .footerPage h5 {
+            font-size: 18px;
+            color: #6b0000;
+            /* background-color: white; */
+            color: white;
+            text-decoration: underline #6b0000 2px;
+            transition: all 0.2s ease;
+            padding: 8px 0px;
+        }
+
+        .footerPage h5:hover {
+            background-color: #6b0000;
+            color: white;
+        }
+
+        .footerPage p {
+            font-size: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .customFooter {
+                display: flex;
+                flex-wrap: wrap;
+                text-align: left;
+                padding: 0;
+                margin: 0;
+            }
+            .footerColumn {
+                height: auto;
+                min-height: auto;
+                justify-content: left;
+                align-items: center;
+                text-align: left;
+                padding: 0;
+                width: 100%;
+                height: auto;
+                padding: 1.5rem;
+            }
+            .infobar {
+                margin: 0;
+                padding: 0;
+            }
+            .infobar > p {
+                line-height: auto;
+                padding: 0;
+                margin: 0;
+                text-align: center;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+
+    <body class="footerPage">
+        <div class="customFooter">
+            <div class="footerColumn">
+                <h3>Lucioli Fernando s.r.l.</h3>
+                <p>
+                    Via Largo Stanislao Flachi, 3 <br />Terni <br />P.IVA
+                    0045637055
+                </p>
+            </div>
+            <div class="footerColumn">
+                <h3>MENU</h3>
+                <a href="index.php">Programmazione</a><br />
+                <a href="biglietteria.php">Biglietteria</a><br />
+                <a href="sicurezza-covid.php">Sicurezza Covid</a><br />
+                <a href="infocinema.php">Info e contatti</a><br>
+                <a href="trasparenza.php">Trasparenza</a>
+            </div>
+            <div class="footerColumn">
+                <h4>CONTATTI</h4>
+                <a href="tel:+390744400240">0744 400 240</a><br />
+                <a href="mailto:cityplex.terni@libero.it"
+                    >cityplex.terni@libero.it</a
+                ><br /><br />
+                <h4>SEGUICI SU</h4>
+                <div class="socialContainer">
+                    <a href="https://www.facebook.com/cinemapoliteamaterni/"
+                        ><img
+                            src="../img/facebook-icon.svg"
+                            alt="icona facebook"
+                    /></a>
+                    <a href="https://www.instagram.com/cinema_politeama_terni/"
+                        ><img
+                            src="../img/instagram-icon.svg"
+                            alt="icona instagram"
+                    /></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="infobar">
+            <p>
+                ©
+                <span style="margin: 0; padding: 0" id="currentYear">2022</span>
+                - Lucioli Fernando s.r.l. | Tutti i diritti riservati.
+                <br />Sito web realizzato da:
+                <a
+                    style="margin: 0; padding: 0"
+                    href="https://www.studio914.it/"
+                    >Studio 9.14</a
+</a>
+<a href="https://www.iubenda.com/privacy-policy/68131834" target="_blank">
+    Privacy Policy
+</a>
+|
+<a href="https://www.iubenda.com/privacy-policy/68131834/cookie-policy" target="_blank">
+    Cookie Policy
+</a>
+                
+            </p>
+            <img
+                id="europa-cinema"
+                src="..\img\Nuovo logo Europa Cinema.png"
+                alt="nuovo logo europa cinema"
+            />
+        </div>
+    </body>
+
+    <script>
+        var currentYear = new Date().getFullYear();
+        $("#currentYear").text(currentYear);
+    </script>
+</html>
+
+
+</body>
+
+</html>

@@ -1,12 +1,10 @@
 # Cityplex Politeama Lucioli (Terni) — scheda connettore
 
-> Verificato su `main` il `2026-11-30`, sulla fixture `cinemap_lucioli.html` registrata lo
-> stesso giorno. Nessuna richiesta live in questa sessione: la fixture è l'unica prova del
-> formato.
+> Verificato su `main` il `2026-12-01`: costanti, connettore, fixture e una run live di
+> controllo (indice + 10 schede film) confrontate col sito `https://www.cinemapoliteamaterni.it`.
 
-> **Stato**: ✅ **fonte indiretta** CineMap dichiarata — sito ufficiale `cinematernipoliteama.it`
-> `000` (DNS assente) il 2026-11-30 · **Passo 15** del piano
-> `docs/briefs/copertura-sale-umbria/plan.md`.
+> **Stato**: ✅ **fonte primaria ufficiale** · Ondata D2 · Ricognizione **30 novembre 2026**,
+> fonte corretta il **1 dicembre 2026**.
 
 ## 1. Identità
 
@@ -17,81 +15,98 @@
 | Comune | Terni (TR) |
 | Indirizzo | Largo Stanislao Falchi 3, 05100 Terni TR |
 | Coordinate | `42.5607416, 12.6462966` |
-| Sito ufficiale | `https://www.cinematernipoliteama.it` — **irraggiungibile** (`000`, DNS assente) |
-| Fonte usata | `https://www.cinemap.it/terni/cinema/politeama-lucioli-terni` |
+| Sito ufficiale | `https://www.cinemapoliteamaterni.it` |
+| Fonte usata | pagina indice + schede film del sito ufficiale |
 
-Costante in `config.py`:
+## 2. Perché la fonte è cambiata
 
-```python
-CINEMAP_LUCIOLI_URL = f"{CINEMAP_BASE_URL}/terni/cinema/politeama-lucioli-terni"
-```
+Il 2026-11-30 la ricognizione aveva dichiarato il sito ufficiale `cinematernipoliteama.it`
+irraggiungibile (`000`, DNS assente). Il dominio era sbagliato: quello vero è
+**`cinemapoliteamaterni.it`** (le parole «politeama» e «terni»), attivo e con la
+programmazione pubblica.
+
+Il 2026-12-01 il sito è stato verificato:
+
+- `index.php` elenca i film in cartellone con il link alla scheda;
+- ogni scheda porta titolo, categoria, durata, trama e le proiezioni;
+- `robots.txt` non esiste (`404`), non c'è alcun divieto di scansione.
+
+La fonte primaria è quindi il sito ufficiale. CineMap non è più interrogato per questa sala.
+
+## 3. Implementazione
 
 **File**: `scraper/scraper/connectors/cinema_politeama_lucioli.py`
-**Classe**: `PoliteamaLucioliConnector(CineMapPrimaryConnector)`
+**Classe**: `PoliteamaLucioliConnector(BaseConnector)`
 
-La registrazione in `main.py` è del padre (passo 18).
+Due passaggi, entrambi HTML puro (nessun JSON-LD o microdata):
 
-## 2. Perché la fonte è indiretta
+1. **indice** `index.php`: dentro `div.movie` il link `a.movie-title[href]` porta a
+   `movie-detail.php?id=<id>&name=<titolo>`;
+2. **scheda**: `.movie_title`, `.movie_category`, `.movie_duration`,
+   `.movie_description`, `img.movie_image`; le proiezioni sono in
+   `.turns_container .turn` nella forma `GIO 26/11/2026 20:45`.
 
-La decisione Q2 del brief impone il sito ufficiale come prima scelta e CineMap solo come
-ripiego **dichiarato** dopo un tentativo documentato. Per Lucioli l'ufficiale risponde `000`
-(DNS assente) e non esiste un altro canale pubblico leggibile: CineMap pubblica le stesse
-sessioni come `ScreeningEvent` JSON-LD, quindi è la fonte di questa sala.
+Le date sono esplicite (`DD/MM/YYYY`), quindi non serve ricostruire mese o anno. Le
+proiezioni fuori dalla finestra richiesta vengono scartate dopo il parsing. La pausa fra le
+schede è `DETAIL_PAUSE_SECONDS` (0,6 s): una decina di richieste per run.
 
-Il connettore **non duplica** il parser: è una sottoclasse sottile di
-`CineMapPrimaryConnector` (`cinemap_primary.py`), che a sua volta delega a `scrape_cinemap`.
-Nessuna conversione di fuso rifatta qui: `scrape_cinemap` porta già `startDate` UTC in
-Europe/Rome.
+I link dell'indice arrivano dal markup della fonte, quindi sono un confine non fidato: le
+schede il cui host non è quello del cinema vengono scartate con `_host_matches` (da
+`connectors/base.py`) prima della GET, così una pagina indice compromessa non fa partire
+richieste verso host arbitrari con lo User-Agent del progetto.
 
-## 3. Cosa espone la scheda
+Se una scheda non porta `.movie_title`, il titolo letto dall'indice fa da fallback: il film
+resta in programmazione invece di sparire senza voce in `errors`.
 
-La fixture `cinemap_lucioli.html` contiene **40 `ScreeningEvent`** sui giorni
-2026-12-01 e 2026-12-02, per 10 film. Esempio reale (orario UTC):
+Costanti in `config.py`: `LUCIOLI_BASE_URL`, `LUCIOLI_INDEX_URL`, `LUCIOLI_NAME`, `LUCIOLI_SLUG`.
 
-```json
-{
-  "@type": "ScreeningEvent",
-  "name": "Bellissima",
-  "startDate": "2026-12-02T20:00:00Z",
-  "inLanguage": "it",
-  "workPresented": { "@type": "Movie", "@id": "https://www.cinemap.it/terni/film/bellissima" }
-}
+## 4. Cosa espone il sito
+
+La fixture `lucioli_home.html` del 2026-12-01 elenca 10 film. Esempio reale dalla scheda di
+*Fjord*:
+
+```text
+GIO 26/11/2026 20:45
+VEN 27/11/2026 20:45
+SAB 28/11/2026 20:45
+DOM 29/11/2026 20:45
+MAR 01/12/2026 20:45
+MER 02/12/2026 20:45
 ```
 
-`2026-12-02T20:00:00Z` diventa **21:00** a Roma (CET). Gli eventi fuori dalla finestra
-richiesta si scartano; una settimana senza eventi produce `[]` senza eccezioni.
-
-## 4. Insidie
-
-- **UTC nella fonte**: `startDate` è in UTC (`Z`). Non riconvertirlo: raddoppierebbe lo
-  scostamento. La conversione vive in `scrape_cinemap.local_start`.
-- **Sito ufficiale non riprovare a ogni run**: il DNS è assente, una richiesta in più non
-  cambia l'esito. Se il sito torna su, la sala passa al connettore ufficiale e questa scheda
-  si riscrive.
-- **Ripiego da dichiarare**: la scheda e la docstring dicono «fonte indiretta»; non va
-  presentata come fonte ufficiale.
-- **Metadati film**: arrivano dall'arricchimento CineMap (`enrich_films_with_movie_pages`),
-  una richiesta per slug, con cache di modulo; un errore lì è non fatale.
+Nella finestra 1-8 dicembre restano 1 e 2 dicembre. Run live di controllo: 10 film, 0 errori.
 
 ## 5. Errori
 
-`scrape()` non solleva. Una pagina CineMap irraggiungibile diventa una voce in
-`ScrapeResult.errors` (`phase="scrape"`, URL della pagina): la pagina «oggi» e il blocco
-settimanale possono produrre due voci, ma mai un'eccezione.
+`scrape()` non solleva:
+
+- indice irraggiungibile → una voce in `ScrapeResult.errors` (`phase="scrape"`, URL indice);
+- una scheda film irraggiungibile → una voce (`phase="detail"`, URL scheda) e il film viene
+  saltato, senza fermare gli altri.
 
 ## 6. Test
 
-`scraper/tests/test_cinema_politeama_lucioli.py`, fixture reale `cinemap_lucioli.html`.
-`retry_request` del modulo `cinemap` è sostituito da un doppio; le pause fra schede film sono
-neutralizzate.
+`scraper/tests/test_cinema_politeama_lucioli.py`, fixture reali `lucioli_home.html`,
+`lucioli_fjord.html`, `lucioli_bellissima.html`. `responses` serve l'indice e le due schede;
+le altre schede ricevono un corpo vuoto.
 
-- `test_exposes_the_lucioli_identity`
-- `test_converts_the_utc_start_date_to_rome_local_time` — `Bellissima` 20:00Z → 21:00.
-- `test_tags_every_showing_with_the_lucioli_name_and_slug`
-- `test_returns_empty_list_when_no_event_falls_in_the_window`
-- `test_records_the_error_without_raising_when_cinemap_is_unreachable`
+- identità della sala;
+- l'indice elenca 10 film con URL di dettaglio;
+- parsing delle date/orari e filtro sulla finestra;
+- metadati della scheda: trama, durata, genere e poster;
+- le proiezioni di novembre non entrano nel risultato;
+- solo i film con orari nel giorno richiesto;
+- `source_url` della scheda;
+- User-Agent del progetto;
+- una scheda rotta non nasconde gli altri film (`phase="detail"`);
+- indice irraggiungibile → `phase="scrape"`;
+- scheda su un host esterno: mai richiesta, film scartato;
+- scheda senza `.movie_title`: il film resta, col titolo dell'indice.
 
-## 7. Aggiornamento `copertura.md`
+## 7. Insidie
 
-A cura del padre: riga a ✅ con «fonte indiretta CineMap» e la prova del fallimento ufficiale
-(`000`, 2026-11-30).
+- **Dominio**: `cinemapoliteamaterni.it`, non `cinematernipoliteama.it`.
+- **Una GET per film**: il numero di richieste dipende dal cartellone; la pausa è parte del
+  contratto di cortesia verso il sito.
+- **Scheda senza proiezioni**: il film viene saltato; non è un errore.
+- **Trama**: arriva già dalla scheda, senza richieste aggiuntive.

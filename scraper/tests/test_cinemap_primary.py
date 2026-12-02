@@ -1,8 +1,10 @@
 """Comportamento dell'adattatore CineMap usato come fonte indiretta dichiarata.
 
-Il test gira sulla fixture reale della scheda Lucioli (JSON-LD con `startDate` in
-UTC) e verifica la conversione in Europe/Rome, il filtro per data e la politica
+Il test gira su una fixture reale di una scheda CineMap (JSON-LD con `startDate`
+in UTC) e verifica la conversione in Europe/Rome, il filtro per data e la politica
 errori (una rete rotta diventa una voce in `ScrapeResult.errors`, mai un'eccezione).
+La fixture è una registrazione storica usata come campione: dal 2026-12-01 nessuna
+delle sale del registro la usa più come fonte primaria, tranne Don Bosco.
 """
 
 from __future__ import annotations
@@ -16,7 +18,7 @@ from scraper.connectors.cinemap import clear_movie_cache
 from scraper.connectors.cinemap_primary import CineMapPrimaryConnector
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
-LUCIOLI_HTML = (FIXTURES / "cinemap_lucioli.html").read_text(encoding="utf-8")
+LUCIOLI_HTML = (FIXTURES / "cinemap_primary_sample.html").read_text(encoding="utf-8")
 
 
 class _FakeResponse:

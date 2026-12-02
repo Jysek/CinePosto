@@ -70,3 +70,5 @@ backend/data/*
 # Dati di produzione (DB + JSON live): stanno fuori dal repo, come i segreti
 /data/
 scraper/output/errors.json
+# Dump di audit del DB di produzione (id e spettacoli reali): mai nel repo
+scraper/output/_prod_*.json

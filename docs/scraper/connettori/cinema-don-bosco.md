@@ -1,7 +1,7 @@
 # Cinema Teatro Don Bosco — scheda connettore
 
-> Verificato su `main` (`9501991`) il `2026-11-30`: costanti, connettore, test e fixture
-> confrontati col codice.
+> Verificato su `main` il `2026-12-01` (ricontrollo della fonte ufficiale e dei domini
+> omonimi) e il `2026-11-30` (costanti, connettore, test e fixture).
 
 > **Stato**: ✅ **fonte indiretta CineMap** · Ondata D2 · Ricognizione **30 novembre 2026**.
 
@@ -24,7 +24,14 @@ Prova del fallimento della fonte ufficiale, raccolta il 2026-11-30:
 - **TLS ora valido** (la scheda storica parlava di `525`): la pagina risponde, ma non espone
   `ScreeningEvent` né una tabella orari leggibile — **0 eventi** nella pagina letta.
 
-Non c'è una programmazione parsabile, quindi la fonte dichiarata è la scheda CineMap
+Il 2026-12-01 la verifica è stata rifatta cercando altri siti: **non esiste un sito del
+cinema con gli orari**. Due domini che sembrano la sala sono **omonimi di altre città** e non
+vanno interrogati:
+
+- `cineteatro-donbosco.it` → CineTeatro Don Bosco **di Marsala (TP)**;
+- `cineteatrodonbosco.net` → CineTeatro Don Bosco **di Carugate (MI)**.
+
+Non c'è una programmazione parsabile, quindi la fonte dichiarata resta la scheda CineMap
 (decisione Q2: CineMap solo ripiego esplicito, mai fonte primaria).
 
 ## 3. Implementazione
@@ -55,6 +62,8 @@ Registrazione in `main.py` a cura del padre dell'ondata.
 
 - **Non confondere TLS valido con dati leggibili**: il sito risponde ma non pubblica orari
   strutturati. La verifica va rifatta sul contenuto, non solo sullo status HTTP.
+- **Omonimi**: `cineteatro-donbosco.it` (Marsala) e `cineteatrodonbosco.net` (Carugate) non
+  sono questa sala. Un sito «trovato» non basta: va verificato il comune.
 - Se in futuro il sito ufficiale esponesse una tabella orari, questa sala esce dai ripieghi
   CineMap e richiede un connettore dedicato.
 - Una scheda CineMap senza eventi produce `[]`: non è un errore di rete.

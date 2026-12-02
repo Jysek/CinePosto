@@ -1,40 +1,26 @@
-"""Comportamento del connettore Carpine: adattatore CineMap a fonte indiretta.
+"""Comportamento del connettore Carpine: pagina ufficiale CineGatti.
 
-La fixture reale è una scheda CineMap **senza eventi** (il cinema non sempre
-pubblica la settimana). Il caso centrale è quindi che una settimana vuota
-produca `[]` senza eccezioni: «nessuna programmazione osservata», non un errore.
+La fixture `cinegatti_carpine.html` è la pagina `/sale/nuovo-cinema-carpine/` del
+2026-12-01: la sala ha annunciato un film per il 3-8 dicembre ma non ha ancora
+pubblicato gli orari, quindi la pagina non contiene `ScreeningEvent`. Il caso
+centrale è che una settimana senza orari produca `[]` senza eccezioni.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
+from unittest import mock
 
-import requests
+import responses
 
+from scraper.config import CINEGATTI_BASE_URL, CINEGATTI_CARPINE_URL, PROJECT_USER_AGENT
 from scraper.connectors.cinema_nuovo_carpine import NuovoCinemaCarpineConnector
-import scraper.connectors.cinemap as cinemap_module
-from scraper.connectors.cinemap import clear_movie_cache
 
-FIXTURES = Path(__file__).resolve().parent / "fixtures"
-CARPINE_HTML = (FIXTURES / "cinemap_carpine.html").read_text(encoding="utf-8")
+FIXTURES = Path(__file__).parent / "fixtures"
+CARPINE_HTML = (FIXTURES / "cinegatti_carpine.html").read_text(encoding="utf-8")
 
 
-class _FakeResponse:
-    def __init__(self, text: str) -> None:
-        self.text = text
-
-
-def _serve_fixture(monkeypatch) -> None:
-    """Risponde con la fixture a ogni GET e neutralizza le pause fra schede film."""
-
-    def fake_request(*args, **kwargs):
-        return _FakeResponse(CARPINE_HTML)
-
-    monkeypatch.setattr(cinemap_module, "retry_request", fake_request)
-    monkeypatch.setattr(cinemap_module.time, "sleep", lambda _seconds: None)
-    clear_movie_cache()
-
-
+@responses.activate
 def test_exposes_the_carpine_identity():
     connector = NuovoCinemaCarpineConnector()
 
@@ -42,37 +28,39 @@ def test_exposes_the_carpine_identity():
     assert connector.cinema_slug == "nuovo-cinema-carpine"
 
 
-def test_returns_empty_list_for_a_week_without_events(monkeypatch):
-    _serve_fixture(monkeypatch)
-
-    result = NuovoCinemaCarpineConnector().scrape("2026-12-02", dates=["2026-12-02"])
-
-    # Scheda senza `ScreeningEvent`: zero film e zero errori, nessuna eccezione.
-    assert result.films == []
-    assert result.errors == []
+def test_uses_the_official_sale_page_not_a_cinemap_fallback():
+    assert CINEGATTI_CARPINE_URL == f"{CINEGATTI_BASE_URL}/sale/nuovo-cinema-carpine/"
 
 
-def test_returns_empty_list_for_a_full_week_without_events(monkeypatch):
-    _serve_fixture(monkeypatch)
+@responses.activate
+def test_returns_empty_list_for_a_week_without_screenings():
+    responses.add(responses.GET, CINEGATTI_CARPINE_URL, body=CARPINE_HTML, status=200)
 
-    week = [f"2026-12-{day:02d}" for day in range(1, 9)]
-
-    result = NuovoCinemaCarpineConnector().scrape("2026-12-01", dates=week)
+    result = NuovoCinemaCarpineConnector().scrape("2026-12-01", dates=[f"2026-12-{day:02d}" for day in range(1, 9)])
 
     assert result.films == []
     assert result.errors == []
 
 
-def test_records_the_error_without_raising_when_cinemap_is_unreachable(monkeypatch):
-    def failing_request(*args, **kwargs):
-        raise requests.ConnectionError("CineMap irraggiungibile")
+@responses.activate
+def test_sends_the_project_user_agent_with_one_request():
+    responses.add(responses.GET, CINEGATTI_CARPINE_URL, body=CARPINE_HTML, status=200)
 
-    monkeypatch.setattr(cinemap_module, "retry_request", failing_request)
+    NuovoCinemaCarpineConnector().scrape("2026-12-01", dates=["2026-12-01"])
 
-    result = NuovoCinemaCarpineConnector().scrape("2026-12-02", dates=["2026-12-02"])
+    assert [call.request.url for call in responses.calls] == [CINEGATTI_CARPINE_URL]
+    assert responses.calls[0].request.headers["User-Agent"] == PROJECT_USER_AGENT
+
+
+@responses.activate
+def test_records_the_error_without_raising_when_the_sale_page_is_unreachable():
+    responses.add(responses.GET, CINEGATTI_CARPINE_URL, status=503)
+
+    with mock.patch("scraper.http.time.sleep", return_value=None):
+        result = NuovoCinemaCarpineConnector().scrape("2026-12-01", dates=["2026-12-01"])
 
     assert result.films == []
-    # La pagina «oggi» e il blocco settimanale falliscono entrambi: due voci, mai un'eccezione.
-    assert len(result.errors) == 2
-    assert all(error.cinema == "Nuovo Cinema Carpine" for error in result.errors)
-    assert all(error.exception == "ConnectionError" for error in result.errors)
+    assert len(result.errors) == 1
+    assert result.errors[0].cinema == "Nuovo Cinema Carpine"
+    assert result.errors[0].phase == "scrape"
+    assert result.errors[0].url == CINEGATTI_CARPINE_URL

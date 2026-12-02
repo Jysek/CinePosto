@@ -1,10 +1,10 @@
 """Connettore per le sale la cui unica fonte leggibile è CineMap.
 
-Le sale di questo modulo non hanno un sito ufficiale utilizzabile (Pegasus: robots
-`Disallow: /` e sito privato; Don Bosco: Google Sites senza dati strutturati;
-Lucioli: DNS assente; Carpine: nessun sito). CineMap pubblica le stesse sessioni
-come `ScreeningEvent` JSON-LD, quindi il connettore è un adattatore sottile sopra
-`scrape_cinemap`: nessun parser duplicato, nessuna conversione di fuso rifatta.
+Oggi l'unico caso è il Cinema Teatro Don Bosco di Gualdo Tadino: il sito
+ufficiale (`educareallavitabuona.it`, Google Sites) non pubblica gli orari in
+una forma leggibile. CineMap pubblica le stesse sessioni come `ScreeningEvent`
+JSON-LD, quindi il connettore è un adattatore sottile sopra `scrape_cinemap`:
+nessun parser duplicato, nessuna conversione di fuso rifatta.
 
 La fonte indiretta è dichiarata nella docstring e nella scheda di ogni sala, come
 richiesto dalla decisione Q2 del brief.

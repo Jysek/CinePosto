@@ -1,9 +1,10 @@
 # Cinema in Umbria — registro di copertura e progresso
 
-> Verificato su `main` (`f85581b`) il `2026-12-01` con ricognizione live delle fonti
+> Verificato su `main` (`8d8323a`, `2026-12-02`) con ricognizione live delle fonti
 > pubbliche (CineMap, ANEC Umbria, elenco MiC delle sale storiche, decreti MiC del Piano
 > potenziamento sale, OSM via mirror) e una GET per sito ufficiale. Contatori confrontati col
-> codice (connettori in `main.py`).
+> codice (connettori in `main.py`). Nel pomeriggio del 2026-12-01 sono state corrette le fonti
+> di Pegasus, Lucioli e Carpine (vedi le schede in `connettori/`).
 
 > **Documento di lavoro.** Serve a sapere *tutte* le sale dell'Umbria prima di scrivere i
 > connettori, e a tracciare cosa è implementato e cosa no. Va aggiornato **nello stesso commit**
@@ -61,7 +62,7 @@ fragile e il debito è rimandato a un piano dedicato.
 
 Una sola run completa, autorizzata dal piano: **26 cinema, 53 film attivi, 506 spettacoli, 0
 errori**, `validate_output.py` senza errori critici (3 avvisi di poster mancante),
-`healthcheck.py` con tutti i 26 endpoint a `200`. Hanno prodotto film 19 sale su 26. Le sette
+`healthcheck.py` con tutti i 25 endpoint a `200`. Hanno prodotto film 19 sale su 26. Le sette
 senza film nella finestra 01–08/12 sono casi legittimi, non fonti rotte:
 
 | Sala | Esito della run | Perché |
@@ -69,7 +70,7 @@ senza film nella finestra 01–08/12 sono casi legittimi, non fonti rotte:
 | Cinema Astra (Gubbio) | 0 film | La homepage mostra un'altra settimana: nessuna data dentro 01–08/12 |
 | Sant'Angelo Cinematografo | 0 film | Stessa piattaforma del Méliès, nessun evento pubblicato questa settimana |
 | Cinema Teatro Don Bosco | 0 film | CineMap non ha eventi per la sala |
-| Nuovo Cinema Carpine | 0 film | CineMap non ha eventi per la sala |
+| Nuovo Cinema Carpine | 0 film | La pagina ufficiale CineGatti segna «IN ALLESTIMENTO» dal 1 al 7 dicembre: nessun orario pubblicato |
 | Cinema Teatro Astra (San Giustino) | 0 film | La view della pagina `Programmazione` è vuota |
 | Cinema Sala Frau | 0 film | La categoria `in-programmazione` ha solo un post del marzo 2025: nessuna settimana pubblicata |
 | Sala Cinema Ed Lewis | 0 film | Il programma esce sui social, non sull'elenco eventi comunale |
@@ -249,10 +250,10 @@ stagionale.
 ## Sale dell'Umbria — stato di implementazione
 
 La colonna **Prova** riporta l'esito osservato il 2026-11-30 (stato HTTP, numero di
-`ScreeningEvent`, forma del dato), tranne la riga 26, letta il 2026-12-01. Una GET per pagina,
-con l'UA del progetto.
+`ScreeningEvent`, forma del dato), tranne le righe 18, 22, 23 e 26, riverificate il
+2026-12-01. Una GET per pagina, con l'UA del progetto.
 
-| # | Sala | Comune | Prov. | Sito ufficiale | robots.txt | Fonte / tecnica | Stato | Prova (2026-11-30) |
+| # | Sala | Comune | Prov. | Sito ufficiale | robots.txt | Fonte / tecnica | Stato | Prova (2026-11-30, salvo 18/22/23/26 al 2026-12-01) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | PostModernissimo | Perugia | PG | postmodernissimo.com | consentito | payload RSC + HTML | ✅ | già implementato |
 | 2 | The Space Cinema Corciano | Corciano | PG | thespacecinema.it | consentito | API REST microservice (venue 1027) + ripiego CineMap | ✅ | già implementato |
@@ -271,12 +272,12 @@ con l'UA del progetto.
 | 15 | Cinema Astra | Gubbio | PG | cinemaastra.com | `Disallow:` vuoto → ok | HTML WordPress: orari in homepage, dettagli in `/movies/` | ✅ | `200`, 63 KB; nessun dato strutturato |
 | 16 | Nuovo Cinema Caporali | Castiglione del Lago | PG | nuovocinemacaporali.it | `Disallow:` vuoto → ok | microdata schema.org: 9 `ScreeningEvent`, 65 elementi | ✅ | `200`, 162 KB, microdata |
 | 17 | Cinema Sala Frau | Spoleto | PG | cinemasalafrau.it (senza `www`: il certificato `www` è invalido) | `Disallow:` vuoto → ok | WordPress: `/category/in-programmazione/` + pagine film | ✅ | `200` senza `www`, 96 KB; con `www` errore TLS |
-| 18 | Cinéma Sala Pegasus | Spoleto | PG | cinemasalapegasus.wordpress.com | **`Disallow: /`** | sito privato e non scansionabile → ripiego CineMap dichiarato | ✅ indiretta | robots vieta la scansione; pagina «Sito privato»; CineMap 6 eventi |
+| 18 | Cinéma Sala Pegasus | Spoleto | PG | cinemasalapegasus.it | `Disallow:` vuoto → ok | HTML Visual Composer: titoli `h3` + righe `GIO. 26 NOVEMBRE - 18:00` | ✅ | `200`; il vecchio host `.wordpress.com` era un altro sito; run live 4 film |
 | 19 | Cinema Mario Monicelli | Narni | TR | cinemanarni.com | solo `wp-admin` escluso | HTML WordPress: tabella orari in homepage + PDF mensile | ✅ | `200`, 30 KB, orari in tabella |
-| 20 | Cinema Teatro Don Bosco | Gualdo Tadino | PG | educareallavitabuona.it | consentito | Google Sites senza dati strutturati → ripiego CineMap dichiarato | ✅ indiretta | `200` (TLS tornato valido), 0 `ScreeningEvent`; CineMap 0 eventi |
+| 20 | Cinema Teatro Don Bosco | Gualdo Tadino | PG | educareallavitabuona.it | consentito | Google Sites senza dati strutturati → ripiego CineMap dichiarato | ✅ indiretta | `200` (TLS tornato valido), 0 `ScreeningEvent`; CineMap 0 eventi. Attenti agli omonimi di Marsala e Carugate |
 | 21 | Multisala Corso | Orvieto | TR | ferretticinema.it → cinetusciavillage.it/mco | consentito | HTML CineTuscia, nessun dato strutturato | ✅ | `ferretticinema.it` è un iframe verso CineTuscia; `mco` `200`, 44 KB |
-| 22 | Cityplex Politeama Lucioli | Terni | TR | cinematernipoliteama.it | — | sito con DNS assente → ripiego CineMap dichiarato | ✅ indiretta | errore DNS/`000`; CineMap 40 eventi |
-| 23 | Nuovo Cinema Carpine | Magione | PG | nessun sito (la pagina cinegatti è `404`) | — | nessuna fonte ufficiale → ripiego CineMap dichiarato | ✅ indiretta | CineMap 0 eventi: «nessuna programmazione osservata» |
+| 22 | Cityplex Politeama Lucioli | Terni | TR | cinemapoliteamaterni.it | consentito | HTML ufficiale: indice film + schede con `.turn` `GIO 26/11/2026 20:45` | ✅ | `200`; il dominio della ricognizione (`cinematernipoliteama.it`) era sbagliato; run live 10 film |
+| 23 | Nuovo Cinema Carpine | Magione | PG | cinegatti.it/sale/nuovo-cinema-carpine/ | `Disallow:` vuoto → ok | microdata schema.org sulla pagina sala CineGatti | ✅ | `200`; 1-7 dicembre «IN ALLESTIMENTO», nessun orario pubblicato; CineMap non più usato |
 | 24 | Cinema Teatro Astra | San Giustino | PG | astrazioni.net | consentito | HTML WordPress con pagina `Programmazione` | ✅ | `200`; sede attiva, riaperta nel dicembre 2023; assente da CineMap |
 | 25 | Cinema Ed Lewis | Montone | PG | nessun sito (programma su social/WhatsApp) | — | attivo, ma solo canali social | 🟠 | eventi 2026 su montonein.it; nessuna fonte strutturata |
 | 26 | Cinema al Ridotto | Assisi | PG | 16noniassisi.it | `Disallow:` vuoto → ok | JSON-LD schema.org `ScreeningEvent` su `/programmazione/` | ✅ | `200`, 53 KB; 2 `ScreeningEvent` letti, calendario fino a gennaio 2027 |
@@ -466,10 +467,10 @@ Zenith e Castello espongono la settimana in **JSON-LD** `@graph` nella homepage;
 pagine `/films/<slug>/`.
 
 Dalla ricognizione del 30/11/2026 la stessa forma `ScreeningEvent` copre anche **Esperia**,
-**Nido dell'Aquila**, **Méliès/Sant'Angelo** e **Caporali**: cinque sale nuove senza un parser
-nuovo, grazie a `SchemaOrgExtractor`. Il **Cinema al Ridotto** di Assisi (2026-12-01) è la sesta:
-JSON-LD `@graph` con la sinossi sull'evento invece che sul film, recuperata dall'estrattore
-condiviso.
+**Nido dell'Aquila**, **Méliès/Sant'Angelo/Carpine** e **Caporali**: sei sale nuove senza un
+parser nuovo, grazie a `SchemaOrgExtractor`. Il **Cinema al Ridotto** di Assisi (2026-12-01) è la
+settima: JSON-LD `@graph` con la sinossi sull'evento invece che sul film, recuperata
+dall'estrattore condiviso.
 
 ```html
 <div itemscope itemtype="http://schema.org/Movie" itemid="https://.../film/<slug>/">
@@ -496,7 +497,7 @@ Le schede di implementazione sono in [`connettori/`](connettori/README.md).
 | **1** | Stessa famiglia: Castello, Concordia, Metropolis — più The Space Terni (indipendente, refactor `thespace.py`) | 8 |
 | **2** | Esperia, Nido dell'Aquila, Méliès, Sant'Angelo, Caporali (schema.org) | 13 |
 | **3** | Clarici ×2 (API `movies.json`), Astra Gubbio, Sala Frau, Monicelli, Astra San Giustino (HTML) | 19 |
-| **4** | Pegasus, Don Bosco, Multisala Corso, Lucioli, Carpine (CineMap o HTML CineTuscia), Ed Lewis | 25 |
+| **4** | Pegasus, Don Bosco, Multisala Corso, Lucioli, Carpine, Ed Lewis (CineMap, HTML CineTuscia e siti ufficiali) | 25 |
 | **5** | Cinema al Ridotto di Assisi (JSON-LD `@graph`), dalla chiusura della copertura del 2026-12-01 | 26 |
 
 Le voci 🟠 restano fuori perimetro con la prova: Cascia (cantiere), Cinema Impero di Norcia

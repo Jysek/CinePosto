@@ -1,7 +1,7 @@
 # CinePosto — Contratto API (v1)
 
-> Verificato su `347b4a1` (2026-12-01): 26 sale coperte, nuova entrata il Cinema al Ridotto
-> di Assisi; conteggi dei test 114 backend, 451 scraper (1 `xfail`).
+> Verificato su `8d8323a` (2026-12-02): 26 sale coperte, nuova entrata il Cinema al Ridotto
+> di Assisi; conteggi dei test 114 backend, 469 scraper (1 `xfail`).
 > Precedente: `0af560a` (2026-11-29): `GET /dataset` espone `sources[]` con i conteggi per sala,
 > mute comprese (§4.10).
 > Precedente: `b27b223` (2026-11-29): `GET /showings` accetta `date` oppure `date_from`/`date_to`

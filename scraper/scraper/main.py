@@ -235,6 +235,7 @@ def run_scraper() -> ScrapeSummary:
         CinemaNidoDellAquilaConnector(),
         CineGattiConnector(MELIES_NAME, MELIES_SLUG, CINEGATTI_MELIES_URL),
         CineGattiConnector(SANTANGELO_NAME, SANTANGELO_SLUG, CINEGATTI_SANTANGELO_URL),
+        NuovoCinemaCarpineConnector(),
         NuovoCinemaCaporaliConnector(),
         # --- Clarici: un solo backend, due sale distinte ---
         ClariciConnector("Politeama", CLARICI_POLITEAMA_NAME, CLARICI_POLITEAMA_SLUG, label="CLARICI POLITEAMA"),
@@ -248,13 +249,13 @@ def run_scraper() -> ScrapeSummary:
         MultisalaCorsoConnector(),
         CinemaAstraSanGiustinoConnector(),
         CinemaEdLewisConnector(),
+        # --- siti ufficiali con HTML dedicato, rivalutati il 2026-12-01 ---
+        CinemaSalaPegasusConnector(),
+        PoliteamaLucioliConnector(),
         # --- ricognizione del 2026-12-01: sala con JSON-LD schema.org ---
         CinemaRidottoAssisiConnector(),
-        # --- fonte indiretta CineMap dichiarata ---
-        CinemaSalaPegasusConnector(),
+        # --- fonte indiretta CineMap dichiarata (Don Bosco) ---
         CinemaDonBoscoConnector(),
-        PoliteamaLucioliConnector(),
-        NuovoCinemaCarpineConnector(),
     ]
 
     all_films: list[Film] = []

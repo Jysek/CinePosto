@@ -1,9 +1,10 @@
 # Cinéma Sala Pegasus — scheda connettore
 
-> Verificato su `main` (`9501991`) il `2026-11-30`: costanti, connettore, test e fixture
-> confrontati col codice. Il sito ufficiale **non** è stato scansionato (robots).
+> Verificato su `main` il `2026-12-01`: costanti, connettore, fixture e una run live di
+> controllo (homepage + schede film) confrontate col sito `https://cinemasalapegasus.it/`.
 
-> **Stato**: ✅ **fonte indiretta CineMap** · Ondata D2 · Ricognizione **30 novembre 2026**.
+> **Stato**: ✅ **fonte primaria ufficiale** · Ondata D2 · Ricognizione **30 novembre 2026**,
+> fonte corretta il **1 dicembre 2026**.
 
 ## 1. Identità
 
@@ -13,54 +14,73 @@
 | Slug | `cinema-sala-pegasus` |
 | Comune | Spoleto (PG) |
 | Indirizzo | Via del Mercato 30, 06049 Spoleto PG |
-| Sito ufficiale | `https://cinemasalapegasus.wordpress.com` (privato) |
-| Fonte usata | scheda CineMap `https://www.cinemap.it/spoleto/cinema/cinema-sala-pegasus` |
+| Sito ufficiale | `https://cinemasalapegasus.it/` |
+| Fonte usata | homepage ufficiale (HTML Visual Composer) |
 
-## 2. Perché la fonte è indiretta
+## 2. Perché la fonte è cambiata
 
-Prova del fallimento della fonte ufficiale, raccolta il 2026-11-30:
+Il 2026-11-30 la ricognizione aveva dichiarato il sito «privato» e non scansionabile:
+la verifica era stata fatta su `cinemasalapegasus.wordpress.com`, che **non è il sito del
+cinema** e risponde `Disallow: /`.
 
-- il sito è un **WordPress privato**;
-- `https://cinemasalapegasus.wordpress.com/robots.txt` risponde `Disallow: /` per tutti
-  gli user-agent.
+Il 2026-12-01 il dominio ufficiale `.it` è stato verificato:
 
-`robots.txt` non consente la scansione, quindi il sito ufficiale non viene letto. La scheda
-CineMap pubblica le stesse sessioni come `ScreeningEvent` JSON-LD ed è la fonte dichiarata
-di questa sala (decisione Q2 del brief: CineMap mai fonte primaria, solo ripiego esplicito).
+- `https://cinemasalapegasus.it/robots.txt` → `User-agent: *` con `Disallow:` vuoto
+  (scansione consentita);
+- la homepage pubblica i film con date e orari in chiaro.
+
+La fonte primaria è quindi il sito ufficiale. CineMap non è più interrogato per questa sala.
 
 ## 3. Implementazione
 
 **File**: `scraper/scraper/connectors/cinema_sala_pegasus.py`
-**Classe**: `CinemaSalaPegasusConnector(CineMapPrimaryConnector)`
+**Classe**: `CinemaSalaPegasusConnector(BaseConnector)`
 
-Il connettore è una sottoclasse sottile: passa `CINEMAP_PEGASUS_URL`, il nome e lo slug al
-padre. Nessun parser duplicato; `scrape_cinemap` gestisce già:
+Il parser lavora sul testo dei blocchi `.wpb_text_column` di Visual Composer:
 
-- conversione `startDate` UTC → `Europe/Rome`;
-- filtro delle date fuori finestra;
-- pagina senza eventi → `[]` (esito legittimo, non errore);
-- errori di rete → `ScrapeResult.errors`, mai un'eccezione.
+- `h3` → titolo; se il titolo è una presentazione («Tommaso Landucci presenta
+  “I figli della scimmia”») vale la parte fra virgolette;
+- `h6` → regia (non usata: il connettore non duplica i metadati di Wikidata);
+- righe `GIO. 26 NOVEMBRE - 18:00`, `SAB. 28 NOVEMBRE - 18:30/21:15`,
+  `MAR. 01 DICEMBRE - 21:00 VOST(*)`;
+- il CMS a volte spezza la riga prima degli orari: la riga successiva, se non è un altro
+  giorno, completa la precedente;
+- frecce `→`, NBSP e zero-width space davanti alle righe vengono rimossi prima del match.
 
-Costanti in `config.py` (già presenti): `CINEMAP_PEGASUS_URL`. Nome e slug vivono nel modulo
-del connettore (`PEGASUS_NAME`, `PEGASUS_SLUG`), perché la sala non ha un sito ufficiale da
-configurare.
+Ogni riga viene associata a una data richiesta confrontando **giorno della settimana,
+giorno del mese e mese**: la pagina elenca anche le date della settimana precedente e non
+stampa l'anno. Le date fuori finestra non entrano nel risultato.
 
-Registrazione in `main.py` a cura del padre dell'ondata.
+URL della scheda film e poster arrivano dal link `a.column-link` e dall'immagine della stessa
+riga Visual Composer. Le trame deboli sono completate con `fill_synopses_from_film_pages`
+(primo `article p`, poi `og:description`, poi meta description) con al massimo una GET per
+film.
+
+Costanti in `config.py`: `PEGASUS_BASE_URL`, `PEGASUS_URL`, `PEGASUS_NAME`, `PEGASUS_SLUG`.
 
 ## 4. Test
 
-`scraper/tests/test_cinema_sala_pegasus.py`, fixture `tests/fixtures/pegasus_cinemap.html`
-(scheda CineMap reale, una GET).
+`scraper/tests/test_cinema_sala_pegasus.py`, fixture `tests/fixtures/pegasus_home.html`
+(homepage reale del 2026-12-01, 79 KB). I test coprono:
 
-- `test_exposes_the_configured_cinema_identity`
-- `test_parses_screenings_from_the_cinemap_fixture` — `Fjord` il 2026-12-02 alle 18:00 e 21:00
-  (conversione da UTC)
-- `test_returns_empty_list_when_no_event_falls_in_the_window`
-- `test_records_the_error_without_raising_when_cinemap_is_unreachable`
+- identità della sala;
+- parsing di 4 film e dei loro orari;
+- titolo con apostrofo tipografico normalizzato (`L’essere amato`);
+- esclusione delle date di novembre stampate sulla stessa pagina;
+- filtro sulla sola data richiesta;
+- `source_url` della scheda film e trama dalla pagina film;
+- una riga prezzo («Ingresso 6.00 €») non diventa uno spettacolo;
+- User-Agent del progetto;
+- homepage irraggiungibile → una voce in `errors`, mai un'eccezione.
+
+Run live di controllo del 2026-12-01: 4 film, 0 errori.
 
 ## 5. Insidie note
 
-- **Mai leggere il sito ufficiale**: `robots.txt` lo vieta. La fonte resta CineMap.
-- Una scheda senza eventi nella finestra produce `[]`: registrarla come «nessuna
-  programmazione osservata», non come errore.
-- Un cambio di markup CineMap va risolto in `cinemap.py`, non duplicato qui.
+- **Il vecchio host WordPress non è la fonte**: non va reintrodotto per errore.
+- **Righe spezzate**: gli orari possono stare sulla riga successiva; il parser la usa solo se
+  comincia con un orario, così una riga di prezzo non diventa uno spettacolo.
+- **Mese e anno**: il sito non stampa l'anno; l'abbinamento usa anche il giorno della
+  settimana per non sbagliare a cavallo d'anno.
+- **Trama**: la homepage non la porta; una scheda film irraggiungibile è un errore non fatale
+  (`phase="detail"`).

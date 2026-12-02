@@ -218,7 +218,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "region": "Umbria",
         "lat": 42.729,
         "lon": 12.74,
-        "website": "https://cinemasalapegasus.wordpress.com",
+        "website": "https://cinemasalapegasus.it/",
         "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Pegasus/@42.729,12.74,17z",
     },
     "cinema-monicelli": {
@@ -258,7 +258,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "region": "Umbria",
         "lat": 42.5607416,
         "lon": 12.6462966,
-        "website": "https://www.cinematernipoliteama.it",
+        "website": "https://www.cinemapoliteamaterni.it",
         "maps_place_url": "https://www.google.com/maps/place/Cityplex+Politeama+Lucioli/@42.5607416,12.6462966,17z",
     },
     "nuovo-cinema-carpine": {
@@ -268,8 +268,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "region": "Umbria",
         "lat": 43.142613,
         "lon": 12.203699,
-        # Nessun sito proprio: la scheda CineMap è la pagina pubblica più stabile.
-        "website": "https://www.cinemap.it/magione/cinema/carpine-magione",
+        "website": "https://www.cinegatti.it/sale/nuovo-cinema-carpine/",
         "maps_place_url": "https://www.google.com/maps/place/Nuovo+Cinema+Carpine/@43.142613,12.203699,17z",
     },
     "cinema-teatro-astra-san-giustino": {
@@ -407,12 +406,17 @@ NIDO_URL = f"{NIDO_BASE_URL}/"
 
 CINEGATTI_BASE_URL = "https://www.cinegatti.it"
 # Ogni sala ha la sua pagina: il connettore è parametrizzato sullo slug della sala.
+# Carpine è sulla stessa piattaforma di Méliès e Sant'Angelo: la pagina `/sale/` è
+# la fonte ufficiale, CineMap era solo un ripiego nato da una premessa sbagliata.
 CINEGATTI_MELIES_URL = f"{CINEGATTI_BASE_URL}/sale/cinema-melies/"
 CINEGATTI_SANTANGELO_URL = f"{CINEGATTI_BASE_URL}/sale/cinema-sant-angelo/"
+CINEGATTI_CARPINE_URL = f"{CINEGATTI_BASE_URL}/sale/nuovo-cinema-carpine/"
 MELIES_NAME = "Nuovo Cinema Méliès"
 MELIES_SLUG = "cinema-melies"
 SANTANGELO_NAME = "Sant'Angelo Cinematografo"
 SANTANGELO_SLUG = "sant-angelo-cinematografo"
+CARPINE_NAME = "Nuovo Cinema Carpine"
+CARPINE_SLUG = "nuovo-cinema-carpine"
 
 CAPORALI_NAME = "Nuovo Cinema Caporali"
 CAPORALI_SLUG = "cinema-caporali"
@@ -472,13 +476,24 @@ ASTRA_SAN_GIUSTINO_SLUG = "cinema-teatro-astra-san-giustino"
 ASTRA_SAN_GIUSTINO_BASE_URL = "https://www.astrazioni.net"
 ASTRA_SAN_GIUSTINO_PROGRAMMAZIONE_URL = f"{ASTRA_SAN_GIUSTINO_BASE_URL}/programmazione/"
 
-# Ripieghi CineMap per i siti ufficiali risultati illeggibili il 2026-11-30:
-# Pegasus (robots `Disallow: /`), Don Bosco (Google Sites senza dati), Lucioli
-# (DNS assente), Carpine (nessun sito). Il connettore è `cinemap_primary.py`.
-CINEMAP_PEGASUS_URL = f"{CINEMAP_BASE_URL}/spoleto/cinema/cinema-sala-pegasus"
+# Pegasus e Lucioli: sito ufficiale leggibile, connettori HTML dedicati.
+# Il 2026-12-01 sono state corrette due premesse sbagliate della ricognizione del
+# 2026-11-30 (`cinemasalapegasus.wordpress.com` invece di `.it`; dominio con un
+# refuso per Lucioli), quindi CineMap non è più la fonte primaria di queste sale.
+PEGASUS_BASE_URL = "https://cinemasalapegasus.it"
+PEGASUS_URL = f"{PEGASUS_BASE_URL}/"
+PEGASUS_NAME = "Cinéma Sala Pegasus"
+PEGASUS_SLUG = "cinema-sala-pegasus"
+LUCIOLI_BASE_URL = "https://www.cinemapoliteamaterni.it"
+LUCIOLI_INDEX_URL = f"{LUCIOLI_BASE_URL}/index.php"
+LUCIOLI_NAME = "Cityplex Politeama Lucioli"
+LUCIOLI_SLUG = "politeama-lucioli"
+
+# Don Bosco: l'unico sito ufficiale noto (`educareallavitabuona.it`, Google Sites)
+# non pubblica gli orari in una forma leggibile — solo eventi e comunicazioni.
+# Due omonimi (`cineteatro-donbosco.it` a Marsala e `cineteatrodonbosco.net` a
+# Carugate) NON sono questa sala e non vanno interrogati. Fonte: CineMap.
 CINEMAP_DON_BOSCO_URL = f"{CINEMAP_BASE_URL}/gualdo-tadino/cinema/don-bosco-gualdo-tadino"
-CINEMAP_LUCIOLI_URL = f"{CINEMAP_BASE_URL}/terni/cinema/politeama-lucioli-terni"
-CINEMAP_CARPINE_URL = f"{CINEMAP_BASE_URL}/magione/cinema/carpine-magione"
 
 # Ed Lewis non ha un sito proprio e non è su CineMap: la fonte pubblica più
 # stabile è l'elenco eventi del Comune di Montone, filtrato per «Ed Lewis»/cinema.
