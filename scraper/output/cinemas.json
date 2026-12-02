@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T10:34:24.036195+01:00",
+  "generated_at": "2026-12-02T21:03:41.426314+01:00",
   "cinemas": [
     {
       "slug": "postmodernissimo",
@@ -196,7 +196,7 @@
       "region": "Umbria",
       "lat": 42.729,
       "lon": 12.74,
-      "website": "https://cinemasalapegasus.wordpress.com",
+      "website": "https://cinemasalapegasus.it/",
       "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Pegasus/@42.729,12.74,17z"
     },
     {
@@ -240,7 +240,7 @@
       "region": "Umbria",
       "lat": 42.5607416,
       "lon": 12.6462966,
-      "website": "https://www.cinematernipoliteama.it",
+      "website": "https://www.cinemapoliteamaterni.it",
       "maps_place_url": "https://www.google.com/maps/place/Cityplex+Politeama+Lucioli/@42.5607416,12.6462966,17z"
     },
     {
@@ -251,7 +251,7 @@
       "region": "Umbria",
       "lat": 43.142613,
       "lon": 12.203699,
-      "website": "https://www.cinemap.it/magione/cinema/carpine-magione",
+      "website": "https://www.cinegatti.it/sale/nuovo-cinema-carpine/",
       "maps_place_url": "https://www.google.com/maps/place/Nuovo+Cinema+Carpine/@43.142613,12.203699,17z"
     },
     {

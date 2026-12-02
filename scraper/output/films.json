@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T10:34:24.003667+01:00",
+  "generated_at": "2026-12-02T21:03:41.380595+01:00",
   "films": [
     {
       "id": "Kiki - Consegne a domicilio",
@@ -7,7 +7,7 @@
       "title_normalized": "Kiki - Consegne a domicilio",
       "original_title": null,
       "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/12/extra/kiki/locandina_kiki.jpg?rev=ffe3e26d2bcf49058fee4bd789fc61e8",
-      "description": "Uno dei più teneri capolavori di Hayao Miyazaki e dello Studio Ghibli torna in un’inedita versione 4K con nuovo adattamento e doppiaggio. Compiuti 13 anni Kiki, una streghetta simpatica e maldestra, parte alla ricerca di una città bagnata dal mare in cui svolgere il suo anno di apprendistato. In compagnia dell’inseparabile gatto nero parlante Jiji, Kiki arriva nella città di Koriko dove inizia a guadagnarsi da vivere facendo consegne a domicilio a cavallo della sua scopa di saggina. Superate le difficoltà iniziali, la giovane strega, grazie ai suoi poteri magici e alla conoscenza di persone che la fanno sentire a casa, riesce a rendersi indipendente. Ma nella vita, si sa, non tutto fila sempre liscio e le sorprese sono dietro l'angolo.",
+      "description": "Nella parabola della streghetta dagli umili abiti rivive il consueto viaggio iniziatico di Miyazaki, spesso condotto tra i cieli (in precedenza ne Il castello nel cielo, mentre Porco rosso innalzerà ai massimi livelli il feeling eroico con l'aria) e spesso con una ragazzina come protagonista. Kiki raggiunge la fatidica età di passaggio, quella dei quattordici anni, per abbandonare la dimora natia e scoprire la vecchia Europa, ancora una volta coacervo ideale di stilemi miyazakiani. Modellata su Stoccolma e Lisbona, la città in cui Kiki approda a cavallo della sua scopa volante è il luogo dello smarrimento e dell'emancipazione, in cui l'eroina è da un lato costretta ben presto a una necessaria e dura introspezione, ma può anche sentirsi accettata nonostante la sua diversità; il luogo in cui, attraverso il duro lavoro, conquistare la propria matura autonomia.",
       "genres": [
         "Animazione"
       ],
@@ -17,7 +17,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "Succederà questa notte",
@@ -25,7 +25,7 @@
       "title_normalized": "Succederà questa notte",
       "original_title": null,
       "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/12/succedera-questa-notte/locandina_succederaquestanotte.jpg?rev=a879ae17b230455da4645d83b54a776b",
-      "description": "A Oslo, Thea e Matteo attendono la nascita del loro bambino. Nel frattempo, a Mumbai, Carlo chiede a Greta di sposarlo in pubblico. Sette anni dopo, a Roma, Matteo sta giocando a tennis quando Greta si presenta per una partita, vestita da sposa. Per lui è amore a prima vista, ma lei si è appena sposata. La vita continua e Matteo non riesce a dimenticare Greta. Sette anni dopo, si incontrano di nuovo per caso. Entrambi sono sposati e hanno figli con altre persone. L'amore li fa sempre incontrare nel momento sbagliato. Liberamente ispirato alla raccolta di racconti \"Legami\" di Eshkol Nevo.",
+      "description": "In un condominio, all’interno di quattro appartamenti, uomini e donne accomunati da solitudini, desideri inespressi e vuoti emotivi, ci mostrano la fragilità dei legami umani. Le loro storie si sfiorano, si intrecciano e si influenzano reciprocamente. Relazioni in cui ciascuno è alla ricerca di amore, appartenenza, redenzione o di una seconda possibilità. Al centro del racconto c è il desiderio, forza imprevedibile e spesso indecifrabile che irrompe nella quotidianità, travolge certezze, spezza gli equilibri e costringe i protagonisti a confrontarsi con scelte che possono cambiare il corso delle loro vite. Attraverso amicizie che sfidano la malattia, rapporti tra padri e figli, occasioni d amore perdute e ritrovate, e relazioni che mettono in discussione convenzioni e aspettative, il film racconta con sensibilità e ironia quella sottile linea di confine tra ciò che vogliamo e ciò che siamo davvero disposti a rischiare per ottenerlo. Un opera capace di parlare con chiarezza delle zone più oscure dell animo umano, restituendo un ritratto delicato e universale delle emozioni, dei disincanti e delle speranze che abitano la vita di ogni giorno.",
       "genres": [
         "Drammatico"
       ],
@@ -35,25 +35,25 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "Fjord",
       "title": "Fjord",
       "title_normalized": "Fjord",
       "original_title": null,
-      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/dnp/fjord/locandina_fjord_dnp.jpg?rev=fae2a74fdaa34bfd8cfbfa6a577c9d8d",
-      "description": "<p><strong><em>Fjord</em></strong><em>. Dopo avere vinto già due premi nelle scorse edizioni del </em><strong><em>Festival di Cannes</em></strong><em>, arriva finalmente la </em><strong><em>Palma d'Oro </em></strong><em>per il protagonista della nuova onda del cinema romeno</em><strong><em> Cristian Mungiu</em></strong><em>.</em></p><p>I Gheorghiu, una devota coppia rumeno-norvegese, si trasferiscono in un villaggio situato in un fiordo remoto, dove stringono amicizia con i vicini, gli Halberg. I loro figli si avvicinano nonostante le diverse educazioni ricevute. Quando l’adolescente Elia Gheorghiu si presenta a scuola con alcuni lividi sul corpo, la comunità si chiede se l’educazione tradizionale che i figli Gheorghiu ricevono dai genitori possa avere qualcosa a che fare con la cosa.</p>",
+      "poster": "https://api.anonimaimpresasociale.com/images/fjord.webp?width=1024&height=576",
+      "description": "Fjord, il film diretto da Cristian Mungiu, racconta l’incontro e il progressivo scontro tra due famiglie che vivono in un remoto villaggio norvegese immerso nella natura dove i rapporti umani sono molto complessi. Da una parte ci sono Mihai (Sebastian Stan), immigrato rumeno, e Lisbet (Renate Reinsve), la sua compagna norvegese. Dall’altra Mats, norvegese, e Mia, svedese. I loro figli sono coetanei e frequentano la stessa scuola. All’inizio sembra nascere un’amicizia spontanea tra le due coppie, unite da esperienze simili e dalla vita in una comunità isolata. Ma l’ apparente armonia si incrina quando iniziano a emergere differenze profonde, tra cui convinzioni culturali divergenti, modi opposti di intendere l’educazione, la famiglia e il concetto stesso di libertà individuale. L’idea che Mihai e Lisbet possano avere una cattiva influenza sui ragazzi porta le autorità norvegesi a intraprendere delle indagini approfondite mettendo la famiglia immigrata al centro dell’attenzione e del giudizio collettivo. Il film esplora con intensità e sensibilità i fragili equilibri tra identità personale e pressioni sociali, tra integrazione e pregiudizio, mettendo in discussione i limiti della tolleranza, della privacy e della libertà in una società che si vuole accogliente, ma che spesso esige conformità.",
       "genres": [
         "Drammatico"
       ],
       "director": "Cristian Mungiu",
       "duration": "146 min",
-      "year": 2026,
+      "year": null,
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "Rocky",
@@ -71,7 +71,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "L'essere amato",
@@ -85,11 +85,11 @@
       ],
       "director": "Rodrigo Sorogoyen",
       "duration": "135 min",
-      "year": 2026,
+      "year": null,
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "Wild Horse Nine",
@@ -97,17 +97,17 @@
       "title_normalized": "Wild Horse Nine",
       "original_title": null,
       "poster": "https://api.anonimaimpresasociale.com/images/wild_horse_nine.webp",
-      "description": "<p><strong><em>Wild Horse Nine</em></strong><em>. Il ritorno di </em><strong><em>Martin McDonagh</em></strong><em>, in concorso all'ultima</em><strong><em> Mostra del Cinema di Venezia </em></strong><em>dove ha vinto la</em><strong><em> Coppa Volpi </em></strong><em>per l'interpretazione di </em><strong><em>John Malkovich</em></strong><em>. </em></p><p>Poco prima del colpo di Stato cileno del 1973, gli agenti della CIA Chris e Lee vengono inviati da Santiago all’Isola di Pasqua dal loro capo, MJ. Tra le emblematiche statue dell’isola, mentre i due compagni di lunga data si confrontano con i propri oscuri trascorsi e con le cospirazioni del presente, il legame stretto da Chris con due studentesse ribelli rischia di far prendere una piega imprevista al soggiorno di tutti in questo remoto paradiso.</p>",
+      "description": "Poco prima del colpo di Stato cileno del 1973, gli agenti della CIA Chris (John Malkovich) e Lee (Sam Rockwell) vengono inviati da Santiago all’Isola di Pasqua dal loro capo di sezione, MJ (Steve Buscemi), per una missione che li porta nel cuore di uno dei luoghi più remoti e suggestivi del mondo. Tra le iconiche statue moai e i paesaggi incontaminati dell’isola, i due partner di lunga data si trovano a fare i conti con i propri oscuri passati e con le cospirazioni che si agitano sullo sfondo di un Cile ormai sull’orlo del cambiamento. Ma l’apparente tranquillità del luogo viene presto sconvolta quando Chris stringe un legame inatteso con due giovani studentesse ribelli (Mariana di Girolamo e Ailín Salas). Quella relazione, destinata a complicare una missione già delicata, rischia di mandare all’aria i piani di tutti e di trasformare il viaggio in quello che avrebbe dovuto essere un remoto paradiso in una situazione sempre più pericolosa e imprevedibile.",
       "genres": [
         "Drammatico"
       ],
       "director": "Martin McDonagh",
       "duration": "118 min",
-      "year": 2026,
+      "year": null,
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "Look Back",
@@ -125,7 +125,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "Bellissima",
@@ -133,53 +133,17 @@
       "title_normalized": "Bellissima",
       "original_title": null,
       "poster": "https://api.anonimaimpresasociale.com/images/movie-39.webp?width=1024&height=576",
-      "description": "<p><strong><em>Bellissima</em></strong><em>. Terzo lungometraggio di </em><strong><em>Luchino Visconti</em></strong><em> dopo </em><strong><em>Ossessione</em></strong><em> e </em><strong><em>La terra trema</em></strong><em>, film che segna il distacco del regista dal neorealismo, vive e rivive, insieme alla sua protagonista </em><strong><em>Anna Magnani</em></strong><em>, nel restauro 4K.</em></p><p>Anna Magnani dà vita e corpo al personaggio di Maddalena Cecconi, una madre disposta a tutto perché la figlia di sei anni superi i provini per un film. Ma i suoi sogni e le sue ambizioni sono destinate a scontrarsi con la grettezza della realtà.</p><p><strong>Le proiezioni sono in italiano con sottotitoli in inglese</strong></p>",
+      "description": "CINEMA RITROVATO - Arriva nelle nostre sale il film \"Bellissima\" di Luchino Visconti in versione 4k restaurata. TRAMA: Maddalena Cecconi, moglie d un capomastro, ha un unica figlia, Maria, una bimba di otto anni, che adora. Maria non è bella ma agli occhi della madre è bellissima e Maddalena vorrebbe per lei uno splendido avvenire. Quando la Stella Film bandisce a Cinecittà un concorso tra le bimbe di Roma per l interpretazione di un nuovo film, Maddalena decide di far partecipare al concorso la sua Maria e sacrifica tempo e denaro per prepararla degnamente. A Cinecittà, mentre cerca affannosamente Maria che si è smarrita nel labirinto delle costruzioni e degli uffici, s imbatte in un tale Annovazzi, un aiutante del regista, che in cambio del suo aiuto, riesce a cavarle le ultime cinquantamila lire. Finalmente arriva il momento del provino, ma quando nella sala viene proiettata l immagine della piccola Maria, il regista e gli aiutanti, nel vederla così imbarazzata e goffa, scoppiano in una risata. Maddalena che vede tutto dalla cabina dell operatore, arde di sdegno e, dopo aver fatto una violenta scenata, si porta via la bambina. Invano il regista, che ha scoperto nella bimba doti espressive non comuni, le sottopone un vantaggioso contratto. Le illusioni sono ormai cadute e Maddalena fa cacciare l intruso. Terrà la sua bambina per sé e per suo marito. INTRODUZIONE A CURA DI SENTIERI DEL CINEMA ALLE ORE 20:45 A SEGUIRE LA PROIEZIONE",
       "genres": [
         "Drammatico"
       ],
       "director": "Luchino Visconti",
       "duration": "115 min",
-      "year": 1952,
+      "year": null,
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
-    },
-    {
-      "id": "Ritorno al tratturo",
-      "title": "Ritorno al tratturo",
-      "title_normalized": "Ritorno al tratturo",
-      "original_title": null,
-      "poster": "https://api.anonimaimpresasociale.com/images/ritorno_al_tratturo.webp?width=1024&height=540",
-      "description": "Ci sono zone dell’Italia che hanno subìto un progressivo isolamento: sono quelle aree interne che negli ultimi cento anni hanno perso il 75% della popolazione, dove mancano scuole, ospedali, farmacie, uffici postali, distributori di gasolio, connessioni web, e a volte non arrivano neppure l’acqua e la corrente elettrica, nonostante la presenza massiccia di pale eoliche nei campi circostanti. Eppure quelle aree costituiscono il 60% del nostro territorio nazionale e sono ancora (dis)abitate da 13 milioni di persone, ovvero un quarto della popolazione italiana.",
-      "genres": [
-        "Documentario"
-      ],
-      "director": "Francesco Cordio",
-      "duration": "54 min",
-      "year": 2026,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "id": "HEXE: il Regno delle Streghe",
-      "title": "HEXE: il Regno delle Streghe",
-      "title_normalized": "HEXE: il Regno delle Streghe",
-      "original_title": null,
-      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/11/hexe/locandina_hexe.jpg?rev=0c94bfd9d1a34865bbd229278fa0d257",
-      "description": "Billie è una sedicenne di periferia che fatica a trovare il proprio posto nel mondo, finché non scopre casualmente di possedere un innato e incontrollabile potere magico. Quando un incantesimo scatenato per errore apre una breccia verso un'altra dimensione, la ragazza e sua madre Alice, donna ansiosa e contraria a ogni rischio, vengono catapultate nel fantastico e insidioso regno di Hexe. Per riuscire a tornare a casa e sventare una minaccia che incombe sul mondo delle streghe, madre e figlia dovranno mettere da parte i conflitti generazionali e fare luce su un antico passato che le lega indissolubilmente a quel luogo incantato.",
-      "genres": [
-        "animazione"
-      ],
-      "director": "Jason Hand, Josie Trinidad",
-      "duration": "109 min",
-      "year": 2026,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "NOTTE DELLE FRAGOLE",
@@ -197,7 +161,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "SCROOGE E GLI SPIRITI DEL NATALE",
@@ -215,7 +179,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "Ti Presento i Fotter",
@@ -233,7 +197,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "Hunger Games - L'alba sulla mietitura",
@@ -251,7 +215,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "LORENZO - L'INCREDIBILE AVVENTURA DI JOVANOTTI",
@@ -269,7 +233,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "SE DOMANI NON TORNO",
@@ -287,98 +251,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
-    },
-    {
-      "id": "GATTO COL CAPPELLO",
-      "title": "Il gatto col cappello",
-      "title_normalized": "GATTO COL CAPPELLO",
-      "original_title": null,
-      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/11/il-gatto-col-cappello/locandina_ilgattocolcappello.jpg?rev=c8b61670de524e90bae62fdd50cc2625",
-      "description": "Scopri Il Gatto col Cappello come non l’hai mai visto prima! Dal meraviglioso e stravagante mondo di Dr. Seuss, Il Gatto col Cappello arriva per la prima volta sul grande schermo da protagonista di un film d’animazione: un’avventura epica, inedita e piena di brio, dove regnano magia, caos e tanta allegria. Facendo ciò che gli riesce meglio, il Gatto porta gioia ai bambini con il suo umorismo esilarante, unico e irriverente, trasportandoli in un viaggio fantastico verso un mondo mai visto prima.Si ricorda che il film inizia circa 25 minuti dopo l’orario di inizio proiezione comunicato",
-      "genres": [
-        "animazione",
-        "famiglia"
-      ],
-      "director": "Alessandro Carloni, Erica Rivinoja",
-      "duration": "105 min",
-      "year": null,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "id": "KEN IL GUERRIERO - IL FILM",
-      "title": "Ken il guerriero - Il film",
-      "title_normalized": "KEN IL GUERRIERO - IL FILM",
-      "original_title": null,
-      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/11/extra/ken-il-guerriero/locandina_ken.jpg?rev=54ab9698b3cb49a6a02d93c2f00a3772",
-      "description": "CONTENUTO ALTERNATIVOI fan potranno radunarsi al cinema e rivivere la leggenda di Hokuto con il film originale del 1986. Il 30 novembre, 1 e 2 dicembre, a 40 anni dall’uscita nelle sale del 1986, arriverà infatti al cinema KEN IL GUERRIERO – IL FILM in una nuova edizione rimasterizzata, con proiezioni anche in lingua originale giapponese sottotitolata in italiano. Il film ripercorre la storia del guerriero della scuola di Hokuto, inserendo però importanti differenze nella trama e nel trattamento dei personaggi. Inalterato il senso generale del racconto, che vede Ken, maestro della scuola di Hokuto, percorrere le terre devastate dall’olocausto atomico alla ricerca della donna amata e dell’uomo che l’ha rapita, Shin. Le vicende porteranno Ken anche ad incrociare il suo cammino con Rei, guerriero della scuola di Nanto, con il quale stringerà una forte amicizia, ma anche ad affrontare i suoi fratelli: prima il subdolo Jagi e poi il gigantesco fratello maggiore Raoul, il più temibile e ambizioso guerriero della scuola di Hokuto. Si ricorda che il film inizia circa 15 minuti dopo l’orario di inizio proiezione comunicato",
-      "genres": [
-        "animazione"
-      ],
-      "director": "Toyoo Ashida",
-      "duration": "110 min",
-      "year": null,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-11-23",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "id": "DIO RIDE",
-      "title": "Dio ride",
-      "title_normalized": "DIO RIDE",
-      "original_title": null,
-      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/10/dio-ride/locandina_dioride.jpg?rev=cd0e5c62702942ee9fd37ba278876a55",
-      "description": "Nel cuore del ‘600, Frate Leopoldo da Casamacchia racconta il Vangelo con una gioia e una libertà mai viste prima. Mentre la Chiesa parla in latino, lui parla alla gente di un Dio vicino, capace di portare sollievo, speranza e persino di ridere insieme agli uomini. La sua voce si diffonde di villaggio in villaggio, conquistando migliaia di persone e svuotando le chiese. L’eco del suo messaggio arriva fino a Roma, dove il Papa affida il caso al cardinale Maculani, il più autorevole inquisitore del tempo. Quello che nasce come un processo si trasforma in un confronto inatteso, capace di mettere in crisi convinzioni apparentemente incrollabili. Mentre il destino di Leopoldo sembra segnato, il dubbio comincia a cambiare anche chi lo giudica. Perché si può spegnere una voce, ma non ciò che quella voce ha lasciato negli altri.",
-      "genres": [
-        "dramma"
-      ],
-      "director": "Giovanni Veronesi",
-      "duration": "114 min",
-      "year": 2026,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-10-03",
-      "last_seen": "2026-12-01"
-    },
-    {
-      "id": "RUMORE DELLE COSE NUOVE",
-      "title": "Il rumore delle cose nuove",
-      "title_normalized": "RUMORE DELLE COSE NUOVE",
-      "original_title": null,
-      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/11/il-rumore-delle-cose-nuove/locandina_ilrumoredellecosenuove.jpg?rev=2caa18dedba8408c97c354575d6c2270",
-      "description": "Alba lavorava in un centro pubblico per la fertilità e per la fecondazione assistita, ma ha perso quel lavoro e adesso si arrabatta fra pulizie domestiche e babysitteraggio per sbarcare il lunario. Suo marito Umberto è violento e geloso, e lavora come intrattenitore dei bambini ricoverati in ospedale. Viola è un’attrice costretta ad accontentarsi di particine da figurante e suo marito Ralph fa il rumorista per il cinema. Hanno un bambino, Mirko, che a scuola viene bullizzato. Andrea è un fotografo “di matrimoni” mentre sua moglie Andreina è un medico che lavora al pronto soccorso: non hanno figli e mentre lui ne vorrebbe tanto uno, lei cerca di sabotare ogni tentativo di procreazione. Infine Elio è un intellettuale confinato su una sedia a rotelle, che Alba assiste occasionalmente, fra i suoi tanti impegni lavorativi.",
-      "genres": [
-        "dramma"
-      ],
-      "director": "Paolo Genovese",
-      "duration": "114 min",
-      "year": 2026,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
-    },
-    {
-      "id": "UN WEEKEND ARTIFICIALE",
-      "title": "Un weekend artificiale",
-      "title_normalized": "UN WEEKEND ARTIFICIALE",
-      "original_title": null,
-      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/11/un-weekend-artificiale/locandina_unweekendartificiale.jpg?rev=c6ea3e1832284d04bbef3c37ab6f8f6e",
-      "description": "Leonardo, parrucchiere fiorentino, viene invitato insieme ad altri sei sconosciuti in una villa da sogno per partecipare a un esperimento senza precedenti: dovranno scoprire chi tra di loro è un umanoide creato con l’intelligenza artificiale. Un incasinatissimo weekend di sospetti, emozioni e colpi di scena… prima che siano i sentimenti e la vita vera a mandare tutti in tilt.Si ricorda che il film inizia circa 25 minuti dopo l’orario di inizio proiezione comunicato",
-      "genres": [
-        "commedia"
-      ],
-      "director": "Leonardo Pieraccioni",
-      "duration": "100 min",
-      "year": null,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "BUDDY",
@@ -396,25 +269,61 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
+    },
+    {
+      "id": "UN WEEKEND ARTIFICIALE",
+      "title": "UN WEEKEND ARTIFICIALE",
+      "title_normalized": "UN WEEKEND ARTIFICIALE",
+      "original_title": null,
+      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/11/un-weekend-artificiale/locandina_unweekendartificiale.jpg?rev=c6ea3e1832284d04bbef3c37ab6f8f6e",
+      "description": "Leonardo, parrucchiere fiorentino, viene invitato insieme ad altri sei sconosciuti in una villa da sogno per partecipare a un esperimento senza precedenti: dovranno scoprire chi tra di loro è un umanoide creato con l’intelligenza artificiale. Un incasinatissimo weekend di sospetti, emozioni e colpi di scena… prima che siano i sentimenti e la vita vera a mandare tutti in tilt.Si ricorda che il film inizia circa 25 minuti dopo l’orario di inizio proiezione comunicato",
+      "genres": [
+        "commedia"
+      ],
+      "director": "Leonardo Pieraccioni",
+      "duration": "100 min",
+      "year": null,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-12-02"
+    },
+    {
+      "id": "HEXE: il Regno delle Streghe",
+      "title": "HEXE: il Regno delle Streghe",
+      "title_normalized": "HEXE: il Regno delle Streghe",
+      "original_title": null,
+      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/11/hexe/locandina_hexe.jpg?rev=0c94bfd9d1a34865bbd229278fa0d257",
+      "description": "Billie Doe (voce originale Hailee Steinfeld) è un’adolescente impulsiva, goffa e anticonformista che vive con sua madre Alice (voce originale Rashida Jones), una donna prudente e organizzata, nella tranquilla periferia in cui è cresciuta. Ma quando Billie scatena accidentalmente misteriosi poteri magici, la sua vita cambia radicalmente. Viene catapultata in un regno nascosto chiamato Hexe e scopre l’esistenza di un mondo popolato da streghe e segreti rimasti celati per generazioni. Accolta da Ms. Quill (voce originale Tracey Ullman) e da Elias Quire (voce originale Stephen Fry), Billie si ritrova al centro di un’avventura ricca di colpi di scena, mentre cerca di comprendere la natura dei suoi nuovi poteri e il motivo per cui proprio lei sembra essere legata a quel mondo. Ma la scoperta della magia porta alla luce anche inquietanti misteri legati alla sua famiglia. Billie dovrà così affrontare verità che potrebbero sconvolgere il rapporto con sua madre e cambiare per sempre gli equilibri del mondo magico delle streghe.",
+      "genres": [
+        "animazione"
+      ],
+      "director": "Jason Hand, Josie Trinidad",
+      "duration": "109 min",
+      "year": 2026,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-12-02"
     },
     {
       "id": "BEHEMOTH! UNA VITA. DA RICOMPORRE",
-      "title": "Behemoth! – Una vita da ricomporre",
+      "title": "Behemoth! Una vita. Da ricomporre.",
       "title_normalized": "BEHEMOTH! UNA VITA. DA RICOMPORRE",
       "original_title": null,
       "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/dnp/behemoth/locandina_behemoth_dnp.jpg?rev=cff7f1ba02b14fb790df932bfce9b129",
-      "description": "È tempo di affrontare la musica. BEHEMOTH! UNA VITA. DA RICOMPORRE. Scritto e diretto da Tony Gilroy con Pedro Pascal, Olivia Wilde, Eva Victor e Will Arnett. Un talentuoso violoncellista, Alex Serian , torna a casa a Los Angeles dopo 20 anni in tournée. La musica, che è stata il fiume costante e totalizzante della sua vita, inizia a trasportare Alex in un'avventura che lo cambierà per sempre.",
+      "description": "Alex (Pedro Pascal) è un ex bambino prodigio e violoncellista di terza generazione cresciuto in una famiglia di grandi musicisti. Ha trascorso oltre vent anni viaggiando per il mondo e mettendo il proprio talento al servizio di orchestre e produzioni musicali. Quando decide di tornare a Los Angeles per lavorare come compositore di colonne sonore per il cinema, è costretto a confrontarsi con il passato che aveva cercato di lasciarsi alle spalle. Ogni nuova partitura che interpreta o compone risveglia in lui vecchi ricordi. Le sue melodie evocano frammenti della sua vita rivelando le ragioni che lo spinsero ad andarsene e che, dopo quasi venticinque anni, lo riportano a casa. Mentre passato e presente si intrecciano in un viaggio intimo ed emozionante, Alex riscopre il legame con la propria famiglia, con la sua città e con la musica che ha sempre rappresentato il filo conduttore della sua esistenza. Una toccante lettera d amore alla musica per il cinema e agli artisti che le danno vita, in cui ogni nota diventa il tassello di una storia di memoria, appartenenza e riconciliazione.",
       "genres": [
         "dramma"
       ],
       "director": "Tony Gilroy",
-      "duration": "124 min",
+      "duration": "127 min",
       "year": null,
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "SPIDER-MAN: (BRAND NEW) BRAND NEW DAY",
@@ -432,7 +341,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "SHREK - 25MO ANNIVERSARIO",
@@ -450,7 +359,25 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
+    },
+    {
+      "id": "CLUB KID",
+      "title": "Club kid",
+      "title_normalized": "CLUB KID",
+      "original_title": null,
+      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/12/club-kid/locandina_clubkid.jpg?rev=f5be4b38aee34956ae7496a68546006e",
+      "description": "Peter (Jordan Firstman) è un organizzatore di party esclusivi della scena underground gay di New York, abituato a vivere tra feste clandestine, eccessi, alcol e droghe. Ormai in piena crisi personale e professionale, crolla definitivamente quando viene licenziato a causa del suo stile di vita autodistruttivo. Nello stesso momento, una notizia inaspettata finisce per sconvolgere definitivamente la sua vita. Scopre, infatti, di avere un figlio di dieci anni, Arlo (Reggie Absalom), nato dall unica relazione avuta con una donna e rimasto fino a quel momento all oscuro della sua esistenza. Dopo la tragica morte della madre, il bambino viene dall Inghilterra a New York per vivere con lui. Costretto a prendersi cura di Arlo, Peter si ritrova a mettere in discussione ogni aspetto della propria vita. Quella che inizialmente sembra una responsabilità impossibile da affrontare si trasforma gradualmente in un occasione di riscatto, spingendolo a confrontarsi con il proprio passato, a ridefinire le proprie priorità e a riscoprire il significato della famiglia e della maturità. Tra momenti di comicità, emozione e crescita personale, l arrivo del figlio potrebbe rappresentare per Peter il nuovo inizio di cui aveva inconsapevolmente bisogno.",
+      "genres": [
+        "dramma"
+      ],
+      "director": "Jordan Firstman",
+      "duration": "122 min",
+      "year": null,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-02"
     },
     {
       "id": "RE DEI RE. LA PIÙ GRANDE STORIA MAI RACCONTATA",
@@ -468,11 +395,11 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "UN'ALTRA NOTTE VIOLENTA E SILENZIOSA",
-      "title": "UN'ALTRA NOTTE VIOLENTA E SILENZIOSA ",
+      "title": "Un'altra notte violenta e silenziosa",
       "title_normalized": "UN'ALTRA NOTTE VIOLENTA E SILENZIOSA",
       "original_title": null,
       "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/12/un-altra-notte-violenta-e-silenziosa/locandina_unaltranotteviolentaesilenziosa.jpg?rev=ab2253dfb13340e39ce1ea1928d531a1",
@@ -486,7 +413,26 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
+    },
+    {
+      "id": "GATTO COL CAPPELLO",
+      "title": "IL GATTO COL CAPPELLO",
+      "title_normalized": "GATTO COL CAPPELLO",
+      "original_title": null,
+      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/11/il-gatto-col-cappello/locandina_ilgattocolcappello.jpg?rev=c8b61670de524e90bae62fdd50cc2625",
+      "description": "Scopri Il Gatto col Cappello come non l’hai mai visto prima! Dal meraviglioso e stravagante mondo di Dr. Seuss, Il Gatto col Cappello arriva per la prima volta sul grande schermo da protagonista di un film d’animazione: un’avventura epica, inedita e piena di brio, dove regnano magia, caos e tanta allegria. Facendo ciò che gli riesce meglio, il Gatto porta gioia ai bambini con il suo umorismo esilarante, unico e irriverente, trasportandoli in un viaggio fantastico verso un mondo mai visto prima.Si ricorda che il film inizia circa 25 minuti dopo l’orario di inizio proiezione comunicato",
+      "genres": [
+        "animazione",
+        "famiglia"
+      ],
+      "director": "Alessandro Carloni, Erica Rivinoja",
+      "duration": "105 min",
+      "year": null,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-12-02"
     },
     {
       "id": "TADDEO - L'ESPLORATORE E LA LAMPADA MAGICA",
@@ -507,6 +453,42 @@
       "last_seen": "2026-11-30"
     },
     {
+      "id": "DUNE (RE-RELEASE)",
+      "title": "Dune",
+      "title_normalized": "DUNE (RE-RELEASE)",
+      "original_title": null,
+      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/11/dune-parte-1/locandina_dune.jpg?rev=7c2a71285ec347549efccda885243e45",
+      "description": "Con uno straordinario cast stellare guidato da Timothée Chalamet, Rebecca Ferguson, Oscar Isaac, Josh Brolin, Zendaya, Jason Momoa e Javier Bardem, arriva al cinema Dune. Diretto dal visionario regista Denis Villeneuve, il film è l'epico adattamento cinematografico dell’omonimo e celebre best seller di Frank Herbert. Questa avventura ricca di emozioni narra la storia di Paul Atreides, un giovane brillante e talentuoso, nato con un grande destino che va ben oltre la sua comprensione. Paul dovrà intraprendere un viaggio verso il pianeta più pericoloso dell’universo per assicurare un futuro alla sua famiglia e alla sua gente. Nel frattempo, forze oscure si fronteggiano in un conflitto spietato per garantirsi il controllo esclusivo della risorsa più preziosa del pianeta, una materia prima capace di sbloccare il vero potenziale dell’umanità. ",
+      "genres": [
+        "fantasy"
+      ],
+      "director": "Denis Villeneuve",
+      "duration": "165 min",
+      "year": null,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02"
+    },
+    {
+      "id": "I SWEAR - È PIÙ FORTE DI ME",
+      "title": "I Swear",
+      "title_normalized": "I SWEAR - È PIÙ FORTE DI ME",
+      "original_title": null,
+      "poster": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/12/i-swear/locandina_iswear.jpg?rev=863ddbfa29e743fba37d87c734c4eaa8",
+      "description": "Diretto da Kirk Jones e vincitore di ben 3 BAFTA Awards, arriva al cinema I Swear - È più forte di me, con Robert Aramayo, Maxine Peake, Shirley Henderson e Peter Mullan. Basato sull’incredibile storia vera dell’attivista John Davidson e tratto dal suo libro autobiografico, il film è un racconto sincero, divertente e intenso. La pellicola ripercorre il viaggio di John, da adolescente incompreso nella Gran Bretagna degli anni Ottanta fino a diventare un fondamentale portavoce per la conoscenza e l’accettazione della sindrome di Tourette. ",
+      "genres": [
+        "dramma"
+      ],
+      "director": "Kirk Jones",
+      "duration": "120 min",
+      "year": null,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02"
+    },
+    {
       "id": "risveglio di Boiúna",
       "title": "Il risveglio di Boiúna",
       "title_normalized": "risveglio di Boiúna",
@@ -524,7 +506,27 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-02"
+    },
+    {
+      "id": "Ken il guerriero - Il film",
+      "title": "Ken il guerriero - Il film",
+      "title_normalized": "Ken il guerriero - Il film",
+      "original_title": "Fist of the North Star",
+      "poster": "https://storage.googleapis.com/uci-infrastructure-bucket/Common/Movies/Posters/pNrdw1du1URMeVThFWDiQL6WAyAVi1PLDwsjid4y_resized_at_20261103144717.jpg",
+      "description": "CONTENUTO ALTERNATIVOI fan potranno radunarsi al cinema e rivivere la leggenda di Hokuto con il film originale del 1986. Il 30 novembre, 1 e 2 dicembre, a 40 anni dall’uscita nelle sale del 1986, arriverà infatti al cinema KEN IL GUERRIERO – IL FILM in una nuova edizione rimasterizzata, con proiezioni anche in lingua originale giapponese sottotitolata in italiano. Il film ripercorre la storia del guerriero della scuola di Hokuto, inserendo però importanti differenze nella trama e nel trattamento dei personaggi. Inalterato il senso generale del racconto, che vede Ken, maestro della scuola di Hokuto, percorrere le terre devastate dall’olocausto atomico alla ricerca della donna amata e dell’uomo che l’ha rapita, Shin. Le vicende porteranno Ken anche ad incrociare il suo cammino con Rei, guerriero della scuola di Nanto, con il quale stringerà una forte amicizia, ma anche ad affrontare i suoi fratelli: prima il subdolo Jagi e poi il gigantesco fratello maggiore Raoul, il più temibile e ambizioso guerriero della scuola di Hokuto. Si ricorda che il film inizia circa 15 minuti dopo l’orario di inizio proiezione comunicato",
+      "genres": [
+        "Animazione",
+        "Azione",
+        "Fantascienza"
+      ],
+      "director": "Toyoo Ashida",
+      "duration": "110 min",
+      "year": 1986,
+      "wikidata_id": "Q3814532",
+      "status": "in_programmazione",
+      "first_seen": "2026-11-23",
+      "last_seen": "2026-12-02"
     },
     {
       "id": "Mustang",
@@ -542,42 +544,45 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
-      "id": "Wildwood: I Segreti del Bosco Proibito",
-      "title": "Wildwood: I Segreti del Bosco Proibito",
-      "title_normalized": "Wildwood: I Segreti del Bosco Proibito",
+      "id": "Ice Cream Man",
+      "title": "Ice Cream Man",
+      "title_normalized": "Ice Cream Man",
       "original_title": null,
-      "poster": "https://storage.googleapis.com/uci-infrastructure-bucket/Common/Movies/Posters/01M4BGA16VASSE4P8S0P7N0R7H_resized_at_20261007173933.jpg",
-      "description": "Prue è una ragazza di tredici anni, intelligente e determinata. La sua vita a Portland viene sconvolta quando una sinistra nube di corvi rapisce il fratellino Mac e lo trascina oltre i confini della città. Il piccolo è prigioniero nel cuore dell’Impenetrabile Bosco Proibito, un luogo misterioso e cupo da cui, secondo la leggenda, nessuno è mai tornato. Prue, però, non è disposta ad arrendersi e decide di affrontare l’ignoto per salvarlo. Insieme al compagno di classe Curtis, attraversa il confine segreto ed entra in un universo nascosto, ricco di magia. Qui incontra animali parlanti, banditi ed enigmatiche fazioni in lotta. Quella che inizia come una missione di salvataggio si trasforma presto in un viaggio di coraggio e scoperte inattese. A ogni passo, l’ombra degli alberi millenari metterà alla prova il loro legame e li costringerà ad affrontare paure profonde. Solo così potranno riportare a casa Mac e proteggere un mondo fragile sull’orlo del baratro.",
+      "poster": "https://storage.googleapis.com/uci-infrastructure-bucket/Common/Movies/Posters/01M4DV1D1AHA62M1M7137ZGT4M_resized_at_20261008152532.jpg",
+      "description": "Un'idilliaca cittadina di villeggiatura estiva precipita nell’orrore, quando un gelataio offre ai bambini dolci prelibatezze dalle conseguenze terrificanti.",
+      "genres": [
+        "Commedia",
+        "Horror"
+      ],
+      "director": "Eli Roth",
+      "duration": "87 min",
+      "year": null,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02"
+    },
+    {
+      "id": "gruffalò e la strega Rossella",
+      "title": "Il gruffalò e la strega Rossella",
+      "title_normalized": "gruffalò e la strega Rossella",
+      "original_title": null,
+      "poster": "https://storage.googleapis.com/uci-infrastructure-bucket/Common/Movies/Posters/iZMXfpTXZV0lwiWAYiWM99derr7WkQUTmStnWQnB_resized_at_20261027190410.jpg",
+      "description": "La magica e incredibile storia di un topo che, per sopravvivere agli incontri con tre predatori della foresta, deve far appello a tutta la sua intelligenza ed astuzia. E il topo di intelligenza ne ha da vendere. Inganna i tre predatori, una volpe, un serpente e un gufo, con l'invenzione di una creatura spaventosa e terribile, che nessuno ha mai visto ma che il topo sostiene essere sua amica: il Gruffalò. Il topo se la cava sempre finché, in un angolo di bosco, incontra incredibilmente la creatura della sua fantasia. Con un altro abilissimo colpo di astuzia riuscirà anche stavolta a salvarsi dalle terribili fauci del Gruffalò.",
       "genres": [
         "Animazione",
-        "Avventura"
+        "Famiglia"
       ],
-      "director": "Travis Knight",
-      "duration": "132 min",
+      "director": "Max Lang, Jakob Schuh",
+      "duration": "53 min",
       "year": null,
       "wikidata_id": null,
       "status": "in_programmazione",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "id": "Club kid",
-      "title": "Club kid",
-      "title_normalized": "Club kid",
-      "original_title": null,
-      "poster": "https://cinemazenith.it/wp-content/uploads/2026/11/IWP_CLUBKID_poster_web-scaled-1.jpg",
-      "description": "Peter Green è un trentenne che vive immerso nella scena underground queer di New York , dove organizza feste e serate nei club più esclusivi della città. La sua esistenza è scandita dalla musica, dagli eccessi e dalle amicizie, in un universo notturno nel quale le responsabilità sembrano avere ben poco spazio. Dietro questa apparente libertà, tuttavia, si nasconde una crescente difficoltà nel trovare una direzione alla propria vita.",
-      "genres": [],
-      "director": "Jordan Firstman",
-      "duration": "121 min",
-      "year": null,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02"
     },
     {
       "id": "fuoco che ti porti dentro",
@@ -585,9 +590,9 @@
       "title_normalized": "fuoco che ti porti dentro",
       "original_title": null,
       "poster": "https://cinemazenith.it/wp-content/uploads/2026/11/ftftft.jpg",
-      "description": "Angela Izzo è una donna, e una madre, impossibile e ingestibile, bastian contrario e contraddizione vivente, animata da uno “spirto guerrier che entro le rugge” e consumata dal di dentro da quel fuoco inesauribile che consuma anche coloro che le stanno vicino: a cominciare dai tre figli Enrica, Antonio e Paola. Trapiantata da Napoli a Milano e “temporaneamente” alloggiata presso l’unico figlio maschio che lavora in una casa editrice e dunque, secondo Angela, “aiuta gli scrittori a scrivere ma non scrive”, Angela si appresta a trascorrere la vigilia di Natale in famiglia e cucina per tutti con furia e distrazione, creando pietanze immangiabili. Enrica non verrà perché ha rotto con sua madre, e al suo posto uno scrittore di successo che ha appena firmato con la casa editrice per cui lavora Antonio si unirà al gruppo, non sapendo cosa rischia. Infatti, dopo i primi convenevoli, Angela tirerà fuori il peggio di sé, ma questa volta Antonio non rimarrà “passivo aggressivo”, come lo definisce sua figlia, ed esploderà come un petardo troppo a lungo trattenuto.",
+      "description": "Il Fuoco che ti Porti Dentro, il film diretto da Edoardo De Angelis, è un racconto in cui Antonio Franchini esplora la figura ingombrante e indimenticabile di sua madre Angela, una donna dal carattere estremo, ricco di contraddizioni e ombre. Angela è una presenza travolgente, insieme tragica e comica, una protagonista assoluta attorno a cui ruotano vite, conflitti e memorie. Il racconto si sviluppa come un’indagine intima e dolorosa. Dall’infanzia segnata dalla guerra alle tensioni familiari, fino al senso di inferiorità e alla frattura tra Nord e Sud, come se un fuoco interiore fosse in parte inspiegabile, simile all’energia oscura di un vulcano. Su questo sfondo si inserisce il presente. Antonio, da anni lontano da Napoli, ha costruito a Milano una vita stabile, ma l’arrivo improvviso della madre durante le festività natalizie riapre tutte le ferite. La cena della Vigilia si trasforma così in un confronto acceso, a tratti grottesco e a tratti insostenibile, tra incomprensioni mai risolte e un amore impossibile da spegnere. Tra situazioni paradossali e momenti di feroce verità, il racconto alterna toni da commedia a una tensione tragica e viscerale. Ne emerge il ritratto di un legame madre-figlio tormentato e indissolubile, un rapporto che brucia senza consumarsi mai, lasciando dentro un fuoco destinato a non spegnersi.",
       "genres": [
-        "Dramma"
+        "Drammatico"
       ],
       "director": "Edoardo De Angelis",
       "duration": "94 min",
@@ -595,7 +600,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "Storie parallele",
@@ -603,19 +608,17 @@
       "title_normalized": "Storie parallele",
       "original_title": null,
       "poster": "https://cinemazenith.it/wp-content/uploads/2026/11/Storie-Parallele.jpg",
-      "description": "A Parigi , le vite di persone apparentemente estranee iniziano a intrecciarsi sullo sfondo di una città ancora segnata dalle conseguenze degli attentati del novembre 2015 . Il ricordo di quella tragedia collettiva continua a influenzare comportamenti, relazioni e scelte individuali, anche quando la vita quotidiana sembra aver ripreso il proprio corso.",
+      "description": "Storie Parallele, il film diretto da Asghar Farhadi, racconta attraverso una serie di storie interconnesse, le conseguenze degli attacchi di Parigi del novembre 2015, intrecciando vite segnate, in modi diversi, dallo stesso trauma collettivo. Tra queste emerge quella di Sylvie, una scrittrice in cerca di ispirazione per il suo nuovo romanzo. Ossessionata dall’osservazione della realtà, passa le sue giornate a spiare i vicini dall’altra parte della strada, trasformando frammenti di vite altrui in materiale creativo. Quando decide di assumere il giovane Adam per aiutarla, non immagina che il loro incontro finirà per destabilizzare ogni equilibrio. A poco a poco, il confine tra ciò che Sylvie inventa e ciò che accade realmente si fa sempre più sottile, fino a dissolversi. In un gioco inquieto tra finzione e realtà, la sua storia si mischia con quelle degli altri, rivelando come gli eventi possano insinuarsi nelle esistenze individuali, trasformandole in modo imprevedibile.",
       "genres": [
-        "Dramma",
-        "Thriller",
-        "Mistero"
+        "Drammatico - Thriller"
       ],
       "director": "Asghar Farhadi",
       "duration": "139 min",
-      "year": 2026,
+      "year": null,
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "Gradiva",
@@ -631,7 +634,7 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "Tic, Toc",
@@ -679,23 +682,44 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
-      "id": "NOTTE FRAGOLE",
-      "title": "LA NOTTE FRAGOLE",
-      "title_normalized": "NOTTE FRAGOLE",
+      "id": "rumore delle cose nuove",
+      "title": "Il rumore delle cose nuove",
+      "title_normalized": "rumore delle cose nuove",
       "original_title": null,
-      "poster": "https://www.cinemanidodellaquila.it/wp-content/uploads/2026/11/images-4-360x530.jpg",
-      "description": "“Se c’è una cosa che ho capito è che io non sono una brava persona”. Esordisce così Salvo, facendo un mea culpa che si riferisce soprattutto al suo rapporto con Valentino, “la persona più buona del mondo”, cui ha “rovinato la vita il giorno dell’anniversario del suo matrimonio”. In effetti Valentino è un pezzo di pane, avvocato esperto in diritto di famiglia sposato con la volitiva Elena, che è anche la ex di Salvo. I due vivono insieme alla figlia di Salvo ed Elena, Carolina, e proprio nel giorno del loro anniversario di matrimonio si ritrovano a cena Salvo con la fidanzata del momento, Tania, con cui litiga invariabilmente. Proprio per via dell’ultimo litigio lui viene cacciato di casa e si rifugia…da Valentino ed Elena, e nasce una serie di vicissitudini che coinvolgeranno anche gli e le ex di tutti, in una spirale tragicomica che sconvolgerà tutti gli equilibri.",
-      "genres": [],
-      "director": "Alessandro Genovesi",
-      "duration": "91 min",
+      "poster": "https://www.cinemaclarici.it/backend/media/poster-hr-ilrumoredellecosenuove-099bc536.jpg",
+      "description": "Il Rumore delle Cose Nuove, film diretto da Paolo Genovese, intreccia le vite di sette persone che, pur vivendo esistenze apparentemente distanti, finiscono risucchiate dallo stesso vortice dopo un incontro inatteso. Basta la curiosità di uno solo per innescare una catena di eventi che mette in collisione tre coppie milanesi, facendo riaffiorare segreti di ogni tipo: alcuni piccoli, altri troppo ingombranti per rimanere nascosti. Andrea, fotografo, deve la sua vita ad Andreina, un’infermiera che gli ha donato letteralmente una parte di sé. Eppure, tra loro ci sono silenzi e ombre mai chiarite. Umberto, abituato ad annegare il dolore nel suo lavoro, torna a casa per riversarlo su Alba, una donna che un tempo coltivava sogni semplici e che ora sembra averli abbandonati. Ralph registra suoni per professione, mentre Viola, la sua compagna, è un’attrice che continua a indossare maschere anche lontano dal palco, mescolando finzione e realtà. A rompere il fragile equilibrio arriva Mirko, un bambino di dieci anni che, senza volerlo, porta un caos capace di scuotere tutti. Per anni queste famiglie si sono incrociate senza davvero incontrarsi, trascinando rancori, bugie e brevi momenti di felicità. Ma quando il caso intreccia finalmente i loro percorsi, il rumore della verità che diventa impossibile da ignorare. E ognuno dovrà fare i conti con ciò che ha nascosto agli altri e a se stesso.",
+      "genres": [
+        "Dramma"
+      ],
+      "director": "Paolo Genovese",
+      "duration": "113 min",
       "year": 2026,
       "wikidata_id": null,
       "status": "in_programmazione",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-12-02"
+    },
+    {
+      "id": "Dio ride",
+      "title": "Dio ride",
+      "title_normalized": "Dio ride",
+      "original_title": null,
+      "poster": "https://www.cinemaclarici.it/backend/media/poster-hr-dioride-e6276d5a.jpg",
+      "description": "Nel Seicento, quando la Chiesa parla ai fedeli in latino e governa attraverso il rigore della dottrina, un frate rompe ogni schema. È Fra Leopoldo da Casamacchia (Pierfrancesco Favino). Con parole semplici e un entusiasmo travolgente racconta il Vangelo come una buona notizia capace di restituire speranza, consolazione e gioia. Il suo è un Dio vicino agli uomini, che condivide le loro sofferenze ma anche la loro umanità. Di villaggio in villaggio, la sua predicazione richiama folle sempre più numerose. Migliaia di persone lo seguono, mentre le chiese iniziano a svuotarsi. Quel consenso popolare non passa inosservato. La notizia raggiunge Roma, dove una voce tanto libera viene percepita come una minaccia per un potere fondato sull autorità e sul timore. Il Papa affida il caso al Cardinale Maculani (Silvio Orlando), il più autorevole inquisitore del suo tempo. E così, un semplice processo si trasforma in un confronto destinato a far crollare certezze che sembravano inattaccabili. Mentre il destino di Fra Leopoldo appare ormai segnato, anche quello di Maculani prende una direzione inattesa, perché si può mettere a tacere un uomo, ma non cancellare ciò che le sue parole hanno acceso nel cuore degli altri.",
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "director": "Giovanni Veronesi",
+      "duration": "114 min",
+      "year": 2026,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-10-03",
+      "last_seen": "2026-12-02"
     },
     {
       "id": "FRANCESCO GIULLARE DI DIO",
@@ -708,22 +732,6 @@
       "director": "Roberto Rossellini",
       "duration": "75 min",
       "year": 1950,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "id": "canto della foresta",
-      "title": "Il canto della foresta",
-      "title_normalized": "canto della foresta",
-      "original_title": null,
-      "poster": "https://www.cinegatti.it/wp-content/uploads/2026/10/locandina-6.jpg",
-      "description": "Un nonno, suo figlio e il figlio del figlio: Michel, Vincent (il regista) e Simon. Tre maschi di età diverse che condividono l’esperienza, più che consapevoli della sua rarità, di osservare da vicinissimo la natura. Rispettandola. Nelle foreste di conifere del dipartimento francese dei Vosgi, come a una base sicura dopo le loro esplorazioni, tornano in una baita di legno illuminata solo da candele. Tra i tre si compie la trasmissione della passione per animali e ambiente, in uno scambio continuo di saperi e curiosità. Un patrimonio di storie tramandate per via orale e di esperienze, rilevazione sul campo. Per Michel la scintilla è scattata, tanti anni prima, con l’avvistamento di un gallo cedrone, razza ormai scomparsa da quei territori.",
-      "genres": [],
-      "director": " Vincent Munier",
-      "duration": "95 min",
-      "year": 2025,
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
@@ -791,7 +799,23 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-02"
+    },
+    {
+      "id": "XLIV PRIMO PIANO SULL'AUTORE",
+      "title": "XLIV PRIMO PIANO SULL’AUTORE...",
+      "title_normalized": "XLIV PRIMO PIANO SULL'AUTORE",
+      "original_title": null,
+      "poster": "https://www.cinegatti.it/wp-content/uploads/2026/11/locandina026_DEF_web-4.jpg",
+      "description": "XLIV PRIMO PIANO",
+      "genres": [],
+      "director": null,
+      "duration": null,
+      "year": null,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02"
     },
     {
       "id": "L'AMORE CHE RIMANE",
@@ -813,30 +837,30 @@
       "last_seen": "2026-12-01"
     },
     {
-      "id": "YELLOW LETTERS",
-      "title": "YELLOW LETTERS",
-      "title_normalized": "YELLOW LETTERS",
+      "id": "NATALE ACIDO",
+      "title": "NATALE ACIDO",
+      "title_normalized": "NATALE ACIDO",
       "original_title": null,
-      "poster": "https://www.cinemaclarici.it/backend/media/poster-hr-yellowletters-89a3acf2.jpg",
-      "description": "La vita di Derya e Aziz, una celebre coppia di artisti turchi, viene sconvolta all'indomani della prima del loro nuovo spettacolo. Improvvisamente finiti nel mirino dello Stato, Aziz, che è anche professore all’Università di Ankara, riceve una “lettera gialla” che lo informa del suo licenziamento. Costretti a trasferirsi a Istanbul, senza lavoro, i  due devono ridefinire il loro stile di vita e confrontarsi con un doloroso compromesso tra impegno politico e necessità di sopravvivenza.",
+      "poster": "https://www.cinemaclarici.it/backend/media/poster-nataleacido-7f73b025.jpg",
+      "description": "Una controfavola natalizia per adulti: cinque storie surreali e tragicomiche di eroi contemporanei che provano a sottrarsi al rito del Natale perfetto. Satira, narrazione e musica dal vivo, dall'omonimo podcast di Storie Libere.",
       "genres": [
-        "Dramma"
+        "Teatro"
       ],
-      "director": "İlker Çatak",
-      "duration": "128 min",
+      "director": "Arianna Porcelli Safonov",
+      "duration": "70 min",
       "year": null,
       "wikidata_id": null,
       "status": "in_programmazione",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02"
     },
     {
       "id": "NOVEMBRE 1963 - L'ASSASSINIO DI J.F. KENNEDY",
-      "title": "NOVEMBRE 1963 - L’ASSASSINIO DI J.F. KENNEDY",
+      "title": "Novembre 1963 - L Assassinio di J.F. Kennedy",
       "title_normalized": "NOVEMBRE 1963 - L'ASSASSINIO DI J.F. KENNEDY",
       "original_title": null,
       "poster": "https://www.cinemaclarici.it/backend/media/poster-hr-novembre1963lassassiniodijfkennedy-13e10348.jpg",
-      "description": "Il film narra le 48 ore successive all'assassinio del presidente John F. Kennedy, l'ipotetico coinvolgimento di Sam Giancana e della \"Chicago Outfit\", e una presunta promessa non mantenuta dopo che la mafia aveva contribuito all'elezione di Kennedy.",
+      "description": "Il film ricostruisce le quarantotto ore che precedono l assassinio del presidente degli Stati Uniti John F. Kennedy, avvenuto a Dallas il 22 novembre 1963. La vicenda è raccontata dal punto di vista di Joseph \"Pepe\" Giancana (Erik Athavale), fratello del boss mafioso Sam Giancana (Thomas Fiscella), che sostiene di essere stato al suo fianco durante quei giorni cruciali. Basata sul libro scritto dal nipote di Joseph Giancana, la storia propone la controversa teoria secondo cui l omicidio di Kennedy sarebbe stato orchestrato dal Chicago Outfit, la potente organizzazione criminale guidata proprio da Sam Giancana. Il delitto sarebbe stato una vendetta nei confronti del presidente e del procuratore generale Robert F. Kennedy, impegnati in una dura offensiva contro la criminalità organizzata, nonostante i presunti rapporti che, in passato, avrebbero favorito l elezione di Kennedy alla Casa Bianca. Una versione romanzata e basata su una delle più note teorie del complotto sull assassinio di JFK, seguendo in tempo reale gli eventi che, secondo questa ipotesi, avrebbero portato alla pianificazione e all esecuzione del delitto.",
       "genres": [
         "Crime",
         "Thriller",
@@ -848,14 +872,14 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
     },
     {
       "id": "BAMBOLA",
       "title": "LA BAMBOLA",
       "title_normalized": "BAMBOLA",
       "original_title": null,
-      "poster": null,
+      "poster": "https://www.cinemanarni.com/wordpress/wp-content/uploads/2026/11/Labambola100x70_Manifesto-1.jpg",
       "description": null,
       "genres": [],
       "director": null,
@@ -864,7 +888,41 @@
       "wikidata_id": null,
       "status": "in_programmazione",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-02"
+    },
+    {
+      "id": "I figli della scimmia",
+      "title": "I figli della scimmia",
+      "title_normalized": "I figli della scimmia",
+      "original_title": "Children of the Monkey",
+      "poster": "https://cinemasalapegasus.it/wp-content/uploads/2026/09/fctp_6aa152639423a.jpg",
+      "description": "04 DICEMBRE",
+      "genres": [],
+      "director": "Tommaso Landucci",
+      "duration": null,
+      "year": 2026,
+      "wikidata_id": "Q141443716",
+      "status": "in_programmazione",
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02"
+    },
+    {
+      "id": "E andata cosi",
+      "title": "E andata cosi",
+      "title_normalized": "E andata cosi",
+      "original_title": null,
+      "poster": "https://www.cinemapoliteamaterni.it/img/Poster_EAC.jpeg",
+      "description": "È Andata Così, il film diretto da Gianni Zanasi, racconta la storia di Cecilia (Valentina Lodovini), madre single di due figli e donna determinata. La sua vita non è mai stata noiosa, specialmente dopo tre relazioni importanti finite male. Quando un’improvvisa crisi la mette con le spalle al muro, Cecilia decide di rivolgersi agli uomini della sua vita per trovare una soluzione. Christophe (Valerio Mastandrea), il suo primo grande amore e padre della figlia maggiore, è un regista teatrale in crisi che vive nel ricordo della sua carriera sfolgorante. Guido (Leonardo Lidi), padre del secondo figlio, è un ex manager rampante che ha scelto di reinventarsi come rider. E infine, Tony (Michele Riondino), sedicente manager musicale, è l’unico che l’ha sposata, per poi anche lasciarla. Per affrontare la situazione, i tre ex finiscono per convivere con lei come una strana famiglia allargata, dando vita a una situazione improbabile in cui ciascuno cerca di trarre vantaggio dall’altro. Tra tensioni, equivoci e momenti di umorismo, la storia esplora i legami familiari, l’amore e la capacità di reinventarsi quando la vita mette tutto in discussione.",
+      "genres": [
+        "Drammatico - Commedia"
+      ],
+      "director": null,
+      "duration": "118 min",
+      "year": null,
+      "wikidata_id": null,
+      "status": "in_programmazione",
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02"
     },
     {
       "id": "As bestas",
@@ -886,56 +944,23 @@
       "last_seen": "2026-12-01"
     },
     {
-      "id": "Sedici Ignoti",
-      "title": "Sedici Ignoti",
-      "title_normalized": "Sedici Ignoti",
+      "id": "Neon Demon",
+      "title": "The Neon Demon",
+      "title_normalized": "Neon Demon",
       "original_title": null,
-      "poster": null,
-      "description": "Il film della serata del 6 dicembre lo sceglie il pubblico, tra due candidati: American Psycho e The Neon Demon. Titolo da confermare a chiusura sondaggio.",
+      "poster": "https://www.16noniassisi.it/wp-content/uploads/2026/10/The-Neon-Demon-1024x576.jpg",
+      "description": "Candidato al sondaggio \"Sedici Ignoti\". Los Angeles, il mondo della moda: la bellezza come maledizione.",
       "genres": [
-        "Sondaggio del pubblico"
+        "Horror",
+        "Thriller"
       ],
-      "director": "Sondaggio a cura di sedici:noni",
-      "duration": "110 min",
-      "year": 2026,
+      "director": "Nicolas Winding Refn",
+      "duration": "117 min",
+      "year": 2016,
       "wikidata_id": null,
       "status": "in_programmazione",
-      "first_seen": "2026-12-01",
-      "last_seen": "2026-12-01"
-    },
-    {
-      "id": "Vda: i Figli della Scimmia",
-      "title": "Vda: i Figli della Scimmia",
-      "title_normalized": "Vda: i Figli della Scimmia",
-      "original_title": null,
-      "poster": null,
-      "description": null,
-      "genres": [],
-      "director": null,
-      "duration": null,
-      "year": null,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
-    },
-    {
-      "id": "È andata così",
-      "title": "È andata così",
-      "title_normalized": "È andata così",
-      "original_title": null,
-      "poster": "https://image.tmdb.org/t/p/w500/IpSuXa9O1yWq38g0bzhEmlXUX6.jpg",
-      "description": "Cecilia (Valentina Lodovini), determinata e appassionata, due figli a carico e tre relazioni fallite alle spalle. Per fronteggiare un’improvvisa situazione di crisi chiede aiuto agli uomini della sua vita: Christophe (Valerio Mastandrea), il suo primo grande amore e padre della sua figlia maggiore, regista teatrale che vive nel ricordo della sua sfolgorante carriera. Guido (Leonardo Lidi), padre del suo secondo figlio, ex manager promettente, che ha deciso di dare una svolta alla sua vita diventando un rider. E, infine, Tony (Michele Riondino), sedicente manager musicale, ma l’unico che l’ha sposata… per poi lasciarla per un’altra.",
-      "genres": [
-        "Commedia"
-      ],
-      "director": "Gianni Zanasi",
-      "duration": "120 min",
-      "year": 2026,
-      "wikidata_id": null,
-      "status": "in_programmazione",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-12-01"
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02"
     }
   ]
 }
