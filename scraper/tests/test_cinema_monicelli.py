@@ -122,6 +122,5 @@ def test_extracts_the_card_poster_preferring_the_largest_srcset_candidate():
 
     bambola = _by_title(result.films, "LA BAMBOLA")
     assert bambola.source_poster == (
-        "https://www.cinemanarni.com/wordpress/wp-content/uploads/2026/11/"
-        "Labambola100x70_Manifesto-1.jpg"
+        "https://www.cinemanarni.com/wordpress/wp-content/uploads/2026/11/Labambola100x70_Manifesto-1.jpg"
     )
