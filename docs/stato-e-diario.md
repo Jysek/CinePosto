@@ -1,10 +1,9 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`8d8323a`, 2026-12-02): copertura chiusa al **100%** dei 92 comuni, **26
-> sale** permanenti (nuova: Cinema al Ridotto di Assisi) e **26 sale in produzione** dal deploy,
-> scrape e seed manuale del 2026-12-01 (26 cinema, 53 film, 515 righe di showings, 460 record nel
-> DB). Backend 114 test, scraper 469 (di cui 1 xfail). Nel pomeriggio del 2026-12-01 sono state
-> corrette le fonti di Pegasus, Lucioli e Carpine (sito ufficiale invece di CineMap).
+> Verificato su `main` (`59e5705`, 2026-12-02): copertura chiusa al **100%** dei 92 comuni, **26
+> sale** permanenti, tutte e **26 in produzione** con le fonti ufficiali di Pegasus, Lucioli e
+> Carpine (deploy + run manuale del 2026-12-02: 26 cinema, 55 film, 760 righe di showings, 994
+> spettacoli attivi, 4 sale mute). Backend 114 test, scraper 469 (di cui 1 xfail).
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -22,15 +21,14 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export 
 | App | web + iOS + Android, dati dall'API | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
-**In corso / prossimo passo**: le fonti di Pegasus, Lucioli e Carpine sono state corrette nel
-codice (sito ufficiale invece di CineMap) e verificate con una run live il 2026-12-01; manca il
-deploy in produzione, che avverrà col prossimo ciclo. La produzione serve ancora le **26 sale**
-con il codice precedente dal 2026-12-01 (deploy di `dbec7fc`, poi scrape e seed manuali sul
-volume: 26 cinema, 53 film, 515 righe di showings, 460 record; sette sale mute, le stesse della
-run locale dello stesso giorno). Restano tre voci 🟠
-chiuse con prova e senza fonte (Cascia, Cinema Impero di Norcia, Cinema Eden di Città di Castello)
-più Ed Lewis, che è nel perimetro ma con una fonte fragile. Resta aperto che la fonte primaria di
-The Space non è leggibile dalla produzione (Cloudflare 403 sugli IP datacenter): le due sale sono
+**In corso / prossimo passo**: il ciclo P2 è chiuso e deployato (`59e5705`, immagine
+`deployment-01M8VX56Y1YNRDQ06PJGMFT5W3`). La run manuale del 2026-12-02 ha portato in produzione
+le fonti ufficiali di Pegasus (3 film), Lucioli (20 film) e Carpine (1 film): 26 cinema, 55 film,
+760 righe di showings, 22 fonti fresche, 1 errore (timeout di `astrazioni.net`). Le sale mute sono
+quattro: Astra di San Giustino, Don Bosco, Ed Lewis e Sant'Angelo. Restano tre voci 🟠 chiuse con
+prova e senza fonte (Cascia, Cinema Impero di Norcia, Cinema Eden di Città di Castello) più Ed
+Lewis, che è nel perimetro ma con una fonte fragile. Resta aperto che la fonte primaria di The
+Space non è leggibile dalla produzione (Cloudflare 403 sugli IP datacenter): le due sale sono
 coperte dal ripiego CineMap, vedi `problemi-aperti.md`.
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
@@ -550,3 +548,13 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   (niente «Ingresso 6.00 €» letto come spettacolo), docstring CineMap ridotta a Don Bosco, test
   estesi ai metadati delle schede, dump `_prod_*.json` escluso da git. Test scraper 469 (468 pass
   + 1 `xfail`), `ruff` pulito; conteggi allineati in `AGENTS.md`, README e `docs/`.
+
+- **2026-12-02** — deploy in produzione del ciclo P2 (`59e5705`, immagine
+  `deployment-01M8VX56Y1YNRDQ06PJGMFT5W3`) e run manuale sul volume, seconda e ultima eccezione
+  autorizzata della giornata: scrape 26 cinema, 55 film attivi, 22 fonti fresche, 1 errore
+  (timeout di `astrazioni.net`); seed 26 cinema, 55 film, 760 righe di showings (2 film e 5
+  showings archiviati), nessun conflitto di identità. Verifiche: `/health` ok, `/api/v1/dataset`
+  994 spettacoli con `is_stale=false`, web e `/api/v1/cinema` 200. Pegasus, Lucioli e Carpine
+  servono finalmente il sito ufficiale (`buy_url` e `website` su `cinemasalapegasus.it`,
+  `cinemapoliteamaterni.it`, `cinegatti.it/sale/nuovo-cinema-carpine/`). Le sale mute scendono a
+  quattro: Astra di San Giustino (timeout), Don Bosco, Ed Lewis, Sant'Angelo.

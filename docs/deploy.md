@@ -1,6 +1,9 @@
 # Deploy
 
-> Verificato su `dbec7fc` (`2026-12-01`): copertura a 26 sale in produzione, caricata con deploy
+> Verificato su `59e5705` (`2026-12-02`): deploy delle fonti ufficiali di Pegasus, Lucioli e
+> Carpine più run manuale sul volume (26 cinema, 55 film, 760 righe di showings, 994 spettacoli
+> attivi, 22 fonti fresche, 1 errore); quattro sale mute.
+> Precedente: `dbec7fc` (`2026-12-01`): copertura a 26 sale in produzione, caricata con deploy
 > più run manuale sul volume (53 film, 451 spettacoli); sette sale mute come nella run locale.
 > Precedente: `0908be7` (`2026-11-29`): job notturno con `uvicorn.run` nella thread principale
 > (niente `exec`), retry unico, seed solo dopo uno scrape riuscito, sentinella `prod-health`

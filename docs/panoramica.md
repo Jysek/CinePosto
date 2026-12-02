@@ -1,8 +1,9 @@
 # CinePosto — Panoramica del sistema
 
-> Verificato su `main` (`8d8323a`, `2026-12-02`): copertura chiusa al 100% dei 92 comuni, 26 sale
-> permanenti (Cinema al Ridotto di Assisi è la nuova entrata), run Gate V con 26 cinema e 53 film;
-> conteggi dei test 114 backend, 469 scraper (di cui 1 `xfail`).
+> Verificato su `main` (`59e5705`, `2026-12-02`): copertura chiusa al 100% dei 92 comuni, 26 sale
+> permanenti (Cinema al Ridotto di Assisi è la nuova entrata); run di produzione con 26 cinema,
+> 55 film e 994 spettacoli attivi, fonti ufficiali per Pegasus, Lucioli e Carpine; conteggi dei
+> test 114 backend, 469 scraper (di cui 1 `xfail`).
 > Precedente: `c42a931` (`2026-11-30`): audit di programmazione siti vs app; 25 sale.
 > La verifica completa del resto del documento resta quella di fase-7 (2026-10-03).
 
