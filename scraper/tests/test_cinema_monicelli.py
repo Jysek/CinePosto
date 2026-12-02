@@ -112,3 +112,16 @@ def test_records_the_error_without_raising_when_homepage_is_unreachable():
 
 def test_fetch_film_detail_is_not_needed():
     assert CinemaMonicelliConnector().fetch_film_detail("https://example.test/film") is None
+
+
+@responses.activate
+def test_extracts_the_card_poster_preferring_the_largest_srcset_candidate():
+    responses.add(responses.GET, MONICELLI_URL, body=MONICELLI_HTML, status=200)
+
+    result = CinemaMonicelliConnector().scrape(TODAY, dates=DATES)
+
+    bambola = _by_title(result.films, "LA BAMBOLA")
+    assert bambola.source_poster == (
+        "https://www.cinemanarni.com/wordpress/wp-content/uploads/2026/11/"
+        "Labambola100x70_Manifesto-1.jpg"
+    )

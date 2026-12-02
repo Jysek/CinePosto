@@ -92,6 +92,48 @@ def _card_source_url(schedule_node, base_url: str) -> str:
     return base_url
 
 
+def _largest_srcset(srcset: str) -> str | None:
+    """URL del candidato più grande di un `srcset` (`url 210w, url 768w`)."""
+    best: str | None = None
+    best_width = -1
+    for candidate in srcset.split(","):
+        parts = candidate.strip().split()
+        if not parts:
+            continue
+        width = 0
+        if len(parts) > 1 and parts[1].endswith("w"):
+            try:
+                width = int(parts[1][:-1])
+            except ValueError:
+                width = 0
+        if width > best_width:
+            best_width = width
+            best = parts[0]
+    return best
+
+
+def _card_poster(card, base_url: str) -> str | None:
+    """Locandina della card: `srcset` più grande, altrimenti `src`; None se assente.
+
+    La card del tema mette la locandina in un `<img>` prima della tabella orari.
+    Il `src` punta alla miniatura 200-240 px, quindi si preferisce il candidato
+    più grande del `srcset` quando c'è.
+    """
+    image = card.find("img")
+    if image is None:
+        return None
+    srcset = image.get("srcset")
+    raw = _largest_srcset(srcset) if isinstance(srcset, str) and srcset.strip() else None
+    raw = raw or image.get("src")
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    absolute = urljoin(base_url, raw.strip())
+    parsed = urlparse(absolute)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return None
+    return absolute
+
+
 def _showings_by_date(schedule_node, index: dict[tuple[int, int], list[str]]) -> dict[str, list[str]]:
     """Righe `LUN 23 ORE ...` associate alle date richieste con lo stesso giorno."""
     showings: dict[str, list[str]] = {}
@@ -129,14 +171,18 @@ def parse_programming(html: str, dates: list[str]) -> list[Film]:
             continue
 
         key = normalize_title(title)
+        poster = _card_poster(card, MONICELLI_URL)
         entry = by_key.setdefault(
             key,
             {
                 "title": title,
                 "source_url": _card_source_url(schedule_node, MONICELLI_URL),
+                "source_poster": poster,
                 "showings": {},
             },
         )
+        if not entry["source_poster"] and poster:
+            entry["source_poster"] = poster
         for iso, times in showings.items():
             bucket = entry["showings"].setdefault(iso, [])
             for time in times:
@@ -157,6 +203,7 @@ def parse_programming(html: str, dates: list[str]) -> list[Film]:
                 )
                 for iso, times in sorted(entry["showings"].items())
             ],
+            source_poster=entry["source_poster"],
         )
         for key, entry in by_key.items()
     ]
