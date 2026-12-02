@@ -39,6 +39,11 @@ from scraper.normalizer import fuzzy_match, title_key
 # Wikidata, quindi l'identità non arriva dall'arricchimento).
 TITLE_ALIASES: list[tuple[str, str]] = [
     ("CARS - MOTORI RUGGENTI - 20MO ANNIVERSARIO", "Cars – 20esimo anniversario"),
+    # Il Nido dell'Aquila (Todi) annuncia «LA NOTTE FRAGOLE» senza «DELLE»; UCI,
+    # The Space e le altre sale usano «La notte delle fragole». Stesso film:
+    # 2026, 91 min, verificato il 2026-12-02 sul sito del Nido e nel dataset
+    # (film/52 e film/13), dove erano due schede separate.
+    ("LA NOTTE FRAGOLE", "La notte delle fragole"),
 ]
 
 

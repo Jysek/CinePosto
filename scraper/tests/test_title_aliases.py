@@ -19,6 +19,7 @@ from scraper.title_aliases import TITLE_ALIASES, canonical_title, match_cross_so
 # `test_every_alias_entry_is_covered_by_a_test`.
 ALIAS_CASES = [
     ("CARS - MOTORI RUGGENTI - 20MO ANNIVERSARIO", "Cars – 20esimo anniversario"),
+    ("LA NOTTE FRAGOLE", "La notte delle fragole"),
 ]
 
 
@@ -87,6 +88,20 @@ def test_una_sola_scheda_per_le_tre_varianti_di_cars(titles):
 def test_non_fonde_due_film_diversi():
     assert not match_cross_source("Oppenheimer", "Barbie")
     assert not match_cross_source("Il padrino", "La vita è bella")
+
+
+def test_fonde_la_notte_delle_fragole_con_la_variante_del_nido():
+    # il Nido dell'Aquila scrive «LA NOTTE FRAGOLE», le altre sale «La notte
+    # delle fragole»: era il caso film/52 vs film/13, due schede per un film
+    films = [
+        _make_film("LA NOTTE FRAGOLE", "cinema-nido-dell-aquila"),
+        _make_film("La notte delle fragole", "uci-perugia"),
+    ]
+
+    fused = _deduplicate_films(films)
+
+    assert len(fused) == 1
+    assert sorted(s.cinema_slug for s in fused[0].present_in) == ["cinema-nido-dell-aquila", "uci-perugia"]
 
 
 def test_non_fonde_un_sequel_numerato_col_primo_film():
