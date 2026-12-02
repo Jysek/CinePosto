@@ -558,3 +558,7 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   servono finalmente il sito ufficiale (`buy_url` e `website` su `cinemasalapegasus.it`,
   `cinemapoliteamaterni.it`, `cinegatti.it/sale/nuovo-cinema-carpine/`). Le sale mute scendono a
   quattro: Astra di San Giustino (timeout), Don Bosco, Ed Lewis, Sant'Angelo.
+
+- **2026-12-02** — CI rossa sul solo `expo-doctor`: `expo-doctor@latest` pretendeva `expo ~58.1.1`
+  mentre il progetto era fermo alla 58.1.0. Patch allineata (`package.json` + lockfile), 20/20
+  controlli e export web verdi. Nessuna modifica di comportamento dell'app.
