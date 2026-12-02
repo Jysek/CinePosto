@@ -562,3 +562,4 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
 - **2026-12-02** — CI rossa sul solo `expo-doctor`: `expo-doctor@latest` pretendeva `expo ~58.1.1`
   mentre il progetto era fermo alla 58.1.0. Patch allineata (`package.json` + lockfile), 20/20
   controlli e export web verdi. Nessuna modifica di comportamento dell'app.
+- **2026-12-02** — verifica siti delle sale vs app (docs/reviews/verifica-siti-vs-app-2026-12-02.md): 26 sale × 7 date, 1369 tuple lette dai siti contro 1402 in produzione. 22 sale con conteggi identici; i delta sono la giornata odierna parziale, il drift serale di The Space dopo le 17:42 e titoli cosmetici. Un caso Esperia (HOME/Hexe il 3-4/12) resta da verificare. Locandine: 52/53 valide; corretto il poster mancante di «LA BAMBOLA» (Monicelli) e fuso il doppione «LA NOTTE FRAGOLE»/«La notte delle fragole». UI: 182/182 celle, 53/53 dettagli, 3/3 ricerche, 0 errori console. Scraper +2 test (471, 1 xfail).

@@ -117,3 +117,11 @@ Il connettore e i test funzionano, ma il ramo positivo usa un campione minimo di
 ### Ed Lewis ha una fonte eventi fragile e non paginata
 **Dove**: `scraper/scraper/connectors/cinema_ed_lewis.py` · **Prova**: `GET https://comune.montone.pg.it/eventi` del `2026-11-30` → il markup dichiara `total="205"` ma incorpora 6 eventi e `load-url` non è paginato · **Data**: `2026-11-30`
 La sala è attiva ma il programma esce su social/WhatsApp: il connettore legge solo la prima pagina di eventi comunali. Se il cinema pubblica con regolarità su un canale raggiungibile, sostituire la fonte. **Rimandato**: piano dedicato dopo la chiusura della copertura (decisione 2026-12-01), non si chiude in `copertura-100-sale`.
+
+### Esperia: il 3 e 4 dicembre alle 21:00 l'app mostra Hexe al posto di HOME
+**Dove**: scraper/scraper/connectors/cinema_esperia.py · **Prova**: GET https://cineposto.fly.dev/api/v1/showings?date_from=2026-12-03&date_to=2026-12-04 del 2026-12-02 → Esperia 21:00 = «Hexe - Il regno delle streghe»; GET https://www.cinemaesperiabastia.it/ nello stesso momento → 21:00 = «HOME» (film immersivo di 19 min, ilms/home/, in programmazione 12 nov – 4 dic) · **Data**: 2026-12-02
+Il connettore attuale, riletto sulla pagina attuale, estrae «HOME»: il delta non è riproducibile come bug di codice e potrebbe essere un aggiornamento della fonte dopo lo scrape delle 17:42. Verificare alla prossima run: se «Hexe» ricompare il 3-4/12, il difetto è nel connettore e va corretto con test.
+
+### Titoli cosmetici: The Space, UCI ed Esperia scrivono il film in modo diverso dall'app
+**Dove**: scraper/scraper/connectors/thespace.py, uci.py, cinema_esperia.py · **Prova**: GET delle fonti del 2026-12-02 → The Space SUCCEDER├Ç QUESTA NOTTE (mojibake) e SHREK - 25MO ANNIVERSARIO; UCI KEN IL GUERRIERO IL FILM C A e RISVEGLIO DI BOI NA; Esperia Hexe / Lorenzo troncati · **Data**: 2026-12-02
+Stesso film e stesso orario, forma diversa: non è un difetto di programmazione. La decisione «titolo unico o titolo per sala» resta aperta; per ora non si normalizzano i titoli solo per cosmeticità.

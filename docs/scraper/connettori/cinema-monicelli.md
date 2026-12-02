@@ -1,6 +1,6 @@
 # Cinema Mario Monicelli — scheda connettore
 
-> Verificato su `main` (`9501991`) il `2026-11-30`: costanti, connettore, test e fixture
+> Verificato su `main` (`58a1403`) il `2026-12-02`: costanti, connettore, test e fixture
 > confrontati col codice.
 
 > **Stato**: ✅ fonte ufficiale (HTML WordPress, nessun `schema.org`) · Ondata D2 ·
@@ -40,7 +40,8 @@ La tabella orari sta nella homepage, dentro una lista di card. Ogni card ha il t
 ```
 
 Il parser usa solo i tag semantici (`li` → `h4` titolo, `h5` orari), **non** le classi del
-tema: un restyling che conserva la struttura non lo rompe.
+tema: un restyling che conserva la struttura non lo rompe. La locandina è l'`<img>` della
+card: si prende il candidato più grande del `srcset` (il `src` è una miniatura 200-240 px).
 
 ## 3. Implementazione
 
@@ -58,7 +59,9 @@ Comportamento:
    nessuna euristica sul passaggio d'anno;
 4. le righe fuori finestra vengono scartate; se un film non ha proiezioni nella finestra non
    compare nel risultato;
-5. errori di rete → una voce in `ScrapeResult.errors`, mai un'eccezione.
+5. la locandina viene dall'`<img>` della card (`srcset` più grande, altrimenti `src`) e finisce
+   in `source_poster`; nessuna seconda richiesta;
+6. errori di rete → una voce in `ScrapeResult.errors`, mai un'eccezione.
 
 Costanti in `config.py` (già presenti): `MONICELLI_NAME`, `MONICELLI_SLUG`,
 `MONICELLI_BASE_URL`, `MONICELLI_URL`.
@@ -76,6 +79,7 @@ Registrazione in `main.py` a cura del padre dell'ondata.
 - `test_filters_showings_outside_the_requested_window`
 - `test_sends_the_project_user_agent_with_one_request`
 - `test_records_the_error_without_raising_when_homepage_is_unreachable`
+- `test_extracts_the_card_poster_preferring_the_largest_srcset_candidate`
 - `test_fetch_film_detail_is_not_needed`
 
 ## 5. Insidie note
