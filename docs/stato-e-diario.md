@@ -575,3 +575,5 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   `is_stale=false` e 26 fonti, web e `/api/v1/cinema` 200. Sale mute: quattro (Astra di San
   Giustino, Don Bosco, Ed Lewis, Sant'Angelo). Conteggi dei test allineati a 471 scraper in
   `AGENTS.md`, `README.md` e `docs/`.
+
+- **2026-12-03** - verifica 360 fonti vs app (docs/reviews/verifica-360-fonti-app-2026-12-03.md): D=2026-12-03, 26 sale x 8 date, due run complete A e B (1415 tuple sito, 1406 in app, drift 0), UI 182/182 celle, 45 poster HTTP e visivi. Finding: 4 P0 (Melies, 4 orari del 10/12), 9 P1 (Esperia HOME/HEXE confermato su due run, Detective Conan assente per UCI, indirizzo Pegasus), 134 P2 di titolo in 15 forme. Doppioni zero, schede sala 19/26 senza divergenze. Nessun file di codice toccato: gate dichiarati N/A.
