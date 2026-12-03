@@ -17,6 +17,9 @@ class ShowingOut(BaseModel):
     id: int
     date: date_type
     times: list[str]  # ["18:30", "21:00"]
+    # Forma del titolo pubblicata dalla sala; `null` quando coincide col canonico.
+    # Il client usa `display_title ?? film.title`.
+    display_title: str | None = None
     language: str | None = None
     screen: str | None = None
     buy_url: str | None = None

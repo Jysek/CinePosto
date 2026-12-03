@@ -1,6 +1,9 @@
 # Backend — Architettura tecnica
 
-> Verificato su `b27b223` (2026-11-29): `showing_service` è l'unica fonte della finestra di default
+> Verificato su `main` (`a31ee4d`) il `2026-12-03`: `showings` porta `display_title` e
+> `display_title_normalized` (forma del titolo per sala, ricerca inclusa), con migrazione
+> idempotente `migrate_display_title.py` chiamata dal seed.
+> Precedente `b27b223` (2026-11-29): `showing_service` è l'unica fonte della finestra di default
 > (oggi → +7 giorni) usata da `GET /showings` e da `GET /cinema/{slug}/showings`; `GET /film/{id}`
 > annida il cinema in `showings[]` (`ShowingWithCinema`, senza `film`).
 > Precedente: `cd3804c` (2026-11-19): tabella `dataset_meta` nel modello dati e
@@ -97,6 +100,8 @@ film_id       int  FK → films.id          ON DELETE CASCADE
 cinema_slug   str  FK → cinemas.slug      ON DELETE CASCADE
 date          date NOT NULL
 times         string NOT NULL              -- JSON array '["18:30","21:00"]'
+display_title string nullable             -- forma pubblicata dalla sala; NULL = canonico
+display_title_normalized string nullable -- normalize_title(display_title), per la ricerca
 language      string nullable              -- "ITA"/"ENG"/"ORIG-SUB"
 screen        string nullable
 buy_url       string nullable              -- source_url nel JSON scraper
@@ -106,6 +111,14 @@ removed_at    datetime nullable             -- archiviazione (soft delete), vedi
 UNIQUE(film_id, cinema_slug, date)
 INDEX  ix_showings_date, ix_showings_film, ix_showings_cinema
 ```
+
+> **Titolo per sala** (decisione 4): la forma pubblicata da una sala vive sullo spettacolo, non
+> sulla scheda film, che resta canonica. Nel JSON `display_title` è opzionale e c'è solo se diverso
+> dal canonico; il seed lo aggrega per `(film, cinema, data)` scegliendo la forma **più frequente**
+> (a pari merito la prima), calcola `display_title_normalized` con `normalize_title()` e scrive
+> `NULL` quando il campo manca. La ricerca (`film_repo.search_by_title`) somma al `LIKE` sul titolo
+> canonico un `EXISTS` su `showings.display_title_normalized`, restando esclusi film e spettacoli
+> archiviati. L'API lo espone da `ShowingOut` (ereditato da `ShowingDetail`/`ShowingWithCinema`).
 
 ### DatasetMeta (`dataset_meta`)
 PK fissata a **`1`** (`SINGLETON_ID`): una riga sola, che descrive il dataset di oggi e non la
@@ -166,7 +179,8 @@ scraper/output/showings.json → tabella showings
 2. films → upsert per identità a due segnali (chiave naturale, poi `wikidata_id` — tabella dei casi
    in [schema-mapping.md](schema-mapping.md) §2: mai `IntegrityError`, mai doppione quando i due
    segnali discordano); costruisci lookup `{titolo_stringa_JSON: id_intera_DB}`
-3. showings → usa lookup per risolvere `film_id` intera; upsert per (film_id, cinema_slug, date)
+3. showings → usa lookup per risolvere `film_id` intera; upsert per (film_id, cinema_slug, date),
+   aggregando orari e `display_title` (più frequente, pari merito la prima; assenza → NULL)
 4. dataset_meta → upsert della riga unica `id=1` con il `generated_at` di showings.json normalizzato
    in UTC naive, **nella stessa transazione degli showings**: il rollback lascia la data della run
    precedente. Il `generated_at` si valida prima di ogni scrittura: se manca, è senza offset o non
@@ -249,7 +263,7 @@ perché sono film che l'app mostra due volte.
 | Framework | FastAPI | Async, Pydantic integrato, Swagger auto |
 | ORM | SQLAlchemy 2.0 sync | Sufficiente per la scala, più semplice di async |
 | DB dev + prod | **SQLite** (D4) | Bassa concorrenza, lettura-pesante, zero ops |
-| Migrations | **nessun tool (niente Alembic)** | Le tabelle nascono con `Base.metadata.create_all` nel lifespan; le colonne nuove arrivano con un `ALTER TABLE` idempotente (`app/maintenance/migrate_removed_at.py`), perché il DB contiene storico e non si ricrea dal seed. Alembic va introdotto solo quando il DB non sarà più ricreabile (regola di `AGENTS.md`) |
+| Migrations | **nessun tool (niente Alembic)** | Le tabelle nascono con `Base.metadata.create_all` nel lifespan; le colonne nuove arrivano con un `ALTER TABLE` idempotente (`app/maintenance/migrate_removed_at.py`, `migrate_maps_place_url.py`, `migrate_display_title.py`), perché il DB contiene storico e non si ricrea dal seed. Alembic va introdotto solo quando il DB non sarà più ricreabile (regola di `AGENTS.md`) |
 | Arricchimento dati | **Wikidata via scraper** (D1) | Già fatto a monte, gratis, niente API key |
 | Scheduling | **Esterno** (systemd timer + `--once`) (D2/L3) | Backend resta stateless rispetto allo scraping |
 | Identità Cinema | **PK slug stringa** (D3) | Allineato JSON, URL parlanti |

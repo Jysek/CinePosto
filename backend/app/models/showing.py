@@ -46,6 +46,11 @@ class Showing(Base):
     date: Mapped[date_type] = mapped_column(Date, nullable=False)
     # times = JSON array serializzato, es: '["18:30","21:00"]'
     times: Mapped[str] = mapped_column(String, nullable=False)
+    # Forma del titolo pubblicata dalla sala (es. «SHREK - 25MO ANNIVERSARIO»).
+    # NULL significa che la sala non ha una forma diversa dal titolo canonico del Film.
+    display_title: Mapped[str | None] = mapped_column(String, nullable=True)
+    # Forma normalizzata per la ricerca (`normalize_title` del backend), calcolata al seed.
+    display_title_normalized: Mapped[str | None] = mapped_column(String, nullable=True)
     language: Mapped[str | None] = mapped_column(String, nullable=True)
     screen: Mapped[str | None] = mapped_column(String, nullable=True)
     buy_url: Mapped[str | None] = mapped_column(String, nullable=True)

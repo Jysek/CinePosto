@@ -172,8 +172,10 @@ def upsert(db: Session, data: dict) -> Showing:
         showing = Showing(**data)
         db.add(showing)
     else:
-        # Aggiorna orari, lingua, sala, url — questi cambiano tra scraping.
-        for key in ("times", "language", "screen", "buy_url"):
+        # Aggiorna orari, lingua, sala, url e titolo di sala — questi cambiano tra
+        # scraping. `display_title` segue la regola «assenza → NULL»: il seed passa
+        # sempre la chiave, così una forma sparita dai JSON non resta appesa.
+        for key in ("times", "language", "screen", "buy_url", "display_title", "display_title_normalized"):
             if key in data:
                 setattr(showing, key, data[key])
 

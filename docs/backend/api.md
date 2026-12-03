@@ -1,6 +1,9 @@
 # CinePosto — Contratto API (v1)
 
-> Verificato su `8d8323a` (2026-12-02): 26 sale coperte, nuova entrata il Cinema al Ridotto
+> Verificato su `main` (`a31ee4d`) il `2026-12-03`: gli spettacoli espongono `display_title`
+> (forma del titolo pubblicata dalla sala, `null` quando coincide col canonico), ereditato da
+> `ShowingDetail` e `ShowingWithCinema` (§3, §4.6, §4.8).
+> Precedente `8d8323a` (2026-12-02): 26 sale coperte, nuova entrata il Cinema al Ridotto
 > di Assisi; conteggi dei test 114 backend, 471 scraper (1 `xfail`).
 > Precedente: `0af560a` (2026-11-29): `GET /dataset` espone `sources[]` con i conteggi per sala,
 > mute comprese (§4.10).
@@ -121,6 +124,9 @@ Il progetto è **JavaScript** (`.js`), non TypeScript. Per avere comunque **auto
  * @property {number} id
  * @property {string} date           - "2026-07-02" — parseLo con new Date(date)
  * @property {string[]} times        - ["18:30", "21:00"]
+ * @property {string|null} display_title - forma del titolo pubblicata dalla sala
+ *   (es. "SHREK - 25MO ANNIVERSARIO", "Dune C.A."); `null` quando coincide col canonico.
+ *   Il client mostra `display_title ?? film.title`
  * @property {string|null} language  - "ITA" | "ENG" | "ORIG-SUB" | null
  * @property {string|null} screen    - "Sala 1"
  * @property {string|null} buy_url   - link diretto per acquisto biglietto
@@ -271,6 +277,7 @@ curl "http://localhost:8000/api/v1/cinema/postmodernissimo/showings?date_from=20
     "id": 128,
     "date": "2026-07-02",
     "times": ["18:30", "21:00"],
+    "display_title": null,
     "language": "ITA",
     "screen": "Sala 1",
     "buy_url": "https://www.postmodernissimo.com/...",
@@ -336,6 +343,10 @@ Uguale a `oggi` ma range più ampio (oggi → +6 giorni).
 duplicherebbe la stessa scheda una volta per sala e per data). Gli spettacoli tornano da oggi in
 poi, anche oltre i 7 giorni; l'app li filtra alla finestra del selettore date.
 
+Ogni spettacolo porta `display_title`: la forma del titolo pubblicata da quella sala, `null`
+quando coincide col titolo canonico del film (`title` in questa stessa risposta). Il seed la
+popola dal JSON dello scraper; il client usa `display_title ?? film.title`.
+
 **Esempio risposta**:
 ```json
 {
@@ -354,6 +365,7 @@ poi, anche oltre i 7 giorni; l'app li filtra alla finestra del selettore date.
       "id": 128,
       "date": "2026-07-02",
       "times": ["18:30"],
+      "display_title": null,
       "language": "ITA",
       "screen": "Sala 1",
       "buy_url": "https://...",
@@ -377,6 +389,9 @@ poi, anche oltre i 7 giorni; l'app li filtra alla finestra del selettore date.
 **Response**: `Film[]`
 
 Ricerca case-insensitive, ignora punteggiatura/accenti (es. "citta" trova "città").
+Trova anche le **forme di sala**: cercando `25MO` o `C.A.` torna il film che uno spettacolo
+pubblicizza con quella forma (`display_title`), senza perdere il match sul titolo canonico.
+Film e spettacoli archiviati restano esclusi.
 
 Uso principale: **barra ricerca** con debounce lato app (300ms) per non spammare.
 
@@ -405,7 +420,9 @@ Regole:
   date_to`). Un range invertito è un errore della richiesta, non una lista vuota.
 
 **Response**: `ShowingDetail[]` — include cinema e film annidati per ogni showing, in una sola
-chiamata per tutti i cinema.
+chiamata per tutti i cinema. Il campo `display_title` di ogni showing è la forma della sala
+(`null` quando coincide col canonico): con il filtro cinema attivo la card mostra quella, senza
+filtro il titolo canonico del film.
 
 **Esempio richiesta**:
 ```bash
@@ -677,6 +694,7 @@ Le percentuali qui sotto sono una **misura storica al 2026-07-02** sul dataset d
 | `film.director` | 95% (1/19 null) | Nascondi la riga *"Regia:"* |
 | `showing.language` | 89% | Nascondi il tag lingua (ITA/ENG/…) |
 | `showing.screen` | 89% | Nascondi "Sala X" |
+| `showing.display_title` | variabile | **Nullable by design**: `null` = la sala usa il canonico. Mostra `display_title ?? film.title`, mai `null` in UI |
 
 ### 🟠 SPESSO ma non sempre (69-74%) — SEMPRE fallback
 

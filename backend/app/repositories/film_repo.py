@@ -6,7 +6,7 @@ import logging
 import re
 import unicodedata
 
-from sqlalchemy import func, select
+from sqlalchemy import exists, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models.film import Film
@@ -89,11 +89,27 @@ def get_by_wikidata(db: Session, wikidata_id: str) -> Film | None:
 
 
 def search_by_title(db: Session, query: str, limit: int = 20) -> list[Film]:
-    """Ricerca 'contains' sul titolo normalizzato. Esclude gli archiviati."""
+    """Ricerca 'contains' sul titolo canonico **e** sulle forme di sala.
+
+    Il match canonico resta quello di sempre (`Film.title_normalized`). In più un
+    `EXISTS` su `showings.display_title_normalized` trova il film anche quando la
+    forma cercata è quella pubblicata da una sala («25MO», «C.A.»), senza perdere
+    la scheda canonica. Solo film e spettacoli attivi: un film archiviato non
+    compare, e uno spettacolo archiviato non riporta in vita il suo film.
+    """
     q_norm = normalize_title(query)
+    pattern = f"%{q_norm}%"
+    display_match = exists().where(
+        Showing.film_id == Film.id,
+        Showing.display_title_normalized.like(pattern),
+        Showing.removed_at.is_(None),
+    )
     stmt = (
         select(Film)
-        .where(Film.removed_at.is_(None), Film.title_normalized.like(f"%{q_norm}%"))
+        .where(
+            Film.removed_at.is_(None),
+            or_(Film.title_normalized.like(pattern), display_match),
+        )
         .order_by(Film.title)
         .limit(limit)
     )

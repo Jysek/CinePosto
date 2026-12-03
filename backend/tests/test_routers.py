@@ -12,6 +12,7 @@ from app.models.cinema import Cinema
 from app.models.film import Film
 from app.models.showing import Showing
 from app.repositories import dataset_meta_repo
+from app.repositories.film_repo import normalize_title
 
 # ============ /health ============
 
@@ -127,6 +128,56 @@ def test_film_detail_showings_carry_cinema_and_omit_film(client, session, sample
     assert len(body["showings"]) == 1
     assert body["showings"][0]["cinema"]["slug"] == sample_cinema.slug
     assert "film" not in body["showings"][0]
+
+
+# ============ Titolo per sala (`display_title`) ============
+
+DISPLAY_FORM = "SHREK - 25MO ANNIVERSARIO"
+
+
+def _showing_with_display(session, cinema, film, display_title: str | None) -> Showing:
+    """Spettacolo con (o senza) la forma pubblicata dalla sala."""
+    showing = Showing(
+        film_id=film.id,
+        cinema_slug=cinema.slug,
+        date=date.today(),
+        times='["20:00"]',
+        display_title=display_title,
+        display_title_normalized=normalize_title(display_title) if display_title else None,
+    )
+    session.add(showing)
+    session.commit()
+    return showing
+
+
+def test_film_detail_showings_expose_display_title(client, session, sample_film, sample_cinema):
+    """/film/{id} porta la forma della sala su ogni showing; il titolo del film resta canonico."""
+    _showing_with_display(session, sample_cinema, sample_film, DISPLAY_FORM)
+
+    body = client.get(f"/api/v1/film/{sample_film.id}").json()
+
+    assert body["title"] == sample_film.title
+    assert body["showings"][0]["display_title"] == DISPLAY_FORM
+
+
+def test_showings_endpoint_exposes_display_title(client, session, sample_film, sample_cinema):
+    """/showings espone `display_title` accanto al film canonico annidato."""
+    _showing_with_display(session, sample_cinema, sample_film, DISPLAY_FORM)
+
+    body = client.get("/api/v1/showings", params={"date": date.today().isoformat()}).json()
+
+    assert len(body) == 1
+    assert body[0]["film"]["title"] == sample_film.title
+    assert body[0]["display_title"] == DISPLAY_FORM
+
+
+def test_display_title_is_null_when_it_matches_the_canonical_title(client, session, sample_film, sample_cinema):
+    """Forma uguale al canonico → il campo è presente ma `null`: il client ripiega sul titolo."""
+    _showing_with_display(session, sample_cinema, sample_film, None)
+
+    body = client.get(f"/api/v1/film/{sample_film.id}").json()
+
+    assert body["showings"][0]["display_title"] is None
 
 
 # ============ /api/v1/showings ============

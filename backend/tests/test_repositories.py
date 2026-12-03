@@ -354,6 +354,79 @@ def test_search_by_title_ignora_accenti(session):
     assert result[0].title == "Città Perduta"
 
 
+# ============ FilmRepository — ricerca per forma di sala ============
+
+
+def _add_film_with_display(
+    session,
+    cinema,
+    title: str,
+    display_title: str,
+    *,
+    film_removed: bool = False,
+    showing_removed: bool = False,
+) -> Film:
+    """Film + spettacolo con una forma di sala, per i test della ricerca."""
+    film = Film(title=title, title_normalized=film_repo.normalize_title(title), year=2026)
+    if film_removed:
+        film.removed_at = datetime.now()
+    session.add(film)
+    session.flush()
+    showing = Showing(
+        film_id=film.id,
+        cinema_slug=cinema.slug,
+        date=date.today(),
+        times='["20:00"]',
+        display_title=display_title,
+        display_title_normalized=film_repo.normalize_title(display_title),
+    )
+    if showing_removed:
+        showing.removed_at = datetime.now()
+    session.add(showing)
+    session.commit()
+    return film
+
+
+def test_search_by_title_finds_film_by_its_display_title(session, sample_cinema):
+    """La forma della sala («25MO») trova il film anche se il titolo canonico è un altro."""
+    film = _add_film_with_display(session, sample_cinema, "Shrek", "SHREK - 25MO ANNIVERSARIO")
+
+    result = film_repo.search_by_title(session, "25mo")
+
+    assert [f.id for f in result] == [film.id]
+
+
+def test_search_by_title_keeps_the_canonical_match(session, sample_cinema):
+    """La forma di sala non fa perdere il match sul titolo canonico della scheda."""
+    film = _add_film_with_display(session, sample_cinema, "Shrek", "SHREK - 25MO ANNIVERSARIO")
+
+    result = film_repo.search_by_title(session, "shrek")
+
+    assert [f.id for f in result] == [film.id]
+
+
+def test_search_by_title_finds_film_by_the_uci_display_form(session, sample_cinema):
+    """«C.A.» (la forma UCI) trova il film; anche il canonico continua a trovarlo."""
+    film = _add_film_with_display(session, sample_cinema, "Dune", "Dune C.A.")
+
+    assert [f.id for f in film_repo.search_by_title(session, "C.A.")] == [film.id]
+    assert [f.id for f in film_repo.search_by_title(session, "dune")] == [film.id]
+
+
+def test_search_by_title_hides_a_film_archived_even_if_the_display_title_matches(session, sample_cinema):
+    """Un film archiviato non compare, anche se uno spettacolo ha la forma cercata."""
+    _add_film_with_display(session, sample_cinema, "Shrek", "SHREK - 25MO ANNIVERSARIO", film_removed=True)
+
+    assert film_repo.search_by_title(session, "25mo") == []
+
+
+def test_search_by_title_hides_the_form_of_an_archived_showing(session, sample_cinema):
+    """Uno spettacolo archiviato non riporta in vita il suo film nella ricerca."""
+    _add_film_with_display(session, sample_cinema, "Shrek", "SHREK - 25MO ANNIVERSARIO", showing_removed=True)
+
+    assert film_repo.search_by_title(session, "25mo") == []
+
+
 def test_list_in_programming(session, sample_film):
     """list_in_programming restituisce film con almeno un showing nel range."""
     # Cinema di test

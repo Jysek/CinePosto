@@ -31,6 +31,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.database import Base, SessionLocal, engine
+from app.maintenance.migrate_display_title import ensure_display_title_column
 from app.maintenance.migrate_maps_place_url import ensure_maps_place_url_column
 from app.maintenance.migrate_removed_at import ensure_removed_at_columns
 from app.models import Cinema, Film, Showing  # noqa: F401
@@ -213,6 +214,27 @@ def _shared_wikidata_pairs(db: Session) -> list[str]:
     return _pairs_by_group(rows)
 
 
+def _most_frequent_display_title(forms: list[str]) -> str | None:
+    """Forma del titolo più frequente fra quelle della stessa riga; a pari merito la prima.
+
+    Una riga `(film, cinema, data)` ne porta una sola (decisione 4 del brief): due
+    forme dello stesso film nello stesso giorno e sala non sono rappresentabili
+    entrambe. L'ordine dei JSON decide il pari merito, così la scelta è deterministica.
+    """
+    if not forms:
+        return None
+    counts: dict[str, int] = {}
+    for form in forms:
+        counts[form] = counts.get(form, 0) + 1
+
+    best_form = forms[0]
+    best_count = counts[best_form]
+    for form in forms:
+        if counts[form] > best_count:
+            best_form, best_count = form, counts[form]
+    return best_form
+
+
 def _seed_showings(
     db: Session, data: dict, film_lookup: dict[str, int]
 ) -> tuple[int, dict[str, set[tuple[int, date]]]]:
@@ -224,6 +246,11 @@ def _seed_showings(
     solo l'ultima sala, perdendo tutti gli altri orari. Qui li uniamo in un'unica
     riga. `screen` si conserva solo se proviene da un'unica sala (altrimenti e'
     ambiguo e viene omesso). Salta le righe orfane (film_id JSON non trovato).
+
+    Anche `display_title` si aggrega sulla stessa chiave: vince la forma più
+    frequente fra le sale, a pari merito la prima incontrata. Se nessuna sala porta
+    una forma propria il campo resta NULL, e l'upsert azzera quello di una run
+    precedente (assenza → NULL).
 
     Ritorna (numero, chiavi importate per cinema) con le coppie (film_id, date) che
     servono alla riconciliazione: per ogni cinema sono il "tenuto" di questa run.
@@ -255,6 +282,7 @@ def _seed_showings(
                 "date": showing_date,
                 "times": [],
                 "screens": set(),
+                "display_titles": [],
                 "language": entry.get("language"),
                 "buy_url": entry.get("buy_url") or entry.get("source_url"),
             }
@@ -264,6 +292,9 @@ def _seed_showings(
                 agg["times"].append(t)
         if entry.get("screen"):
             agg["screens"].add(entry["screen"])
+        display_raw = (entry.get("display_title") or "").strip()
+        if display_raw:
+            agg["display_titles"].append(display_raw)
         if not agg["language"] and entry.get("language"):
             agg["language"] = entry.get("language")
         if not agg["buy_url"]:
@@ -273,6 +304,7 @@ def _seed_showings(
     for agg in aggregated.values():
         agg["times"].sort()
         screen = next(iter(agg["screens"])) if len(agg["screens"]) == 1 else None
+        display_title = _most_frequent_display_title(agg["display_titles"])
         showing_repo.upsert(
             db,
             {
@@ -283,6 +315,8 @@ def _seed_showings(
                 "language": agg["language"],
                 "screen": screen,
                 "buy_url": agg["buy_url"],
+                "display_title": display_title,
+                "display_title_normalized": film_repo.normalize_title(display_title) if display_title else None,
             },
         )
         keys_by_cinema.setdefault(agg["cinema_slug"], set()).add((agg["film_id"], agg["date"]))
@@ -421,6 +455,8 @@ def seed_from_json(
     # Colonna nuova sul DB esistente: stessa regola di `removed_at` — ALTER TABLE
     # idempotente invece di ricreare il database.
     ensure_maps_place_url_column(db.connection())
+    # Forma del titolo per sala (decisione 4): colonne nuove su `showings`.
+    ensure_display_title_column(db.connection())
 
     cinemas_data = _load_json(output_dir / "cinemas.json")
     films_data = _load_json(output_dir / "films.json")

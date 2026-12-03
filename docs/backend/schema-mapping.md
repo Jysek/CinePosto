@@ -1,6 +1,9 @@
 # Schema mapping — JSON scraper → DB backend
 
-> Verificato su `09ae080` (2026-11-30): sinossi ridotta a testo semplice al confine del seed,
+> Verificato su `main` (`a31ee4d`) il `2026-12-03`: titolo per sala (`display_title` +
+> `display_title_normalized`) dal JSON alla colonna `showings` e da lì all'API (§3); migrazione
+> idempotente `ensure_display_title_column` (§4.1).
+> Precedente `09ae080` (2026-11-30): sinossi ridotta a testo semplice al confine del seed,
 > confronto sul testo semplice, titolo visibile aggiornato a chiave naturale invariata e campi
 > vuoti che non sovrascrivono (§2). Restano validi `dataset_meta` (§3.1) e l'ordine del seed (§4, §5).
 
@@ -197,7 +200,8 @@ Regole di dettaglio:
       "cinema_slug": "postmodernissimo",
       "date": "2026-06-25",
       "times": ["18:30"],
-      "source_url": "https://www.postmodernissimo.com/films/ricchi-..."
+      "source_url": "https://www.postmodernissimo.com/films/ricchi-...",
+      "display_title": "Ricchi da morire - Delitti in famiglia"
     },
     ...
   ]
@@ -213,6 +217,8 @@ Regole di dettaglio:
 | `date` (ISO string) | `date` (date) | `date.fromisoformat(...)` |
 | `times` (array di "HH:MM") | `times` (string JSON) | `json.dumps(times, separators=(",",":"))` |
 | `source_url` | `buy_url` | |
+| `display_title` | `display_title` | nullable. Forma del titolo **pubblicata dalla sala** (es. `SHREK - 25MO ANNIVERSARIO`, `Dune C.A.`). Il JSON la emette **solo se diversa dal canonico**; assente → `NULL`, e la scheda Film resta la fonte del titolo mostrato |
+| — | `display_title_normalized` | calcolata **al seed** con `normalize_title()` del backend (mai presa dal JSON): è la chiave `LIKE` della ricerca per forma di sala |
 | `language` | `language` | nullable; presente per The Space, assente altrove |
 | `screen` | `screen` | nullable; conservato solo se proviene da un'unica sala (vedi sotto) |
 | — | `scraped_at` | default `now()` |
@@ -225,6 +231,14 @@ vincere l'ultima sala, **perdendo gli orari delle precedenti**. Il seed quindi r
 per `(film_db_id, cinema_slug, date)`, unisce tutti gli orari in un'unica riga (dedup + sort) e
 fa un solo upsert per gruppo.
 
+**Titolo per sala — una sola forma per riga.** Anche `display_title` confluisce
+nell'aggregazione: se più sale della stessa `(film, cinema, data)` portano forme diverse, vince
+la **più frequente** e a **pari merito la prima** incontrata nell'ordine dei JSON (decisione 4 del
+brief). Due forme dello stesso film nello stesso giorno e sala non sono rappresentabili entrambe:
+è un limite dichiarato. Se nessuna porta una forma propria, il campo è `NULL` e l'upsert azzera
+quello di una run precedente (**assenza → NULL**). La forma normalizzata si calcola qui con il
+`normalize_title()` del backend, non si legge dal JSON.
+
 ```pseudo
 aggregated = {}   # chiave: (film_db_id, cinema_slug, date) → record aggregato
 per ogni record showing nel JSON:
@@ -234,17 +248,21 @@ per ogni record showing nel JSON:
         continue
 
     key = (film_db_id, record["cinema_slug"], date.fromisoformat(record["date"]))
-    agg = aggregated.setdefault(key, {"times": [], "screens": set(), "language": None, "buy_url": None})
+    agg = aggregated.setdefault(key, {"times": [], "screens": set(), "display_titles": [],
+                                      "language": None, "buy_url": None})
     for t in record["times"]:              # unisce gli orari di tutte le sale
         if t and t not in agg["times"]:   # dedup
             agg["times"].append(t)
     if record.get("screen"):               # raccoglie le sale distinte
         agg["screens"].add(record["screen"])
+    if record.get("display_title"):        # forme di sala, per l'aggregazione
+        agg["display_titles"].append(record["display_title"])
     if not agg["language"] and record.get("language"):
         agg["language"] = record["language"]
     agg["buy_url"] = agg["buy_url"] or record.get("source_url")
 
 per ogni (key, agg) in aggregated:
+    display_title = forma_piu_frequente(agg["display_titles"])   # pari merito: la prima
     showing_repo.upsert(db, {
         "film_id":     key[0],
         "cinema_slug": key[1],
@@ -254,9 +272,18 @@ per ogni (key, agg) in aggregated:
         # screen ambiguo se lo stesso film è in più sale → None
         "screen":      next(iter(agg["screens"])) if len(agg["screens"]) == 1 else None,
         "buy_url":     agg["buy_url"],
+        "display_title":            display_title,          # None = forma canonica
+        "display_title_normalized": normalize_title(display_title) if display_title else None,
     })
-    # SELECT by (film_id, cinema_slug, date) → UPDATE times/language/screen/buy_url, oppure INSERT
+    # SELECT by (film_id, cinema_slug, date) → UPDATE times/language/screen/buy_url/display_title,
+    # oppure INSERT. La chiave è sempre presente nel payload: una forma sparita diventa NULL.
 ```
+
+La ricerca (`GET /film/search`) usa il `LIKE` sul titolo canonico **più** un `EXISTS` su
+`showings.display_title_normalized`: cercando `25MO` o `C.A.` si trova la scheda film, e il match
+canonico non si perde. Film e spettacoli archiviati restano esclusi (vedi `film_repo.search_by_title`).
+La colonna esce anche dall'API: `ShowingOut.display_title` (`null` quando coincide col canonico),
+ereditato da `ShowingDetail` e `ShowingWithCinema` — vedi [api.md](api.md) §3, §4.6, §4.8.
 
 ### 3.1 `generated_at` di `showings.json` → tabella `dataset_meta`
 
@@ -327,7 +354,9 @@ anni lo stesso film torna al cinema e voglio riusare/risalire ai dati vecchi»).
 
 Le colonne che si aggiungono **dopo** il primo schema arrivano con migrazioni **idempotenti**
 (`app/maintenance/`: `ALTER TABLE` solo se la colonna manca): `removed_at` su films/showings per
-l'archiviazione, `maps_place_url` su cinemas per la place URL di Google Maps. Il DB contiene
+l'archiviazione, `maps_place_url` su cinemas per la place URL di Google Maps,
+`display_title`/`display_title_normalized` su showings per il titolo di sala
+(`migrate_display_title.py`, chiamata dal seed prima di leggere i JSON). Il DB contiene
 storico e non si ricrea dal seed, quindi qui non serve `create_all` da zero né Alembic.
 Interruttore dell'archiviazione: `seed_archive_enabled` nella config del backend.
 
@@ -373,7 +402,8 @@ SELECT * FROM films WHERE wikidata_id = 'Q97154362';
 -- year=2024, director='Denis Villeneuve', runtime_minutes=166, ...
 
 SELECT * FROM showings WHERE film_id = 42 AND date = '2026-06-30';
--- id=789, film_id=42, cinema_slug='uci-perugia', times='["18:00","21:30"]'
+-- id=789, film_id=42, cinema_slug='uci-perugia', times='["18:00","21:30"]',
+-- display_title=NULL (in questa riga nessuna sala pubblica una forma diversa dal canonico)
 ```
 
 **Risposta endpoint `GET /api/v1/film/42`** (schema `FilmDetail` — gli `showings` sono `ShowingOut`, piatti; per gli oggetti `cinema`/`film` annidati vedi `GET /showings` in [api.md](api.md)):
@@ -386,7 +416,8 @@ SELECT * FROM showings WHERE film_id = 42 AND date = '2026-06-30';
   "runtime_minutes": 166,
   "director": "Denis Villeneuve",
   "showings": [
-    { "id": 789, "date": "2026-06-30", "times": ["18:00", "21:30"], "language": "ITA", "screen": null, "buy_url": null }
+    { "id": 789, "date": "2026-06-30", "times": ["18:00", "21:30"], "display_title": null,
+      "language": "ITA", "screen": null, "buy_url": null }
   ]
 }
 ```
