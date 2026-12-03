@@ -1,6 +1,6 @@
 # Brief — Fix dei finding della verifica 360 fonti vs app
 
-> Verificato su `main` (`1c5a0e9`) il `2026-12-03`. Classe `L`, stile `full`.
+> Verificato su `main` (`a31ee4d`) il `2026-12-03`. Classe `L`, stile `full`.
 > Referto di partenza: [`verifica-360-fonti-app-2026-12-03.md`](../../reviews/verifica-360-fonti-app-2026-12-03.md).
 > Brief del ciclo diagnostico: [`../verifica-360-fonti-app/plan-brief.md`](../verifica-360-fonti-app/plan-brief.md).
 > Problemi aperti: [`../../problemi-aperti.md`](../../problemi-aperti.md).
@@ -19,7 +19,7 @@ non è un difetto.
 |---|---|
 | Il referto conta 147 finding: 4 P0 (Melies 10/12), 9 P1 (Esperia 3-4/12, Conan 7-9/12), 134 P2 di titolo in 15 forme | `docs/reviews/verifica-360-fonti-app-2026-12-03.md:14`, tabella `:291-320` |
 | Le divergenze di scheda sala sono 7: nome (Astra Gubbio, Corso, Clarici ×2), indirizzo (Frau, Pegasus, Ridotto) | referto `:276-285`; valori attuali in `scraper/scraper/config.py:165,175,185,206,216,245,302` |
-| Dopo il referto il codice non è cambiato: solo documenti | `git log --oneline 208a5f1..HEAD` → 4 commit `docs`; `git diff --stat` solo `docs/` |
+| Dopo il referto il codice non è cambiato: solo documenti | `git log --oneline 208a5f1..HEAD` → 5 commit `docs`; `git diff --stat` solo `docs/` |
 | L'albero è sporco su 4 JSON di output, non prodotti da questo ciclo | `git status --short` → `M scraper/output/{cinemas,films,movies,showings}.json` |
 | Il telefono esiste nel modello e nell'API ma non è mai popolato né mostrato | `backend/app/models/cinema.py:34`, `backend/app/schemas/cinema.py:21`, `backend/app/seed_from_json.py:98`; 0 occorrenze in `scraper/output/cinemas.json`; nessun riferimento al campo `phone` in `app/src` |
 | Esperia delega al parser microdata condiviso: il 21:00 finisce sulla scheda sbagliata | `scraper/scraper/connectors/cinema_esperia.py:48-86` |
@@ -73,6 +73,25 @@ non è un difetto.
 
 Le decisioni 1-30 del brief diagnostico restano valide, tranne la 26 («zero fix»), che questo ciclo
 sostituisce.
+
+### Aggiornamenti del 2026-12-03 (lock del piano)
+
+- **Decisione 6 estesa a tutte le fonti.** Melies 10/12 (P0) e Conan (P1) hanno lo stesso segno: il
+  sito pubblica dopo la run delle 03:00. Se la run live lo conferma, la cura è spostare l'unica run
+  giornaliera alle **09:00 Europe/Rome** (`deploy/fly_entrypoint.py`, timer systemd, documenti);
+  nessuna seconda run. Il resto della decisione 6 resta valido.
+- **Decisione 11 corretta.** «DB ricreato dal seed» vale in locale; in produzione il DB conserva lo
+  storico e la colonna nuova arriva con un `ALTER TABLE` idempotente nel pattern
+  `backend/app/maintenance/migrate_*.py`. Nessun Alembic, nessuna perdita di dati.
+- **Decisione 4 precisata.** Il campo si chiama `display_title`; nel JSON è opzionale e valorizzato
+  **solo se diverso** dal titolo canonico. Nel DB ci sono `display_title` e
+  `display_title_normalized` (calcolata al seed con il `normalize_title` del backend) per la ricerca.
+  Una riga `(film, cinema, data)` porta una sola forma: se ne confluiscono più d'una vince la più
+  frequente, a pari merito la prima. Limite dichiarato nel referto: due forme dello stesso film nello
+  stesso giorno e sala non sono rappresentabili entrambe.
+- **Decisione 5 precisata.** La forma della sala si vede nella **griglia Home con il filtro cinema
+  attivo** (card e ordinamento) e come **sottotitolo nel gruppo cinema** del dettaglio; l'eroe e la
+  testa del dettaglio restano canonici; `SearchTab` non cambia.
 
 ## Vincoli
 
