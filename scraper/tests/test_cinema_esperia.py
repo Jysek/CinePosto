@@ -85,6 +85,22 @@ def test_tags_showings_with_cinema_name_and_slug():
     assert showing.cinema_slug == "cinema-esperia"
 
 
+def test_home_2100_stays_home_and_does_not_become_hexe():
+    # Fixture del 2026-12-03: l'evento HOME delle 21:00 vive accanto a Hexe.
+    # Deve restare HOME e non finire sulla scheda di Hexe.
+    films = CinemaEsperiaConnector()._extract(_load("esperia_home_2026-12-03.html"))
+
+    home = _by_title(films, "HOME")
+    hexe = _by_title(films, "Hexe")
+
+    assert [(showing.date, showing.times) for showing in home.present_in] == [
+        ("2026-12-03", ["21:00"]),
+        ("2026-12-04", ["21:00"]),
+    ]
+    assert home.duration == "19 min"
+    assert not any("21:00" in showing.times for showing in hexe.present_in)
+
+
 def test_returns_no_duration_when_iso_duration_is_malformed():
     # Il sito pubblica "PT84 minM": prefisso ISO con corpo irriconoscibile,
     # quindi meglio nessuna durata che una stringa scartata dal normalizer.

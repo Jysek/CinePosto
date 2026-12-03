@@ -1,7 +1,7 @@
 # CineGatti — scheda connettore (Méliès e Sant'Angelo)
 
-> Verificato su `main` (`eff6937`) il `2026-11-30`: fixture delle due pagine `/sale/`,
-> microdata `ScreeningEvent` letti staticamente, test offline verdi.
+> Verificato su `main` (`eff6937`) il `2026-11-30`; aggiornato il `2026-12-03` con le fixture
+> `cinegatti_melies_2026-12-03.html` e `cinegatti_film_xliv.html` (titoli troncati e pagina film).
 
 ## 1. Identità
 
@@ -45,6 +45,9 @@ Esito del 2026-11-30 con lo User-Agent del progetto:
 | Méliès | 16 | 6 | 16 | 2026-11-30 → 2026-12-06 |
 | Sant'Angelo | 0 | 0 | 0 | nessuna programmazione osservata |
 
+La fixture del 2026-12-03 registra invece 3 film (Lei che brilla nella battaglia, Butterfly Jam,
+XLIV Primo Piano sull'Autore) e serve a coprire il titolo troncato e la sua pagina film.
+
 Il connettore non fa richieste extra per la sala vuota: zero `ScreeningEvent` = lista vuota
 e nessun errore.
 
@@ -58,6 +61,10 @@ e nessun errore.
    - `GET` della pagina `/sale/<slug>/` con `retry_request`, sessione con `PROJECT_USER_AGENT`;
    - `extract_screening_events(html, url, cinema=name, cinema_slug=slug)`;
    - `filter_films_to_dates` sulla finestra richiesta;
+   - `_resolve_truncated_titles`: per ogni film con titolo tagliato (ellissi finale o `???`)
+     legge **una sola** pagina film e sostituisce il titolo con `h1.film-title`, poi
+     `og:title`/`<title>` senza il suffisso del sito; un errore è non fatale (warning nei log,
+     il titolo della sala resta com'è) e i titoli completi non generano richieste;
    - `fill_synopses_from_film_pages` sulla pagina `/films/<slug>/` del primo spettacolo
      (una GET per trama debole, `base_url=CINEGATTI_BASE_URL`);
    - qualsiasi eccezione di rete/parsing diventa `make_error(..., "scrape", url=...)` e
@@ -72,9 +79,11 @@ Registrazione delle due istanze in `main.py` (a cura del padre, passo 18), una p
 - **`location.name` è inutilizzabile**: nella fixture registrata il nome del `MovieTheater`
   è mojibake (`Cinema MǸli��s`). Il connettore passa nome e slug espliciti e non legge
   `location.name`, quindi il problema non arriva all'output.
-- **Titoli troncati dalla fonte**: il tema taglia i titoli lunghi con `...`
-  (es. `Una giornata maledettamente...`). Non è un errore di parsing: il connettore non
-  conosce il titolo completo e la deduplica cross-cinema può non combaciare.
+- **Titoli troncati dalla fonte**: il tema taglia i titoli lunghi con `...` o `???`
+  (es. `Una giornata maledettamente...`, `XLIV PRIMO PIANO SULL’AUTORE...`). Il connettore
+  risolve la forma piena dalla pagina film linkata (`h1.film-title`, poi `og:title`/`<title>`
+  senza il suffisso del sito): una richiesta per film troncato, nessuna per i titoli completi.
+  Se la pagina film non risponde, il titolo della sala resta com'è e l'errore non è fatale.
 - **`director` con spazi e valori sporchi** (`" Ti West."`, `"Kiko.Co"`): è il dato della
   fonte, non viene ripulito oltre `html.unescape`.
 - **`description` spesso vuota o una nota breve** («Domenica 22 … Cineforum a cura del FAI»):
@@ -87,8 +96,10 @@ Registrazione delle due istanze in `main.py` (a cura del padre, passo 18), una p
 
 ## 5. Test
 
-`scraper/tests/test_cinegatti.py`, fixture `tests/fixtures/cinegatti_melies.html` e
-`tests/fixtures/cinegatti_santangelo.html` (una GET per pagina, 2026-11-30).
+`scraper/tests/test_cinegatti.py`, fixture `tests/fixtures/cinegatti_melies.html`,
+`tests/fixtures/cinegatti_santangelo.html` (una GET per pagina, 2026-11-30) e
+`tests/fixtures/cinegatti_melies_2026-12-03.html` + `tests/fixtures/cinegatti_film_xliv.html`
+(titolo troncato e pagina film, 2026-12-03).
 
 Test offline su HTTP mockato (`responses`):
 
@@ -102,6 +113,9 @@ Test offline su HTTP mockato (`responses`):
 - `test_returns_error_result_when_page_unreachable`
 - `test_replaces_weak_description_with_first_article_paragraph_of_film_page`
 - `test_keeps_original_description_when_film_page_fails`
+- `test_resolves_truncated_title_from_linked_film_page` — `XLIV ...` → forma piena dalla
+  fixture `cinegatti_film_xliv.html`, una sola richiesta
+- `test_does_not_request_film_pages_when_titles_are_complete` — titoli completi → zero richieste
 - `test_fetch_film_detail_is_not_needed_for_sale_page_metadata`
 
 Esecuzione: `cd scraper && python -m pytest tests/test_cinegatti.py -q`.

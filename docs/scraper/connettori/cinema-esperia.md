@@ -1,7 +1,8 @@
 # Cinema Esperia — scheda connettore
 
-> Verificato sulla fixture `esperia_home.html` scaricata il `2026-11-30` con lo User-Agent del
-> progetto. La programmazione osservata copre il 1 e il 2 dicembre 2026.
+> Verificato sulle fixture `esperia_home.html` (2026-11-30) e
+> `esperia_home_2026-12-03.html` (2026-12-03) con lo User-Agent del progetto. La programmazione
+> osservata copre il 1-2 dicembre 2026 e il 3-4 dicembre 2026.
 
 ## 1. Identità
 
@@ -25,6 +26,11 @@ Costanti in `config.py`: `ESPERIA_NAME`, `ESPERIA_SLUG`, `ESPERIA_BASE_URL`, `ES
   `extract_screening_events`; il filtro per data usa `filter_films_to_dates`; le trame deboli
   sono completate da `fill_synopses_from_film_pages` (una richiesta per film, pagina
   `/films/<slug>/`).
+- **Titolo dell'evento**: il nome di `ScreeningEvent` (`itemprop=name`) è la verità. Il `Movie`
+  antenato completa solo i metadati (poster, durata, regia, trama) e non scavalca mai il titolo.
+  Serve perché la pagina può annidare l'evento di un film dentro la scheda di un altro (l'evento
+  HOME delle 21:00 finiva sulla scheda Hexe); con la precedenza inversa l'orario viene
+  attribuito al film sbagliato. `workPresented` resta solo un ripiego se manca il nome.
 
 Esempio reale del markup (semplificato):
 
@@ -52,6 +58,11 @@ Esempio reale del markup (semplificato):
   (`phase="detail"`), il film resta con la descrizione originale.
 - **Finestra corta**: la fixture copre due giorni; il connettore non inventa date fuori da
   `filter_films_to_dates`.
+- **Evento annidato nella scheda sbagliata**: nella fixture del 2026-12-03 l'evento HOME delle
+  21:00 vive accanto a Hexe; il caso dell'annidamento nel `Movie` sbagliato è coperto dal test
+  sintetico in `test_schema_org.py`. Il parser legge prima il nome dell'evento e usa l'antenato
+  solo per i metadati; un titolo preso dall'antenato riporterebbe l'orario sulla scheda
+  sbagliata.
 - Nessuna classe CSS del tema viene usata dal parser: si leggono solo gli attributi `itemprop`.
 
 ## 4. Test
@@ -62,6 +73,8 @@ Esempio reale del markup (semplificato):
 - `test_returns_real_times_for_la_notte_delle_fragole_on_both_days` — date e orari reali;
 - `test_filters_events_outside_requested_dates` — filtro per data;
 - `test_tags_showings_with_cinema_name_and_slug` — nome e slug sugli `Showing`;
+- `test_home_2100_stays_home_and_does_not_become_hexe` — HOME delle 21:00 resta HOME, Hexe non
+  eredita l'orario;
 - `test_returns_no_duration_when_iso_duration_is_malformed` — durata `PT84 minM` → `None`;
 - `test_returns_error_result_when_homepage_unreachable` — `scrape()` non solleva, errore in
   `ScrapeResult.errors` con `phase="scrape"`;

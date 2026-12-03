@@ -198,6 +198,27 @@ def test_falls_back_to_microdata_when_jsonld_is_malformed():
     assert films[0].present_in[0].date == "2026-09-20"
 
 
+def test_microdata_event_name_wins_over_ancestor_movie_title():
+    # Esperia: l'evento delle 21:00 è HOME ma sta dentro la scheda del Movie Hexe.
+    # Il nome dell'evento è la verità; l'antenato completa solo i metadati.
+    html = """
+    <div itemscope itemtype="http://schema.org/Movie">
+      <meta itemprop="name" content="Hexe"/>
+      <meta itemprop="duration" content="PT120M"/>
+      <meta itemprop="director" content="Jason Hand"/>
+      <div itemscope itemtype="http://schema.org/ScreeningEvent">
+        <meta itemprop="name" content="HOME"/>
+        <span itemprop="startDate" content="2026-12-03T21:00:00+00:00">21:00</span>
+      </div>
+    </div>
+    """
+    films = extract_screening_events(html, "https://example.org/")
+
+    assert [film.title for film in films] == ["HOME"]
+    assert films[0].duration == "120 min"
+    assert films[0].director == "Jason Hand"
+
+
 def test_returns_empty_list_when_page_has_no_screening_events():
     html = "<html><body><p>Nessuna programmazione disponibile</p></body></html>"
 

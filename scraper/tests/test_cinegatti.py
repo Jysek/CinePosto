@@ -17,9 +17,11 @@ from pathlib import Path
 import re
 from unittest import mock
 
+import requests
 import responses
 
 from scraper.config import (
+    CINEGATTI_BASE_URL,
     CINEGATTI_MELIES_URL,
     CINEGATTI_SANTANGELO_URL,
     PROJECT_USER_AGENT,
@@ -213,6 +215,39 @@ def test_keeps_original_description_when_film_page_fails():
     assert result.films[0].description is None
     assert len(result.errors) == 1
     assert result.errors[0].phase == "detail"
+
+
+FULL_XLIV_TITLE = "XLIV PRIMO PIANO SULL’AUTORE – PIANETA DONNA: “LA SFIDA DI UNO SGUARDO DIVERSO”"
+TRUNCATED_XLIV_TITLE = "XLIV PRIMO PIANO SULL’AUTORE..."
+
+
+@responses.activate
+def test_resolves_truncated_title_from_linked_film_page():
+    connector = _melies()
+    films = connector._extract(_load("cinegatti_melies_2026-12-03.html"))
+    truncated = _by_title(films, TRUNCATED_XLIV_TITLE)
+    film_url = truncated.present_in[0].source_url
+    responses.add(responses.GET, film_url, body=_load("cinegatti_film_xliv.html"), status=200)
+
+    connector._resolve_truncated_titles(requests.Session(), films, base_url=CINEGATTI_BASE_URL, label="CINEGATTI")
+
+    assert _by_title(films, FULL_XLIV_TITLE).title == FULL_XLIV_TITLE
+    # Un solo film è troncato: una sola richiesta alla sua pagina film.
+    assert [call.request.url for call in responses.calls] == [film_url]
+
+
+@responses.activate
+def test_does_not_request_film_pages_when_titles_are_complete():
+    connector = _melies()
+    complete_titles = {"Lei che brilla nella battaglia", "Butterfly Jam"}
+    films = [
+        film for film in connector._extract(_load("cinegatti_melies_2026-12-03.html")) if film.title in complete_titles
+    ]
+
+    connector._resolve_truncated_titles(requests.Session(), films, base_url=CINEGATTI_BASE_URL, label="CINEGATTI")
+
+    assert list(responses.calls) == []
+    assert {film.title for film in films} == complete_titles
 
 
 def test_fetch_film_detail_is_not_needed_for_sale_page_metadata():

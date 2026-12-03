@@ -374,19 +374,26 @@ def _microdata_start_date(event: Tag) -> tuple[str, str] | None:
 
 
 def _microdata_event_movie_data(event: Tag, base_url: str) -> dict:
+    # Il nome dell'evento è la verità: Esperia può annidare un evento dentro la
+    # scheda di un altro Movie (l'evento HOME delle 21:00 finiva sulla scheda
+    # Hexe); senza questa precedenza il titolo dell'antenato scavalca l'evento.
+    event_title = _first_value(event, "name")
     work = _first_value_element(event, "workPresented")
     data: dict = {}
     if work is not None and work.has_attr("itemscope") and _itemtype_matches(work.get("itemtype"), "Movie"):
         data = _microdata_movie_data(work, base_url)
     elif work is not None:
         data = {"title": _prop_value(work)}
+    if not event_title:
+        event_title = data.get("title")
 
     ancestor = _ancestor_movie(event)
     if ancestor is not None and ancestor is not work:
         data = _merge_movie_data(data, _microdata_movie_data(ancestor, base_url))
 
-    if not data.get("title"):
-        data["title"] = _first_value(event, "name")
+    # L'antenato completa solo i metadati (poster, durata, regia, trama): il
+    # titolo resta quello dell'evento, mai quello del Movie che lo contiene.
+    data["title"] = event_title
     location = _first_value_element(event, "location")
     if location is not None:
         data["location_name"] = _first_value(location, "name")
