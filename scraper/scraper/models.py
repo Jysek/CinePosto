@@ -19,6 +19,9 @@ class Showing:
 
     `session_attributes` = varianti della proiezione (3D, IMAX, VOS...) così
     come le espone la fonte; `language` è separato perché guida il filtro UI.
+    `display_title` è la forma del titolo pubblicata dalla sala (es. il grezzo
+    UCI «Mustang C.A.»): vive solo sullo spettacolo, la scheda film resta
+    canonica. Si emette nei JSON solo se differisce dal titolo canonico.
     """
 
     cinema: str
@@ -29,6 +32,7 @@ class Showing:
     source_url: str | None = None
     language: str | None = None
     session_attributes: list[str] = field(default_factory=list)
+    display_title: str | None = None
 
 
 @dataclass
@@ -91,14 +95,38 @@ class ScrapeResult:
     errors: list[CinemaError] = field(default_factory=list)
 
 
-def _consolidate_showings(showings: list[Showing]) -> list[dict]:
+def _pick_display_title(titles: list[str]) -> str | None:
+    """Forma di sala di una riga aggregata: la più frequente, a pari merito la prima."""
+    if not titles:
+        return None
+    counts: dict[str, int] = {}
+    best = titles[0]
+    best_count = 0
+    for title in titles:
+        counts[title] = counts.get(title, 0) + 1
+        if counts[title] > best_count:
+            best = title
+            best_count = counts[title]
+    return best
+
+
+def _differs_from_canonical(display_title: str, canonical_title: str) -> bool:
+    """True se la forma di sala va emessa: deve differire dal titolo canonico del film."""
+    return html.unescape(display_title) != html.unescape(canonical_title or "")
+
+
+def _consolidate_showings(showings: list[Showing], canonical_title: str) -> list[dict]:
     """Raggruppa gli showing per (cinema, data, lingua, sala, attributi) unendo gli orari.
 
     I connettori possono emettere più Showing per lo stesso giorno (es. uno per
     fascia oraria): qui diventano un record solo con `times` ordinato e senza
-    duplicati. I campi vuoti vengono omessi dal dict finale per tenere i JSON compatti.
+    duplicati. `display_title` segue la stessa aggregazione: se nella riga
+    confluiscono più forme vince la più frequente (a pari merito la prima) e si
+    emette solo quando differisce dal titolo canonico del film. I campi vuoti
+    vengono omessi dal dict finale per tenere i JSON compatti.
     """
     groups: dict[tuple, dict] = {}
+    display_titles: dict[tuple, list[str]] = {}
     for s in showings:
         lang_key = s.language or ""
         screen_key = s.screen or ""
@@ -119,13 +147,18 @@ def _consolidate_showings(showings: list[Showing]) -> list[dict]:
         for t in s.times:
             if t and t not in g["times"]:
                 g["times"].append(t)
+        if s.display_title:
+            display_titles.setdefault(key, []).append(s.display_title)
         if s.source_url and not g["source_url"]:
             g["source_url"] = s.source_url
         for a in s.session_attributes:
             if a and a not in g["session_attributes"]:
                 g["session_attributes"].append(a)
-    for g in groups.values():
+    for key, g in groups.items():
         g["times"].sort()
+        display_title = _pick_display_title(display_titles.get(key, []))
+        if display_title and _differs_from_canonical(display_title, canonical_title):
+            g["display_title"] = html.unescape(display_title)
     results = []
     for g in groups.values():
         entry = {k: v for k, v in g.items() if v is not None and v != [] and v != ""}
@@ -163,7 +196,7 @@ def film_to_dict(film: Film) -> dict:
         "duration": normalize_duration(film.duration),
         "year": film.year,
         "wikidata_id": film.wikidata_id,
-        "present_in": _consolidate_showings(film.present_in),
+        "present_in": _consolidate_showings(film.present_in, film.title),
         "history": film.history,
     }
 
@@ -222,7 +255,7 @@ def showings_to_json(films: list[Film], date_from: str, date_to: str) -> dict:
     """
     rows = []
     for film in films:
-        for group in _consolidate_showings(film.present_in):
+        for group in _consolidate_showings(film.present_in, film.title):
             rows.append(
                 {
                     "film_id": film.title_normalized,

@@ -126,6 +126,7 @@ Una proiezione di un film in un cinema per una data specifica.
 | `source_url` | str\|None | URL pagina del film sul sito del cinema |
 | `language` | str\|None | Lingua (ITA, OV…) |
 | `session_attributes` | list[str] | Attributi aggiuntivi (e.g. "Dolby Atmos") |
+| `display_title` | str\|None | Forma del titolo pubblicata dalla sala (es. il grezzo UCI «Mustang C.A.»); si emette nei JSON solo se differisce dal titolo canonico |
 
 ### `Film`
 
@@ -176,7 +177,9 @@ class ScrapeResult:
 ### Funzioni di serializzazione
 
 - `film_to_dict(film) -> dict` — serializza un Film per l'output JSON:
-  - chiama `_consolidate_showings()` per raggruppare Showing con stessa (cinema, date, language, screen)
+  - chiama `_consolidate_showings()` per raggruppare Showing con stessa (cinema, data, language, screen)
+    e aggregare `display_title` (più frequente, a pari merito la prima)
+  - emette `display_title` solo se differisce dal titolo canonico del film
   - chiama `normalize_duration()` sulla durata
   - chiama `html.unescape()` su titolo e descrizione
   - chiama `_clean_poster()` per estrarre l'URL reale dai proxy Next.js `/_next/image?url=...`
@@ -278,12 +281,12 @@ https://myuci---uci-backend-production-nfluwp7wga-oc.a.run.app/api/theatres/uci-
 ```
 
 **Struttura risposta:** `data["data"]` → lista film. Per ogni film:
-- `title` → titolo mostrato, senza il suffisso di sala «C.A.» (`strip_c_a_suffix`)
+- `title` → titolo mostrato: `Film.title` è senza il suffisso di sala «C.A.» (`strip_c_a_suffix`), mentre lo showing conserva il titolo grezzo dell'API in `Showing.display_title`, che è la forma che la sala pubblica (es. «Mustang C.A.») ed è l'unica a finire in `display_title`; i JSON lo emettono solo se differisce dal canonico
 - `slug` → usato per costruire `detail_url`
 - `poster` o `top_image` → poster (verificato che inizi con `http`)
 - `genres` → lista dict con `"name"` o lista stringa
 - `description` → HTML grezzo: i blocchi diventano paragrafi separati da riga vuota, si tolgono l'etichetta «CONTENUTO ALTERNATIVO» e la coda «Si ricorda che il film inizia circa 25 minuti…», poi si rimuovono i tag
-- `not_today: true` → film nel programma ma non oggi → skip
+- `not_today: true` → film nel catalogo ma senza proiezioni **nella data richiesta** → si salta solo quella data (il film viene rivalutato alla data successiva); non va confuso con «film non in programmazione» in assoluto
 - `screens` → struttura annidata: `[{formato: [{language, screen, performances: [{day, actual_start_at}]}]}]`
 
 **Campi NON presenti nell'API UCI:** `director`, `duration`. Li porta la **pagina film** (`https://ucicinemas.it/film/<slug>/`) in un nodo JSON-LD `Movie`: `duration` ISO (`PT*`) e `director` (stringa o oggetto con `name`). `_complete_from_detail` la chiede una volta per slug e riempie solo i campi ancora vuoti; un errore di rete o di parsing è non fatale (warning, campi `None`). Wikidata resta l'ultima riserva per i buchi.
@@ -578,6 +581,10 @@ Il raggruppamento è la **chiusura transitiva** del match: se A~B e B~C, anche A
 
 Il titolo del film fuso è la **prima forma non "urlata"** del gruppo (se sono tutte maiuscole, il primo incontrato): la scelta non dipende dall'ordine dei connettori, e per un alias noto vale il titolo canonico. `_fuse_group` fonde un gruppo già riconosciuto in un **Film nuovo** (primo da base, gli altri cedono `present_in`, `history` e i metadati mancanti): l'input non viene modificato.
 
+### Titolo per sala (`display_title`)
+
+Ogni `Showing` porta la forma pubblicata dalla sua sala in `display_title`. La fusione (`_deduplicate_films` e `_merge_films_by_wikidata_id`, entrambe via `_fuse_group`) stampa la forma del membro **prima** di scegliere il titolo del gruppo e non sovrascrive un valore già presente (il grezzo «C.A.» di UCI). I film singoli adottano il proprio titolo, che a serializzazione coincide col canonico. `_consolidate_showings` aggrega le forme di una riga con «la più frequente, a pari merito la prima» ed emette il campo solo se differisce da `Film.title`: se due forme dello stesso film nello stesso giorno e sala non sono rappresentabili entrambe, la riga ne conserva una (limite dichiarato).
+
 ### Cache per-cinema
 
 - **Salvataggio:** dopo ogni scrape riuscito → `output/cache/{slug}.json`
@@ -613,7 +620,8 @@ La pipeline produce 4 file in `output/`. I 3 DB-ready mappano 1:1 alle tabelle d
           "date": "2026-06-24",
           "times": ["18:00", "20:30"],
           "screen": "2D",
-          "language": "ITA"
+          "language": "ITA",
+          "display_title": "Nome Film C.A."
         }
       ],
       "history": [
@@ -667,13 +675,15 @@ Solo film con `status="in_programmazione"`. `first_seen`/`last_seen` estratti da
       "date": "2026-06-24",
       "times": ["18:00", "20:30"],
       "screen": "2D",
-      "language": "ITA"
+      "language": "ITA",
+      "display_title": "Nome Film C.A."
     }
   ]
 }
 ```
 
 Una riga per combinazione (film, cinema, data). `film_id` FK→`films.id`, `cinema_slug` FK→`cinemas.slug`.
+`display_title` è opzionale: c'è solo quando la forma della sala differisce dal titolo canonico del film.
 
 ### `output/cinemas.json` — tabella `cinemas` DB-ready
 
@@ -708,7 +718,7 @@ Il sorgente è `CINEMA_LOCATIONS` in `config.py` (slug, nome, indirizzo, city, r
 website, maps_place_url): la serializzazione `cinemas_to_json` non filtra le chiavi, quindi ogni
 campo del dizionario finisce nel JSON.
 
-**Campi nullable:** `poster`, `description`, `director`, `duration`, `genres` (può essere `null`), `screen`, `language`, `source_url`, `session_attributes`.
+**Campi nullable:** `poster`, `description`, `director`, `duration`, `genres` (può essere `null`), `screen`, `language`, `source_url`, `session_attributes`, `display_title`.
 
 **Campi assenti:**
 - `rating` — **decisione consapevole**: TMDb vieta l'uso commerciale senza licenza; OMDb vieta anch'esso l'uso commerciale; Wikidata non ha copertura affidabile per i film recenti. Campo scartato definitivamente.
@@ -720,7 +730,7 @@ campo del dizionario finisce nel JSON.
 
 | Campo | PostModernissimo | The Space | UCI |
 |---|---|---|---|
-| title | RSC payload | API `filmTitle` | API `title`, senza «C.A.» |
+| title | RSC payload | API `filmTitle` | API `title`, senza «C.A.» (il grezzo resta in `Showing.display_title`) |
 | poster | HTML cards + RSC details | API `posterImageSrc`; CineMap pagina film | API `poster` / `top_image` |
 | description | RSC `content` valido, altrimenti `fetch_film_detail` | API `synopsisShort`; CineMap pagina film | API `description` (HTML → paragrafi) |
 | genres | RSC `details.genere` | API `genres`; CineMap pagina film | API `genres` |

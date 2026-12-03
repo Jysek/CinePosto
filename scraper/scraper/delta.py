@@ -207,6 +207,7 @@ def _dict_to_film(data: dict) -> Film:
                 source_url=s.get("source_url"),
                 language=s.get("language"),
                 session_attributes=s.get("session_attributes", []),
+                display_title=s.get("display_title"),
             )
         )
 

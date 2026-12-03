@@ -34,6 +34,7 @@ from scraper.connectors.thespace import TheSpaceConnector
 from scraper.connectors.uci import UCIConnector
 from scraper.main import _deduplicate_films
 from scraper.models import Film, Showing
+import validate_output
 
 # ---------- UCI FIXES ----------
 
@@ -328,3 +329,62 @@ def test_fix_dedup_unescapes_html_before_match():
     assert len(merged) == 1, f"BUG dedup: {len(merged)} Film (atteso 1)"
     cs = sorted(s.cinema_slug for s in merged[0].present_in)
     assert cs == ["x", "y"], f"BUG: cinema perdeduti in dedup: {cs}"
+
+
+# ---------- VALIDATE_OUTPUT: display_title ----------
+
+
+def _movies_payload(display_title: str | None = None) -> dict:
+    """Un movies.json minimo con un film e uno showing; `display_title` se indicato."""
+    showing = {
+        "cinema": "UCI Cinemas Perugia",
+        "cinema_slug": "uci-perugia",
+        "date": "2026-06-16",
+        "times": ["18:00"],
+    }
+    if display_title is not None:
+        showing["display_title"] = display_title
+    return {
+        "films": [
+            {
+                "title": "Mustang",
+                "title_normalized": "Mustang",
+                "status": "in_programmazione",
+                "poster": "https://example.com/poster.jpg",
+                "present_in": [showing],
+            }
+        ],
+        "errors": [],
+    }
+
+
+def _validate_movies_payload(tmp_path, monkeypatch, payload: dict) -> tuple[list[str], list[str]]:
+    """Esegue `validate_movies` sul payload temporaneo e restituisce errori/avvisi."""
+    fake = tmp_path / "movies.json"
+    fake.write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(validate_output, "MOVIES_JSON", fake)
+    monkeypatch.setattr(validate_output, "ERRORS", [])
+    monkeypatch.setattr(validate_output, "WARNINGS", [])
+    validate_output.validate_movies()
+    return validate_output.ERRORS, validate_output.WARNINGS
+
+
+def test_validate_output_accepts_display_title_different_from_canonical(tmp_path, monkeypatch):
+    """La forma di sala diversa dal canonico è valida: nessun errore sul campo."""
+    errors, _ = _validate_movies_payload(tmp_path, monkeypatch, _movies_payload("Mustang C.A."))
+
+    assert not [e for e in errors if "display_title" in e]
+
+
+def test_validate_output_errors_when_display_title_equals_the_canonical(tmp_path, monkeypatch):
+    """Il contratto dice «solo se diverso»: un campo uguale al canonico è un errore."""
+    errors, _ = _validate_movies_payload(tmp_path, monkeypatch, _movies_payload("Mustang"))
+
+    assert any("display_title uguale al titolo canonico" in e for e in errors)
+
+
+def test_validate_output_errors_when_display_title_is_empty(tmp_path, monkeypatch):
+    """Un `display_title` presente ma vuoto non è una forma di sala: è un errore."""
+    errors, _ = _validate_movies_payload(tmp_path, monkeypatch, _movies_payload(""))
+
+    assert any("display_title vuoto" in e for e in errors)

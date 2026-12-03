@@ -181,7 +181,7 @@ def test_uci_connector_api_error():
 
 @responses.activate
 def test_uci_title_drops_c_a_suffix():
-    """UCI marca il titolo con «C.A.»: il film mostrato non lo porta."""
+    """UCI marca il titolo con «C.A.»: la scheda film non lo porta, lo showing sì."""
     responses.add(responses.GET, _PROGRAMMING_DAY_ONE, json={"data": [_movie("Mustang C.A.", "mustang")]}, status=200)
     responses.add(responses.GET, _detail_url("mustang"), body="<html><body></body></html>", status=200)
 
@@ -189,6 +189,8 @@ def test_uci_title_drops_c_a_suffix():
 
     assert result.films[0].title == "Mustang"
     assert result.films[0].title_normalized == "Mustang"
+    # Il grezzo della sala resta solo sullo spettacolo: è la forma che la UI mostra.
+    assert result.films[0].present_in[0].display_title == "Mustang C.A."
 
 
 @responses.activate

@@ -219,7 +219,7 @@ class UCIConnector(BaseConnector):
 
         description = _clean_description(data.get("description") or "")
 
-        showings = self._build_showings_from_screens(data.get("screens", []), today, detail_url)
+        showings = self._build_showings_from_screens(data.get("screens", []), today, detail_url, raw_title)
 
         if not showings:
             return None
@@ -265,13 +265,16 @@ class UCIConnector(BaseConnector):
             logger.warning("UCI: metadati non disponibili da %s: %s", detail_url, exc)
             return {}
 
-    def _build_showings_from_screens(self, screens: list, today: str, detail_url: str) -> list[Showing]:
+    def _build_showings_from_screens(self, screens: list, today: str, detail_url: str, raw_title: str) -> list[Showing]:
         """Appiattisce la struttura annidata `screens` dell'API in Showing.
 
         Struttura sorgente: lista di gruppi → {formato: [varianti]} → variante
         con lingua, sala e `performances` (una per orario). Si tengono solo le
         performance del giorno richiesto; il formato (es. "3D") finisce in
         session_attributes quando non coincide col nome della sala.
+
+        `display_title` conserva il titolo grezzo dell'API (con «C.A.»): è la
+        forma che la sala mostra, mentre `Film.title` resta senza suffisso.
         """
         showings: list[Showing] = []
 
@@ -317,6 +320,7 @@ class UCIConnector(BaseConnector):
                             source_url=detail_url,
                             language=language,
                             session_attributes=[fmt] if fmt and fmt != screen_name else [],
+                            display_title=raw_title,
                         )
                     )
 

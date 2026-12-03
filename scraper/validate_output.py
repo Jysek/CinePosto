@@ -54,6 +54,7 @@ def validate_movies() -> dict:
         "with_director": 0,
         "with_duration": 0,
         "with_showings": 0,
+        "with_display_title": 0,
         "status_active": 0,
         "status_removed": 0,
         "errors_in_output": len(errors_in_json),
@@ -117,6 +118,18 @@ def validate_movies() -> dict:
             if not showing.get("cinema_slug"):
                 _warn(f"{slabel}: cinema_slug mancante")
 
+            # `display_title` è opzionale e si emette solo se la forma della sala
+            # differisce dal titolo canonico del film. Presente e uguale (o vuoto)
+            # significa che la serializzazione ha perso il filtro: è un errore.
+            display_title = showing.get("display_title")
+            if display_title is not None:
+                if not isinstance(display_title, str) or not display_title.strip():
+                    _err(f"{slabel}: display_title vuoto")
+                elif display_title == film.get("title"):
+                    _err(f"{slabel}: display_title uguale al titolo canonico '{film.get('title')}'")
+                else:
+                    stats["with_display_title"] += 1
+
     if errors_in_json:
         _warn(f"movies.json contiene {len(errors_in_json)} errori di scraping registrati")
 
@@ -164,6 +177,7 @@ def print_report(stats: dict) -> None:
     print(f"{'Film totali':<30} {total}")
     print(f"{'Attivi / Rimossi':<30} {stats.get('status_active', 0)} / {stats.get('status_removed', 0)}")
     print(f"{'Con showing':<30} {pct(stats.get('with_showings', 0))}")
+    print(f"{'Con titolo per sala':<30} {stats.get('with_display_title', 0)}")
     print(f"{'Con poster':<30} {pct(stats.get('with_poster', 0))}")
     print(f"{'Con descrizione':<30} {pct(stats.get('with_description', 0))}")
     print(f"{'Con generi':<30} {pct(stats.get('with_genres', 0))}")

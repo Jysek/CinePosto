@@ -146,6 +146,7 @@ def _load_cache(cinema_slug: str) -> list[Film] | None:
                     source_url=s.get("source_url"),
                     language=s.get("language"),
                     session_attributes=s.get("session_attributes", []),
+                    display_title=s.get("display_title"),
                 )
                 for s in showings_data
             ]
@@ -432,11 +433,24 @@ def _choose_master_title(titles: list[str]) -> str:
     return candidates[0] if candidates else ""
 
 
+def _with_member_form(film: Film) -> list[Showing]:
+    """Restituisce gli showing del film con la forma della sua sala in `display_title`.
+
+    Non sovrascrive una forma già valorizzata: il connettore UCI ci mette il
+    titolo grezzo «C.A.» e la fusione deve conservarlo. È "fallback" per i film
+    singoli: uno showing senza forma propria adotta il titolo del film, che a
+    serializzazione coincide col canonico e quindi non viene emesso.
+    """
+    return [replace(s, display_title=s.display_title or film.title) for s in film.present_in]
+
+
 def _fuse_group(group: list[Film]) -> Film:
     """Fonde un gruppo di Film già riconosciuti come lo stesso film.
 
     Il primo fa da base, gli altri cedono `present_in`, `history` e i metadati
-    che gli mancano. Restituisce un Film NUOVO: l'input non viene modificato.
+    che gli mancano. Ogni showing porta in `display_title` la forma della sua
+    sala (stampata PRIMA della fusione, perché il titolo del gruppo cambia con
+    `_choose_master_title`). Restituisce un Film NUOVO: l'input non viene modificato.
     """
     master = group[0]
     filled = {
@@ -454,7 +468,7 @@ def _fuse_group(group: list[Film]) -> Film:
     return replace(
         master,
         title=_choose_master_title([f.title for f in group]),
-        present_in=[s for f in group for s in f.present_in],
+        present_in=[s for f in group for s in _with_member_form(f)],
         history=[h for f in group for h in f.history],
         description=description,
         **filled,
@@ -532,7 +546,10 @@ def _deduplicate_films(films: list[Film]) -> list[Film]:
     for i, film in enumerate(films):
         groups.setdefault(root(i), []).append(film)
 
-    return [_fuse_group(group) if len(group) > 1 else group[0] for group in groups.values()]
+    return [
+        _fuse_group(group) if len(group) > 1 else replace(group[0], present_in=_with_member_form(group[0]))
+        for group in groups.values()
+    ]
 
 
 def schedule() -> None:

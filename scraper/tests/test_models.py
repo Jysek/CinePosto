@@ -9,6 +9,7 @@ from scraper.models import (
     Film,
     Showing,
     cinemas_to_json,
+    film_to_dict,
     films_to_json,
     output_to_json,
     showings_to_json,
@@ -134,3 +135,26 @@ def test_cinema_error_to_dict():
     assert d["cinema"] == "Test"
     assert d["exception"] == "ValueError"
     assert d["url"] == "https://example.com"
+
+
+def _film_with_room_form(display_title: str) -> Film:
+    return Film(
+        title="Dune",
+        title_normalized="dune",
+        present_in=[
+            Showing(
+                cinema="Cinema A",
+                cinema_slug="cinema-a",
+                date="2026-06-12",
+                times=["18:00"],
+                display_title=display_title,
+            )
+        ],
+    )
+
+
+def test_film_to_dict_emits_display_title_only_when_different_from_the_canonical():
+    # La forma di sala uguale al canonico è rumore: non si emette.
+    assert "display_title" not in film_to_dict(_film_with_room_form("Dune"))["present_in"][0]
+    # La forma della sala (qui il grezzo UCI) si conserva sullo spettacolo.
+    assert film_to_dict(_film_with_room_form("Dune C.A."))["present_in"][0]["display_title"] == "Dune C.A."
