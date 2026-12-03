@@ -144,7 +144,7 @@ Swagger UI: `http://localhost:8000/docs`.
 ### Test
 
 ```bash
-python -m pytest tests/ -q       # 114 test (~2s)
+python -m pytest tests/ -q       # 133 test (~2s)
 python -m pytest tests/ -v       # verbose
 ```
 
