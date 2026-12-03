@@ -14,6 +14,9 @@
 > su export web. Precedente: fase-19 (`2026-10-03`) — apertura di Google Maps dalla
 > schermata Località con la scheda del luogo verificata su web.
 > Precedente: `857c68b` (`2026-09-24`) — struttura, schermate, client API e costanti.
+> Aggiornato il `2026-12-03` (fix titolo per sala): griglia Home con la forma della
+> sala quando il filtro cinema è attivo, sottotitolo nei gruppi del dettaglio, Cerca
+> invariata.
 
 App mobile/web di CinePosto: mostra i film in programmazione nei cinema dell'Umbria,
 con orari per data e cinema, ricerca, dettaglio film e mappa. Consuma il backend
@@ -118,7 +121,12 @@ SplashScreen
   spariscono senza errori visibili). Così ogni giorno mostra esattamente ciò che è in
   cartellone, tutti i cinema in una sola chiamata. In cima il carosello con i primi
   film; sotto la `DateBar` (7 giorni) e la `MovieGrid`. C'è un filtro per cinema (modal)
-  e il pull-to-refresh. Nel modal una sala senza spettacoli nella data scelta **resta
+  e il pull-to-refresh. **Con un cinema selezionato** ogni card della griglia mostra la
+  forma che quella sala pubblica (campo `display_title` dell'API, es. «SHREK - 25MO
+  ANNIVERSARIO») e la griglia si ordina per il titolo mostrato; **senza filtro** e
+  nell'hero resta il titolo canonico del film. La card legge
+  `movie.displayTitle || movie.title`, quindi un `display_title` assente o `null`
+  ricade sul canonico senza rompere nulla. Nel modal una sala senza spettacoli nella data scelta **resta
   elencata**, in grigio con `(nessun orario)`, e resta selezionabile: una sala muta non
   deve sparire né sembrare rotta.
   Sotto l'header compare il banner `StaleDataBanner` quando il backend dice che i
@@ -134,7 +142,8 @@ SplashScreen
   **2 richieste** per query utile — `GET /film/search?q=` e
   `GET /showings?date_from&date_to` sulla finestra `getNext7Days()` — poi match per
   `film.id` per riempire `cinemaNames`; un film senza orari nella finestra resta senza
-  cinema.
+  cinema. La schermata **non cambia** col titolo per sala: il backend cerca anche nelle
+  forme delle sale, ma l'interfaccia resta quella di sempre (titolo canonico).
 - **LocationTab** (Località): mappa OpenFreeMap con i cinema (marker con logo) e
   l'elenco con indirizzi; il tap apre il cinema in Google Maps **alla scheda del
   luogo salvato** (nome, foto, recensioni, orari): unica fonte dell'URL è
@@ -159,7 +168,9 @@ SplashScreen
   Poster, durata, regista, generi, trama con "leggi di più", link al trailer (ricerca
   YouTube) e **orari raggruppati per cinema** nella data scelta. Si apre sulla data da
   cui arrivi (passata dalla Home) e, se quel film in quella data non ha orari, salta
-  alla prima data utile.
+  alla prima data utile. **Ogni gruppo cinema** mostra come sottotitolo la forma
+  pubblicata dalla sala (`display_title` del primo spettacolo non vuoto del gruppo),
+  **solo se diversa** dal titolo canonico; la testa del dettaglio resta canonica.
   La trama è collassata a `SYNOPSIS_COLLAPSED_LINES` righe (`numberOfLines`) e il
   bottone "Leggi di più" / "Mostra meno" compare **solo se il testo sfora davvero**:
   un testo invisibile senza clamp misura con `onLayout` l'altezza naturale e la

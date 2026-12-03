@@ -22,26 +22,31 @@ export default function MovieGrid({ movies, onMoviePress }) {
       style={styles.grid}
       onLayout={(e) => setGridWidth(e.nativeEvent.layout.width)}
     >
-      {gridWidth > 0 && movies.map((movie) => (
-        <TouchableOpacity
-          key={movie.id}
-          style={{ width: cardWidth }}
-          onPress={() => onMoviePress(movie)}
-          activeOpacity={0.75}
-        >
-          {movie.poster_url ? (
-            <PosterImage
-              uri={movie.poster_url}
-              style={[styles.poster, { width: cardWidth, height: posterHeight }]}
-            />
-          ) : (
-            <View style={[styles.posterPlaceholder, { width: cardWidth, height: posterHeight }]}>
-              <Text style={styles.placeholderText} numberOfLines={3}>{movie.title}</Text>
-            </View>
-          )}
-          <Text style={styles.title} numberOfLines={2}>{movie.title}</Text>
-        </TouchableOpacity>
-      ))}
+      {gridWidth > 0 && movies.map((movie) => {
+        // Con il filtro cinema la card mostra la forma pubblicata dalla sala;
+        // senza filtro (`displayTitle` assente o null) resta il titolo canonico.
+        const displayedTitle = movie.displayTitle || movie.title;
+        return (
+          <TouchableOpacity
+            key={movie.id}
+            style={{ width: cardWidth }}
+            onPress={() => onMoviePress(movie)}
+            activeOpacity={0.75}
+          >
+            {movie.poster_url ? (
+              <PosterImage
+                uri={movie.poster_url}
+                style={[styles.poster, { width: cardWidth, height: posterHeight }]}
+              />
+            ) : (
+              <View style={[styles.posterPlaceholder, { width: cardWidth, height: posterHeight }]}>
+                <Text style={styles.placeholderText} numberOfLines={3}>{displayedTitle}</Text>
+              </View>
+            )}
+            <Text style={styles.title} numberOfLines={2}>{displayedTitle}</Text>
+          </TouchableOpacity>
+        );
+      })}
     </View>
   );
 }

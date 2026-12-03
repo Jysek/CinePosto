@@ -92,8 +92,14 @@ export default function MovieDetailScreen({ route, navigation }) {
             slug,
             name: show.cinema?.name || slug,
             buy_url: show.buy_url,
+            // Forma pubblicata dalla sala, assente quando coincide col canonico.
+            displayTitle: null,
             entries: [],
           };
+        }
+        // Sottotitolo del gruppo: la prima forma non vuota dei suoi spettacoli.
+        if (!groups[slug].displayTitle && show.display_title?.trim()) {
+          groups[slug].displayTitle = show.display_title.trim();
         }
         const times = Array.isArray(show.times) ? show.times : [];
         times.forEach((time) => {
@@ -303,6 +309,11 @@ export default function MovieDetailScreen({ route, navigation }) {
                     )}
                     <Text style={styles.cinemaName}>{group.name}</Text>
                   </View>
+                  {/* Forma della sala: solo se diversa dal titolo canonico in
+                      testa al dettaglio, così non si ripete lo stesso titolo. */}
+                  {group.displayTitle && group.displayTitle !== film.title && (
+                    <Text style={styles.cinemaDisplayTitle}>{group.displayTitle}</Text>
+                  )}
                   <View style={styles.timesRow}>
                     {group.entries.map((entry, eIdx) => (
                       <TouchableOpacity
@@ -530,6 +541,14 @@ const styles = StyleSheet.create({
     color: Colors.white,
     fontSize: 15,
     fontWeight: 'bold',
+  },
+  // Sottotitolo del gruppo cinema: la forma pubblicata dalla sala.
+  cinemaDisplayTitle: {
+    color: Colors.lightGray,
+    fontSize: 13,
+    fontStyle: 'italic',
+    marginTop: -6,
+    marginBottom: 10,
   },
   timesRow: {
     flexDirection: 'row',

@@ -29,22 +29,37 @@ import { getCinemas, getDatasetInfo, getShowings } from '../api/api';
 // dai "film di oggi", perdendo quelli programmati in altre date).
 // `cinemaNames` è letto da SwipeableHero: se resta vuoto i nomi dei cinema
 // spariscono dall'hero senza alcun errore visibile.
+// `displayTitles` conserva la forma pubblicata da ogni sala (slug → titolo):
+// serve alla griglia quando il filtro cinema è attivo, mentre hero e griglia
+// senza filtro restano sul titolo canonico del film.
 function buildDailyFilms(showings) {
   const byFilm = {};
   showings.forEach((s) => {
     if (!s.film || !s.cinema) return;
     const id = s.film.id;
+    const slug = s.cinema.slug;
     if (!byFilm[id]) {
-      byFilm[id] = { film: s.film, cinemaNames: new Set(), cinemaSlugs: new Set() };
+      byFilm[id] = {
+        film: s.film,
+        cinemaNames: new Set(),
+        cinemaSlugs: new Set(),
+        displayTitles: {},
+      };
     }
     byFilm[id].cinemaNames.add(s.cinema.name);
-    byFilm[id].cinemaSlugs.add(s.cinema.slug);
+    byFilm[id].cinemaSlugs.add(slug);
+    // Una sola forma per sala: la prima non vuota. `display_title` è opzionale
+    // e vale null quando la sala usa il titolo canonico.
+    if (slug && s.display_title && !byFilm[id].displayTitles[slug]) {
+      byFilm[id].displayTitles[slug] = s.display_title;
+    }
   });
 
-  return Object.values(byFilm).map(({ film, cinemaNames, cinemaSlugs }) => ({
+  return Object.values(byFilm).map(({ film, cinemaNames, cinemaSlugs, displayTitles }) => ({
     ...film,
     cinemaNames: [...cinemaNames],
     cinemaSlugs: [...cinemaSlugs],
+    displayTitles,
   }));
 }
 
@@ -127,9 +142,18 @@ export default function FilmsTab({ navigation }) {
   const cinemasWithShowings = new Set(films.flatMap((f) => f.cinemaSlugs || []));
 
   // Il filtro agisce sui dati già scaricati: non serve ricaricare.
+  // Con un cinema selezionato la card porta anche la forma che quella sala
+  // pubblica (`displayTitle`): la griglia la mostra e l'ordinamento segue il
+  // titolo mostrato. Senza filtro resta il canonico. Si creano oggetti nuovi
+  // per non sporcare i film condivisi con l'hero (che legge sempre `title`).
+  const shownTitle = (movie) => movie.displayTitle || movie.title;
   const filteredFilms = films
     .filter((f) => !selectedCinema || f.cinemaSlugs?.includes(selectedCinema))
-    .sort((a, b) => a.title.localeCompare(b.title));
+    .map((film) => ({
+      ...film,
+      displayTitle: selectedCinema ? film.displayTitles?.[selectedCinema] || null : null,
+    }))
+    .sort((a, b) => shownTitle(a).localeCompare(shownTitle(b)));
 
   // Nome leggibile del cinema a partire dallo slug (i dati arrivano dall'API).
   const cinemaName = (slug) => cinemas.find((c) => c.slug === slug)?.name || slug;
