@@ -12,7 +12,7 @@
 
 | Campo | Politeama | Supercinema |
 |---|---|---|
-| Nome pubblico | Multisala Politeama Clarici | Multisala Supercinema Clarici |
+| Nome pubblico | Multisala Politeama | Multisala Supercinema |
 | Slug | `multisala-politeama-clarici` | `multisala-supercinema-clarici` |
 | Chiave nel JSON | `Politeama` | `Supercinema` |
 | Comune | Foligno (PG) | Foligno (PG) |
@@ -20,25 +20,31 @@
 | Coordinate | `42.9578779, 12.7078703` | `42.9539747, 12.7058513` |
 | Sito | `https://www.cinemaclarici.it` | `https://www.cinemaclarici.it` |
 
-Costanti già presenti in `config.py` (scritte dal padre nel passo 2):
+Costanti in `config.py`:
 
 ```python
 CLARICI_BASE_URL = "https://www.cinemaclarici.it"
 CLARICI_MOVIES_URL = f"{CLARICI_BASE_URL}/backend/movies.json"
+CLARICI_POLITEAMA_NAME = "Multisala Politeama Clarici"
+CLARICI_POLITEAMA_SLUG = "multisala-politeama-clarici"
+CLARICI_SUPERCINEMA_NAME = "Multisala Supercinema Clarici"
+CLARICI_SUPERCINEMA_SLUG = "multisala-supercinema-clarici"
 ```
 
-Nome e slug **non** hanno costanti dedicate: sono argomenti del costruttore, come per
-`CineMapPrimaryConnector`.
+Il nome pubblico delle schede (`CINEMA_LOCATIONS` → `cinemas.json`) è quello ufficiale
+del sito, «Multisala Politeama» e «Multisala Supercinema»; le costanti
+`CLARICI_POLITEAMA_NAME` e `CLARICI_SUPERCINEMA_NAME` restano le etichette interne del
+connettore.
 
 **File**: `scraper/scraper/connectors/clarici.py`
 **Classe**: `ClariciConnector(cinema_key, name, slug, label=None)`
 
 ```python
 ClariciConnector(
-    "Politeama", "Multisala Politeama Clarici", "multisala-politeama-clarici", label="CLARICI-POLITEAMA"
+    "Politeama", CLARICI_POLITEAMA_NAME, CLARICI_POLITEAMA_SLUG, label="CLARICI-POLITEAMA"
 )
 ClariciConnector(
-    "Supercinema", "Multisala Supercinema Clarici", "multisala-supercinema-clarici", label="CLARICI-SUPERCINEMA"
+    "Supercinema", CLARICI_SUPERCINEMA_NAME, CLARICI_SUPERCINEMA_SLUG, label="CLARICI-SUPERCINEMA"
 )
 ```
 

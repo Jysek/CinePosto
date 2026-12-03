@@ -8,9 +8,11 @@
 
 | Campo | Valore |
 |---|---|
-| Nome pubblico | **Cinema Astra** |
+| Nome pubblico | **Cinema Astra Gubbio** |
 | Slug | `cinema-astra-gubbio` |
 | Comune | Gubbio (PG) |
+| Indirizzo | Via Giovanni Ansidei 47/c, 06024 Gubbio PG |
+| Coordinate | `43.3517003, 12.5804433` |
 | Sito | `https://www.cinemaastra.com` |
 | Fonte | homepage `/`, tab settimanali + schede film |
 
@@ -23,6 +25,10 @@ ASTRA_GUBBIO_BASE_URL = "https://www.cinemaastra.com"
 ASTRA_GUBBIO_URL = f"{ASTRA_GUBBIO_BASE_URL}/"
 ASTRA_GUBBIO_MOVIES_URL = f"{ASTRA_GUBBIO_BASE_URL}/movies/"
 ```
+
+Il nome pubblico della scheda (`CINEMA_LOCATIONS` → `cinemas.json`) è **Cinema Astra
+Gubbio**, come nel titolo e nell'Open Graph del sito; `ASTRA_GUBBIO_NAME` resta
+l'etichetta interna del connettore.
 
 ## 2. Fonte e tecnica
 

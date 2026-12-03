@@ -4,12 +4,18 @@ nella validazione dell'output.
 
 Il campo è nato per aprire dall'app la scheda del **luogo salvato** su Maps (nome,
 foto, recensioni) invece del pin di coordinate. Le URL sono state raccolte a mano
-il 2026-09-25 e sono confermate dall'utente (i due The Space e Cinema Concordia).
+il 2026-09-25; le 7 schede allineate il 2026-12-03 portano nel segmento `/place/`
+il nome ufficiale della pagina del cinema (per il Ridotto, che non ha una scheda
+propria, il nome del Teatro Metastasio che lo ospita).
 """
 
 import json
 from pathlib import Path
 import sys
+import unicodedata
+from urllib.parse import unquote_plus
+
+import pytest
 
 from scraper.config import CINEMA_LOCATIONS
 from scraper.models import cinemas_to_json
@@ -19,6 +25,29 @@ from validate_output import ERRORS, WARNINGS, validate_cinemas
 # fixture temporanea per non dipendere dal file committato.
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "output"
 CINEMAS_JSON = OUTPUT_DIR / "cinemas.json"
+
+# Nome ufficiale che deve comparire nel segmento `/place/` della URL. Per il
+# Ridotto il luogo su Maps è il Teatro Metastasio, che lo ospita.
+OFFICIAL_MAPS_PLACE_NAMES = {
+    "cinema-astra-gubbio": "Cinema Astra Gubbio",
+    "cinema-sala-frau": "Cinema Sala Frau",
+    "cinema-sala-pegasus": "Cinéma Sala Pegasus",
+    "cinema-ridotto-assisi": "Teatro Metastasio",
+    "multisala-corso": "Multisala Corso Orvieto",
+    "multisala-politeama-clarici": "Multisala Politeama",
+    "multisala-supercinema-clarici": "Multisala Supercinema",
+}
+
+
+def _ascii_lower(text: str) -> str:
+    """Confronta i nomi senza dipendere da accenti e maiuscole."""
+    decomposed = unicodedata.normalize("NFKD", text)
+    return "".join(char for char in decomposed if not unicodedata.combining(char)).lower()
+
+
+def _maps_place_name(url: str) -> str:
+    """Estrae il nome del luogo dal segmento `/place/<nome>/@<lat>,<lon>`."""
+    return unquote_plus(url.split("/place/", 1)[1].split("/@", 1)[0])
 
 
 def test_cinemas_to_json_includes_maps_place_url_for_every_cinema():
@@ -39,6 +68,15 @@ def test_cinemas_to_json_includes_maps_place_url_for_every_cinema():
         expected = CINEMA_LOCATIONS[entry["slug"]]["maps_place_url"]
         assert entry["maps_place_url"] == expected
         assert entry["maps_place_url"].startswith("https://www.google.com/maps/place/")
+
+
+@pytest.mark.parametrize(("slug", "official_name"), OFFICIAL_MAPS_PLACE_NAMES.items())
+def test_maps_place_url_contains_the_official_place_name(slug, official_name):
+    """Le 7 schede allineate aprono il luogo con il nome ufficiale della pagina."""
+    place_name = _maps_place_name(CINEMA_LOCATIONS[slug]["maps_place_url"])
+    assert _ascii_lower(official_name) in _ascii_lower(place_name), (
+        f"{slug}: atteso «{official_name}» in «{place_name}»"
+    )
 
 
 def test_validate_output_passes_on_the_committed_cinemas_without_warnings():

@@ -1,4 +1,9 @@
-"""Test di config: finestra date della run e calcolo di oggi in Europe/Rome."""
+"""Test di config: finestra date della run e calcolo di oggi in Europe/Rome.
+
+Le 7 schede sala allineate il 2026-12-03 sono verificate sulle pagine ufficiali
+(URL citati in `docs/scraper/connettori/`) e, per Frau e Pegasus, sul nodo OSM
+del cinema via Nominatim.
+"""
 
 from __future__ import annotations
 
@@ -6,7 +11,34 @@ from datetime import date, datetime
 from unittest import mock
 from zoneinfo import ZoneInfo
 
-from scraper.config import get_week_dates, today_local
+import pytest
+
+from scraper.config import CINEMA_LOCATIONS, get_week_dates, today_local
+
+# Le 4 divergenze di nome rispetto alle pagine ufficiali.
+OFFICIAL_NAMES = {
+    "multisala-politeama-clarici": "Multisala Politeama",
+    "multisala-supercinema-clarici": "Multisala Supercinema",
+    "cinema-astra-gubbio": "Cinema Astra Gubbio",
+    "multisala-corso": "Multisala Corso Orvieto",
+}
+
+# Le 3 divergenze di indirizzo: CAP e provincia restano nel formato del config.
+OFFICIAL_ADDRESSES = {
+    "cinema-sala-frau": "Vicolo San Filippo 19, 06049 Spoleto PG",
+    "cinema-sala-pegasus": "Piazza Bovio 1, 06049 Spoleto PG",
+    "cinema-ridotto-assisi": ("Ridotto del Teatro Comunale Metastasio, Piazzetta Verdi, 06081 Assisi PG"),
+}
+
+# Nodi OSM `amenity=cinema` «Sala Frau» (4748438540) e «Sala Pegasus» (6722954603).
+NOMINATIM_COORDINATES = {
+    "cinema-sala-frau": (42.7347318, 12.7368038),
+    "cinema-sala-pegasus": (42.7346316, 12.735021),
+}
+
+# Nodo OSM del Teatro Metastasio (way 304391794): conferma che le coordinate del
+# Ridotto puntano al teatro che ospita la sala.
+TEATRO_METASTASIO_COORDINATES = (43.0715631, 12.6125373)
 
 
 def test_get_week_dates_starts_today():
@@ -50,3 +82,26 @@ def test_today_local_rollover_at_italian_midnight():
 def test_today_local_returns_object_of_type_date():
     d = today_local()
     assert isinstance(d, date)
+
+
+@pytest.mark.parametrize(("slug", "expected_name"), OFFICIAL_NAMES.items())
+def test_cinema_location_uses_the_official_name_from_the_venue_page(slug, expected_name):
+    assert CINEMA_LOCATIONS[slug]["name"] == expected_name
+
+
+@pytest.mark.parametrize(("slug", "expected_address"), OFFICIAL_ADDRESSES.items())
+def test_cinema_location_uses_the_official_address_from_the_venue_page(slug, expected_address):
+    assert CINEMA_LOCATIONS[slug]["address"] == expected_address
+
+
+@pytest.mark.parametrize(("slug", "coordinates"), NOMINATIM_COORDINATES.items())
+def test_cinema_location_uses_the_nominatim_coordinates_of_the_cinema(slug, coordinates):
+    location = CINEMA_LOCATIONS[slug]
+    assert location["lat"] == pytest.approx(coordinates[0])
+    assert location["lon"] == pytest.approx(coordinates[1])
+
+
+def test_ridotto_coordinates_point_to_the_teatro_metastasio():
+    location = CINEMA_LOCATIONS["cinema-ridotto-assisi"]
+    assert location["lat"] == pytest.approx(TEATRO_METASTASIO_COORDINATES[0], abs=1e-3)
+    assert location["lon"] == pytest.approx(TEATRO_METASTASIO_COORDINATES[1], abs=1e-3)

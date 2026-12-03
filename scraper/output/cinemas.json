@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T21:03:41.426314+01:00",
+  "generated_at": "2026-12-03T20:33:54.191542+01:00",
   "cinemas": [
     {
       "slug": "postmodernissimo",
@@ -135,36 +135,36 @@
     },
     {
       "slug": "multisala-politeama-clarici",
-      "name": "Multisala Politeama Clarici",
+      "name": "Multisala Politeama",
       "address": "Via Garibaldi 141, 06034 Foligno PG",
       "city": "Foligno",
       "region": "Umbria",
       "lat": 42.9578779,
       "lon": 12.7078703,
       "website": "https://www.cinemaclarici.it",
-      "maps_place_url": "https://www.google.com/maps/place/Multisala+Politeama+Clarici/@42.9578779,12.7078703,17z"
+      "maps_place_url": "https://www.google.com/maps/place/Multisala+Politeama/@42.9578779,12.7078703,17z"
     },
     {
       "slug": "multisala-supercinema-clarici",
-      "name": "Multisala Supercinema Clarici",
+      "name": "Multisala Supercinema",
       "address": "Corso Cavour 84, 06034 Foligno PG",
       "city": "Foligno",
       "region": "Umbria",
       "lat": 42.9539747,
       "lon": 12.7058513,
       "website": "https://www.cinemaclarici.it",
-      "maps_place_url": "https://www.google.com/maps/place/Multisala+Supercinema+Clarici/@42.9539747,12.7058513,17z"
+      "maps_place_url": "https://www.google.com/maps/place/Multisala+Supercinema/@42.9539747,12.7058513,17z"
     },
     {
       "slug": "cinema-astra-gubbio",
-      "name": "Cinema Astra",
+      "name": "Cinema Astra Gubbio",
       "address": "Via Giovanni Ansidei 47/c, 06024 Gubbio PG",
       "city": "Gubbio",
       "region": "Umbria",
       "lat": 43.3517003,
       "lon": 12.5804433,
       "website": "https://www.cinemaastra.com",
-      "maps_place_url": "https://www.google.com/maps/place/Cinema+Astra/@43.3517003,12.5804433,17z"
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Astra+Gubbio/@43.3517003,12.5804433,17z"
     },
     {
       "slug": "cinema-caporali",
@@ -180,24 +180,24 @@
     {
       "slug": "cinema-sala-frau",
       "name": "Cinema Sala Frau",
-      "address": "Via Saffi 13, 06049 Spoleto PG",
+      "address": "Vicolo San Filippo 19, 06049 Spoleto PG",
       "city": "Spoleto",
       "region": "Umbria",
-      "lat": 42.731,
-      "lon": 12.7388,
+      "lat": 42.7347318,
+      "lon": 12.7368038,
       "website": "https://cinemasalafrau.it",
-      "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Frau/@42.731,12.7388,17z"
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Frau/@42.7347318,12.7368038,17z"
     },
     {
       "slug": "cinema-sala-pegasus",
       "name": "Cinéma Sala Pegasus",
-      "address": "Via del Mercato 30, 06049 Spoleto PG",
+      "address": "Piazza Bovio 1, 06049 Spoleto PG",
       "city": "Spoleto",
       "region": "Umbria",
-      "lat": 42.729,
-      "lon": 12.74,
+      "lat": 42.7346316,
+      "lon": 12.735021,
       "website": "https://cinemasalapegasus.it/",
-      "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Pegasus/@42.729,12.74,17z"
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Pegasus/@42.7346316,12.735021,17z"
     },
     {
       "slug": "cinema-monicelli",
@@ -223,14 +223,14 @@
     },
     {
       "slug": "multisala-corso",
-      "name": "Multisala Corso",
+      "name": "Multisala Corso Orvieto",
       "address": "Via dei Cartari 13, 05018 Orvieto TR",
       "city": "Orvieto",
       "region": "Umbria",
       "lat": 42.718139,
       "lon": 12.1104056,
       "website": "https://www.cinetusciavillage.it/mco",
-      "maps_place_url": "https://www.google.com/maps/place/Multisala+Corso/@42.718139,12.1104056,17z"
+      "maps_place_url": "https://www.google.com/maps/place/Multisala+Corso+Orvieto/@42.718139,12.1104056,17z"
     },
     {
       "slug": "politeama-lucioli",
@@ -279,7 +279,7 @@
     {
       "slug": "cinema-ridotto-assisi",
       "name": "Cinema al Ridotto",
-      "address": "Piazzetta Verdi, 06081 Assisi PG",
+      "address": "Ridotto del Teatro Comunale Metastasio, Piazzetta Verdi, 06081 Assisi PG",
       "city": "Assisi",
       "region": "Umbria",
       "lat": 43.071598,

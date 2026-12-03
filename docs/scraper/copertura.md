@@ -251,7 +251,8 @@ stagionale.
 
 La colonna **Prova** riporta l'esito osservato il 2026-11-30 (stato HTTP, numero di
 `ScreeningEvent`, forma del dato), tranne le righe 18, 22, 23 e 26, riverificate il
-2026-12-01. Una GET per pagina, con l'UA del progetto.
+2026-12-01. Una GET per pagina, con l'UA del progetto. La colonna **Sala** usa il nome
+pubblico ufficiale, lo stesso che finisce in `cinemas.json`.
 
 | # | Sala | Comune | Prov. | Sito ufficiale | robots.txt | Fonte / tecnica | Stato | Prova (2026-11-30, salvo 18/22/23/26 al 2026-12-01) |
 |---|---|---|---|---|---|---|---|---|
@@ -267,15 +268,15 @@ La colonna **Prova** riporta l'esito osservato il 2026-11-30 (stato HTTP, numero
 | 10 | Cinema Nido dell'Aquila | Todi | PG | cinemanidodellaquila.it | `Disallow:` vuoto → ok | microdata schema.org: 14 `ScreeningEvent`, 44 `Movie` | ✅ | `200`, 123 KB, microdata |
 | 11 | Nuovo Cinema Méliès | Perugia | PG | cinegatti.it/sale/cinema-melies/ | `Disallow:` vuoto → ok | microdata schema.org: 16 `ScreeningEvent` | ✅ | `200`, 221 KB; `/melies.asp` oggi `404` |
 | 12 | Sant'Angelo Cinematografo | Perugia | PG | cinegatti.it/sale/cinema-sant-angelo/ | `Disallow:` vuoto → ok | stessa piattaforma del Méliès, un connettore parametrizzato | ✅ | `200`, 130 KB, 0 `ScreeningEvent` questa settimana |
-| 13 | Multisala Politeama Clarici | Foligno | PG | cinemaclarici.it | `/kubrick/` escluso | SPA React su API ufficiale `/backend/movies.json` | ✅ | `200`; `movies.json` 13 film, orari per `Politeama`/`Supercinema` |
-| 14 | Multisala Supercinema Clarici | Foligno | PG | cinemaclarici.it | `/kubrick/` escluso | come il Politeama, stessa API, chiave di sala distinta | ✅ | come sopra |
-| 15 | Cinema Astra | Gubbio | PG | cinemaastra.com | `Disallow:` vuoto → ok | HTML WordPress: orari in homepage, dettagli in `/movies/` | ✅ | `200`, 63 KB; nessun dato strutturato |
+| 13 | Multisala Politeama | Foligno | PG | cinemaclarici.it | `/kubrick/` escluso | SPA React su API ufficiale `/backend/movies.json` | ✅ | `200`; `movies.json` 13 film, orari per `Politeama`/`Supercinema` |
+| 14 | Multisala Supercinema | Foligno | PG | cinemaclarici.it | `/kubrick/` escluso | come il Politeama, stessa API, chiave di sala distinta | ✅ | come sopra |
+| 15 | Cinema Astra Gubbio | Gubbio | PG | cinemaastra.com | `Disallow:` vuoto → ok | HTML WordPress: orari in homepage, dettagli in `/movies/` | ✅ | `200`, 63 KB; nessun dato strutturato |
 | 16 | Nuovo Cinema Caporali | Castiglione del Lago | PG | nuovocinemacaporali.it | `Disallow:` vuoto → ok | microdata schema.org: 9 `ScreeningEvent`, 65 elementi | ✅ | `200`, 162 KB, microdata |
 | 17 | Cinema Sala Frau | Spoleto | PG | cinemasalafrau.it (senza `www`: il certificato `www` è invalido) | `Disallow:` vuoto → ok | WordPress: `/category/in-programmazione/` + pagine film | ✅ | `200` senza `www`, 96 KB; con `www` errore TLS |
 | 18 | Cinéma Sala Pegasus | Spoleto | PG | cinemasalapegasus.it | `Disallow:` vuoto → ok | HTML Visual Composer: titoli `h3` + righe `GIO. 26 NOVEMBRE - 18:00` | ✅ | `200`; il vecchio host `.wordpress.com` era un altro sito; run live 4 film |
 | 19 | Cinema Mario Monicelli | Narni | TR | cinemanarni.com | solo `wp-admin` escluso | HTML WordPress: tabella orari in homepage + PDF mensile | ✅ | `200`, 30 KB, orari in tabella |
 | 20 | Cinema Teatro Don Bosco | Gualdo Tadino | PG | educareallavitabuona.it | consentito | Google Sites senza dati strutturati → ripiego CineMap dichiarato | ✅ indiretta | `200` (TLS tornato valido), 0 `ScreeningEvent`; CineMap 0 eventi. Attenti agli omonimi di Marsala e Carugate |
-| 21 | Multisala Corso | Orvieto | TR | ferretticinema.it → cinetusciavillage.it/mco | consentito | HTML CineTuscia, nessun dato strutturato | ✅ | `ferretticinema.it` è un iframe verso CineTuscia; `mco` `200`, 44 KB |
+| 21 | Multisala Corso Orvieto | Orvieto | TR | ferretticinema.it → cinetusciavillage.it/mco | consentito | HTML CineTuscia, nessun dato strutturato | ✅ | `ferretticinema.it` è un iframe verso CineTuscia; `mco` `200`, 44 KB |
 | 22 | Cityplex Politeama Lucioli | Terni | TR | cinemapoliteamaterni.it | consentito | HTML ufficiale: indice film + schede con `.turn` `GIO 26/11/2026 20:45` | ✅ | `200`; il dominio della ricognizione (`cinematernipoliteama.it`) era sbagliato; run live 10 film |
 | 23 | Nuovo Cinema Carpine | Magione | PG | cinegatti.it/sale/nuovo-cinema-carpine/ | `Disallow:` vuoto → ok | microdata schema.org sulla pagina sala CineGatti | ✅ | `200`; 1-7 dicembre «IN ALLESTIMENTO», nessun orario pubblicato; CineMap non più usato |
 | 24 | Cinema Teatro Astra | San Giustino | PG | astrazioni.net | consentito | HTML WordPress con pagina `Programmazione` | ✅ | `200`; sede attiva, riaperta nel dicembre 2023; assente da CineMap |

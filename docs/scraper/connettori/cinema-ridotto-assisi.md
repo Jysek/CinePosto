@@ -13,9 +13,13 @@
 | Nome pubblico | **Cinema al Ridotto** |
 | Slug | `cinema-ridotto-assisi` |
 | Comune | Assisi (PG) |
-| Indirizzo | Piazzetta Verdi, 06081 Assisi PG |
+| Indirizzo | Ridotto del Teatro Comunale Metastasio, Piazzetta Verdi, 06081 Assisi PG |
+| Coordinate | `43.071598, 12.6123285` (Teatro Metastasio) |
 | Sito ufficiale | `https://www.16noniassisi.it` |
 | Fonte usata | `https://www.16noniassisi.it/programmazione/` (JSON-LD schema.org) |
+
+Indirizzo dal `PostalAddress` del JSON-LD della pagina `/programmazione/`; le
+coordinate del Teatro Metastasio sono confermate dal nodo OSM del teatro (Nominatim).
 
 Il cinema si chiama «sedici:noni» sul sito ed è ospitato al Ridotto del Teatro Comunale
 Metastasio: la scheda usa il nome pubblico `Cinema al Ridotto` per coerenza con il registro.

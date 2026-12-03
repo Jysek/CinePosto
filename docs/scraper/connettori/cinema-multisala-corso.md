@@ -11,7 +11,7 @@
 
 | Campo | Valore |
 |---|---|
-| Nome pubblico | **Multisala Corso** |
+| Nome pubblico | **Multisala Corso Orvieto** |
 | Slug | `multisala-corso` |
 | Comune | Orvieto (TR) |
 | Indirizzo | Via dei Cartari 13, 05018 Orvieto TR |
@@ -26,6 +26,10 @@ MULTISALA_CORSO_SLUG = "multisala-corso"
 MULTISALA_CORSO_BASE_URL = "https://www.cinetusciavillage.it"
 MULTISALA_CORSO_URL = f"{MULTISALA_CORSO_BASE_URL}/mco"
 ```
+
+Il nome pubblico della scheda (`CINEMA_LOCATIONS` → `cinemas.json`) è **Multisala
+Corso Orvieto**, come nel titolo e nell'`h1` di CineTuscia; `MULTISALA_CORSO_NAME`
+resta l'etichetta interna del connettore.
 
 **File**: `scraper/scraper/connectors/cinema_multisala_corso.py`
 **Classe**: `MultisalaCorsoConnector(BaseConnector)`

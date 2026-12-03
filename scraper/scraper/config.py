@@ -20,9 +20,10 @@ CINEMAS_JSON = OUTPUT_DIR / "cinemas.json"
 
 # Coordinate approssimate - verificare prima del deploy della mappa
 #
-# maps_place_url: place URL di Google Maps, raccolte a mano il 2026-09-25; servono per
-# aprire il luogo salvato (nome, foto, recensioni) invece del pin di coordinate.
-# Le URL sono senza i parametri di sessione (hl/entry/g_ep), che scadono e non vanno salvati.
+# maps_place_url: place URL di Google Maps, raccolte a mano il 2026-09-25 e allineate
+# alle pagine ufficiali il 2026-12-03 per le 7 schede riviste; servono per aprire il
+# luogo salvato (nome, foto, recensioni) invece del pin di coordinate. Le URL sono
+# senza i parametri di sessione (hl/entry/g_ep), che scadono e non vanno salvati.
 CINEMA_LOCATIONS: dict[str, dict] = {
     "postmodernissimo": {
         "name": "PostModernissimo",
@@ -162,34 +163,37 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "maps_place_url": "https://www.google.com/maps/place/Sant%27Angelo+Cinematografo/@43.117312,12.388545,17z",
     },
     "multisala-politeama-clarici": {
-        "name": "Multisala Politeama Clarici",
+        # Nome pubblico dal sito ufficiale cinemaclarici.it (2026-12-03).
+        "name": "Multisala Politeama",
         "address": "Via Garibaldi 141, 06034 Foligno PG",
         "city": "Foligno",
         "region": "Umbria",
         "lat": 42.9578779,
         "lon": 12.7078703,
         "website": "https://www.cinemaclarici.it",
-        "maps_place_url": "https://www.google.com/maps/place/Multisala+Politeama+Clarici/@42.9578779,12.7078703,17z",
+        "maps_place_url": "https://www.google.com/maps/place/Multisala+Politeama/@42.9578779,12.7078703,17z",
     },
     "multisala-supercinema-clarici": {
-        "name": "Multisala Supercinema Clarici",
+        # Nome pubblico dal sito ufficiale cinemaclarici.it (2026-12-03).
+        "name": "Multisala Supercinema",
         "address": "Corso Cavour 84, 06034 Foligno PG",
         "city": "Foligno",
         "region": "Umbria",
         "lat": 42.9539747,
         "lon": 12.7058513,
         "website": "https://www.cinemaclarici.it",
-        "maps_place_url": "https://www.google.com/maps/place/Multisala+Supercinema+Clarici/@42.9539747,12.7058513,17z",
+        "maps_place_url": "https://www.google.com/maps/place/Multisala+Supercinema/@42.9539747,12.7058513,17z",
     },
     "cinema-astra-gubbio": {
-        "name": "Cinema Astra",
+        # Nome pubblico dal titolo/Open Graph del sito ufficiale (2026-12-03).
+        "name": "Cinema Astra Gubbio",
         "address": "Via Giovanni Ansidei 47/c, 06024 Gubbio PG",
         "city": "Gubbio",
         "region": "Umbria",
         "lat": 43.3517003,
         "lon": 12.5804433,
         "website": "https://www.cinemaastra.com",
-        "maps_place_url": "https://www.google.com/maps/place/Cinema+Astra/@43.3517003,12.5804433,17z",
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Astra+Gubbio/@43.3517003,12.5804433,17z",
     },
     "cinema-caporali": {
         "name": "Nuovo Cinema Caporali",
@@ -203,23 +207,28 @@ CINEMA_LOCATIONS: dict[str, dict] = {
     },
     "cinema-sala-frau": {
         "name": "Cinema Sala Frau",
-        "address": "Via Saffi 13, 06049 Spoleto PG",
+        # Indirizzo dal sito ufficiale cinemasalafrau.it (2026-12-03): «Vicolo San
+        # Filippo 19, Spoleto (PG)». Coordinate del nodo OSM «Sala Frau» (Nominatim).
+        "address": "Vicolo San Filippo 19, 06049 Spoleto PG",
         "city": "Spoleto",
         "region": "Umbria",
-        "lat": 42.731,
-        "lon": 12.7388,
+        "lat": 42.7347318,
+        "lon": 12.7368038,
         "website": "https://cinemasalafrau.it",
-        "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Frau/@42.731,12.7388,17z",
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Frau/@42.7347318,12.7368038,17z",
     },
     "cinema-sala-pegasus": {
         "name": "Cinéma Sala Pegasus",
-        "address": "Via del Mercato 30, 06049 Spoleto PG",
+        # Indirizzo dal sito ufficiale cinemasalapegasus.it (2026-12-03):
+        # «Piazza Bovio, 1 - 06049 Spoleto (PG)». Coordinate del nodo OSM
+        # «Sala Pegasus» (Nominatim).
+        "address": "Piazza Bovio 1, 06049 Spoleto PG",
         "city": "Spoleto",
         "region": "Umbria",
-        "lat": 42.729,
-        "lon": 12.74,
+        "lat": 42.7346316,
+        "lon": 12.735021,
         "website": "https://cinemasalapegasus.it/",
-        "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Pegasus/@42.729,12.74,17z",
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Pegasus/@42.7346316,12.735021,17z",
     },
     "cinema-monicelli": {
         "name": "Cinema Mario Monicelli",
@@ -242,14 +251,15 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "maps_place_url": "https://www.google.com/maps/place/Cinema+Teatro+Don+Bosco/@43.2330523,12.7842322,17z",
     },
     "multisala-corso": {
-        "name": "Multisala Corso",
+        # Nome pubblico dal titolo/h1 del sito ufficiale CineTuscia (2026-12-03).
+        "name": "Multisala Corso Orvieto",
         "address": "Via dei Cartari 13, 05018 Orvieto TR",
         "city": "Orvieto",
         "region": "Umbria",
         "lat": 42.718139,
         "lon": 12.1104056,
         "website": "https://www.cinetusciavillage.it/mco",
-        "maps_place_url": "https://www.google.com/maps/place/Multisala+Corso/@42.718139,12.1104056,17z",
+        "maps_place_url": "https://www.google.com/maps/place/Multisala+Corso+Orvieto/@42.718139,12.1104056,17z",
     },
     "politeama-lucioli": {
         "name": "Cityplex Politeama Lucioli",
@@ -297,9 +307,11 @@ CINEMA_LOCATIONS: dict[str, dict] = {
     "cinema-ridotto-assisi": {
         "name": "Cinema al Ridotto",
         # Ridotto del Teatro Metastasio, gestito dall'associazione sedici:noni.
-        # Indirizzo e coordinate letti su Google Maps il 2026-12-01: il Ridotto non
-        # ha una scheda propria, quindi il place URL punta al teatro che lo ospita.
-        "address": "Piazzetta Verdi, 06081 Assisi PG",
+        # Indirizzo dal JSON-LD della pagina /programmazione/ (2026-12-03); le
+        # coordinate del Teatro Metastasio sono state confermate con Nominatim.
+        # Il Ridotto non ha una scheda propria, quindi il place URL punta al
+        # teatro che lo ospita.
+        "address": "Ridotto del Teatro Comunale Metastasio, Piazzetta Verdi, 06081 Assisi PG",
         "city": "Assisi",
         "region": "Umbria",
         "lat": 43.071598,

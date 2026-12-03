@@ -13,9 +13,13 @@
 | Nome pubblico | **Cinéma Sala Pegasus** |
 | Slug | `cinema-sala-pegasus` |
 | Comune | Spoleto (PG) |
-| Indirizzo | Via del Mercato 30, 06049 Spoleto PG |
+| Indirizzo | Piazza Bovio 1, 06049 Spoleto PG |
+| Coordinate | `42.7346316, 12.735021` |
 | Sito ufficiale | `https://cinemasalapegasus.it/` |
 | Fonte usata | homepage ufficiale (HTML Visual Composer) |
+
+Indirizzo dal sito ufficiale («Piazza Bovio, 1 - 06049 Spoleto (PG)»); coordinate del
+nodo OSM «Sala Pegasus» (`amenity=cinema`, Nominatim).
 
 ## 2. Perché la fonte è cambiata
 

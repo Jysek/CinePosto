@@ -11,8 +11,13 @@
 | Nome pubblico | **Cinema Sala Frau** |
 | Slug | `cinema-sala-frau` |
 | Comune | Spoleto (PG) |
+| Indirizzo | Vicolo San Filippo 19, 06049 Spoleto PG |
+| Coordinate | `42.7347318, 12.7368038` |
 | Sito | `https://cinemasalafrau.it` (**senza `www`**: il certificato TLS non copre il prefisso) |
 | Fonte | `/category/in-programmazione/` + una pagina per film |
+
+Indirizzo dal sito ufficiale («Vicolo San Filippo 19, Spoleto (PG)»); coordinate del
+nodo OSM «Sala Frau» (`amenity=cinema`, Nominatim).
 
 Costanti in `scraper/scraper/config.py`:
 
