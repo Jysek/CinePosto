@@ -1,6 +1,12 @@
 # Deploy
 
-> Verificato su `a74b403` (`2026-12-02`): deploy dell'immagine
+> Verificato su `6c3a33c` (`2026-12-04`): deploy dell'immagine
+> `deployment-01M91010HNX2JTH1XC1PVYGC64` con il fix della dedup HOME/Hexe; run live
+> manuale 18:07-18:12 Europe/Rome (49 film attivi, 23 fonti fresche, 1 errore Astra San
+> Giustino), seed 26 cinema / 49 film / 643 showings, `/dataset` 1.106 spettacoli,
+> `is_stale=false`. API: HOME (film 82, 2020, 19 min) con lo spettacolo delle 21:00 del
+> 04/12 al Cinema Esperia; Hexe (film 8, 2026) dal 05/12, `display_title` «Hexe».
+> Precedente: `a74b403` (`2026-12-02`): deploy dell'immagine
 > `deployment-01M8W5QT42MNB7BJ64E80JWE7C` con le correzioni scraper del pomeriggio (locandina del
 > Monicelli, fusione del doppione «La notte delle fragole») e refresh del volume con i JSON della
 > run delle 20:03, caricati senza ri-scrape: 26 cinema, 54 film, 754 righe di showings, 1.042

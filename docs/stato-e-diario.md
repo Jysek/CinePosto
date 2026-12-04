@@ -590,3 +590,12 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   diversi, non un refuso; uguaglianza e contenimento restano validi. Test nuovi in
   `test_normalizer.py` e `test_title_aliases.py` (HOME e Hexe restano due schede). Dati di
   produzione non toccati: servono una run live e il seed per separare le due schede.
+
+- **2026-12-04** - aggiornamento dei dati di produzione dopo il fix HOME/HEXE. Deploy
+  dell'immagine `deployment-01M91010HNX2JTH1XC1PVYGC64` (CI e Publish verdi su `6c3a33c`), poi run
+  live manuale autorizzata via `fly machine exec` (l'SSH tunnel non rispondeva) dalle 18:07 alle
+  18:12 Europe/Rome: 49 film attivi, 23 fonti fresche, 1 errore (Astra San Giustino, ConnectTimeout).
+  Seed: 26 cinema, 49 film, 643 showings (3 showings archiviati), 0 conflitti di identità;
+  `/dataset` 1.106 spettacoli con `is_stale=false`. Verifica API: HOME è il film 82 (2020, 19 min)
+  con lo spettacolo delle 21:00 del 04/12 al Cinema Esperia; Hexe è il film 8 (2026, 103 min) dal
+  05/12 con `display_title` «Hexe». La dedup non li fonde più.
