@@ -1,8 +1,8 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `f85581b` (2026-12-01): chiusura della copertura (26 sale, 92 comuni spuntati).
-> OSM è stato interrogato il 2026-12-01 via mirror (`maps.mail.ru`): la voce sulla terza fonte
-> è stata chiusa. I debiti San Giustino/Ed Lewis sono rimandati a un piano dedicato.
+> Verificato su `e7f2929` (2026-12-04): chiusura del ciclo 360 (22 finding risolti, 4 non valutabili
+> per la fonte indiretta del The Space). Le voci risolte sono state cancellate; resta aperto il
+> giorno D+7 del Melies annunciato in prosa e i debiti San Giustino/Ed Lewis.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
 coperto, con la prova che lo dimostra. Quando un problema si risolve, **la voce si cancella**:
