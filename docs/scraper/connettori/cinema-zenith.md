@@ -54,7 +54,7 @@ Sitemap: https://cinemazenith.it/sitemap_index.xml
 ```
 
 `Disallow:` vuoto → **tutto consentito**. Nessun rate limit dichiarato: una run al giorno
-(03:00) è più che rispettoso. Nessuna autenticazione, nessun cookie necessario.
+(09:00) è più che rispettoso. Nessuna autenticazione, nessun cookie necessario.
 
 ## 3. Studio del sito
 

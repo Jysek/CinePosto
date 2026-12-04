@@ -528,8 +528,8 @@ JavaScript `new Date(iso)` converte da solo nell'ora locale del dispositivo (su 
 l'ora italiana senza calcoli dal lato app).
 
 **Semantica di `is_stale`**: la soglia è **36 ore** perché lo scraping gira una volta al giorno
-(03:00, timer systemd). Due cicli mancati non si perdonano, uno saltato sì: gli orari di oggi
-possono essere già pubblicati alle 09:00 di ieri. La regola vive **solo** nel backend
+(09:00, timer systemd). Due cicli mancati non si perdonano, uno saltato sì: la programmazione di
+domani è spesso già pubblicata oggi. La regola vive **solo** nel backend
 (`dataset_service`): nell'app non c'è nessuna soglia duplicata.
 
 **Da dove viene il timestamp**: dal `generated_at` di `showings.json`, cioè l'istante che la run
@@ -546,7 +546,7 @@ della run, e `upsert` non aggiorna `scraped_at` sulle righe già esistenti; la f
 quindi risultare più vecchia (la riga non è stata reinserita) o più recente (righe vecchie
 inserite adesso) di quella reale. Serve solo a non mostrare un banner falso su un DB legacy, e la
 finestra si chiude al primo seed: **dopo un deploy lancia `make seed`**, oppure aspetta la run
-notturna delle 03:00 (timer systemd: scraper e poi seed).
+del mattino delle 09:00 (timer systemd: scraper e poi seed).
 
 **Errori**: nessun errore dedicato. Un DB vuoto è uno stato **legittimo**, non un 500: risponde
 200 con `is_stale: true`, `latest_scraped_at: null`, `age_hours: null` e conteggi a 0.

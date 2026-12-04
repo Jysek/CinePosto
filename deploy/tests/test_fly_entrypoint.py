@@ -7,6 +7,7 @@ ogni package: qui si carica allo stesso modo, senza toccare `sys.path`.
 from __future__ import annotations
 
 import ast
+from datetime import datetime
 from importlib.util import module_from_spec, spec_from_file_location
 import inspect
 from pathlib import Path
@@ -127,3 +128,16 @@ def test_module_does_not_call_exec():
         and node.func.attr.startswith("exec")
     ]
     assert exec_calls == []
+
+
+def test_daily_job_starts_at_0900_europe_rome(monkeypatch):
+    """Le sale pubblicano in mattinata: la run unica parte alle 09:00, non alle 03:00."""
+    assert (job.SCRAPE_HOUR, job.SCRAPE_MINUTE) == (9, 0)
+
+    class FakeDatetime(datetime):
+        @classmethod
+        def now(cls):
+            return cls(2026, 12, 4, 8, 0, 0)
+
+    monkeypatch.setattr(job, "datetime", FakeDatetime)
+    assert job.seconds_until_next_run(job.SCRAPE_HOUR, job.SCRAPE_MINUTE) == 3600

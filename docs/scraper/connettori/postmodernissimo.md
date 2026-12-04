@@ -23,7 +23,7 @@
 
 ## 2. Etica / scraping
 
-Vale il [`NOTICE`](../../../NOTICE) del progetto: una run al giorno (03:00, timer systemd),
+Vale il [`NOTICE`](../../../NOTICE) del progetto: una run al giorno (09:00, timer systemd),
 User-Agent identificabile, dati pubblici di programmazione. In sviluppo non si lancia il live:
 i JSON committati sono le fixture. `robots.txt` non introduce vincoli aggiuntivi oltre alla
 regola generale.

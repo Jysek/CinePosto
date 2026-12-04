@@ -208,10 +208,10 @@ sudo systemctl start cineposto-scraper.service           # forza run manuale sub
 sudo journalctl -u cineposto-scraper.service -f --since "1 hour ago"
 ```
 
-## Job notturno di produzione
+## Job del mattino di produzione
 
 ```bash
-make deploy-test        # 7 test dell'entrypoint, nei container
+make deploy-test        # 8 test dell'entrypoint, nei container
 ```
 
 L'entrypoint vive in `deploy/fly_entrypoint.py`: avvia il thread dello scraping e serve l'API

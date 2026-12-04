@@ -22,7 +22,7 @@ Il sistema è una **pipeline in 3 stadi**: raccolta → esposizione → consumo.
 ```mermaid
 flowchart LR
     SITI["Siti delle sale<br>+ Wikidata"]
-    SCRAPER["Scraper<br>Python — ogni notte alle 03:00"]
+    SCRAPER["Scraper<br>Python — ogni mattina alle 09:00"]
     JSON[("JSON<br>cinemas · films · showings")]
     BACKEND["Backend<br>FastAPI + SQLite"]
     APP["App<br>React Native Expo"]
@@ -37,7 +37,7 @@ flowchart LR
     class SITI,APP api
 ```
 
-**Una notte tipo**: alle 03:00 il timer systemd sveglia lo scraper → i 26 connettori raccolgono la programmazione dei prossimi 8 giorni → i titoli vengono normalizzati e deduplicati → Wikidata arricchisce ogni film (poster, regista, anno, sinossi) → escono 3 JSON "DB-ready" → il backend li importa nel DB SQLite (seed idempotente: le righe non più
+**Una mattina tipo**: alle 09:00 il timer systemd sveglia lo scraper → i 26 connettori raccolgono la programmazione dei prossimi 8 giorni → i titoli vengono normalizzati e deduplicati → Wikidata arricchisce ogni film (poster, regista, anno, sinossi) → escono 3 JSON "DB-ready" → il backend li importa nel DB SQLite (seed idempotente: le righe non più
 presenti nei JSON si **archiviano** con `removed_at`, mai cancellate) → da quel momento l'app riceve
 dati freschi dall'API.
 
@@ -59,7 +59,7 @@ Le **26 sale** e la tecnica di ciascuna sono nel registro [`scraper/copertura.md
 Dopo la raccolta: **normalizzazione titoli** (minuscole, via accenti e punteggiatura — serve a capire che "Dune – Parte 2" e "DUNE Parte 2" sono lo stesso film), **dedup**, **arricchimento Wikidata** (SPARQL, con cache locale per non ribombardare l'endpoint), **delta tracking** (un film che sparisce dalla programmazione viene marcato "rimosso" dopo 7 giorni, non cancellato subito).
 
 - Numeri: **506 test**, 26 connettori; l'output copre le 26 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
-- Etica scraping: rispetto robots.txt, rate limiting, run notturna, User-Agent identificabile con contatto reale (RF-09/RNF-04).
+- Etica scraping: rispetto robots.txt, rate limiting, una run al giorno, User-Agent identificabile con contatto reale (RF-09/RNF-04).
 - Produzione: una macchina Fly.io con volume persistente; il run giornaliero è un thread dell'entrypoint che esegue `--once` e poi il seed (decisione L3: lo scraper resta `--once`, nessuno scheduler dentro il pacchetto).
 
 📂 Dettaglio: [scraper/architecture.md](scraper/architecture.md)
@@ -105,7 +105,7 @@ schemas/      → DTO Pydantic: il contratto JSON verso l'app (trasversale)
 
 Produzione su **Fly.io** (app `cineposto`, regione `fra`): una sola macchina serve API e web
 dallo stesso dominio, con SQLite e i JSON dello scraper su un volume persistente. Lo scraping
-gira ogni giorno alle 03:00 Europe/Rome in un thread dell'entrypoint, perché il volume è
+gira ogni giorno alle 09:00 Europe/Rome in un thread dell'entrypoint, perché il volume è
 agganciato a una macchina sola. La build web (`npx expo export --platform web`) è dentro
 l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 (`.github/workflows/ci.yml`) lancia i test di scraper, backend e dell'entrypoint del job

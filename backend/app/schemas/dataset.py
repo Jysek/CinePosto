@@ -7,7 +7,7 @@ class DatasetSource(BaseModel):
     """Una sala con quanti spettacoli attivi ha nel DB.
 
     Le sale a zero restano nell'elenco: è così che una sala muta diventa visibile
-    invece di sparire (la sentinella notturna confronta i conteggi per sala).
+    invece di sparire (la sentinella del mattino confronta i conteggi per sala).
     """
 
     # Slug della sala: la chiave stabile, uguale a `cinemas.json` e alle API.

@@ -1,4 +1,4 @@
-# Sentinella del run notturno, senza account nuovi e senza segreti.
+# Sentinella del run del mattino, senza account nuovi e senza segreti.
 #
 # GitHub manda gia' l'email al proprietario quando un job schedulato fallisce:
 # questo workflow legge la risposta pubblica di /api/v1/dataset e fallisce se i
@@ -12,8 +12,8 @@ name: Sentinella produzione
 
 on:
   schedule:
-    # 04:30 UTC = 05:30 in ora solare, 06:30 in ora legale; dopo la run delle 03:00.
-    - cron: "30 4 * * *"
+    # 09:30 UTC = 10:30 in ora solare, 11:30 in ora legale; dopo la run delle 09:00.
+    - cron: "30 9 * * *"
   workflow_dispatch:
 
 permissions:

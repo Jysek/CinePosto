@@ -19,7 +19,7 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     TZ=Europe/Rome
 
-# tzdata: serve a datetime.now() per il job delle 03:00 Europe/Rome.
+# tzdata: serve a datetime.now() per il job delle 09:00 Europe/Rome.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends tzdata \
     && rm -rf /var/lib/apt/lists/*

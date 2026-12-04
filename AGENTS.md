@@ -29,7 +29,7 @@ L'ambiente primario è **Docker** (funziona uguale su Windows e macOS, e non ric
 | Avvia il backend | `make up` |
 | Test backend (133) | `make test` |
 | Test scraper (506, 1 xfail) | `make test-scraper` |
-| Test entrypoint job (7) | `make deploy-test` |
+| Test entrypoint job (8) | `make deploy-test` |
 | Lint | `make lint` |
 | Messaggi di console ASCII | `make check-console` |
 | Seed DB dai JSON | `make seed` |
@@ -121,7 +121,7 @@ Un lavoro con i documenti disallineati **non è finito**, anche se test e CI son
 
 Il progetto fa scraping etico e lo dichiara in `NOTICE`:
 
-- rispetto di `robots.txt`, rate limiting, una run al giorno (03:00 su timer systemd);
+- rispetto di `robots.txt`, rate limiting, una run al giorno (09:00 su timer systemd);
 - **User-Agent identificabile** con repository e contatto reale — oggi
   `CinePosto/1.0 (+https://github.com/Jysek/CinePosto; 55837328+Jysek@users.noreply.github.com)`;
 - i dati raccolti sono informazioni pubbliche di programmazione, uso non commerciale,

@@ -30,7 +30,7 @@ sudo systemctl daemon-reload
 echo "Installo logrotate..."
 sudo cp "$SCRIPT_DIR/$SERVICE_NAME-logrotate" /etc/logrotate.d/$SERVICE_NAME
 
-# 5. enable + start del timer (NON del .service: il timer lo invoca a 03:00)
+# 5. enable + start del timer (NON del .service: il timer lo invoca alle 09:00)
 sudo systemctl enable --now "$SERVICE_NAME.timer"
 
 echo ""

@@ -29,7 +29,7 @@ flowchart LR
   E --> M[Macchina 512 MB - fra]
   M --> A[uvicorn: web statico, /api/v1, /health]
   M --> V[(Volume /data: cineposto.db + output JSON)]
-  T[Thread alle 03:00 Europe/Rome] --> S[scraper --once + seed]
+  T[Thread alle 09:00 Europe/Rome] --> S[scraper --once + seed]
   S --> V
 ```
 
@@ -71,10 +71,11 @@ curl https://cineposto.fly.dev/health
 curl -s https://cineposto.fly.dev/api/v1/cinema | head
 ```
 
-## Scraping notturno
+## Scraping del mattino
 
 Il thread in `deploy/fly_entrypoint.py` esegue `scraper.main --once` + `app.seed_from_json`
-ogni giorno alle **03:00 Europe/Rome**:
+ogni giorno alle **09:00 Europe/Rome**: è l'orario in cui le sale hanno già pubblicato il
+palinsesto della giornata (una run alle 03:00 trovava i siti ancora incompleti).
 
 - se lo scrape fallisce, **ritenta una volta sola** dopo 10 minuti;
 - il seed parte **solo** se lo scrape è riuscito (exit 0). Un fallimento non tocca il DB, che
@@ -92,10 +93,10 @@ fly logs                                              # righe "[job] ..." all'or
 fly ssh console -C "python -m scraper.main --once"    # run manuale motivato
 ```
 
-## Sentinella del run notturno
+## Sentinella del run del mattino
 
-`.github/workflows/prod-health.yml` gira ogni giorno alle **04:30 UTC** (05:30 in ora solare,
-06:30 in ora legale, dopo la run) e legge `GET /api/v1/dataset`:
+`.github/workflows/prod-health.yml` gira ogni giorno alle **09:30 UTC** (10:30 in ora solare,
+11:30 in ora legale, dopo la run) e legge `GET /api/v1/dataset`:
 
 - fallisce se `is_stale` è vero (dati oltre le 36 h), se `showings` è 0 o se **tutte** le sale
   hanno 0 spettacoli attivi;
@@ -149,7 +150,7 @@ fly deploy --ha=false
 
 Nessun bind mount: l'immagine nuova sostituisce la vecchia, il volume resta.
 
-Se il deploy porta **connettori nuovi**, il dataset in produzione non li vede prima delle 03:00:
+Se il deploy porta **connettori nuovi**, il dataset in produzione non li vede prima delle 09:00:
 lancia subito la sequenza di §Primo popolamento (`scrape` + `seed` via `fly ssh console`), come
 fatto il 2026-12-01 per le 26 sale. Il seed manuale importa l'output dell'ultima run: se l'ultima
 notte è stata rossa, controlla prima `GET /api/v1/dataset`.
@@ -168,7 +169,7 @@ fly ssh console -C "python -m app.seed_from_json"
 ```
 
 Il seed legge `/data/output` e riscrive il DB: l'API serve i dati nuovi subito, senza aspettare le
-03:00. I JSON caricati devono essere una run reale e completa (quattro file dello stesso giro),
+09:00. I JSON caricati devono essere una run reale e completa (quattro file dello stesso giro),
 altrimenti si importa un palinsesto misto.
 
 ## Costi e limiti

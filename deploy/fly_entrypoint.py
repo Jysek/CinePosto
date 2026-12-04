@@ -3,7 +3,7 @@
 Un solo container fa due cose:
   1) serve l'API e il web statico: l'entrypoint e' il PID 1 e uvicorn gira nella
      thread principale;
-  2) alle 03:00 Europe/Rome esegue scrape + seed in un thread daemon.
+  2) alle 09:00 Europe/Rome esegue scrape + seed in un thread daemon.
 
 Perche' un thread e non un cron di piattaforma: il volume di Fly e' agganciato a una
 sola macchina, quindi un job su una macchina separata non potrebbe scrivere i JSON
@@ -25,7 +25,9 @@ import sys
 import threading
 import time
 
-SCRAPE_HOUR = 3
+# Le sale pubblicano la programmazione in mattinata: una run alle 03:00 vedeva
+# palinsesti ancora incompleti (Melies 10/12 e Detective Conan, 2026-12-03).
+SCRAPE_HOUR = 9
 SCRAPE_MINUTE = 0
 RETRY_DELAY_SECONDS = 600
 

@@ -559,7 +559,7 @@ Flusso principale:
 **Ritorno ed exit code.** `run_scraper()` restituisce `ScrapeSummary(active_films, fresh_sources)`.
 `run_exit_code()` traduce il riepilogo nel codice del processo: **1** se non resta nessun film
 attivo **oppure** nessuna fonte ha prodotto film freschi (cache e delta non contano), 0 altrimenti.
-`main()` passa il codice a `sys.exit`; il job notturno usa l'exit code per decidere se seedare.
+`main()` passa il codice a `sys.exit`; il job di produzione usa l'exit code per decidere se seedare.
 
 ### `_deduplicate_films(films) -> list[Film]`
 
@@ -792,7 +792,7 @@ main.run_scraper()
 ### Self-host con systemd
 
 Il deploy è gestito da `scraper/deploy/setup.sh` che installa:
-- Un **systemd timer** (`cineposto-scraper.timer`) con trigger giornaliero alle 03:00 + `Persistent=true` + `RandomizedDelaySec=10min`
+- Un **systemd timer** (`cineposto-scraper.timer`) con trigger giornaliero alle 09:00 + `Persistent=true` + `RandomizedDelaySec=10min`
 - Un **systemd service** (`cineposto-scraper.service`, `Type=oneshot`) che lancia `python -m scraper.main --once`
 - Un **logrotate** per `scraper.log` (config in `scraper/deploy/cineposto-scraper-logrotate`)
 
@@ -801,7 +801,7 @@ Il deploy è gestito da `scraper/deploy/setup.sh` che installa:
 
 ### Fly.io (produzione attuale)
 
-Su Fly lo scraper non usa systemd: `deploy/fly_entrypoint.py` esegue `python -m scraper.main --once` e subito dopo `python -m app.seed_from_json` ogni giorno alle 03:00 Europe/Rome, in un thread del processo che serve l'API. Il motivo è il volume: su Fly è agganciato a una macchina sola, quindi un job su una macchina separata non potrebbe scrivere i JSON che il backend legge. Gli errori del job finiscono in `fly logs` e non fermano l'API.
+Su Fly lo scraper non usa systemd: `deploy/fly_entrypoint.py` esegue `python -m scraper.main --once` e subito dopo `python -m app.seed_from_json` ogni giorno alle 09:00 Europe/Rome, in un thread del processo che serve l'API. Il motivo è il volume: su Fly è agganciato a una macchina sola, quindi un job su una macchina separata non potrebbe scrivere i JSON che il backend legge. Gli errori del job finiscono in `fly logs` e non fermano l'API.
 
 ### ⚠️ Miglioramento noto: reimport non automatizzato
 
