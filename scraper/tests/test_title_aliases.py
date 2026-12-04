@@ -90,6 +90,18 @@ def test_non_fonde_due_film_diversi():
     assert not match_cross_source("Il padrino", "La vita è bella")
 
 
+def test_non_fonde_due_titoli_corti_che_si_somigliano():
+    # «HOME» (cortometraggio 2020) e «Hexe» (animazione 2026) sono due film:
+    # la distanza di 2 su 4 caratteri non è un refuso, quindi il match non deve
+    # fonderli (caso Esperia del 3-4/12, dove HOME spariva dentro Hexe).
+    films = [_make_film("HOME", "cinema-esperia"), _make_film("Hexe", "cinema-esperia")]
+
+    fused = _deduplicate_films(films)
+
+    assert len(fused) == 2
+    assert sorted(f.title for f in fused) == ["HOME", "Hexe"]
+
+
 def test_fonde_la_notte_delle_fragole_con_la_variante_del_nido():
     # il Nido dell'Aquila scrive «LA NOTTE FRAGOLE», le altre sale «La notte
     # delle fragole»: era il caso film/52 vs film/13, due schede per un film

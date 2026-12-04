@@ -393,7 +393,7 @@ Le cifre finali **restano**: un numero finale è parte del titolo — «Amori e 
 1. Se `title_key(a) == title_key(b)` → True
 2. Se una chiave è l'altra più le cifre finali («Amori e incantesimi 2» vs «Amori e incantesimi») → **False**: è il sequel numerato, non un refuso
 3. Se uno è sottostringa dell'altro → True
-4. Se distanza di Levenshtein ≤ max(2, len(ka)//4) → True
+4. Se entrambe le chiavi hanno almeno 5 caratteri e la distanza di Levenshtein ≤ max(2, len(ka)//4) → True. Sotto i 5 caratteri la distanza non si applica: due sostituzioni su una chiave corta sono due titoli diversi, non un refuso («HOME»/«Hexe»)
 
 Per la fusione cross-cinema `fuzzy_match` non si chiama direttamente: il giudice è
 `match_cross_source` di `title_aliases.py` (vedi [`_deduplicate_films`](#_deduplicate_filmsfilms---listfilm)).

@@ -98,6 +98,13 @@ def test_fuzzy_short_different_titles_no_match():
     assert not fuzzy_match("Dune", "Ring")
 
 
+def test_fuzzy_short_titles_with_two_substitutions_no_match():
+    # «HOME» (cortometraggio 2020) e «Hexe» (animazione 2026) sono film diversi:
+    # su 4 caratteri due sostituzioni non sono un refuso, e senza questa guardia
+    # la dedup cross-fonte fondeva le due schede (caso Esperia 3-4/12).
+    assert not fuzzy_match("HOME", "Hexe")
+
+
 def test_fuzzy_symmetric():
     assert fuzzy_match("Openheimer", "Oppenheimer") == fuzzy_match("Oppenheimer", "Openheimer")
 

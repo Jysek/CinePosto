@@ -26,6 +26,11 @@ _FRANCHISE_PREFIXES = re.compile(
 
 _ARTICLES = {"il", "la", "lo", "le", "gli", "i", "un", "uno", "una", "di", "del", "della", "dei", "degli"}
 
+# Sotto i 5 caratteri una distanza di edit non è più un refuso: su chiavi così
+# corte due sostituzioni separano due titoli diversi («HOME» vs «Hexe», 4
+# caratteri, distanza 2). Il contenimento e l'uguaglianza restano validi.
+_MIN_TYPO_TITLE_LEN = 5
+
 
 def normalize_title(title: str) -> str:
     """Riduce un titolo alla forma canonica usata come id del film nei JSON.
@@ -107,7 +112,9 @@ def fuzzy_match(a: str, b: str) -> bool:
 
     La soglia di edit distance scala con la lunghezza (1 refuso ogni 4 caratteri,
     minimo 2): abbastanza larga da unire "alien"/"alein", abbastanza stretta da
-    non fondere film diversi. Eccezione stretta: se una chiave è l'altra più le
+    non fondere film diversi. Sotto `_MIN_TYPO_TITLE_LEN` caratteri la distanza
+    non si applica: su chiavi corte due sostituzioni sono due film, non un
+    refuso («HOME» vs «Hexe»). Eccezione stretta: se una chiave è l'altra più le
     cifre finali non si fonde — è il sequel numerato, non un refuso.
     """
     ka = title_key(a)
@@ -118,7 +125,8 @@ def fuzzy_match(a: str, b: str) -> bool:
         return False
     if ka in kb or kb in ka:
         return True
-    if _edit_distance(ka, kb) <= max(2, len(ka) // 4):  # 1 typo per 4 chars: "alien"~"alein" ok, not "avatar"~"avsdar"
+    if min(len(ka), len(kb)) >= _MIN_TYPO_TITLE_LEN and _edit_distance(ka, kb) <= max(2, len(ka) // 4):
+        # 1 typo per 4 chars: "alien"~"alein" ok, not "avatar"~"avsdar"
         return True
     return False
 
