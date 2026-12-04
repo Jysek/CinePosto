@@ -23,3 +23,9 @@ yarn-debug.*
 yarn-error.*
 .DS_Store
 *.log
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+.playwright/
