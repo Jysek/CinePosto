@@ -125,7 +125,7 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 
 ## 7. Qualità
 
-- **646 test automatici** verdi (506 scraper di cui 1 `xfail`, 133 backend, 7 entrypoint), lint ruff pulito su entrambi, CI a 2 job.
+- **647 test automatici** verdi (506 scraper di cui 1 `xfail`, 133 backend, 8 entrypoint), lint ruff pulito su entrambi, CI a 2 job.
 - Seed **idempotente**: importare gli stessi JSON N volte produce sempre lo stesso DB.
 - Docstring complete su tutto il codice di produzione (backend, scraper, connettori).
 

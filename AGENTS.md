@@ -49,7 +49,7 @@ Senza Docker (fallback, richiede Python 3.12 locale), dal componente giusto:
 | Lint scraper | `python3 -m ruff check scraper/ tests/` e `python3 -m ruff format --check scraper/ tests/` |
 | Run scraper (una volta) | `python3 -m scraper.main --once` |
 | Test backend | `python -m pytest tests/ -q` (133 test) |
-| Test entrypoint job | `python -m pytest deploy/tests -q` (7 test) |
+| Test entrypoint job | `python -m pytest deploy/tests -q` (8 test) |
 | Seed DB dai JSON | `python -m app.seed_from_json` |
 | Avvio backend | `uvicorn app.main:app --reload --port 8000` |
 | App: web | `npx expo start --web` |
