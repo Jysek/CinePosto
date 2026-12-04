@@ -13,13 +13,14 @@ La programmazione di **26 sale su 26** è stata riconfrontata con i siti ufficia
 - **Delta confermati in A e in B**: 69. Drift tra le due run: **0**.
 - **Finding**: nessun difetto imputabile al codice tra i 28 finding del 2026-12-03. Restano **4 nuove mancanze P0** (Melies, `2026-12-11`: il connettore legge i microdata, che coprono fino al 10, e non la prosa della scheda film) e **65 voci non valutabili in produzione** (64 forme di titolo e 1 orario del The Space: l'API ufficiale risponde 403 da Fly e CineMap pubblica il titolo canonico).
 - **Chiusura dei 28 finding del 2026-12-03**: 22 chiusi (6 prova, 16 titolo), 2 N/A-data-passata, 4 non valutabili (solo The Space, fonte indiretta), 0 regressioni.
-- **Web app**: 182 celle su 182 mostrano esattamente i film dell'API; 0 differenze; 127 celle con filtro usano la forma della sala; 0 errori di console, 0 richieste fallite.
+- **Web app**: 182 celle su 182 mostrano esattamente i film dell'API; 0 differenze; 82 delle 182 celle con filtro hanno almeno una forma di sala da mostrare (210 righe dell'API con `display_title`); 0 errori di console, 0 richieste fallite.
 - **Poster**: 48 su 48 raggiungibili e immagini valide, 0 rotti, 0 senza poster.
 - **Doppioni**: 0 coppie confermate, 0 spettacoli ripetuti, 0 orari duplicati.
 
 I **4 orari del Melies del 10 dicembre** (P0 del referto) e le proiezioni di **Detective Conan** del 7-9
 dicembre (P1) sono in produzione: la causa era la run delle 03:00, che leggeva i siti prima della
-pubblicazione. La run delle 09:00 chiude la classe `chiuso-latenza`.
+pubblicazione. La run delle 09:00 (passo 20) chiude la classe in modo strutturale, senza toccare i
+parser.
 
 ## Metodo
 
