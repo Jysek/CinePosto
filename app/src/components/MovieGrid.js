@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import PosterImage from './PosterImage';
 import Colors from '../constants/colors';
+import { gridColumns } from '../utils/grid';
 
 const H_PADDING = 16;
 const GAP = 10;
@@ -11,7 +12,7 @@ const GAP = 10;
 // della finestra). Ogni film appare una sola volta.
 export default function MovieGrid({ movies, onMoviePress }) {
   const [gridWidth, setGridWidth] = useState(0);
-  const columns = Math.max(3, Math.min(6, Math.floor(gridWidth / 160)));
+  const columns = gridColumns(gridWidth);
   const cardWidth = (gridWidth - H_PADDING * 2 - GAP * (columns - 1)) / columns;
   const posterHeight = cardWidth * 1.5;
 
@@ -29,6 +30,7 @@ export default function MovieGrid({ movies, onMoviePress }) {
         return (
           <TouchableOpacity
             key={movie.id}
+            testID={`movie-card-${movie.id}`}
             style={{ width: cardWidth }}
             onPress={() => onMoviePress(movie)}
             activeOpacity={0.75}
