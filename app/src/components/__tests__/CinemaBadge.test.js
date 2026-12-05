@@ -17,18 +17,19 @@ test('un cinema con logo rende un Image', async () => {
 });
 
 // `cinemaInitials` prende la prima lettera delle prime due parole del nome:
-// "Nuovo Cinema Melies" produce "NC" (non "NM"), quindi il test lo verifica.
+// "Cinema Mario Monicelli" produce "CM". (In passato "Nuovo Cinema Melies"
+// dava "NC", non "NM".)
 test('un cinema senza logo mostra le iniziali nel testo', async () => {
-  await render(<CinemaBadge slug="cinema-melies" name="Nuovo Cinema Melies" />);
+  await render(<CinemaBadge slug="cinema-monicelli" name="Cinema Mario Monicelli" />);
 
-  expect(screen.getByText('NC')).toBeTruthy();
+  expect(screen.getByText('CM')).toBeTruthy();
 });
 
 test('un accessibilityLabel custom prevale sul nome', async () => {
   await render(
     <CinemaBadge
-      slug="cinema-melies"
-      name="Nuovo Cinema Melies"
+      slug="cinema-monicelli"
+      name="Cinema Mario Monicelli"
       accessibilityLabel="Sala di prova"
     />
   );
@@ -38,10 +39,10 @@ test('un accessibilityLabel custom prevale sul nome', async () => {
 
 test('la prop size cambia le dimensioni del badge', async () => {
   await render(
-    <CinemaBadge slug="cinema-melies" name="Nuovo Cinema Melies" size={48} />
+    <CinemaBadge slug="cinema-monicelli" name="Cinema Mario Monicelli" size={48} />
   );
 
-  const badge = screen.getByLabelText('Nuovo Cinema Melies');
+  const badge = screen.getByLabelText('Cinema Mario Monicelli');
   const flat = StyleSheet.flatten(badge.props.style);
   expect(flat.width).toBe(48);
   expect(flat.height).toBe(48);

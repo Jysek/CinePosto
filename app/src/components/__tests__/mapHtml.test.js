@@ -24,6 +24,16 @@ const CINEMAS = [
   },
 ];
 
+// Cinema con un logo: il marker deve produrre un <img> con il data URI.
+const CINEMA_WITH_LOGO = {
+  slug: 'cinema-esperia',
+  name: 'Cinema Esperia',
+  address: 'Via Esperia 3, Todi',
+  color: '#2a9d8f',
+  logoDataUri: 'data:image/png;base64,AAAA',
+  coords: { latitude: 42.78, longitude: 12.4 },
+};
+
 describe('buildMapHtml', () => {
   const html = buildMapHtml(CINEMAS);
 
@@ -43,5 +53,21 @@ describe('buildMapHtml', () => {
 
   test('mantiene la versione pinnata di MapLibre', () => {
     expect(html).toContain('maplibre-gl@5.24.0');
+  });
+
+  test('un cinema con logo produce un <img> con il data URI', () => {
+    const withLogo = buildMapHtml([CINEMA_WITH_LOGO]);
+    // Il ramo con marchio crea un elemento img e ne assegna la sorgente.
+    expect(withLogo).toContain("createElement('img')");
+    expect(withLogo).toContain('img.src = cinema.logo');
+    // Il data URI arriva serializzato nel JSON dei marker.
+    expect(withLogo).toContain('data:image/png;base64,AAAA');
+  });
+
+  test('un cinema con logoDataUri null resta nel ramo delle iniziali', () => {
+    const withoutLogo = buildMapHtml([CINEMAS[0]]);
+    // Con logo null il marker serializza null e il codice sceglie .cinema-initials.
+    expect(withoutLogo).toContain('"logo":null');
+    expect(withoutLogo).toContain('.cinema-initials');
   });
 });
