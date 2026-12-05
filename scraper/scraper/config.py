@@ -486,6 +486,10 @@ MULTISALA_CORSO_URL = f"{MULTISALA_CORSO_BASE_URL}/mco"
 ASTRA_SAN_GIUSTINO_NAME = "Cinema Teatro Astra"
 ASTRA_SAN_GIUSTINO_SLUG = "cinema-teatro-astra-san-giustino"
 ASTRA_SAN_GIUSTINO_BASE_URL = "https://www.astrazioni.net"
+# Pagina ufficiale corrente della programmazione. Il 2026-12-05 era vuota
+# (`view-eventi-astra` presente, 0 `views-row`) su 2 pagine ufficiali su 3; l'archivio
+# è fermo al 2025 e la sala è `occasionale`: il connettore resta qui e il canarino
+# sorveglia la struttura, senza dati inventati.
 ASTRA_SAN_GIUSTINO_PROGRAMMAZIONE_URL = f"{ASTRA_SAN_GIUSTINO_BASE_URL}/programmazione/"
 
 # Pegasus e Lucioli: sito ufficiale leggibile, connettori HTML dedicati.
@@ -512,6 +516,11 @@ CINEMAP_DON_BOSCO_URL = f"{CINEMAP_BASE_URL}/gualdo-tadino/cinema/don-bosco-gual
 ED_LEWIS_NAME = "Sala Cinema Ed Lewis"
 ED_LEWIS_SLUG = "cinema-ed-lewis"
 ED_LEWIS_EVENTI_URL = "https://comune.montone.pg.it/eventi"
+# La sonda del 2026-12-05 ha mostrato che `?page=2` restituisce eventi diversi dalla
+# pagina 1 (0 titoli in comune): la paginazione funziona, quindi il connettore legge
+# fino a cinque pagine fermandosi al tetto di trenta eventi.
+ED_LEWIS_MAX_PAGES = 5
+ED_LEWIS_MAX_EVENTS = 30
 
 REQUEST_TIMEOUT = 30
 
@@ -532,6 +541,44 @@ CLOAKBROWSER_PAGE_TIMEOUT = 30000  # milliseconds (Playwright timeout unit)
 SCHEDULE_INTERVAL_HOURS = 24
 REMOVAL_THRESHOLD_DAYS = 7  # days without showings → "rimosso"; 2× this value → permanent purge
 SCRAPER_RETRY_DELAY = 300  # seconds before retrying a failed connector (5 min — outlasts most CDN TTLs)
+
+# Il canarino avvisa una fonte sana ma muta solo se dovrebbe pubblicare: le sale
+# `settimanale` hanno un palinsesto ricorrente, le `occasionali` no. Quattordici
+# giorni coprono due settimane di programmazione, quindi un silenzio oltre la soglia
+# è un guasto reale e non la pausa di una sala che proietta a eventi.
+SOURCE_SILENCE_DAYS = 14
+
+# Cadenza attesa per sala, chiavi uguali a `CINEMA_LOCATIONS`. Le quattro sale
+# occasionali (Astra San Giustino, Ed Lewis, Ridotto Assisi e Sala Frau) restano
+# coperte dal controllo strutturale ma non producono falsi allarmi di silenzio.
+SOURCE_CADENCE: dict[str, str] = {
+    "postmodernissimo": "settimanale",
+    "the-space-corciano": "settimanale",
+    "the-space-terni": "settimanale",
+    "uci-perugia": "settimanale",
+    "cinema-zenith": "settimanale",
+    "nuovo-cinema-castello": "settimanale",
+    "cinema-teatro-concordia": "settimanale",
+    "cinema-metropolis": "settimanale",
+    "cinema-esperia": "settimanale",
+    "cinema-nido-dell-aquila": "settimanale",
+    "cinema-melies": "settimanale",
+    "sant-angelo-cinematografo": "settimanale",
+    "multisala-politeama-clarici": "settimanale",
+    "multisala-supercinema-clarici": "settimanale",
+    "cinema-astra-gubbio": "settimanale",
+    "cinema-caporali": "settimanale",
+    "cinema-sala-frau": "occasionale",
+    "cinema-sala-pegasus": "settimanale",
+    "cinema-monicelli": "settimanale",
+    "cinema-don-bosco": "settimanale",
+    "multisala-corso": "settimanale",
+    "politeama-lucioli": "settimanale",
+    "nuovo-cinema-carpine": "settimanale",
+    "cinema-teatro-astra-san-giustino": "occasionale",
+    "cinema-ed-lewis": "occasionale",
+    "cinema-ridotto-assisi": "occasionale",
+}
 
 WIKIDATA_ENDPOINT = "https://query.wikidata.org/sparql"
 # Wikimedia policy: identifica un endpoint contattabile reale.

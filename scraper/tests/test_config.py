@@ -13,7 +13,15 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from scraper.config import CINEMA_LOCATIONS, get_week_dates, today_local
+from scraper.config import (
+    CINEMA_LOCATIONS,
+    ED_LEWIS_MAX_EVENTS,
+    ED_LEWIS_MAX_PAGES,
+    SOURCE_CADENCE,
+    SOURCE_SILENCE_DAYS,
+    get_week_dates,
+    today_local,
+)
 
 # Le 4 divergenze di nome rispetto alle pagine ufficiali.
 OFFICIAL_NAMES = {
@@ -39,6 +47,15 @@ NOMINATIM_COORDINATES = {
 # Nodo OSM del Teatro Metastasio (way 304391794): conferma che le coordinate del
 # Ridotto puntano al teatro che ospita la sala.
 TEATRO_METASTASIO_COORDINATES = (43.0715631, 12.6125373)
+
+# Le 4 sale che non hanno un palinsesto ricorrente: restano coperte dal canarino ma
+# non producono falsi allarmi di silenzio. Tutte le altre 22 sono `settimanale`.
+OCCASIONAL_SLUGS = {
+    "cinema-teatro-astra-san-giustino",
+    "cinema-ed-lewis",
+    "cinema-ridotto-assisi",
+    "cinema-sala-frau",
+}
 
 
 def test_get_week_dates_starts_today():
@@ -105,3 +122,27 @@ def test_ridotto_coordinates_point_to_the_teatro_metastasio():
     location = CINEMA_LOCATIONS["cinema-ridotto-assisi"]
     assert location["lat"] == pytest.approx(TEATRO_METASTASIO_COORDINATES[0], abs=1e-3)
     assert location["lon"] == pytest.approx(TEATRO_METASTASIO_COORDINATES[1], abs=1e-3)
+
+
+def test_source_silence_threshold_is_two_weeks():
+    assert SOURCE_SILENCE_DAYS == 14
+
+
+def test_source_cadence_covers_exactly_the_cinema_locations():
+    assert set(SOURCE_CADENCE) == set(CINEMA_LOCATIONS)
+    assert len(SOURCE_CADENCE) == 26
+
+
+def test_source_cadence_values_are_the_expected_cadences():
+    assert set(SOURCE_CADENCE.values()) <= {"settimanale", "occasionale"}
+
+
+def test_source_cadence_marks_only_the_four_occasional_sales():
+    occasional = {slug for slug, cadence in SOURCE_CADENCE.items() if cadence == "occasionale"}
+    assert occasional == OCCASIONAL_SLUGS
+    assert len(occasional) == 4
+
+
+def test_ed_lewis_pagination_limits_match_the_probe():
+    assert ED_LEWIS_MAX_PAGES == 5
+    assert ED_LEWIS_MAX_EVENTS == 30
