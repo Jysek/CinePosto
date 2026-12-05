@@ -1,7 +1,9 @@
 # Guida allo sviluppo
 
-> Verificato su `main` (`a7878fc`, `2026-12-05`): conteggi allineati (114 backend, 471 scraper
-> di cui 1 `xfail`, 32 test app).
+> Verificato su `0596b86` (`2026-12-05`): canarino live (`make canary`) e conteggi allineati
+> (114 backend, 471 scraper di cui 1 `xfail`, 32 test app).
+> Precedente: `a7878fc` (`2026-12-05`): conteggi allineati (114 backend, 471 scraper di
+> cui 1 `xfail`, 32 test app).
 > Precedente: `8d8323a` (`2026-12-02`): conteggi allineati (114 backend, 471 scraper di
 > cui 1 `xfail`).
 > Precedente: `c42a931` (`2026-11-30`): 25 sale, 415 scraper.
@@ -58,6 +60,29 @@ python3 -m scraper.main --once      # run singolo (è quello che usa systemd in 
 python3 -m scraper.main --schedule  # SOLO DEV: loop APScheduler ogni 24h (richiede extra [dev])
 python3 healthcheck.py              # ping alle 8 fonti
 ```
+
+### Canarino live delle fonti
+
+```bash
+make canary    # equivale a: docker compose run --rm scraper python -m scraper.canary
+```
+
+Esegue una GET per URL unico delle 26 sale e stampa una riga per fonte con l'esito
+(`sano`, `struttura rotta`, `mute da N giorni`, `non valutabile`), il dettaglio della
+struttura (status HTTP e presenza del marcatore) e del silenzio (giorni dall'ultimo
+spettacolo nella history). Esce `1` solo se almeno una fonte ha la struttura rotta
+oppure se una sala `settimanale` è muta oltre `SOURCE_SILENCE_DAYS` (14 giorni);
+`non valutabile` e history corta escono `0`. Non scrive nulla: legge solo pagine e
+snapshot.
+
+Su Fly il comando gira dalla macchina di produzione e legge il volume:
+
+```bash
+fly ssh console -C "python -m scraper.canary"
+```
+
+La history di default è `output/history/` (su Fly `/data/output/history`); `--history-dir`
+permette di puntare a un'altra directory, utile per i test o per una copia locale.
 
 ### Modifiche ai metadati o alle costanti cinema
 

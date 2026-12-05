@@ -36,7 +36,7 @@ else
 endif
 
 .DEFAULT_GOAL := help
-.PHONY: help dev check-app-web check-console up down restart logs ps build shell test test-scraper deploy-test lint seed scrape health health-sources prod-test prod-up prod-scrape prod-seed prod-down clean
+.PHONY: help dev check-app-web check-console up down restart logs ps build shell test test-scraper canary deploy-test lint seed scrape health health-sources prod-test prod-up prod-scrape prod-seed prod-down clean
 
 help: ## Mostra questo aiuto
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -74,6 +74,9 @@ test: ## Test del backend (114)  ->  docker compose run --rm backend python -m p
 
 test-scraper: ## Test dello scraper  ->  docker compose run --rm scraper python -m pytest tests/ -q
 	$(SCRAPER) python -m pytest tests/ -q
+
+canary: ## Canarino live delle fonti: struttura + silenzio, una GET per URL unico
+	$(SCRAPER) python -m scraper.canary
 
 deploy-test: ## Test dell'entrypoint del job notturno (7)  ->  docker compose run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q
 	$(COMPOSE) run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q

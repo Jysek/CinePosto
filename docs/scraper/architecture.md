@@ -1,7 +1,8 @@
 # DOCS — Documentazione tecnica CinePosto Scraper
 
-> Verificato su `8d8323a` (2026-12-02): 26 sale coperte, nuova entrata il Cinema al Ridotto
-> di Assisi; conteggi dei test 114 backend, 471 scraper (1 `xfail`).
+> Verificato su `0596b86` (2026-12-05): canarino a due livelli (offline sulle fixture, live
+> con marcatore e history); 26 sale coperte, nuova entrata il Cinema al Ridotto di Assisi;
+> conteggi dei test 114 backend, 471 scraper (1 `xfail`).
 > Precedente: `09ae080` (2026-11-30): metadati film presi dalle pagine delle sale (CineMap,
 > pagine film schema.org, UCI), trama solo dalle sale, poster della sala prima di Wikidata e
 > sinossi ridotta a testo semplice al seed.
@@ -41,6 +42,8 @@ scraper/
 ├── metadata.py          # Enrichment Wikidata (poster, regista, durata, anno; niente trama)
 ├── normalizer.py        # Normalizzazione titoli, fuzzy match, Levenshtein
 ├── title_aliases.py     # Alias di titoli fra fonti + match cross-fonte (match_cross_source)
+├── source_canary.py     # Canarino offline: 26 fonti, marcatori, cadenza e silenzio
+├── canary.py            # Canarino live: una GET per URL, marcatore + history
 ├── browser.py           # CloakBrowser singleton (Chromium anti-fingerprint)
 └── connectors/
     ├── base.py          # BaseConnector ABC (scrape + fetch_film_detail)
@@ -360,6 +363,28 @@ debole solo se `pick_fuller_description` la preferisce (non troncata, poi più l
 
 `extract_synopsis_from_html` in `schema_org.py` è la funzione pura usata dal helper: riceve l'HTML
 già scaricato e non fa I/O.
+
+### Canarino delle fonti (`source_canary.py`, `canary.py`)
+
+Il canarino ha due livelli, come deciso dal brief (decisione 3): uno offline che gira in CI e uno
+live che si lancia a mano.
+
+- **Offline (`source_canary.py`)** — `CANARY_SOURCES` ha una voce per ciascuna delle 26 sale di
+  `CINEMA_LOCATIONS`, con l'URL che il connettore legge davvero, un marcatore strutturale e la
+  cadenza attesa (`SOURCE_CADENCE`). Dove il repository ha una fixture, `test_source_canary.py`
+  riesegue il parser della sala e confronta il conteggio atteso; PostModernissimo e UCI restano a
+  solo marcatore (decisione 16). Nessuna rete: un conteggio a zero con struttura intatta è sano.
+- **Live (`canary.py`)** — raggruppa le sale per URL risolto (Clarici Politeama e Supercinema
+  condividono `movies.json`; UCI sostituisce `{date}` con `today_local()`), fa **una GET per URL
+  unico** con `retry_request` e lo User-Agent del progetto, poi cerca il marcatore nel corpo. Un
+  2xx con marcatore è struttura sana; un 2xx senza marcatore è **struttura rotta**; una GET
+  fallita (eccezione, timeout, 4xx/5xx, 403 Cloudflare) è **non valutabile** con il motivo: un
+  sito che non risponde non è una struttura rotta. In parallelo legge `silence_days()` sulla
+  history: `None` (history più corta di `SOURCE_SILENCE_DAYS`) è «non valutabile», `0..14` è sano,
+  oltre la soglia è «mute da N giorni».
+- **Exit code** — `1` solo per struttura rotta o per una sala `settimanale` muta oltre
+  `SOURCE_SILENCE_DAYS`; le sale `occasionale`, la history corta e le fonti non valutabili escono
+  `0`. Il comando è `make canary` (`python -m scraper.canary`), con `--history-dir` opzionale.
 
 ---
 

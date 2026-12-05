@@ -1,10 +1,11 @@
 # Cinema in Umbria — registro di copertura e progresso
 
-> Verificato su `main` (`8d8323a`, `2026-12-02`) con ricognizione live delle fonti
-> pubbliche (CineMap, ANEC Umbria, elenco MiC delle sale storiche, decreti MiC del Piano
-> potenziamento sale, OSM via mirror) e una GET per sito ufficiale. Contatori confrontati col
-> codice (connettori in `main.py`). Nel pomeriggio del 2026-12-01 sono state corrette le fonti
-> di Pegasus, Lucioli e Carpine (vedi le schede in `connettori/`).
+> Verificato su `0596b86` (2026-12-05): canarino live a due livelli, 26/26 sale per struttura e
+> 24/26 per conteggio atteso (PostModernissimo e UCI solo marcatore). La ricognizione live delle
+> fonti resta quella del `2026-12-02` (CineMap, ANEC Umbria, elenco MiC delle sale storiche,
+> decreti MiC del Piano potenziamento sale, OSM via mirror) e una GET per sito ufficiale.
+> Contatori confrontati col codice (connettori in `main.py`). Nel pomeriggio del 2026-12-01 sono
+> state corrette le fonti di Pegasus, Lucioli e Carpine (vedi le schede in `connettori/`).
 
 > **Documento di lavoro.** Serve a sapere *tutte* le sale dell'Umbria prima di scrivere i
 > connettori, e a tracciare cosa è implementato e cosa no. Va aggiornato **nello stesso commit**
@@ -78,6 +79,16 @@ senza film nella finestra 01–08/12 sono casi legittimi, non fonti rotte:
 Questi sette esiti sono «fonte verificata, nessuna programmazione osservata (01/12/2026)»: il
 connettore è pronto e riprenderà i dati alla prima settimana pubblicata. Nel run non è stato
 scritto `errors.json`: zero errori di scraping.
+
+### Canarino delle fonti — 2026-12-05
+
+Il canarino copre **26/26 sale** per la struttura: ogni voce di `CANARY_SOURCES` ha il marcatore
+del contenitore o dell'ancora che il parser usa. Il conteggio atteso dalle fixture copre **24/26
+sale**; restano a solo marcatore **PostModernissimo** e **UCI**, che non hanno una fixture nel
+repository (decisione 16, nessuna GET nuova). Il livello live (`make canary`) distingue «sano»,
+«struttura rotta», «mute da N giorni» e «non valutabile»; una sala `occasionale` (Astra San
+Giustino, Ed Lewis, Ridotto Assisi e Sala Frau) non produce falsi allarmi di silenzio. Dettaglio
+del funzionamento in [architecture.md](architecture.md#helpers-condivisi).
 
 ## Metodo
 
