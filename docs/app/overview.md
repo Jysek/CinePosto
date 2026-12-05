@@ -216,7 +216,7 @@ I marchi sono **presentazione locale**, non un campo dell'API: l'anagrafica dei 
 (`getCinemas()`) porta slug, nome, indirizzo e coordinate, mentre `CINEMA_PRESENTATION` e
 `CINEMA_LOGOS` in `app/src/constants/cinemas.js` associano a ogni slug colore, logo e
 iniziali di ripiego. Ogni file serve un marchio, condiviso da più sale quando è lo stesso
-circuito: Cinegatti per tre sale (Méliès, Sant'Angelo, Carpineto) e Clarici per due
+circuito: Cinegatti per tre sale (Méliès, Sant'Angelo, Carpine) e Clarici per due
 (Politeama e Supercinema). Le 8 sale storiche usano gli asset già in `assets/`; le altre
 15 sono coperte dai 12 PNG in `assets/loghi/`. In totale **26 sale: 23 con logo, 3 a
 iniziali** (Monicelli e Don Bosco senza marchio ufficiale; Astra San Giustino scartato
