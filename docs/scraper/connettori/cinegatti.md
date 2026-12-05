@@ -1,7 +1,6 @@
 # CineGatti — scheda connettore (Méliès e Sant'Angelo)
 
-> Verificato su `main` (`eff6937`) il `2026-11-30`; aggiornato il `2026-12-03` con le fixture
-> `cinegatti_melies_2026-12-03.html` e `cinegatti_film_xliv.html` (titoli troncati e pagina film).
+> Verificato su 8feaf96 (2026-12-05).
 
 ## 1. Identità
 
@@ -51,6 +50,29 @@ XLIV Primo Piano sull'Autore) e serve a coprire il titolo troncato e la sua pagi
 Il connettore non fa richieste extra per la sala vuota: zero `ScreeningEvent` = lista vuota
 e nessun errore.
 
+### Prosa D+7 nella scheda film
+
+Oltre ai microdata, la scheda film porta una riga di prosa con gli spettacoli della settimana,
+talvolta includendo un giorno senza `ScreeningEvent` (tipico il D+7):
+
+> «Lunedì 07 proiezioni ore 16.00 - 18.00 - 21.00 - Martedì 08 & mercoledì 09 proiezioni
+> ore15.00 - 16.30 - 21.00 - Giovedì 10 & venerdì 11 proiezioni ore 15.00 - 16.00 - 18.00 - 21.00»
+
+Il connettore legge questa prosa **prima** di `filter_films_to_dates`, altrimenti il giorno
+annunciato solo nel testo verrebbe scartato. Il pattern è volutamente stretto: `Giorno N` oppure
+`Giorno N & giorno M`, poi `proiezioni`/`proiezione`/`spettacolo`/`spettacoli`, poi `ore` e una
+lista di orari `HH.MM` separati da `-` (anche senza spazio dopo `ore`, es. `ore15.00`). I giorni
+sono risolti nella finestra richiesta per numero del mese (il 07 in `2026-12-04..2026-12-11` è
+`2026-12-07`); gli orari vanno a **ogni** giorno nominato e presente nella finestra.
+
+Il nome della scheda è letto da `meta[itemprop=name]`: la prosa si abbina al film della stessa
+scheda, mai per posizione, e tollera il titolo troncato del listato (`XLIV ...`). Si scartano con
+`logger.warning`, senza inventare orari: i blocchi con un giorno inesistente o fuori finestra, gli
+orari malformati (ora o minuti fuori range) e le schede il cui nome non corrisponde a un solo film.
+Le frasi «il film non è in programmazione» e «Vedi scheda per elenco spettacoli» non combaciano col
+pattern e restano ignorate. La prosa è opzionale: se manca (Sant'Angelo, schede senza testo) il
+comportamento è quello di prima, solo microdata.
+
 ## 3. Implementazione
 
 **File**: `scraper/scraper/connectors/cinegatti.py`
@@ -60,6 +82,8 @@ e nessun errore.
 2. `scrape(today, dates)`:
    - `GET` della pagina `/sale/<slug>/` con `retry_request`, sessione con `PROJECT_USER_AGENT`;
    - `extract_screening_events(html, url, cinema=name, cinema_slug=slug)`;
+   - `_apply_prose_showings` legge la prosa della scheda (D+7 compreso) e unisce gli orari
+     annunciati, **prima** del filtro per data;
    - `filter_films_to_dates` sulla finestra richiesta;
    - `_resolve_truncated_titles`: per ogni film con titolo tagliato (ellissi finale o `???`)
      legge **una sola** pagina film e sostituisce il titolo con `h1.film-title`, poi
@@ -117,6 +141,15 @@ Test offline su HTTP mockato (`responses`):
   fixture `cinegatti_film_xliv.html`, una sola richiesta
 - `test_does_not_request_film_pages_when_titles_are_complete` — titoli completi → zero richieste
 - `test_fetch_film_detail_is_not_needed_for_sale_page_metadata`
+- `test_prosa_melies_aggiunge_il_giorno_d7_con_gli_orari_annunciati` — sulla fixture
+  `cinegatti_melies_2026-12-03.html` il 2026-12-11 esce con `["15:00", "16:00", "18:00", "21:00"]`
+  e nessuno showing fuori dai giorni nominati
+- `test_prosa_con_ampersand_aggiunge_gli_orari_a_entrambi_i_giorni` — «& giorno» duplica gli orari
+  sui due giorni nominati
+- `test_prosa_scarta_il_giorno_fuori_finestra` — giorno non nella finestra → nessun orario aggiunto
+- `test_prosa_scarta_il_blocco_con_orario_malformato` — ora/minuti fuori range → blocco scartato
+- `test_prosa_assente_lascia_lo_showing_esistente_invariato` — scheda senza prosa → comportamento
+  di prima
 
 Esecuzione: `cd scraper && python -m pytest tests/test_cinegatti.py -q`.
 

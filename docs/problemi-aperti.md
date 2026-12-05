@@ -1,8 +1,8 @@
 # CinePosto — Problemi aperti
 
 > Verificato su `e7f2929` (2026-12-04): chiusura del ciclo 360 (22 finding risolti, 4 non valutabili
-> per la fonte indiretta del The Space). Le voci risolte sono state cancellate; resta aperto il
-> giorno D+7 del Melies annunciato in prosa e i debiti San Giustino/Ed Lewis.
+> per la fonte indiretta del The Space). Le voci risolte sono state cancellate; restano aperti i
+> debiti San Giustino/Ed Lewis.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
 coperto, con la prova che lo dimostra. Quando un problema si risolve, **la voce si cancella**:
@@ -76,13 +76,3 @@ Il connettore e i test funzionano, ma il ramo positivo usa un campione minimo di
 ### Ed Lewis ha una fonte eventi fragile e non paginata
 **Dove**: `scraper/scraper/connectors/cinema_ed_lewis.py` · **Prova**: `GET https://comune.montone.pg.it/eventi` del `2026-11-30` → il markup dichiara `total="205"` ma incorpora 6 eventi e `load-url` non è paginato · **Data**: `2026-11-30`
 La sala è attiva ma il programma esce su social/WhatsApp: il connettore legge solo la prima pagina di eventi comunali. Se il cinema pubblica con regolarità su un canale raggiungibile, sostituire la fonte. **Rimandato**: piano dedicato dopo la chiusura della copertura (decisione 2026-12-01), non si chiude in `copertura-100-sale`.
-
-### Melies: il giorno D+7 annunciato in prosa non entra in app
-**Dove**: `scraper/scraper/connectors/cinegatti.py` · **Prova**: GET
-`https://www.cinegatti.it/sale/cinema-melies/` del `2026-12-04` (due run, 10:30 e 10:52) →
-«Giovedì 10 & venerdì 11 proiezioni ore 15.00 - 16.00 - 18.00 - 21.00»; GET
-`https://cineposto.fly.dev/api/v1/showings?date_from=2026-12-11&date_to=2026-12-11` → 0 spettacoli
-per `cinema-melies` · **Data**: `2026-12-04`
-I microdata coprono fino a giovedì 10; il venerdì 11 esiste solo nella prosa della scheda film e va
-perso ogni giorno: è la stessa classe del P0 del 10/12, su una data che il referto del 2026-12-03
-non copriva. Fix: leggere le righe «Giovedì N & venerdì M proiezioni ore …» come orari.

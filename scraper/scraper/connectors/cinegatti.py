@@ -16,6 +16,7 @@ Gli URL `.asp` che CineMap indicava per queste sale rispondono `404`
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import date
 import logging
 import re
 from urllib.parse import urlparse
@@ -28,7 +29,7 @@ from scraper.connectors.base import BaseConnector, fill_synopses_from_film_pages
 from scraper.connectors.schema_org import extract_screening_events, filter_films_to_dates
 from scraper.errors import make_error
 from scraper.http import retry_request
-from scraper.models import CinemaError, Film, ScrapeResult
+from scraper.models import CinemaError, Film, ScrapeResult, Showing
 from scraper.normalizer import normalize_title
 
 logger = logging.getLogger(__name__)
@@ -38,6 +39,23 @@ _LABEL = "CINEGATTI"
 
 # Il tema taglia i titoli lunghi con un'ellissi finale o con "???".
 _TRUNCATED_TITLE_RE = re.compile(r"(?:\.\.\.|…|\?\?\?)\s*$")
+
+# Prosa della scheda film: «Lunedì 07 [& giorno 08] proiezioni/spettacolo ore 16.00 - …».
+# Il pattern è volutamente stretto: un giorno (o due) seguito dalla parola chiave e da
+# orari numerici. «il film non è in programmazione» e «Vedi scheda per elenco spettacoli»
+# non combaciano e restano fuori. Il giorno può non avere spazio dopo «ore» («ore15.00»).
+_DAY_NAME = r"luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica"
+_DAY_BLOCK_RE = re.compile(
+    r"\b(?:" + _DAY_NAME + r")\s+(?P<num1>\d{1,2})"
+    r"(?:\s*&\s*(?:" + _DAY_NAME + r")\s+(?P<num2>\d{1,2}))?"
+    r"\s+(?:proiezion[ei]|spettacol[oi])\s*ore\s*"
+    r"(?P<times>\d{1,2}[.,]\d{2}(?:\s*-\s*\d{1,2}[.,]\d{2})*)",
+    re.IGNORECASE,
+)
+_TIME_TOKEN_RE = re.compile(r"(\d{1,2})[.,](\d{2})")
+
+# Le schede film (non i `Movie` annidati negli eventi della settimana).
+_SCHEDULE_CARD_SELECTOR = ".sala_filmcont[itemscope]"
 
 # Selettore e separatore della pagina film: `h1.film-title` è già il titolo
 # renderizzato, mentre `og:title`/`<title>` appendono il nome del sito.
@@ -87,6 +105,9 @@ class CineGattiConnector(BaseConnector):
             errors.append(make_error(self.cinema_name, exc, "scrape", url=self._url))
             return ScrapeResult(errors=errors)
 
+        # La prosa (D+7 incluso) va letta PRIMA del filtro: il giorno annunciato solo
+        # nel testo non ha una `ScreeningEvent` e altrimenti verrebbe scartato.
+        films = self._apply_prose_showings(page_html, films, target_dates)
         films = filter_films_to_dates(films, target_dates)
         # Il tema taglia i titoli lunghi: la pagina film linkata ha la forma piena.
         self._resolve_truncated_titles(session, films, base_url=CINEGATTI_BASE_URL, label=_LABEL)
@@ -109,6 +130,43 @@ class CineGattiConnector(BaseConnector):
             cinema=self.cinema_name,
             cinema_slug=self.cinema_slug,
         )
+
+    def _apply_prose_showings(self, page_html: str, films: list[Film], target_dates: list[str]) -> list[Film]:
+        """Aggiunge ai film gli orari annunciati in prosa nella scheda (D+7 compreso).
+
+        Chiamata PRIMA di `filter_films_to_dates`: un giorno presente solo nel testo
+        non ha una `ScreeningEvent` e verrebbe scartato dal filtro. La prosa è
+        opzionale: senza di essa (Sant'Angelo, schede «Vedi scheda…») la lista
+        resta identica. Nessun orario viene inventato.
+        """
+        schedules = _extract_prose_schedules(page_html, target_dates, _LABEL)
+        if not schedules:
+            return films
+
+        updates: dict[int, dict[str, list[str]]] = {}
+        for card_name, day_times in schedules:
+            indices = [index for index, film in enumerate(films) if _titles_match(card_name, film.title)]
+            if len(indices) != 1:
+                logger.warning(
+                    "%s: prosa con nome non abbinabile a un solo film (%r, %d film)",
+                    _LABEL,
+                    card_name,
+                    len(indices),
+                )
+                continue
+            target = updates.setdefault(indices[0], {})
+            for day, times in day_times.items():
+                if day in target and target[day] != times:
+                    logger.warning("%s: prose in conflitto per %r il %s, blocco scartato", _LABEL, card_name, day)
+                    continue
+                target[day] = times
+
+        if not updates:
+            return films
+        return [
+            _merge_showing_days(film, updates[index], self._name, self._slug) if index in updates else film
+            for index, film in enumerate(films)
+        ]
 
     def _resolve_truncated_titles(
         self, session: requests.Session, films: list[Film], *, base_url: str, label: str
@@ -146,6 +204,132 @@ class CineGattiConnector(BaseConnector):
 def _is_truncated_title(title: str) -> bool:
     """True se il tema ha tagliato il titolo con un'ellissi finale o `???`."""
     return bool(title) and _TRUNCATED_TITLE_RE.search(title) is not None
+
+
+def _extract_prose_schedules(
+    page_html: str, target_dates: list[str], label: str
+) -> list[tuple[str, dict[str, list[str]]]]:
+    """Lista di `(nome scheda, {data: [orari]})` ricavata dalle prose delle schede film.
+
+    Il nome è `meta[itemprop=name]` della stessa scheda (niente per posizione). Un
+    blocco con orario malformato o giorno fuori finestra viene scartato con log.
+    """
+    if not page_html or not page_html.strip():
+        return []
+    try:
+        soup = BeautifulSoup(page_html, "lxml")
+    except Exception as exc:  # un HTML ostile non deve far fallire il connettore
+        logger.warning("%s: HTML non parsabile per la prosa: %s", label, exc)
+        return []
+
+    schedules: list[tuple[str, dict[str, list[str]]]] = []
+    for card in soup.select(_SCHEDULE_CARD_SELECTOR):
+        name = _card_name(card)
+        if not name:
+            continue
+        day_times: dict[str, list[str]] = {}
+        for span in card.find_all("span"):
+            text = span.get_text(" ", strip=True)
+            if not text:
+                continue
+            for match in _DAY_BLOCK_RE.finditer(text):
+                _merge_block(day_times, match, target_dates, label, name)
+        if day_times:
+            schedules.append((name, day_times))
+    return schedules
+
+
+def _card_name(card) -> str:
+    """Nome del film dalla stessa scheda: `meta[itemprop=name]`."""
+    meta = card.find("meta", attrs={"itemprop": "name"})
+    content = meta.get("content") if meta is not None else None
+    return content.strip() if isinstance(content, str) and content.strip() else ""
+
+
+def _merge_block(
+    day_times: dict[str, list[str]], match: re.Match, target_dates: list[str], label: str, card_name: str
+) -> None:
+    """Risolve i giorni del blocco e ne aggiunge gli orari; un blocco rotto si scarta."""
+    times = _parse_times(match.group("times"))
+    if times is None:
+        logger.warning("%s: orario malformato in prosa per %r: %r", label, card_name, match.group(0))
+        return
+    for number in (match.group("num1"), match.group("num2")):
+        if number is None:
+            continue
+        resolved = _resolve_day(number, target_dates)
+        if resolved is None:
+            logger.debug("%s: giorno %s fuori finestra nella prosa di %r", label, number, card_name)
+            continue
+        existing = day_times.get(resolved)
+        if existing is not None and existing != times:
+            logger.warning("%s: due blocchi in conflitto per %r il %s, blocco scartato", label, card_name, resolved)
+            continue
+        day_times[resolved] = times
+
+
+def _parse_times(raw: str) -> list[str] | None:
+    """`18.30 - 21.30` → `["18:30", "21:30"]`; None se un orario non è valido."""
+    times: list[str] = []
+    for token in re.split(r"\s*-\s*", raw.strip()):
+        match = _TIME_TOKEN_RE.fullmatch(token.strip())
+        if match is None:
+            return None
+        hour, minute = int(match.group(1)), int(match.group(2))
+        if not (0 <= hour <= 23 and 0 <= minute <= 59):
+            return None
+        times.append(f"{hour:02d}:{minute:02d}")
+    return times or None
+
+
+def _resolve_day(number: str, target_dates: list[str]) -> str | None:
+    """Data della finestra con quel giorno del mese; None se assente o ambigua."""
+    try:
+        day = int(number)
+    except ValueError:
+        return None
+    matches = [value for value in target_dates if _day_of_month(value) == day]
+    return matches[0] if len(matches) == 1 else None
+
+
+def _day_of_month(value: str) -> int | None:
+    try:
+        return date.fromisoformat(value).day
+    except (TypeError, ValueError):
+        return None
+
+
+def _titles_match(card_name: str, film_title: str) -> bool:
+    """True se il nome della scheda indica quel film, tollerando il titolo troncato."""
+    card_key = normalize_title(card_name)
+    film_key = normalize_title(film_title)
+    if not card_key or not film_key:
+        return False
+    if card_key == film_key:
+        return True
+    # Il listato microdata taglia i titoli lunghi: la scheda ha la forma piena.
+    return _is_truncated_title(film_title) and card_key.startswith(film_key)
+
+
+def _merge_showing_days(film: Film, day_times: dict[str, list[str]], cinema: str, cinema_slug: str) -> Film:
+    """Nuovo Film con gli orari della prosa uniti a quelli già estratti, senza duplicati."""
+    source_url = film.present_in[0].source_url if film.present_in else None
+    showings = {showing.date: showing for showing in film.present_in}
+    for day, times in day_times.items():
+        if day in showings:
+            current = showings[day]
+            showings[day] = replace(current, times=sorted(set(current.times) | set(times)))
+        else:
+            showings[day] = Showing(
+                cinema=cinema,
+                cinema_slug=cinema_slug,
+                date=day,
+                times=sorted(set(times)),
+                source_url=source_url,
+            )
+    merged = [replace(showing, times=list(showing.times)) for showing in showings.values()]
+    merged.sort(key=lambda showing: showing.date)
+    return replace(film, present_in=merged)
 
 
 def _film_page_url(film: Film, base_url: str) -> str | None:

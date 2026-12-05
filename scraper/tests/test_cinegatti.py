@@ -27,7 +27,7 @@ from scraper.config import (
     PROJECT_USER_AGENT,
 )
 from scraper.connectors.cinegatti import CineGattiConnector
-from scraper.models import Film
+from scraper.models import Film, Showing
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -38,6 +38,8 @@ SANTANGELO_SLUG = "sant-angelo-cinematografo"
 
 TODAY = "2026-11-30"
 DATES = ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"]
+# Finestra della prosa: il 2026-12-11 esiste solo nel testo della scheda XLIV.
+PROSE_DATES = [f"2026-12-{day:02d}" for day in range(4, 12)]
 
 FILM_URL_RE = re.compile(r"https://www\.cinegatti\.it/films/")
 
@@ -75,6 +77,29 @@ def _register_film_pages() -> None:
 
 def _by_title(films: list[Film], title: str) -> Film:
     return next(film for film in films if film.title == title)
+
+
+def _prose_card(title: str, prose: str) -> str:
+    """Scheda film minima con `meta[itemprop=name]` e un unico span di prosa."""
+    return (
+        '<div class="sala_filmcont flx" itemscope itemtype="https://schema.org/Movie">'
+        f'<meta itemprop="name" content="{title}"/>'
+        f'<div class="sala_filmdata"><span>{prose}</span></div>'
+        "</div>"
+    )
+
+
+def _film_on(title: str, day: str) -> Film:
+    """Film con un solo spettacolo di riferimento, per isolare la prosa."""
+    return Film(
+        title=title,
+        title_normalized=title,
+        present_in=[Showing(cinema=MELIES_NAME, cinema_slug=MELIES_SLUG, date=day, times=["20:00"])],
+    )
+
+
+def _film_xliv(result_films: list[Film]) -> Film:
+    return next(film for film in result_films if film.title.startswith("XLIV"))
 
 
 @responses.activate
@@ -252,3 +277,60 @@ def test_does_not_request_film_pages_when_titles_are_complete():
 
 def test_fetch_film_detail_is_not_needed_for_sale_page_metadata():
     assert _melies().fetch_film_detail(CINEGATTI_MELIES_URL) is None
+
+
+@responses.activate
+def test_prosa_melies_aggiunge_il_giorno_d7_con_gli_orari_annunciati():
+    responses.add(responses.GET, CINEGATTI_MELIES_URL, body=_load("cinegatti_melies_2026-12-03.html"), status=200)
+    _register_film_pages()
+
+    result = _melies().scrape(TODAY, dates=PROSE_DATES)
+
+    assert result.errors == []
+    by_date = {showing.date: showing.times for showing in _film_xliv(result.films).present_in}
+    assert by_date["2026-12-11"] == ["15:00", "16:00", "18:00", "21:00"]
+    # Solo i giorni nominati dalla prosa: nessuno showing su date inventate.
+    assert set(by_date) == {"2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"}
+
+
+@responses.activate
+def test_prosa_con_ampersand_aggiunge_gli_orari_a_entrambi_i_giorni():
+    responses.add(responses.GET, CINEGATTI_MELIES_URL, body=_load("cinegatti_melies_2026-12-03.html"), status=200)
+    _register_film_pages()
+
+    result = _melies().scrape(TODAY, dates=PROSE_DATES)
+
+    by_date = {showing.date: showing.times for showing in _film_xliv(result.films).present_in}
+    attesi = ["15:00", "16:00", "18:00", "21:00"]
+    assert by_date["2026-12-10"] == attesi
+    assert by_date["2026-12-11"] == attesi
+
+
+def test_prosa_scarta_il_giorno_fuori_finestra():
+    html = _prose_card("Film Prova", "Lunedì 07 proiezioni ore 16.00 - 18.00")
+    films = [_film_on("Film Prova", "2026-12-10")]
+
+    updated = _melies()._apply_prose_showings(html, films, ["2026-12-10", "2026-12-11"])
+
+    assert [showing.date for showing in updated[0].present_in] == ["2026-12-10"]
+    assert updated[0].present_in[0].times == ["20:00"]
+
+
+def test_prosa_scarta_il_blocco_con_orario_malformato():
+    html = _prose_card("Film Prova", "Lunedì 08 proiezioni ore 25.99 - 16.00")
+    films = [_film_on("Film Prova", "2026-12-08")]
+
+    updated = _melies()._apply_prose_showings(html, films, ["2026-12-07", "2026-12-08"])
+
+    assert [showing.date for showing in updated[0].present_in] == ["2026-12-08"]
+    assert updated[0].present_in[0].times == ["20:00"]
+
+
+def test_prosa_assente_lascia_lo_showing_esistente_invariato():
+    html = _prose_card("Film Prova", "Vedi scheda per elenco spettacoli")
+    films = [_film_on("Film Prova", "2026-12-08")]
+
+    updated = _melies()._apply_prose_showings(html, films, ["2026-12-08"])
+
+    assert [showing.date for showing in updated[0].present_in] == ["2026-12-08"]
+    assert updated[0].present_in[0].times == ["20:00"]
