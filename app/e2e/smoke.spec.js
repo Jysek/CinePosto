@@ -17,6 +17,19 @@ const ATTESA_RENDER = 20000;
 const GRID_H_PADDING = 16;
 const GRID_GAP = 10;
 
+// Sale totali e ripartizione del badge (logo oppure iniziali) in mappa, lista
+// Localita, filtro e dettaglio. I valori vengono dal registro CINEMA_LOGOS di
+// app/src/constants/cinemas.js: 23 sale hanno un marchio, 3 restano a iniziali
+// (Monicelli e Don Bosco senza marchio ufficiale; Astra San Giustino scartata
+// al passo 3 perche' il marchio e' bianco su trasparente). La tabella di
+// provenienza sta in docs/app/overview.md.
+const TOTALE_CINEMA = 26;
+const CINEMA_CON_LOGO = 23;
+const CINEMA_CON_INIZIALI = 3;
+// MapLibre arriva dal CDN e crea i marker in un forEach dopo la mappa:
+// attesa massima generosa e nominata per il conteggio.
+const ATTESA_MAPPA = 15000;
+
 // Errori JS non gestiti raccolti pagina per pagina nel beforeEach.
 let errori = [];
 
@@ -181,11 +194,17 @@ test('Localita: 26 righe con badge e nome della sala', async ({ page }) => {
 
   await page.getByText('Località', { exact: true }).click();
   const righe = page.locator('[data-testid^="cinema-row-"]');
-  await expect(righe).toHaveCount(26);
+  await expect(righe).toHaveCount(TOTALE_CINEMA);
+
+  // Il badge (logo o iniziali) espone role="img" con aria-label della sala.
+  // Lo stesso componente CinemaBadge copre lista, filtro e dettaglio: qui si
+  // verifica che ogni riga ne abbia esattamente uno.
+  await expect(page.locator('[data-testid^="cinema-row-"] [role="img"]')).toHaveCount(
+    TOTALE_CINEMA
+  );
 
   const prima = righe.first();
   await expect(prima).toBeVisible();
-  // Il badge (logo o iniziali) espone role="img" con aria-label della sala.
   await expect(prima.locator('[role="img"], [aria-label]').first()).toBeVisible();
   await expect(prima.getByText('PostModernissimo', { exact: true })).toBeVisible();
 
@@ -199,24 +218,37 @@ test('Mappa: marker da 36 px se MapLibre e partito', async ({ page }, testInfo) 
   await expect(page.locator('[data-testid^="cinema-row-"]').first()).toBeVisible();
 
   const mappa = page.frameLocator('iframe[title="Mappa dei cinema"]');
-  const marker = mappa.locator('.cinema-marker').first();
+  const marker = mappa.locator('.cinema-marker');
 
+  // La sonda serve solo a scegliere il ramo: rete o WebGL assenti e il frame
+  // mostra il fallback. Quando invece la mappa parte, il fallimento dei
+  // conteggi lo dichiara `toHaveCount` piu' sotto, col valore atteso.
   let pronto = true;
   try {
-    // Rete o WebGL assenti: MapLibre non parte e il frame mostra il fallback.
-    // In quel caso non si fallisce, si annota: la geometria del marker e'
-    // comunque blindata dal test Jest su mapHtml.
-    await marker.waitFor({ state: 'attached', timeout: 8000 });
+    await marker.first().waitFor({ state: 'attached', timeout: ATTESA_MAPPA });
   } catch {
     pronto = false;
   }
 
   if (pronto) {
+    // I marker sono creati in un forEach subito dopo la creazione della mappa:
+    // quindi il numero arriva per gradi e si attende il conteggio esatto.
+    await expect(marker).toHaveCount(TOTALE_CINEMA, { timeout: ATTESA_MAPPA });
+    // Un `<img>` per ogni sala con logo, `.cinema-initials` per le altre: la
+    // somma e' TOTALE_CINEMA. Perche' 23/3 e non 24/2: vedi la tabella di
+    // provenienza in docs/app/overview.md.
+    await expect(mappa.locator('.cinema-marker img')).toHaveCount(CINEMA_CON_LOGO, {
+      timeout: ATTESA_MAPPA,
+    });
+    await expect(mappa.locator('.cinema-initials')).toHaveCount(CINEMA_CON_INIZIALI, {
+      timeout: ATTESA_MAPPA,
+    });
+
     // Il marker ha `width: 36px` piu' un bordo di 3 px per lato: il bordo e'
     // l'anello decorativo, non parte della misura nominale. Si controlla la
     // larghezza di contenuto (la stessa `width: 36px` blindata dal test Jest
     // su mapHtml), non il border-box che includerebbe l'anello.
-    const larghezza = await marker.evaluate((el) =>
+    const larghezza = await marker.first().evaluate((el) =>
       parseFloat(getComputedStyle(el).width)
     );
     expect(Math.round(larghezza)).toBe(36);

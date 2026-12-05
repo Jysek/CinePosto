@@ -51,11 +51,12 @@ http://localhost:$PORT   (oppure con Playwright)
 ----------------------------------------------------------------------------
   [ ] Home "Film": la lista si carica, nessuno stato di errore
   [ ] Filtro: bottom sheet scorrevole, "Tutti i cinema" + 26 sale con
-      logo o iniziali, ricerca per nome e citta'; la selezione chiude il pannello
-  [ ] Localita: 26 righe con logo o iniziali e 26 marker da 36 px,
-      nessun pin rotto
+      logo o iniziali (23 logo + 3 iniziali), ricerca per nome e citta';
+      la selezione chiude il pannello
+  [ ] Localita: 26 righe con logo o iniziali (23 logo + 3 iniziali) e
+      26 marker da 36 px, nessun pin rotto
   [ ] Dettaglio film: nomi leggibili (non slug), ordine alfabetico,
-      badge/logo coerenti
+      badge con logo o iniziali coerenti
   [ ] Aspetto invariato: stessi stili e colori di prima dell'upgrade
 ----------------------------------------------------------------------------
 
