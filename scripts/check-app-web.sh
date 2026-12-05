@@ -50,8 +50,10 @@ Checklist di accettazione - da ripassare nel browser su
 http://localhost:$PORT   (oppure con Playwright)
 ----------------------------------------------------------------------------
   [ ] Home "Film": la lista si carica, nessuno stato di errore
-  [ ] Filtro: elenca 26 cinema; selezionandone uno i film cambiano
-  [ ] Localita: 26 righe e 26 marker sulla mappa, nessun pin rotto
+  [ ] Filtro: bottom sheet scorrevole, "Tutti i cinema" + 26 sale con
+      logo o iniziali, ricerca per nome e citta'; la selezione chiude il pannello
+  [ ] Localita: 26 righe con logo o iniziali e 26 marker da 36 px,
+      nessun pin rotto
   [ ] Dettaglio film: nomi leggibili (non slug), ordine alfabetico,
       badge/logo coerenti
   [ ] Aspetto invariato: stessi stili e colori di prima dell'upgrade
