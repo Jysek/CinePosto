@@ -658,3 +658,11 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   (48/48 con showing, 48/48 poster, 48/48 descrizione); le tre sale a zero sono le stesse della
   baseline di produzione (Astra San Giustino, Sant'Angelo, Ed Lewis). The Space: `403` +
   `Cf-Mitigated: challenge` dalla produzione, CineMap ripiego accettato. Test scraper 555.
+
+- **2026-12-05** - primo canarino live (`make canary`, 25 URL, una GET ciascuno): 22 sale sane.
+  Due correzioni emerse dalla prova: il marcatore di Cinema Metropolis era `<main id="primary">`,
+  sparito dalla home (ora le card sono `itemtype=".../Movie"`, che il connettore gia' legge), quindi
+  il marcatore diventa `schema.org/Movie`; Sant'Angelo risultava «mute da 15 giorni» con cadenza
+  `settimanale`, ma tutte le history registrate hanno zero spettacoli e la pagina e' vuota per
+  settimana legittima (decisione 7), quindi passa a `occasionale` (5 occasionali, 21 settimanali).
+  Dopo le correzioni il canarino esce 0: nessuna struttura rotta, nessuna sala settimanale muta.

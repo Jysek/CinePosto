@@ -48,13 +48,17 @@ NOMINATIM_COORDINATES = {
 # Ridotto puntano al teatro che ospita la sala.
 TEATRO_METASTASIO_COORDINATES = (43.0715631, 12.6125373)
 
-# Le 4 sale che non hanno un palinsesto ricorrente: restano coperte dal canarino ma
-# non producono falsi allarmi di silenzio. Tutte le altre 22 sono `settimanale`.
+# Le 5 sale che non hanno un palinsesto ricorrente: restano coperte dal canarino ma
+# non producono falsi allarmi di silenzio. Tutte le altre 21 sono `settimanale`.
+# Sant'Angelo e' stata aggiunta il 2026-12-05: la canaria live l'ha vista muta da 15
+# giorni, ma tutte le history registrate hanno zero spettacoli e la sala pubblica a
+# settimane alterne (decisione 7 del brief: settimana vuota legittima).
 OCCASIONAL_SLUGS = {
     "cinema-teatro-astra-san-giustino",
     "cinema-ed-lewis",
     "cinema-ridotto-assisi",
     "cinema-sala-frau",
+    "sant-angelo-cinematografo",
 }
 
 
@@ -137,10 +141,10 @@ def test_source_cadence_values_are_the_expected_cadences():
     assert set(SOURCE_CADENCE.values()) <= {"settimanale", "occasionale"}
 
 
-def test_source_cadence_marks_only_the_four_occasional_sales():
+def test_source_cadence_marks_only_the_five_occasional_sales():
     occasional = {slug for slug, cadence in SOURCE_CADENCE.items() if cadence == "occasionale"}
     assert occasional == OCCASIONAL_SLUGS
-    assert len(occasional) == 4
+    assert len(occasional) == 5
 
 
 def test_ed_lewis_pagination_limits_match_the_probe():

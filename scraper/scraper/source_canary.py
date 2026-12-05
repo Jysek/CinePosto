@@ -216,7 +216,11 @@ CANARY_SOURCES: tuple[SourceCanary, ...] = (
         slug=METROPOLIS_SLUG,
         label=METROPOLIS_NAME,
         url=METROPOLIS_URL,
-        marker='<main id="primary">',
+        # La home del 2026-12-05 non ha piu' `<main id="primary">`: le card film
+        # sono `<li itemscope itemtype=".../Movie">` con `itemprop="url"`, che e'
+        # anche cio' che il connettore legge per la scoperta in due fasi. Il
+        # marcatore sta in entrambe le fixture note (vecchia e live).
+        marker="schema.org/Movie",
         cadence=SOURCE_CADENCE[METROPOLIS_SLUG],
         # La home porta le card (marcatore), gli orari stanno nella scheda Serpenti.
         fixture="metropolis_home.html",

@@ -563,7 +563,11 @@ SOURCE_CADENCE: dict[str, str] = {
     "cinema-esperia": "settimanale",
     "cinema-nido-dell-aquila": "settimanale",
     "cinema-melies": "settimanale",
-    "sant-angelo-cinematografo": "settimanale",
+    # Occasionale dal 2026-12-05: tutte le history registrate hanno zero spettacoli e
+    # la canaria live l'ha vista muta da 15 giorni con la pagina vuota, ma la sala
+    # pubblica a settimane alterne (decisione 7 del brief). Resta `settimanale` chi
+    # pubblica ogni settimana.
+    "sant-angelo-cinematografo": "occasionale",
     "multisala-politeama-clarici": "settimanale",
     "multisala-supercinema-clarici": "settimanale",
     "cinema-astra-gubbio": "settimanale",

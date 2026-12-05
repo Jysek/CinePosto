@@ -89,7 +89,8 @@ del contenitore o dell'ancora che il parser usa. Il conteggio atteso dalle fixtu
 sale**; restano a solo marcatore **PostModernissimo** e **UCI**, che non hanno una fixture nel
 repository (decisione 16, nessuna GET nuova). Il livello live (`make canary`) distingue «sano»,
 «struttura rotta», «mute da N giorni» e «non valutabile»; una sala `occasionale` (Astra San
-Giustino, Ed Lewis, Ridotto Assisi e Sala Frau) non produce falsi allarmi di silenzio. Dettaglio
+Giustino, Ed Lewis, Ridotto Assisi, Sala Frau e, dal canarino live del 2026-12-05, Sant'Angelo) non
+produce falsi allarmi di silenzio. Dettaglio
 del funzionamento in [architecture.md](architecture.md#helpers-condivisi).
 
 ### Sale a zero dopo la run del 2026-12-05
@@ -100,7 +101,7 @@ sale: `cinema-teatro-astra-san-giustino`, `sant-angelo-cinematografo` e `cinema-
 stesse tre a zero della baseline di produzione del `2026-12-05` (1.129 showings, `is_stale=false`,
 26 fonti). Sono esiti legittimi, non fonti rotte: Astra San Giustino è `occasionale` e la
 programmazione corrente è vuota (l'archivio si ferma al 2025), Sant'Angelo ha la settimana vuota
-sulla piattaforma CineGatti, Ed Lewis espone eventi comunali fuori dalla finestra o oltre il tetto
+sulla piattaforma CineGatti ed è passata a `occasionale` dopo il canarino live dello stesso giorno, Ed Lewis espone eventi comunali fuori dalla finestra o oltre il tetto
 di 5 pagine/30 eventi. **Nessuna sala `settimanale` è a zero** e le altre 23 fonti su 26 sono
 fresche.
 
