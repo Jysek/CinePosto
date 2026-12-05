@@ -1,10 +1,13 @@
 """Test del connettore CineGatti (Méliès + Sant'Angelo) su pagine reali registrate.
 
-Fixture scaricate **una volta sola** il 2026-11-30 con lo User-Agent del progetto:
+Fixture scaricate **una volta sola** con lo User-Agent del progetto:
 
-- `cinegatti_melies.html`: 6 film, 16 proiezioni, giorni 2026-11-30 → 2026-12-06;
-- `cinegatti_santangelo.html`: nessun `ScreeningEvent` (sala senza programmazione
-  in quella settimana).
+- `cinegatti_melies.html`: 6 film, 16 proiezioni, giorni 2026-11-30 → 2026-12-06
+  (sonda del 2026-11-30);
+- `cinegatti_melies_2026-12-03.html`: titolo troncato e prosa D+7 (sonda del 2026-12-03);
+- `cinegatti_santangelo_2026-12-05.html`: nessun `ScreeningEvent`, selettore dei giorni
+  (`sabato 5` … `venerdì 11`) senza schede film: settimana vuota legittima (sonda del
+  2026-12-05).
 
 Le pagine espongono microdata `ScreeningEvent` con `startDate` in `content` e il
 `Movie` annidato in `workPresented`. Se il sito cambia markup le fixture vanno
@@ -166,7 +169,12 @@ def test_filters_screenings_outside_requested_dates():
 @responses.activate
 def test_tags_showings_with_the_cinema_name_and_slug_of_the_instance():
     responses.add(responses.GET, CINEGATTI_MELIES_URL, body=_load("cinegatti_melies.html"), status=200)
-    responses.add(responses.GET, CINEGATTI_SANTANGELO_URL, body=_load("cinegatti_santangelo.html"), status=200)
+    responses.add(
+        responses.GET,
+        CINEGATTI_SANTANGELO_URL,
+        body=_load("cinegatti_santangelo_2026-12-05.html"),
+        status=200,
+    )
     _register_film_pages()
 
     melies = _melies().scrape(TODAY, dates=DATES)
@@ -182,7 +190,13 @@ def test_tags_showings_with_the_cinema_name_and_slug_of_the_instance():
 
 @responses.activate
 def test_santangelo_page_without_screening_events_returns_empty_list():
-    responses.add(responses.GET, CINEGATTI_SANTANGELO_URL, body=_load("cinegatti_santangelo.html"), status=200)
+    """La sonda del 2026-12-05 è una settimana vuota legittima: lista vuota, zero errori."""
+    responses.add(
+        responses.GET,
+        CINEGATTI_SANTANGELO_URL,
+        body=_load("cinegatti_santangelo_2026-12-05.html"),
+        status=200,
+    )
 
     result = _santangelo().scrape(TODAY, dates=DATES)
 

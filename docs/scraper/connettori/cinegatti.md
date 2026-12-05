@@ -1,6 +1,6 @@
 # CineGatti — scheda connettore (Méliès e Sant'Angelo)
 
-> Verificato su 8feaf96 (2026-12-05).
+> Verificato su e7e0647 (2026-12-05).
 
 ## 1. Identità
 
@@ -43,6 +43,11 @@ Esito del 2026-11-30 con lo User-Agent del progetto:
 |---|---|---|---|---|
 | Méliès | 16 | 6 | 16 | 2026-11-30 → 2026-12-06 |
 | Sant'Angelo | 0 | 0 | 0 | nessuna programmazione osservata |
+
+La sonda del **2026-12-05** (fixture `cinegatti_santangelo_2026-12-05.html`) conferma
+per Sant'Angelo 0 `ScreeningEvent` e il selettore dei giorni (`sabato 5` … `venerdì 11`) senza
+schede film: è una **settimana vuota legittima, nessuna fonte sostitutiva**. La fixture del
+2026-11-30 è stata rimossa: la datata la sostituisce e la sala resta coperta dal canarino.
 
 La fixture del 2026-12-03 registra invece 3 film (Lei che brilla nella battaglia, Butterfly Jam,
 XLIV Primo Piano sull'Autore) e serve a coprire il titolo troncato e la sua pagina film.
@@ -121,7 +126,7 @@ Registrazione delle due istanze in `main.py` (a cura del padre, passo 18), una p
 ## 5. Test
 
 `scraper/tests/test_cinegatti.py`, fixture `tests/fixtures/cinegatti_melies.html`,
-`tests/fixtures/cinegatti_santangelo.html` (una GET per pagina, 2026-11-30) e
+`tests/fixtures/cinegatti_santangelo_2026-12-05.html` (settimana vuota, sonda del 2026-12-05) e
 `tests/fixtures/cinegatti_melies_2026-12-03.html` + `tests/fixtures/cinegatti_film_xliv.html`
 (titolo troncato e pagina film, 2026-12-03).
 
