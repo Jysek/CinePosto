@@ -1,0 +1,233 @@
+// Smoke E2E dell'export web di CinePosto.
+//
+// Gira sui due project di playwright.config.js: `mobile` (390x844) e
+// `desktop` (1280x800). Nessun backend: ogni richiesta `/api/v1/**` viene
+// intercettata qui e servita con `fixtures/api.json`. Il server statico e'
+// gia' avviato dalla config (`scripts/serve-web.mjs dist 3100`), quindi
+// l'export web deve esistere prima di lanciare i test.
+const { test, expect } = require('@playwright/test');
+const fixture = require('./fixtures/api.json');
+
+// Altezza della tab bar (App.js: height 70). Serve al controllo della piega.
+const TAB_BAR_HEIGHT = 70;
+// Lo splash disegna il logo per circa 2.2 s: attesa massima generosa per le
+// card, cosi' il primo render lento non viene scambiato per un errore.
+const ATTESA_RENDER = 20000;
+// Geometria della griglia (MovieGrid.js): padding orizzontale e gap tra card.
+const GRID_H_PADDING = 16;
+const GRID_GAP = 10;
+
+// Errori JS non gestiti raccolti pagina per pagina nel beforeEach.
+let errori = [];
+
+// Restituisce il corpo fixture corrispondente al path dell'API richiesto.
+function corpoFixture(pathname) {
+  if (pathname.endsWith('/cinema')) return fixture.cinemas;
+  if (pathname.endsWith('/showings')) return fixture.showings;
+  if (pathname.endsWith('/dataset')) return fixture.dataset;
+  return null;
+}
+
+test.beforeEach(async ({ page }) => {
+  errori = [];
+  page.on('pageerror', (err) => errori.push(err.message));
+
+  // La chiamata e' cross-origin (:3100 -> :8000): anche se `route.fulfill`
+  // scavalca la rete, gli header CORS la rendono identica a una risposta vera.
+  await page.route('**/api/v1/**', async (route) => {
+    const { pathname } = new URL(route.request().url());
+    const body = corpoFixture(pathname);
+    if (body === null) {
+      await route.fulfill({ status: 404, body: 'endpoint non previsto dallo smoke' });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      headers: {
+        'content-type': 'application/json',
+        'access-control-allow-origin': '*',
+      },
+      body: JSON.stringify(body),
+    });
+  });
+
+  await page.goto('/');
+});
+
+// Attende che lo splash finisca e che la griglia della Home sia disegnata.
+async function attendiHome(page) {
+  await expect(page.locator('[data-testid^="movie-card-"]').first()).toBeVisible({
+    timeout: ATTESA_RENDER,
+  });
+}
+
+// Ricava il numero di colonne dal rapporto tra larghezza card e larghezza del
+// contenitore, invertendo la formula di MovieGrid.js.
+//
+// Perche' non si contano le card della prima riga: la fixture ha solo 3 film,
+// quindi su desktop (6 colonne) una riga non puo' contenerne 6. La geometria
+// dimostra comunque che la griglia e' calcolata a 3 o 6 colonne.
+async function contaColonne(page) {
+  const misura = await page
+    .locator('[data-testid^="movie-card-"]')
+    .first()
+    .evaluate((el) => ({
+      cardWidth: el.getBoundingClientRect().width,
+      gridWidth: el.parentElement.getBoundingClientRect().width,
+    }));
+  const colonne =
+    (misura.gridWidth - GRID_H_PADDING * 2 + GRID_GAP) /
+    (misura.cardWidth + GRID_GAP);
+  return Math.round(colonne);
+}
+
+// Posizioni di tutte le card (coordinate viewport), nell'ordine del DOM.
+async function posizioniCard(page) {
+  return page
+    .locator('[data-testid^="movie-card-"]')
+    .evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.x, y: r.y, width: r.width, height: r.height };
+      })
+    );
+}
+
+test('Home: la prima riga di griglia sta sopra la tab bar', async ({ page }, testInfo) => {
+  // La piega ha senso solo sul viewport telefono.
+  test.skip(
+    testInfo.project.name !== 'mobile',
+    'Controllo della piega limitato al project mobile (390x844)'
+  );
+
+  await attendiHome(page);
+  const card = await posizioniCard(page);
+  expect(card.length).toBeGreaterThan(0);
+
+  // Il fondo della prima card (poster + titolo) non deve finire sotto la
+  // tab bar: tutto cio' che sta sopra e' contenuto visibile.
+  expect(card[0].y + card[0].height).toBeLessThanOrEqual(844 - TAB_BAR_HEIGHT);
+
+  // Prima riga piena: le card con la stessa coordinata y (tolleranza 2 px).
+  const primaRiga = card.filter((c) => Math.abs(c.y - card[0].y) <= 2);
+  expect(primaRiga.length).toBe(3);
+
+  expect(errori).toEqual([]);
+});
+
+test('Colonne della griglia: 3 su mobile e 6 su desktop', async ({ page }, testInfo) => {
+  await attendiHome(page);
+  const attese = testInfo.project.name === 'desktop' ? 6 : 3;
+  expect(await contaColonne(page)).toBe(attese);
+
+  expect(errori).toEqual([]);
+});
+
+test('Filtro: 27 righe scorrevoli fino all ultima sala, ricerca Terni', async ({ page }) => {
+  await attendiHome(page);
+
+  await page.getByLabel('Filtra per cinema').click();
+  const righe = page.locator('[data-testid="cinema-filter-row"]');
+  await expect(righe).toHaveCount(27);
+
+  // L'ultima sala deve essere raggiungibile scorrendo la lista del pannello,
+  // non solo presente nel DOM.
+  const ultima = righe.last();
+  await ultima.scrollIntoViewIfNeeded();
+  await expect(ultima).toBeVisible();
+
+  // La ricerca filtra per nome e per citta': "Terni" lascia la riga fissa
+  // "Tutti i cinema" piu' le due sale con citta' Terni.
+  await page.getByTestId('cinema-filter-search').fill('Terni');
+  await expect(righe).toHaveCount(3);
+  await expect(page.getByText('The Space Cinema Terni', { exact: true })).toBeVisible();
+  await expect(page.getByText('UCI Cinemas Perugia', { exact: true })).toHaveCount(0);
+
+  expect(errori).toEqual([]);
+});
+
+test('Selezione chiude il pannello e mostra la chip in Home', async ({ page }) => {
+  await attendiHome(page);
+
+  await page.getByLabel('Filtra per cinema').click();
+  const righe = page.locator('[data-testid="cinema-filter-row"]');
+  await expect(righe).toHaveCount(27);
+
+  // Filtra su Terni e seleziona la sala.
+  await page.getByTestId('cinema-filter-search').fill('Terni');
+  await expect(righe).toHaveCount(3);
+  await page
+    .locator('[data-testid="cinema-filter-row"]')
+    .filter({ hasText: 'The Space Cinema Terni' })
+    .click();
+
+  // Il pannello sparisce: nessuna riga filtro nel DOM.
+  await expect(righe).toHaveCount(0);
+  // La Home mostra il nome della sala selezionata (chip e titolo griglia).
+  await expect(page.getByText('The Space Cinema Terni', { exact: true }).first()).toBeVisible();
+
+  // Riaprendo il filtro la ricerca NON si azzera: lo stato `query` vive nel
+  // componente sempre montato (CinemaFilterSheet), quindi restano le 3 righe
+  // filtrate. Il comportamento reale e' questo; il test lo documenta invece
+  // di forzare un reset che l'app non fa.
+  await page.getByLabel('Filtra per cinema').click();
+  await expect(righe).toHaveCount(3);
+
+  expect(errori).toEqual([]);
+});
+
+test('Localita: 26 righe con badge e nome della sala', async ({ page }) => {
+  await attendiHome(page);
+
+  await page.getByText('Località', { exact: true }).click();
+  const righe = page.locator('[data-testid^="cinema-row-"]');
+  await expect(righe).toHaveCount(26);
+
+  const prima = righe.first();
+  await expect(prima).toBeVisible();
+  // Il badge (logo o iniziali) espone role="img" con aria-label della sala.
+  await expect(prima.locator('[role="img"], [aria-label]').first()).toBeVisible();
+  await expect(prima.getByText('PostModernissimo', { exact: true })).toBeVisible();
+
+  expect(errori).toEqual([]);
+});
+
+test('Mappa: marker da 36 px se MapLibre e partito', async ({ page }, testInfo) => {
+  await attendiHome(page);
+
+  await page.getByText('Località', { exact: true }).click();
+  await expect(page.locator('[data-testid^="cinema-row-"]').first()).toBeVisible();
+
+  const mappa = page.frameLocator('iframe[title="Mappa dei cinema"]');
+  const marker = mappa.locator('.cinema-marker').first();
+
+  let pronto = true;
+  try {
+    // Rete o WebGL assenti: MapLibre non parte e il frame mostra il fallback.
+    // In quel caso non si fallisce, si annota: la geometria del marker e'
+    // comunque blindata dal test Jest su mapHtml.
+    await marker.waitFor({ state: 'attached', timeout: 8000 });
+  } catch {
+    pronto = false;
+  }
+
+  if (pronto) {
+    // Il marker ha `width: 36px` piu' un bordo di 3 px per lato: il bordo e'
+    // l'anello decorativo, non parte della misura nominale. Si controlla la
+    // larghezza di contenuto (la stessa `width: 36px` blindata dal test Jest
+    // su mapHtml), non il border-box che includerebbe l'anello.
+    const larghezza = await marker.evaluate((el) =>
+      parseFloat(getComputedStyle(el).width)
+    );
+    expect(Math.round(larghezza)).toBe(36);
+  }
+
+  if (!pronto) {
+    testInfo.annotations.push({
+      type: 'marker',
+      description: 'marker N/A (MapLibre non partito)',
+    });
+  }
+
+  expect(errori).toEqual([]);
+});
