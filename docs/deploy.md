@@ -1,6 +1,14 @@
 # Deploy
 
-> Verificato su `6c3a33c` (`2026-12-04`): deploy dell'immagine
+> Verificato su `dede1f2` (`2026-12-05`): deploy dell'immagine
+> `deployment-01M93XKCW99PT76QRSC2DWTM4H` con il ciclo «fiducia dati» (dedup sequel, Wikidata
+> riedizioni/cache v2, Melies D+7, Astra/Ed Lewis/Sant'Angelo, canarino a due livelli). Volume
+> aggiornato con i quattro JSON della run locale validata del `2026-12-05` (caricati senza
+> ri-scrape, come da §Aggiornare), poi seed: 26 cinema, 48 film, 556 showings, 4 film archiviati,
+> 60 showings archiviati, 0 conflitti. `/dataset` 1.145 spettacoli, `latest_scraped_at`
+> `2026-12-05T17:27:34Z`, `is_stale=false`; a zero le tre sale note (Astra San Giustino, Ed Lewis,
+> Sant'Angelo). Canarino live locale: 23 sane, 0 strutture rotte, exit 0.
+> Precedente: `6c3a33c` (`2026-12-04`): deploy dell'immagine
 > `deployment-01M91010HNX2JTH1XC1PVYGC64` con il fix della dedup HOME/Hexe; run live
 > manuale 18:07-18:12 Europe/Rome (49 film attivi, 23 fonti fresche, 1 errore Astra San
 > Giustino), seed 26 cinema / 49 film / 643 showings, `/dataset` 1.106 spettacoli,

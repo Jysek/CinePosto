@@ -666,3 +666,10 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   `settimanale`, ma tutte le history registrate hanno zero spettacoli e la pagina e' vuota per
   settimana legittima (decisione 7), quindi passa a `occasionale` (5 occasionali, 21 settimanali).
   Dopo le correzioni il canarino esce 0: nessuna struttura rotta, nessuna sala settimanale muta.
+
+- **2026-12-05** - deploy in produzione del ciclo: immagine
+  `deployment-01M93XKCW99PT76QRSC2DWTM4H` (`dede1f2`), macchina sana. Volume aggiornato con i
+  quattro JSON della run locale validata (niente secondo scraping sui siti), seed: 26 cinema, 48
+  film, 556 showings, 4 film e 60 showings archiviati, 0 conflitti. `/dataset` 1.145 spettacoli,
+  `latest_scraped_at=2026-12-05T17:27:34Z`, `is_stale=false`; a zero Astra San Giustino, Ed Lewis
+  e Sant'Angelo. `/health` 200.
