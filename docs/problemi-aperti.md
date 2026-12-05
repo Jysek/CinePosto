@@ -1,6 +1,6 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `ed6d4fb` (2026-12-05): The Space riverificato dalla produzione (fonte ufficiale
+> Verificato su `8c2971b` (2026-12-05): The Space riverificato dalla produzione (fonte ufficiale
 > `403` Cloudflare, CineMap ripiego accettato). Le voci risolte sono state cancellate; restano
 > aperti il limite della fonte Astra San Giustino e il limite della fonte Ed Lewis.
 

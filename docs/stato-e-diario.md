@@ -1,9 +1,8 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`87161ff`, 2026-12-05): copertura chiusa al **100%** dei 92 comuni, **26
-> sale** permanenti, tutte e **26 in produzione** con le fonti ufficiali di Pegasus, Lucioli e
-> Carpine (deploy `v10` + refresh del volume del 2026-12-02: 26 cinema, 54 film, 754 righe di
-> showings, 1.042 spettacoli attivi, 4 sale mute). Backend 114 test, scraper 471 (di cui 1 xfail).
+> Verificato su `main` (`8c2971b`, 2026-12-05): copertura chiusa al **100%** dei 92 comuni, **26
+> sale** permanenti, tutte e **26 in produzione**. Baseline di produzione del 2026-12-05:
+> 1.129 spettacoli attivi, `is_stale=false`, 26 fonti. Backend 114 test, scraper 555.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -21,15 +20,18 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper, app (Jes
 | App | web + iOS + Android, dati dall'API, 51 test Jest + smoke Playwright | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
-**In corso / prossimo passo**: il ciclo di correzioni scraper è chiuso e deployato (`v10`, immagine
-`deployment-01M8W5QT42MNB7BJ64E80JWE7C`). Il volume è stato rinfrescato con i JSON della run delle
-20:03, caricati senza ri-scrape: 26 cinema, 54 film, 754 righe di showings, 1.042 spettacoli, 22
-fonti fresche, 0 errori. Le sale mute sono
-quattro: Astra di San Giustino, Don Bosco, Ed Lewis e Sant'Angelo. Restano tre voci 🟠 chiuse con
-prova e senza fonte (Cascia, Cinema Impero di Norcia, Cinema Eden di Città di Castello) più Ed
-Lewis, che è nel perimetro ma con una fonte fragile. Resta aperto che la fonte primaria di The
-Space non è leggibile dalla produzione (Cloudflare 403 sugli IP datacenter): le due sale sono
-coperte dal ripiego CineMap, vedi `problemi-aperti.md`.
+**In corso / prossimo passo**: il ciclo «sprint a fiducia dati» è chiuso (piano
+`docs/briefs/sprint-a-fiducia-dati/plan.md`): dedup anti-sequel, Wikidata/riedizioni, Melies D+7,
+Astra/Ed Lewis/Sant'Angelo e canarino a due livelli. Run live del 2026-12-05: 48 film attivi, 0
+errori, 23 fonti fresche su 26, 705 showings locali su 8 date, `validate_output.py` verde (48/48
+con showing, poster e descrizione). La baseline di produzione del 2026-12-05 è 1.129 showings,
+`is_stale=false`, 26 fonti. Le sale a zero dopo la run sono tre: Astra di San Giustino,
+Sant'Angelo ed Ed Lewis, le stesse della baseline, tutte `occasionale` o con settimana vuota
+legittima; nessuna sala `settimanale` a zero. Restano tre voci 🟠 chiuse con prova e senza fonte
+(Cascia, Cinema Impero di Norcia, Cinema Eden di Città di Castello) più Ed Lewis, che è nel
+perimetro ma con una fonte fragile (tetto di 5 pagine/30 eventi). Resta aperto che la fonte
+primaria di The Space non è leggibile dalla produzione (Cloudflare 403 sugli IP datacenter): le
+due sale sono coperte dal ripiego CineMap, ripiego accettato, vedi `problemi-aperti.md`.
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
 
@@ -642,3 +644,17 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   23 loghi / 3 iniziali allineati in piano e brief. Il nuovo test del circuito porta i test
   app da 50 a 51. Gate: `make check-console`, 51 test Jest, export web, 11 smoke + 1 skip,
   `expo-doctor`.
+
+- **2026-12-05** — chiuso il ciclo «sprint a fiducia dati» (piano
+  `docs/briefs/sprint-a-fiducia-dati/plan.md`): dedup anti-sequel estesa a numeri romani e a
+  `part`/`parte`/`capitolo`/`episodio`/`chapter`/`episode` più numero (xfail rimosso); Wikidata
+  normalizza i suffissi di riedizione per la query con cache v2 (hit conservati, miss ricercati una
+  volta); Melies legge la prosa D+7; Astra San Giustino usa il parser sul markup reale (`h3` +
+  `views-field-nothing` + `dc:date`) e la programmazione corrente vuota resta `occasionale`; Ed
+  Lewis pagina `load-url?page=N` fino a 5 pagine/30 eventi; Sant'Angelo resta settimana vuota
+  legittima. Canarino a due livelli (offline sulle fixture 26/26 struttura, 24/26 conteggio; live
+  `make canary`). Run live del 2026-12-05: 48 film attivi, 0 rimossi, 0 errori, 23 fonti fresche su
+  26, 705 showings locali su 8 date (`2026-12-05`..`2026-12-12`), `validate_output.py` verde
+  (48/48 con showing, 48/48 poster, 48/48 descrizione); le tre sale a zero sono le stesse della
+  baseline di produzione (Astra San Giustino, Sant'Angelo, Ed Lewis). The Space: `403` +
+  `Cf-Mitigated: challenge` dalla produzione, CineMap ripiego accettato. Test scraper 555.

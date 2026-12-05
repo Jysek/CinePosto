@@ -1,6 +1,6 @@
 # Sala Cinema Ed Lewis (Montone) — scheda connettore
 
-> Verificato su `a4004a7` (2026-12-05).
+> Verificato su `8c2971b` (2026-12-05).
 
 > **Stato**: ✅ con nota — fonte pubblica letta e **paginata** via `load-url`, ma
 > **fragile** per natura (eventi comunali, non una programmazione cinematografica) e

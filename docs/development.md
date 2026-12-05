@@ -1,7 +1,7 @@
 # Guida allo sviluppo
 
-> Verificato su `0596b86` (`2026-12-05`): canarino live (`make canary`) e conteggi allineati
-> (114 backend, 471 scraper di cui 1 `xfail`, 32 test app).
+> Verificato su `8c2971b` (`2026-12-05`): canarino live (`make canary`) e conteggi allineati
+> (114 backend, 555 scraper, 32 test app).
 > Precedente: `a7878fc` (`2026-12-05`): conteggi allineati (114 backend, 471 scraper di
 > cui 1 `xfail`, 32 test app).
 > Precedente: `8d8323a` (`2026-12-02`): conteggi allineati (114 backend, 471 scraper di

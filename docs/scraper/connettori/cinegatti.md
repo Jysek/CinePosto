@@ -1,6 +1,6 @@
 # CineGatti — scheda connettore (Méliès e Sant'Angelo)
 
-> Verificato su e7e0647 (2026-12-05).
+> Verificato su 8c2971b (2026-12-05).
 
 ## 1. Identità
 

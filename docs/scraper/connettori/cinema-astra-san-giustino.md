@@ -1,6 +1,6 @@
 # Cinema Teatro Astra (San Giustino) — scheda connettore
 
-> Verificato su `3438f8a` (`2026-12-05`). Prove: fixture dell'archivio 2025
+> Verificato su `8c2971b` (`2026-12-05`). Prove: fixture dell'archivio 2025
 > `astra_san_giustino_eventi_2026-12-05.html` (31.706 byte) per il markup reale e fixture
 > della pagina corrente vuota `astra_san_giustino_programmazione.html`.
 

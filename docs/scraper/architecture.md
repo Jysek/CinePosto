@@ -1,8 +1,8 @@
 # DOCS — Documentazione tecnica CinePosto Scraper
 
-> Verificato su `0596b86` (2026-12-05): canarino a due livelli (offline sulle fixture, live
+> Verificato su `8c2971b` (2026-12-05): canarino a due livelli (offline sulle fixture, live
 > con marcatore e history); 26 sale coperte, nuova entrata il Cinema al Ridotto di Assisi;
-> conteggi dei test 114 backend, 471 scraper (1 `xfail`).
+> conteggi dei test 114 backend, 555 scraper.
 > Precedente: `09ae080` (2026-11-30): metadati film presi dalle pagine delle sale (CineMap,
 > pagine film schema.org, UCI), trama solo dalle sale, poster della sala prima di Wikidata e
 > sinossi ridotta a testo semplice al seed.

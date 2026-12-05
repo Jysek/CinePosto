@@ -1,6 +1,6 @@
 # Cinema in Umbria — registro di copertura e progresso
 
-> Verificato su `ed6d4fb` (2026-12-05): canarino live a due livelli, 26/26 sale per struttura e
+> Verificato su `8c2971b` (2026-12-05): canarino live a due livelli, 26/26 sale per struttura e
 > 24/26 per conteggio atteso (PostModernissimo e UCI solo marcatore). The Space riverificato dalla
 > produzione: la fonte ufficiale risponde `403` Cloudflare, CineMap resta ripiego accettato. La
 > ricognizione live delle fonti resta quella del `2026-12-02` (CineMap, ANEC Umbria, elenco MiC
@@ -91,6 +91,18 @@ repository (decisione 16, nessuna GET nuova). Il livello live (`make canary`) di
 «struttura rotta», «mute da N giorni» e «non valutabile»; una sala `occasionale` (Astra San
 Giustino, Ed Lewis, Ridotto Assisi e Sala Frau) non produce falsi allarmi di silenzio. Dettaglio
 del funzionamento in [architecture.md](architecture.md#helpers-condivisi).
+
+### Sale a zero dopo la run del 2026-12-05
+
+La run live del `2026-12-05` (48 film attivi, 0 rimossi, 0 errori, 705 showings locali su 8 date,
+`validate_output.py` verde con 48/48 sale con showing, poster e descrizione) lascia a zero tre
+sale: `cinema-teatro-astra-san-giustino`, `sant-angelo-cinematografo` e `cinema-ed-lewis`. Sono le
+stesse tre a zero della baseline di produzione del `2026-12-05` (1.129 showings, `is_stale=false`,
+26 fonti). Sono esiti legittimi, non fonti rotte: Astra San Giustino è `occasionale` e la
+programmazione corrente è vuota (l'archivio si ferma al 2025), Sant'Angelo ha la settimana vuota
+sulla piattaforma CineGatti, Ed Lewis espone eventi comunali fuori dalla finestra o oltre il tetto
+di 5 pagine/30 eventi. **Nessuna sala `settimanale` è a zero** e le altre 23 fonti su 26 sono
+fresche.
 
 ## Metodo
 

@@ -1,6 +1,6 @@
 # The Space Cinema Terni — scheda connettore
 
-> Verificato su `ed6d4fb` (2026-12-05): fonte ufficiale ancora `403` Cloudflare dalla produzione
+> Verificato su `8c2971b` (2026-12-05): fonte ufficiale ancora `403` Cloudflare dalla produzione
 > (`GET /cinema/terni/al-cinema`, `CF-RAY …-FRA`, `Cf-Mitigated: challenge`), CineMap ripiego
 > accettato. Il ripiego arricchisce ogni film dalla pagina film (JSON-LD `Movie`). Le chiamate API
 > osservate il 19/09/2026 non sono state ri-verificate.
