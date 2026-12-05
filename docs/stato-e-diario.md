@@ -12,13 +12,13 @@ passato e non si cancellano le righe precedenti.
 ## Stato attuale
 
 **Cosa funziona end-to-end**: lo scraping delle sale coperte, il backend FastAPI e l'app Expo su
-web, iOS e Android dalla stessa codebase. La CI testa backend, scraper e export web a ogni push.
+web, iOS e Android dalla stessa codebase. La CI testa backend, scraper, app (Jest e smoke Playwright) ed export web a ogni push.
 
 | Area | Stato | Dove |
 |---|---|---|
 | Scraper | 26 connettori attivi (23 classi, 3 parametrizzate su più sale) | `scraper/copertura.md` |
 | Backend | 12 endpoint REST, 114 test | `backend/api.md` |
-| App | web + iOS + Android, dati dall'API | `app/overview.md` |
+| App | web + iOS + Android, dati dall'API, 32 test Jest + smoke Playwright | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
 **In corso / prossimo passo**: il ciclo di correzioni scraper è chiuso e deployato (`v10`, immagine
@@ -599,3 +599,17 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   `/dataset` 1.106 spettacoli con `is_stale=false`. Verifica API: HOME è il film 82 (2020, 19 min)
   con lo spettacolo delle 21:00 del 04/12 al Cinema Esperia; Hexe è il film 8 (2026, 103 min) dal
   05/12 con `display_title` «Hexe». La dedup non li fonde più.
+
+- **2026-12-05** — usabilità mobile, icone dei cinema e rete di test frontend: hero ridotto
+  al 38% (tetto 420 px) e header compatto (logo 132×40), filtro cinema sostituito dal
+  bottom sheet `CinemaFilterSheet` (85%, ricerca su nome + città senza accenti, riga fissa
+  «Tutti i cinema», 26 sale scorrevoli, righe da 48 px), `CinemaBadge` condiviso (28 px
+  nel dettaglio, 36 nel filtro, 40 in Località), marker della mappa a 36 px con iniziali
+  da 12 e popup più compatto (padding 10, offset 20). Nuova rete automatica: 32 test Jest
+  (RNTL) e smoke Playwright su mobile 390×844 + desktop 1280×800 con fixture API, entrambi
+  in CI dopo l'export. Gate locali: `npm test` 32 verdi, `expo export` ed `expo-doctor`
+  verdi, `npx playwright test` 11 verdi + 1 skip previsto (la piega si controlla solo su
+  mobile), marker misurati a 36 px (nessun `N/A`), `make check-console` verde. Docker non
+  coinvolto: nessun file Python o seed, quindi `make test`/`make lint`/`make check-app-web`
+  `N/A` per questo ciclo. Limite dichiarato: nessun telefono fisico, Playwright copre solo
+  il web.
