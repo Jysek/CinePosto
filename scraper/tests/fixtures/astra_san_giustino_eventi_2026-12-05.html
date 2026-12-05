@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:dc="http://purl.org/dc/terms/"
+  xmlns:foaf="http://xmlns.com/foaf/0.1/"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:sioc="http://rdfs.org/sioc/ns#"
+  xmlns:sioct="http://rdfs.org/sioc/types#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+<head profile="http://www.w3.org/1999/xhtml/vocab">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="https://www.astrazioni.net/misc/favicon.ico" type="image/vnd.microsoft.icon" />
+<meta name="generator" content="Drupal 7 (https://www.drupal.org)" />
+<link rel="canonical" href="https://www.astrazioni.net/programmazione/archivio" />
+<link rel="shortlink" href="https://www.astrazioni.net/programmazione/archivio" />
+<meta property="og:site_name" content="AstrAzioni.net" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.astrazioni.net/programmazione/archivio" />
+<meta property="og:title" content="Archivio" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:url" content="https://www.astrazioni.net/programmazione/archivio" />
+<meta name="twitter:title" content="Archivio" />
+<meta itemprop="name" content="Archivio" />
+  <title>Archivio | AstrAzioni.net</title>
+  <link type="text/css" rel="stylesheet" href="https://www.astrazioni.net/sites/default/files/css/css_xE-rWrJf-fncB6ztZfd2huxqgxu4WO-qwma6Xer30m4.css" media="all" />
+<link type="text/css" rel="stylesheet" href="https://www.astrazioni.net/sites/default/files/css/css_zA5aMAwVbGzq5maTpzd4o8mhSWn7OmZ9GCo22y9f1R8.css" media="all" />
+<link type="text/css" rel="stylesheet" href="https://www.astrazioni.net/sites/default/files/css/css_mBKiiXg5V3OjyLNVRpQg_E7T3Q5V9oN2ft-fnKjRJCo.css" media="all" />
+<link type="text/css" rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" media="all" />
+<link type="text/css" rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" media="all" />
+<link type="text/css" rel="stylesheet" href="https://www.astrazioni.net/sites/default/files/css/css_nh5alZ9NoNeVQE5G2uXy_ciJPMi6jrwHZ3V2p3etPu8.css" media="all" />
+<link type="text/css" rel="stylesheet" href="https://www.astrazioni.net/sites/default/files/css/css_uLq23xZW8jsfN09NUvT73J4eS6GFt6HyTDkLfxz_DcQ.css" media="all" />
+
+<!--[if (lt IE 9)]>
+<link type="text/css" rel="stylesheet" href="https://www.astrazioni.net/sites/all/themes/sunrise/css/ie8.css?snguor" media="all" />
+<![endif]-->
+
+    
+  <!-- HTML5 element support for IE6-8 -->
+  <!--[if lt IE 9]>
+    <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+  <script type="text/javascript" src="//code.jquery.com/jquery-1.12.4.min.js"></script>
+<script type="text/javascript">
+<!--//--><![CDATA[//><!--
+window.jQuery || document.write("<script src='/sites/all/modules/jquery_update/replace/jquery/1.12/jquery.min.js'>\x3C/script>")
+//--><!]]>
+</script>
+<script type="text/javascript" src="https://www.astrazioni.net/sites/default/files/js/js_GOikDsJOX04Aww72M-XK1hkq4qiL_1XgGsRdkL0XlDo.js"></script>
+<script type="text/javascript" src="https://www.astrazioni.net/sites/default/files/js/js_OR_onzALsPywWJ7eYEkDUCCHGMLqCt3vUJyABZeo3ho.js"></script>
+<script type="text/javascript">
+<!--//--><![CDATA[//><!--
+jQuery(document).ready(function($) {
+
+    var map;
+    var myLatlng;
+    var myZoom;
+    var marker;
+
+	});
+//--><!]]>
+</script>
+<script type="text/javascript">
+<!--//--><![CDATA[//><!--
+jQuery(document).ready(function($) {
+
+	if ($("#map-canvas").length) {
+
+		myLatlng = new google.maps.LatLng(43.5477097, 12.1774431);
+		myZoom = 16;
+
+		function initialize() {
+
+			var mapOptions = {
+			zoom: myZoom,
+			mapTypeId: google.maps.MapTypeId.ROADMAP,
+			center: myLatlng,
+            scrollwheel: false
+			};
+
+			map = new google.maps.Map(document.getElementById("map-canvas"),mapOptions);
+
+			marker = new google.maps.Marker({
+			map:map,
+			draggable:true,
+			position: myLatlng
+			});
+
+			google.maps.event.addDomListener(window, "resize", function() {
+			map.setCenter(myLatlng);
+			});
+
+		}
+
+		google.maps.event.addDomListener(window, "load", initialize);
+
+	}
+
+	});
+//--><!]]>
+</script>
+<script type="text/javascript">
+<!--//--><![CDATA[//><!--
+
+	function hideMap(){
+	jQuery("#map-anchor").html("<a href=\"javascript:showMap()\" class=\"map-toggle expand\">Mostra mappa</a>");
+	jQuery("#map-canvas").hide();
+	}
+
+	function showMap() {
+	jQuery("#map-anchor").html("<a href=\"javascript:hideMap()\" class=\"map-toggle expand collapsed\">Nascondi mappa </a>");
+	jQuery("#map-canvas").show();
+	google.maps.event.trigger(map, "resize");
+	map.setCenter(myLatlng);
+	map.setZoom(myZoom);
+	}
+	
+//--><!]]>
+</script>
+<script type="text/javascript" src="https://www.astrazioni.net/sites/default/files/js/js_NsNgWCxHacX5Iwur5vgm47y42xq-sTbHZbE6P2sQGI4.js"></script>
+<script type="text/javascript" src="https://www.googletagmanager.com/gtag/js?id=UA-107695948-1"></script>
+<script type="text/javascript">
+<!--//--><![CDATA[//><!--
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments)};gtag("js", new Date());gtag("set", "developer_id.dMDhkMT", true);gtag("config", "UA-107695948-1", {"groups":"default","cookie_domain":".astrazioni.net","anonymize_ip":true});
+//--><!]]>
+</script>
+<script type="text/javascript" src="https://www.astrazioni.net/sites/default/files/js/js_QVER5Ic5Wt4waPrWlkJZCW9w4OOy2CCgEFN9vtZwsNo.js"></script>
+<script type="text/javascript" src="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+<script type="text/javascript">
+<!--//--><![CDATA[//><!--
+jQuery(document).ready(function($) {
+		$(window).scroll(function() {
+			if($(this).scrollTop() != 0) {
+				$("#toTop").fadeIn();
+			} else {
+				$("#toTop").fadeOut();
+			}
+		});
+
+		$("#toTop").click(function() {
+			$("body,html").animate({scrollTop:0},800);
+		});
+
+		});
+//--><!]]>
+</script>
+<script type="text/javascript" src="https://www.astrazioni.net/sites/default/files/js/js_RlK8NXOxi34gEQ93Akm867JOY8TT_gJqUBMKIQ-zSQY.js"></script>
+<script type="text/javascript" src="https://www.astrazioni.net/sites/default/files/js/js_JQHTvV_SkyFlN3f2BnQwnusF-eI6tkX8wrKAk2siiZU.js"></script>
+<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?sensor=false&amp;key=REDACTED_GOOGLE_MAPS_KEY"></script>
+<script type="text/javascript">
+<!--//--><![CDATA[//><!--
+jQuery.extend(Drupal.settings, {"basePath":"\/","pathPrefix":"","setHasJsCookie":0,"ajaxPageState":{"theme":"sunrise","theme_token":"zZCRDqxVJ8KwAowIG-lPAFhPLGh8Z3G3z8Sku3i6ai8","js":{"0":1,"\/\/code.jquery.com\/jquery-1.12.4.min.js":1,"1":1,"misc\/jquery-extend-3.4.0.js":1,"misc\/jquery-html-prefilter-3.5.0-backport.js":1,"misc\/jquery.once.js":1,"misc\/drupal.js":1,"sites\/all\/modules\/jquery_update\/js\/jquery_browser.js":1,"public:\/\/languages\/it_579aZQVbGiCZzcRkMKVelq8EmKpNhbLtGeD1qKW8dRQ.js":1,"2":1,"3":1,"4":1,"sites\/all\/themes\/sunrise\/js\/plugins\/jquery.quicksand.js":1,"sites\/all\/themes\/sunrise\/js\/plugins\/quicksand_initialize.js":1,"sites\/all\/themes\/sunrise\/js\/plugins\/jquery.prettyPhoto.js":1,"sites\/all\/modules\/google_analytics\/googleanalytics.js":1,"https:\/\/www.googletagmanager.com\/gtag\/js?id=UA-107695948-1":1,"5":1,"sites\/all\/modules\/simple_instagram_feed\/js\/simple_instagram_feed.js":1,"sites\/all\/libraries\/jqueryinstagramfeed\/jquery.instagramFeed.min.js":1,"\/\/maxcdn.bootstrapcdn.com\/bootstrap\/3.2.0\/js\/bootstrap.min.js":1,"6":1,"sites\/all\/libraries\/superfish\/jquery.hoverIntent.minified.js":1,"sites\/all\/libraries\/superfish\/sfsmallscreen.js":1,"sites\/all\/libraries\/superfish\/supposition.js":1,"sites\/all\/libraries\/superfish\/superfish.js":1,"sites\/all\/libraries\/superfish\/supersubs.js":1,"sites\/all\/modules\/superfish\/superfish.js":1,"sites\/all\/themes\/sunrise\/js\/jquery.browser.min.js":1,"https:\/\/maps.googleapis.com\/maps\/api\/js?sensor=false\u0026key=REDACTED_GOOGLE_MAPS_KEY":1},"css":{"modules\/system\/system.base.css":1,"modules\/system\/system.menus.css":1,"modules\/system\/system.messages.css":1,"modules\/system\/system.theme.css":1,"modules\/aggregator\/aggregator.css":1,"modules\/comment\/comment.css":1,"sites\/all\/modules\/date\/date_repeat_field\/date_repeat_field.css":1,"modules\/field\/theme\/field.css":1,"modules\/node\/node.css":1,"modules\/search\/search.css":1,"modules\/user\/user.css":1,"sites\/all\/modules\/views\/css\/views.css":1,"sites\/all\/modules\/ckeditor\/css\/ckeditor.css":1,"sites\/all\/modules\/media\/modules\/media_wysiwyg\/css\/media_wysiwyg.base.css":1,"sites\/all\/themes\/sunrise\/css\/plugins\/prettyPhoto.css":1,"sites\/all\/modules\/ctools\/css\/ctools.css":1,"sites\/all\/modules\/simple_instagram_feed\/css\/simple_instagram_feed.css":1,"\/\/maxcdn.bootstrapcdn.com\/font-awesome\/4.7.0\/css\/font-awesome.min.css":1,"\/\/maxcdn.bootstrapcdn.com\/bootstrap\/3.2.0\/css\/bootstrap.min.css":1,"sites\/all\/libraries\/superfish\/css\/superfish.css":1,"sites\/all\/themes\/sunrise\/css\/style.css":1,"sites\/all\/themes\/sunrise\/color\/colors.css":1,"sites\/all\/themes\/sunrise\/css\/local.css":1,"sites\/all\/themes\/sunrise\/css\/ie8.css":1}},"simple_instagram_feed":{"instagram_username":"astracinema","instagram_display_profile":0,"instagram_display_biography":0,"instagram_items":"6","instagram_items_per_row_type":0,"instagram_items_per_row_default":3,"instagram_items_per_row_l_720":6,"instagram_items_per_row_l_960":6,"instagram_items_per_row_h_960":6,"instagram_styling":"true","instagram_captions":0,"instagram_image_size":"640","instagram_lazy_load":0},"googleanalytics":{"account":["UA-107695948-1"],"trackOutbound":1,"trackMailto":1,"trackDownload":1,"trackDownloadExtensions":"7z|aac|arc|arj|asf|asx|avi|bin|csv|doc(x|m)?|dot(x|m)?|exe|flv|gif|gz|gzip|hqx|jar|jpe?g|js|mp(2|3|4|e?g)|mov(ie)?|msi|msp|pdf|phps|png|ppt(x|m)?|pot(x|m)?|pps(x|m)?|ppam|sld(x|m)?|thmx|qtm?|ra(m|r)?|sea|sit|tar|tgz|torrent|txt|wav|wma|wmv|wpd|xls(x|m|b)?|xlt(x|m)|xlam|xml|z|zip","trackDomainMode":1},"superfish":{"1":{"id":"1","sf":{"animation":{"opacity":"show","height":"show"},"speed":"fast","autoArrows":false,"dropShadows":false},"plugins":{"smallscreen":{"mode":"window_width","breakpointUnit":"px","type":"select","addSelected":true,"title":"Main menu"},"supposition":true,"supersubs":true}}}});
+//--><!]]>
+</script>
+</head>
+<body class="html not-front not-logged-in no-sidebars page-programmazione page-programmazione-archivio domain-www-astrazioni-net" >
+  <div id="skip-link">
+    <a href="#main-content" class="element-invisible element-focusable">Salta al contenuto principale</a>
+  </div>
+    <div id="header-banner-wrapper">
+    <div id="header-wrapper">
+<!-- #header-top -->
+
+<div id="header-top" class="clearfix" >
+    <!--<div class="container">-->
+
+        <!-- #header-top-inside -->
+        <div id="header-top-inside" class="clearfix">
+                <div class="col-md-6">                 
+                                    </div>
+
+                <div class="col-md-6">    
+                                        <!-- #header-top-right -->
+                    <div id="header-top-right" class="clearfix">
+                          <div class="region region-header-top-right">
+    <div id="block-block-5" class="block block-block clearfix">
+
+    
+  <div class="content">
+    <div class="social">
+<ul class="inline sn-follow">
+<li class="facebook"><a href="http://www.facebook.com/astracinema"><i class="fa fa-facebook"> </i></a></li>
+<li class="twitter"><a href="http://www.twitter.com/astracinema"><i class="fa fa-twitter"> </i></a></li>
+<li class="youtube"><a href="https://www.youtube.com/channel/UC569vxNPmhDwGtzgkO-8xjQ"><i class="fa fa-youtube-play"> </i></a></li>
+<li class="instagram"><a href="http://www.instagram.com/astracinema"><i class="fa fa-instagram"> </i></a></li>
+</ul>
+</div>
+  </div>
+</div>
+  </div>
+                    </div>
+                    <!-- EOF:#header-top-right -->
+                                    </div>
+        </div>
+        <!-- EOF: #header-top-inside -->
+
+    <!--</div>-->
+</div>
+<!-- EOF: #header-top -->    
+
+    <!-- header -->
+    <header id="header" role="banner" class="clearfix">
+      <!--  <div class="container"> -->
+
+            <!-- #header-inside -->
+            <div id="header-inside" class="clearfix">
+                    <div class="col-md-12">
+                    
+                                        <div id="logo">
+                        <a href="/" title="Home" rel="home"> 
+                            <img src="https://www.astrazioni.net/sites/default/files/g608_0.png" alt="Home" /> 
+                        </a>
+                    </div>
+                    
+                                        <div id="site-name">
+                    <!--<a href="/" title="Home">AstrAzioni.net</a>-->
+                    </div>
+                    
+                    
+                    
+
+                    </div>
+                </div>
+            <!-- EOF: #header-inside -->
+        <!--</div>-->
+        
+    </header>
+    <!-- EOF: #header --> 
+
+    <!-- #main-navigation --> 
+    <div id="main-navigation" class="clearfix">
+        
+            <!-- #main-navigation-inside -->
+            <div id="main-navigation-inside" class="clearfix">
+                        <nav role="navigation">
+                                                          <div class="region region-navigation">
+    <div id="block-superfish-1" class="block block-superfish clearfix">
+
+    
+  <div class="content">
+    <ul  id="superfish-1" class="menu sf-menu sf-main-menu sf-horizontal sf-style-none sf-total-items-6 sf-parent-items-1 sf-single-items-5"><li id="menu-558-1" class="first odd sf-item-1 sf-depth-1 sf-no-children"><a href="/" title="" class="sf-depth-1">Home</a></li><li id="menu-617-1" class="active-trail middle even sf-item-2 sf-depth-1"><a href="/programmazione" title="" class="sf-depth-1">Programmazione</a></li><li id="menu-399-1" class="middle odd sf-item-3 sf-depth-1 sf-no-children"><a href="/chi-siamo" class="sf-depth-1">Chi siamo</a></li><li id="menu-401-1" class="middle even sf-item-4 sf-depth-1 sf-no-children"><a href="/lo-spazio" class="sf-depth-1">Lo spazio</a></li><li id="menu-498-1" class="middle odd sf-item-5 sf-depth-1 sf-no-children"><a href="/blog" class="sf-depth-1">Blog</a></li><li id="menu-352-1" class="last even sf-item-6 sf-depth-1 sf-no-children"><a href="/contact/Cinema-Teatro-ASTRA" title="" class="sf-depth-1">Contatto</a></li></ul>  </div>
+</div>
+  </div>
+                                                    </nav>
+            </div>
+            <!-- EOF: #main-navigation-inside -->
+    </div>
+    <!-- EOF: #main-navigation -->    
+    
+    <div id="social2" class="clearfix" >
+    <div class="container">
+            <div class="row">
+                <div class="col-md-12">                 
+                                    </div>
+                </div>
+        </div>
+    </div>
+        
+        
+    </div> <!-- #header-wrapper -->
+
+        
+</div> <!-- #header, menu, slogan and banner wrapper --> 
+
+<!-- #page -->
+<div id="page" class="clearfix">
+    
+        
+    
+    <!-- #main-content -->
+    <div id="main-content">
+        <div class="container">
+        
+            <!-- #messages-console -->
+                        <!-- EOF: #messages-console -->
+            
+            <div class="row">
+
+                
+
+                <section class="col-md-12">
+
+                    <!-- #main -->
+                    <div id="main" class="clearfix">
+
+                        <!-- EOF:#content-wrapper -->
+                        <div id="content-wrapper">
+                                                                                    <h1 class="page-title">Archivio</h1>
+                                                        
+                                                  
+                            <!-- #tabs -->
+                                                            <div class="tabs">
+                                <h2 class="element-invisible">Schede primarie</h2><ul class="tabs primary"><li><a href="/programmazione">Prossimi eventi</a></li>
+<li><a href="/programmazione/cinema">Cinema</a></li>
+<li><a href="/programmazione/teatro">Teatro</a></li>
+<li><a href="/programmazione/corsi">Corsi/Laboratori</a></li>
+<li class="active"><a href="/programmazione/archivio" class="active">Archivio<span class="element-invisible">(scheda attiva)</span></a></li>
+</ul>                                </div>
+                                                        <!-- EOF: #tabs -->
+
+                            <!-- #action links -->
+                                                        <!-- EOF: #action links -->
+
+                              <div class="region region-content">
+    <div id="block-system-main" class="block block-system clearfix">
+
+    
+  <div class="content">
+    <div class="view view-eventi-astra view-id-eventi_astra view-display-id-page_4 view-dom-id-82bd83cf8db205be65eb91fbd5a40a98">
+            <div class="view-header">
+      <p>Di seguito tutti gli eventi che si sono svolti presso il cinema teatro Astra.</p>
+    </div>
+  
+  
+  
+      <div class="view-content">
+        <h3>16/12/2025</h3>
+  <div>
+      
+  <div class="views-field views-field-nothing">        <span class="field-content"><div class="row">
+<div class="col-xs-12 col-md-4 img-holder"><a href="/eventi/put-your-soul-your-hand-and-walk"><img typeof="foaf:Image" src="https://www.astrazioni.net/sites/default/files/styles/locandine_140x200_/public/cinema-racconta-1.png?itok=4K_TWdvy" width="140" height="200" alt="" /></a></div>
+<div class="col-xs-12 col-md-8">
+<h4><a href="/eventi/put-your-soul-your-hand-and-walk">Put your soul on your hand and walk</a></h4> <span class="label label-primary">Cinema</span>
+<div><p>Put your soul on your hand and walk racconta l’incontro, a distanza, tra una regista iraniana in esilio a Parigi e Fatma, che da Gaza documentava con coraggio l’assedio della sua terra. Il loro progetto comune prendeva forma proprio mentre la notizia della selezione al Festival di Cannes riempiva Fatma di gioia; ma il giorno seguente, il 16... <a href="/" class="views-more-link">continua</a></div>
+<strong>Orari: <span class="label label-success"><span  property="dc:date" datatype="xsd:dateTime" content="2025-12-16T21:00:00+00:00" class="date-display-single">21:00</span></span></strong>
+</div>
+</div></span>  </div>  </div>
+  <h3>05/12/2025</h3>
+  <div>
+      
+  <div class="views-field views-field-nothing">        <span class="field-content"><div class="row">
+<div class="col-xs-12 col-md-4 img-holder"><a href="/eventi/antigone-20"><img typeof="foaf:Image" src="https://www.astrazioni.net/sites/default/files/styles/locandine_140x200_/public/2025-inviaggioateatro9.png?itok=WVBXsphl" width="140" height="200" alt="" /></a></div>
+<div class="col-xs-12 col-md-8">
+<h4><a href="/eventi/antigone-20">Antigone 2.0</a></h4> <span class="label label-primary">Teatro</span>
+<div><p>una produzione Micro Teatro Terra Marique.</p>
+<p>di Claudio Massimo Paternò con Giulia Ballarani,<br />
+A. Lombardo Facciale, Elena Maneggia, Giulia Nobile, Mattia Pucci</p>
+</div>
+<strong>Orari: <span class="label label-success"><span  property="dc:date" datatype="xsd:dateTime" content="2025-12-05T21:00:00+00:00" class="date-display-single">21:00</span></span></strong>
+</div>
+</div></span>  </div>  </div>
+  <h3>02/12/2025</h3>
+  <div>
+      
+  <div class="views-field views-field-nothing">        <span class="field-content"><div class="row">
+<div class="col-xs-12 col-md-4 img-holder"><a href="/eventi/qui-e-altrove"><img typeof="foaf:Image" src="https://www.astrazioni.net/sites/default/files/styles/locandine_140x200_/public/cinema-racconta-1.png?itok=4K_TWdvy" width="140" height="200" alt="" /></a></div>
+<div class="col-xs-12 col-md-8">
+<h4><a href="/eventi/qui-e-altrove">Qui è altrove</a></h4> <span class="label label-primary">Cinema</span>
+<div><p>Il teatro, il carcere, registi, allievi e detenuti-attori, tutto questo è a Volterra, nell’istituto di detenzione collocato all’interno della Fortezza Medicea, da cui prende il nome la realtà che fa capo al regista Armando Punzo: Compagnia della Fortezza. Punzo, come ogni estate, allestisce il suo spettacolo nel carcere, mentre alcune compagnie... <a href="/" class="views-more-link">continua</a></div>
+<strong>Orari: <span class="label label-success"><span  property="dc:date" datatype="xsd:dateTime" content="2025-12-02T21:00:00+00:00" class="date-display-single">21:00</span></span></strong>
+</div>
+</div></span>  </div>  </div>
+  <h3>28/11/2025</h3>
+  <div>
+      
+  <div class="views-field views-field-nothing">        <span class="field-content"><div class="row">
+<div class="col-xs-12 col-md-4 img-holder"><a href="/eventi/il-solito-stronzo"><img typeof="foaf:Image" src="https://www.astrazioni.net/sites/default/files/styles/locandine_140x200_/public/whatsapp_image_2025-10-22_at_22.10.56.jpeg?itok=hCWVnHGz" width="140" height="200" alt="" /></a></div>
+<div class="col-xs-12 col-md-8">
+<h4><a href="/eventi/il-solito-stronzo">Il solito stronzo</a></h4> <span class="label label-primary">Teatro</span>
+<div><p>Monologo teatrale con Jacopo Falchi.</p>
+<p>Pianoforte Stefano Stinchi<br />
+Violino elettrico Patrick Wright</p>
+</div>
+<strong>Orari: <span class="label label-success"><span  property="dc:date" datatype="xsd:dateTime" content="2025-11-28T21:00:00+00:00" class="date-display-single">21:00</span></span></strong>
+</div>
+</div></span>  </div>  </div>
+  <h3>25/11/2025</h3>
+  <div>
+      
+  <div class="views-field views-field-nothing">        <span class="field-content"><div class="row">
+<div class="col-xs-12 col-md-4 img-holder"><a href="/eventi/luce"><img typeof="foaf:Image" src="https://www.astrazioni.net/sites/default/files/styles/locandine_140x200_/public/cinema-racconta-luce.png?itok=yI7ONF0U" width="140" height="200" alt="" /></a></div>
+<div class="col-xs-12 col-md-8">
+<h4><a href="/eventi/luce">Luce</a></h4> <span class="label label-primary">Cinema</span>
+<div><p>In un paesino montuoso dell'Irpinia, una giovane donna vive un'esistenza riservata. Le fanno compagnia un gatto e alcuni parenti, ma il grosso delle sue giornate si snoda attraverso il lavoro ripetitivo in una fabbrica per la concia delle pelli. Un giorno, vedendo in aria il drone utilizzato per le riprese durante una festa di comunione, le... <a href="/" class="views-more-link">continua</a></div>
+<strong>Orari: <span class="label label-success"><span  property="dc:date" datatype="xsd:dateTime" content="2025-11-25T21:00:00+00:00" class="date-display-single">21:00</span></span></strong>
+</div>
+</div></span>  </div>  </div>
+  <h3>23/11/2025</h3>
+  <div>
+      
+  <div class="views-field views-field-nothing">        <span class="field-content"><div class="row">
+<div class="col-xs-12 col-md-4 img-holder"><a href="/eventi/colpevoli-di-palestina"><img typeof="foaf:Image" src="https://www.astrazioni.net/sites/default/files/styles/locandine_140x200_/public/anan.png?itok=lx_KUajm" width="140" height="200" alt="" /></a></div>
+<div class="col-xs-12 col-md-8">
+<h4><a href="/eventi/colpevoli-di-palestina">Colpevoli di Palestina</a></h4> <span class="label label-primary">Cinema</span>
+<div><p>PROIEZIONE DEL DOCUMENTARIO SUL PROCESSO AD ANAN, ALI E MANSOUR</p>
+<p>Proiezione del filmato “Colpevoli di Palestina” a cura del Comitato Nazionale Free Anan Due giorni dopo l’udienza di istruttoria con la deposizione dell’ambasciatore di Israele per l’accusa Seguiranno approfondimenti e aperitivo di raccolta fondi per le spese legali e... <a href="/" class="views-more-link">continua</a></div>
+<strong>Orari: <span class="label label-success"><span  property="dc:date" datatype="xsd:dateTime" content="2025-11-23T18:30:00+00:00" class="date-display-single">18:30</span></span></strong>
+</div>
+</div></span>  </div>  </div>
+  <h3>15/11/2025</h3>
+  <div>
+      
+  <div class="views-field views-field-nothing">        <span class="field-content"><div class="row">
+<div class="col-xs-12 col-md-4 img-holder"><a href="/eventi/shirley"><img typeof="foaf:Image" src="https://www.astrazioni.net/sites/default/files/styles/locandine_140x200_/public/2025-inviaggioateatro9.png?itok=WVBXsphl" width="140" height="200" alt="" /></a></div>
+<div class="col-xs-12 col-md-8">
+<h4><a href="/eventi/shirley">Shirley</a></h4> <span class="label label-primary">Teatro</span>
+<div></div>
+<strong>Orari: <span class="label label-success"><span  property="dc:date" datatype="xsd:dateTime" content="2025-11-15T21:00:00+00:00" class="date-display-single">21:00</span></span></strong>
+</div>
+</div></span>  </div>  </div>
+  <h3>07/11/2025</h3>
+  <div>
+      
+  <div class="views-field views-field-nothing">        <span class="field-content"><div class="row">
+<div class="col-xs-12 col-md-4 img-holder"><a href="/eventi/annuncio-ritardo"><img typeof="foaf:Image" src="https://www.astrazioni.net/sites/default/files/styles/locandine_140x200_/public/whatsapp_image_2025-10-22_at_21.58.17.jpeg?itok=fuSeIMH_" width="140" height="200" alt="" /></a></div>
+<div class="col-xs-12 col-md-8">
+<h4><a href="/eventi/annuncio-ritardo">Annuncio ritardo</a></h4> <span class="label label-primary">Teatro</span>
+<div></div>
+<strong>Orari: <span class="label label-success"><span  property="dc:date" datatype="xsd:dateTime" content="2025-11-07T21:00:00+00:00" class="date-display-single">21:00</span></span></strong>
+</div>
+</div></span>  </div>  </div>
+    </div>
+  
+      <h2 class="element-invisible">Pagine</h2><div class="item-list"><ul class="pager"><li class="pager-current first">1</li>
+<li class="pager-item"><a title="Vai a pagina 2" href="/programmazione/archivio?page=1">2</a></li>
+<li class="pager-item"><a title="Vai a pagina 3" href="/programmazione/archivio?page=2">3</a></li>
+<li class="pager-item"><a title="Vai a pagina 4" href="/programmazione/archivio?page=3">4</a></li>
+<li class="pager-item"><a title="Vai a pagina 5" href="/programmazione/archivio?page=4">5</a></li>
+<li class="pager-item"><a title="Vai a pagina 6" href="/programmazione/archivio?page=5">6</a></li>
+<li class="pager-item"><a title="Vai a pagina 7" href="/programmazione/archivio?page=6">7</a></li>
+<li class="pager-item"><a title="Vai a pagina 8" href="/programmazione/archivio?page=7">8</a></li>
+<li class="pager-item"><a title="Vai a pagina 9" href="/programmazione/archivio?page=8">9</a></li>
+<li class="pager-ellipsis">…</li>
+<li class="pager-next"><a title="Vai alla pagina successiva" href="/programmazione/archivio?page=1">seguente ›</a></li>
+<li class="pager-last last"><a title="Vai all&#039;ultima pagina" href="/programmazione/archivio?page=90">ultima »</a></li>
+</ul></div>  
+  
+  
+  
+  
+</div>  </div>
+</div>
+  </div>
+                                                    </div>
+                        <!-- EOF:#content-wrapper -->
+
+                    </div>
+                    <!-- EOF:#main -->
+
+                </section>
+
+                        
+            </div>
+
+        </div>
+    </div>
+    <!-- EOF:#main-content -->
+
+</div>
+<!-- EOF:#page -->
+
+
+    
+<!-- #google_map_region -->
+<div id="google_map_region" class="clearfix">
+      <div class="region region-google-map-region">
+    <div id="block-block-7" class="block block-block clearfix">
+
+    
+  <div class="content">
+    <span id="map-anchor"><a href="javascript:showMap()" class="map-toggle expand"><?php print theme_get_setting('google_map_show','sunrise'); ?></a></span>  </div>
+</div>
+  </div>
+</div>
+<!-- EOF:#google_map_region -->
+
+<!-- #map-canvas -->
+<div id="map-canvas"></div>
+<!-- EOF: #map-canvas -->
+
+
+<!-- #footer -->
+<footer id="footer" class="clearfix">
+    <div class="container">
+    
+        <!-- #footer-inside -->
+        <div id="footer-inside" class="clearfix">
+            <div class="row">
+                <div class="col-md-3">
+                                        <div class="footer-area">
+                      <div class="region region-footer-first">
+    <div id="block-block-3" class="block block-block clearfix">
+
+    <h2>Facebook</h2>
+  
+  <div class="content">
+    <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fastracinema%2F&tabs=timeline&width=340&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false&appId" width="280" height="500" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>  </div>
+</div>
+  </div>
+                    </div>
+                                    </div>
+                
+                <div class="col-md-3">
+                                        <div class="footer-area">
+                      <div class="region region-footer-second">
+    <div id="block-simple-instagram-feed-simple-instagram-block" class="block block-simple-instagram-feed clearfix">
+
+    <h2>Instagram</h2>
+  
+  <div class="content">
+    <div class="instagram-feed"></div>  </div>
+</div>
+  </div>
+                    </div>
+                                    </div>
+
+                <div class="col-md-3">
+                                    </div>
+
+                <div class="col-md-3">
+                                        <div class="footer-area">
+                      <div class="region region-footer-fourth">
+    <div id="block-block-1" class="block block-block clearfix">
+
+    <h2>Seguici sui social</h2>
+  
+  <div class="content">
+    <div class="clearfix">
+<ul class="inline sn-follow">
+<li class="facebook"><a href="http://www.facebook.com/astracinema"><i class="fa fa-facebook"> </i></a></li>
+<li class="twitter"><a href="http://www.twitter.com/astracinema"><i class="fa fa-twitter"> </i></a></li>
+<li class="youtube"><a href="https://www.youtube.com/channel/UC569vxNPmhDwGtzgkO-8xjQ"><i class="fa fa-youtube-play"> </i></a></li>
+<li class="instagram"><a href="http://instagram.com/astracinema"><i class="fa fa-instagram"> </i></a></li>
+</ul>
+</div>
+  </div>
+</div>
+  </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+        <!-- EOF: #footer-inside -->
+    
+    </div>
+</footer> 
+<!-- EOF #footer -->
+
+<footer id="subfooter" class="clearfix">
+    <div class="container">
+        
+        <!-- #subfooter-inside -->
+        <div id="subfooter-inside" class="clearfix">
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- #subfooter-left -->
+                    <div class="subfooter-area">                  
+                                          <div class="region region-footer">
+    <div id="block-block-2" class="block block-block clearfix">
+
+    
+  <div class="content">
+    <p>Cooperativa Sangiustinese S.C.aR.L. - Via Citernese 1/B - 06016 - San Giustino (PG)</p>
+  </div>
+</div>
+  </div>
+                                        </div>
+                    <!-- EOF: #subfooter-left -->
+                </div>
+            </div>
+        </div>
+        <!-- EOF: #subfooter-inside -->
+    
+    </div>
+</footer>
+<!-- EOF:#subfooter -->  <script type="text/javascript">
+<!--//--><![CDATA[//><!--
+
+			jQuery("a[data-rel^=prettyPhoto], a.prettyPhoto, a[rel^=prettyPhoto]").prettyPhoto({
+			    overlay_gallery: false,
+			    theme: "dark_rounded",
+			});
+//--><!]]>
+</script>
+</body>
+</html>
