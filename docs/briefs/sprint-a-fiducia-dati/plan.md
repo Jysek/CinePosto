@@ -44,7 +44,7 @@
 - 10. Canarino offline, parte 2: completa le 26 voci, marcatore strutturale per ogni slug, conteggi attesi solo dove esiste una fixture (PostModernissimo e UCI solo marcatore), test che riusa il parser o l'estrattore già usato dal test del connettore | files: scraper/scraper/source_canary.py, scraper/tests/test_source_canary.py | done: `docker compose run --rm scraper python -m pytest tests/test_source_canary.py -q` verde; il test afferma `set(entries) == set(CINEMA_LOCATIONS)` con 26 voci, un marcatore per ogni voce e, per ogni voce con fixture, il conteggio atteso ricavato dalla fixture; commit con i due file | Stato: DONE
 - 11. Canarino live: `python -m scraper.canary` con una GET per URL unico, controllo del marcatore, lettura della history, esito «sano / struttura rotta / mute da N giorni / non valutabile» ed exit 1 solo su struttura rotta o fonte `settimanale` silenziosa oltre `SOURCE_SILENCE_DAYS`; target `make canary`; documentazione del comando locale e su Fly | files: scraper/scraper/canary.py, scraper/tests/test_canary.py, Makefile, docs/scraper/architecture.md, docs/development.md, docs/scraper/copertura.md | done: `docker compose run --rm scraper python -m pytest tests/test_canary.py -q` verde con risposte e history mockate (rotto esce 1, settimanale silenzioso esce 1, occasionale silenzioso esce 0, history corta stampa «non valutabile» ed esce 0); `make -n canary` stampa il comando `python -m scraper.canary`; `make check-console` verde; `Select-String -Path docs/development.md -Pattern 'make canary'` trova la riga; commit con codice, test, Makefile e documenti | Stato: DONE
 - 12. The Space: prova read-only dalla produzione con `fly ssh console -a cineposto` (1-2 richieste: GET alla pagina venue e, se serve, lo stesso POST auth del registro, senza effetti collaterali), registra status e `CF-RAY`; se `fly ssh` non riesce, legge l'esito dell'ultimo job con `fly logs`; scrive il verdetto «ufficiale leggibile» o «CineMap ripiego accettato» con i campi non valutabili e le intestazioni aggiornate | files: docs/scraper/copertura.md, docs/problemi-aperti.md, docs/scraper/connettori/the-space-terni.md | done: i tre documenti riportano la data e la prova (status e `CF-RAY` oppure `200` dalla sonda); se CineMap resta, è chiamato «ripiego accettato» e i campi non esposti sono elencati; se nessuna prova è disponibile, la voce resta aperta con `N/A` e il motivo; commit solo documenti | Stato: DONE
-- 13. Baseline di produzione prima della run: `make health-sources`, registra data, `latest_scraped_at`, `stale` e i conteggi per sala nella sezione «Esiti delle sonde» del piano | files: docs/briefs/sprint-a-fiducia-dati/plan.md | done: la sezione contiene i conteggi delle 26 sale e l'elenco delle sale a zero; commit solo del piano | Stato: TODO
+- 13. Baseline di produzione prima della run: `make health-sources`, registra data, `latest_scraped_at`, `stale` e i conteggi per sala nella sezione «Esiti delle sonde» del piano | files: docs/briefs/sprint-a-fiducia-dati/plan.md | done: la sezione contiene i conteggi delle 26 sale e l'elenco delle sale a zero; commit solo del piano | Stato: DONE
 - 14. Gate statici: `make check-console`, `make lint` e il comando pytest della CI con coverage; corregge solo ciò che il gate segnala | files: — | done: i tre comandi escono 0 e `git status --short` non mostra file inattesi | Stato: TODO
 - 15. Run live autorizzata: `make scrape` una sola volta, senza seed e senza deploy | files: — | done: il comando esce 0, `scraper/output/films.json`, `movies.json` e `showings.json` hanno il nuovo `generated_at`; nessun altro file tracciato è cambiato | Stato: TODO
 - 16. Validazione dell'esito: `validate_output.py` e conteggi locali per sala contro la baseline; nessuna sala `settimanale` nuova a zero | files: — | done: `docker compose run --rm scraper python validate_output.py` esce 0 e il report locale mostra le 26 sale, con le sale a zero confrontate con la baseline; se la validazione fallisce o compare un errore sistemico nuovo, il passo si chiude `N/A` con il motivo e i JSON non si committano | Stato: TODO
@@ -73,6 +73,42 @@ Sonde del `2026-12-05` con User-Agent `CinePosto/1.0 (+https://github.com/Jysek/
 > Decisioni del padre (2026-12-05):
 > 1. **Fixture**: redigere la chiave Google Maps e committare le fixture datate, come già fa il repo.
 > 2. **Astra**: il connettore resta su `https://www.astrazioni.net/programmazione/` (pagina ufficiale corrente, oggi vuota → sala occasionale, canarino sulla struttura); `astra_san_giustino_eventi_2026-12-05.html` (archivio 2025) serve solo a esercitare il parser sul markup reale ed è dichiarata come tale.
+
+### Baseline di produzione prima della run (passo 13)
+
+Equivalente di `make health-sources`, `GET https://cineposto.fly.dev/api/v1/dataset` del `2026-12-05`, status 200:
+`latest_scraped_at = 2026-12-05T08:05:03Z`, `is_stale = false`, `showings = 1129`, 26 fonti.
+
+| Sala (slug) | Showings |
+|---|---:|
+| `cinema-teatro-astra-san-giustino` | 0 |
+| `sant-angelo-cinematografo` | 0 |
+| `cinema-ed-lewis` | 0 |
+| `cinema-ridotto-assisi` | 3 |
+| `cinema-don-bosco` | 5 |
+| `nuovo-cinema-carpine` | 6 |
+| `cinema-monicelli` | 9 |
+| `cinema-astra-gubbio` | 9 |
+| `cinema-nido-dell-aquila` | 11 |
+| `cinema-sala-frau` | 12 |
+| `cinema-sala-pegasus` | 14 |
+| `cinema-melies` | 16 |
+| `cinema-metropolis` | 18 |
+| `cinema-teatro-concordia` | 20 |
+| `multisala-corso` | 23 |
+| `cinema-caporali` | 24 |
+| `cinema-esperia` | 31 |
+| `multisala-supercinema-clarici` | 32 |
+| `multisala-politeama-clarici` | 38 |
+| `cinema-zenith` | 41 |
+| `nuovo-cinema-castello` | 44 |
+| `postmodernissimo` | 50 |
+| `politeama-lucioli` | 81 |
+| `uci-perugia` | 140 |
+| `the-space-terni` | 159 |
+| `the-space-corciano` | 175 |
+
+**Sale a zero:** `cinema-teatro-astra-san-giustino`, `sant-angelo-cinematografo`, `cinema-ed-lewis` — le tre sorgenti del ciclo, tutte con cadenza `occasionale` o settimana vuota legittima. Nessuna sala `settimanale` era a zero.
 
 ## Rami condizionali
 
