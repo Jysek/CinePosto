@@ -1,6 +1,6 @@
 # Brief — Sprint a fiducia dati: fonti della programmazione affidabili
 
-> Verificato su `main` (`4297a45`) il `2026-12-05`. Classe `L`, stile `full`.
+> Verificato su `main` (`9aa2809`) il `2026-12-05`. Classe `L`, stile `full`.
 > Contesto: [`docs/scraper/copertura.md`](../../scraper/copertura.md),
 > [`docs/scraper/architecture.md`](../../scraper/architecture.md),
 > [`docs/problemi-aperti.md`](../../problemi-aperti.md).
@@ -117,6 +117,39 @@ dice che la fonte ufficiale non è leggibile.
     nessun deploy. Conseguenza: i tre JSON già modificati vengono sostituiti dall'esito della
     run autorizzata; il ripiego CineMap si valida al prossimo job di produzione, non da un IP
     residenziale.
+14. **Numeri romani e «Part Two».** Domanda: come si riconosce un sequel con numero romano o con
+    «Part»? Risposta: suffisso romano diretto più il marcatore
+    `part|parte|capitolo|episodio|chapter|episode` seguito da numero arabo, romano o parola
+    inglese da one a ten. Conseguenza: `Rocky II` non si fonde con `Rocky`,
+    `fuzzy_match("Dune", "Dune Part Two")` è `False`, il test `xfail` diventa passante; gli
+    alias Cars e «La notte fragole» restano.
+15. **Wikidata, forma della query.** Domanda: quali suffissi di riedizione si tolgono? Risposta:
+    la coda `- N° anniversario` (anche `20MO`), `(RIED. …)` e `4K`; la ricerca prova il titolo
+    intero e poi la variante senza coda; la cache v2 conserva i hit e riscarica solo i miss.
+    Conseguenza: i 17 miss attuali vengono ricercati una volta; la chiave di cache resta
+    `normalize_title(title).lower()`; dedup e output non cambiano.
+16. **Perimetro del canarino offline.** Domanda: tutte le 26 sale anche senza fixture? Risposta:
+    sì, una voce per slug con marcatore strutturale; i conteggi attesi solo dove esiste una
+    fixture nel repo. PostModernissimo e UCI restano a solo marcatore, senza nuove GET.
+    Conseguenza: la struttura è coperta 26/26; i conteggi coprono le fonti con fixture e la
+    differenza è dichiarata nel test.
+17. **Cadenza attesa per sala.** Domanda: quali sale sono `occasionale`? Risposta: Astra San
+    Giustino, Ed Lewis, Ridotto Assisi e Sala Frau; tutte le altre `settimanale`. Conseguenza:
+    `SOURCE_SILENCE_DAYS = 14` avvisa solo le 22 settimanali; le 4 occasionali restano coperte
+    dalla struttura ma non producono falsi allarmi.
+18. **Ruolo di `make health-sources`.** Domanda: il criterio 10 lo usa come gate della run?
+    Risposta: è baseline prima del ciclo; il gate è una `make scrape` locale più
+    `validate_output.py`, e l'effetto in produzione si osserva al job delle 09:00. Conseguenza:
+    nessun deploy nel ciclo; il criterio 10 si legge «nessuna nuova sala muta introdotta»,
+    verificata sui JSON locali contro la baseline.
+19. **Fixture di Sant'Angelo.** Domanda: la decisione 7 chiede la fixture rinfrescata ma il
+    budget elenca solo Astra, Ed Lewis e The Space. Risposta: una GET mirata in più per
+    Sant'Angelo, dentro il budget delle «GET mirate». Conseguenza: la fixture datata sostituisce
+    quella del 2026-11-30 e la sala resta coperta dal canarino.
+20. **Modo di esecuzione.** Domanda: lane parallele o passi in ordine? Risposta: passi in ordine
+    (`single`), perché i documenti condivisi (`problemi-aperti.md`, `copertura.md`,
+    `architecture.md`, `stato-e-diario.md`) vanno scritti nello stesso commit del codice e la
+    run live è una sola. Conseguenza: le lane restano confini di proprietà, non onda parallela.
 
 ## Vincoli
 
@@ -124,8 +157,8 @@ dice che la fonte ufficiale non è leggibile.
   `--force`; mai push su `upstream`.
 - Etica delle fonti: User-Agent del progetto, massimo 1 richiesta/secondo per host, nessun loop.
   Budget del ciclo: Astra San Giustino fino a 3 GET ufficiali, Ed Lewis un probe più al massimo 5
-  pagine, The Space 1-2 GET read-only da Fly. Una sola `make scrape`, eccezione esplicita alla
-  regola «una run al giorno».
+  pagine, Sant'Angelo 1 GET, The Space 1-2 richieste read-only da Fly. Una sola `make scrape`,
+  eccezione esplicita alla regola «una run al giorno».
 - Nessuna nuova dipendenza e nessuna spesa: Wikidata è gratuita e già limitata; niente proxy,
   licenze CloakBrowser o aggregatori a pagamento.
 - Nessun cambio al contratto JSON o API, al DB, al backend o all'app. Nessuna modifica a
