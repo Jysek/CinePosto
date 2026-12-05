@@ -26,4 +26,4 @@ Percorso: tre lane in parallelo (codice e test unitari, harness E2E, coerenza co
 - Nessun campo API nuovo, nessuna dipendenza aggiunta, nessun hotlink a runtime, `NOTICE`/`scraper/`/`backend/`/`data/**` assenti dalla patch.
 - La deviazione 13 PNG -> 12 e 24/2 -> 23/3 e' coperta dal criterio 1 del brief («o 15/14 se un'icona e' scartata con motivazione»); i finding P2 su `plan.md` e `plan-brief.md` riguardano solo i testi che non sono stati allineati.
 
-Applica: /ship applica i P0/P1 di docs/reviews/loghi-cinema-mappa-20261205.md
+Applica: /ship applica i P1/P2 di docs/reviews/loghi-cinema-mappa-20261205.md

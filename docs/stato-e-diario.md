@@ -1,6 +1,6 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`a74b403`, 2026-12-02): copertura chiusa al **100%** dei 92 comuni, **26
+> Verificato su `main` (`87161ff`, 2026-12-05): copertura chiusa al **100%** dei 92 comuni, **26
 > sale** permanenti, tutte e **26 in produzione** con le fonti ufficiali di Pegasus, Lucioli e
 > Carpine (deploy `v10` + refresh del volume del 2026-12-02: 26 cinema, 54 film, 754 righe di
 > showings, 1.042 spettacoli attivi, 4 sale mute). Backend 114 test, scraper 471 (di cui 1 xfail).
@@ -18,7 +18,7 @@ web, iOS e Android dalla stessa codebase. La CI testa backend, scraper, app (Jes
 |---|---|---|
 | Scraper | 26 connettori attivi (23 classi, 3 parametrizzate su più sale) | `scraper/copertura.md` |
 | Backend | 12 endpoint REST, 114 test | `backend/api.md` |
-| App | web + iOS + Android, dati dall'API, 32 test Jest + smoke Playwright | `app/overview.md` |
+| App | web + iOS + Android, dati dall'API, 51 test Jest + smoke Playwright | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
 
 **In corso / prossimo passo**: il ciclo di correzioni scraper è chiuso e deployato (`v10`, immagine
@@ -627,3 +627,18 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   a 26 marker, 23 `<img>` e 3 `.cinema-initials`. Gate tutti verdi: `make check-console`,
   50 test Jest, export web, 11 smoke + 1 skip previsto, `expo-doctor`. Nessuna modifica a
   scraper, backend e `NOTICE`; nessuna run di scraping live.
+
+- **2026-12-05** — review del ciclo loghi e fix dei finding. Referto in
+  `docs/reviews/loghi-cinema-mappa-20261205.md`: `PASS con nits` (0 P0, 2 P1, 8 P2), gate
+  verde su tutto il job `app`. Applicati i dieci finding: sezione «Stato attuale» allineata
+  ai 50 test (poi 51, sotto), budget dello smoke mappa con `test.setTimeout(45 s)` perché
+  sonda (15 s) e render (20 s) si sommano e il test sarebbe morto per timeout invece di
+  annotare «MapLibre non partito», iframe verificato prima della sonda (un `CinemaMap`
+  smontato ora diventa rosso, non un'annotazione falsa), asserzioni del test mappa legate al
+  valore serializzato invece che a stringhe fisse del template, associazione slug ->
+  costante logo nei test (Cinegatti x3, Clarici x2), colore di ripiego verificato sulla
+  palette, intestazioni di verifica di `overview` e diario portate al `2026-12-05`, catena
+  dei «Precedente:» tolta da `docs/app/overview.md` (la storia resta qui), numeri 15 sale /
+  23 loghi / 3 iniziali allineati in piano e brief. Il nuovo test del circuito porta i test
+  app da 50 a 51. Gate: `make check-console`, 51 test Jest, export web, 11 smoke + 1 skip,
+  `expo-doctor`.

@@ -57,17 +57,17 @@ describe('buildMapHtml', () => {
 
   test('un cinema con logo produce un <img> con il data URI', () => {
     const withLogo = buildMapHtml([CINEMA_WITH_LOGO]);
-    // Il ramo con marchio crea un elemento img e ne assegna la sorgente.
-    expect(withLogo).toContain("createElement('img')");
-    expect(withLogo).toContain('img.src = cinema.logo');
-    // Il data URI arriva serializzato nel JSON dei marker.
-    expect(withLogo).toContain('data:image/png;base64,AAAA');
+    // Il valore serializzato nei marker e' l'unica parte che dipende
+    // dall'input: se `logo: c.logoDataUri` sparisse, il test cadrebbe. Le
+    // stringhe del template (createElement, img.src) resterebbero vere comunque.
+    expect(withLogo).toContain('"logo":"data:image/png;base64,AAAA"');
+    expect(withLogo).not.toContain('"logo":null');
   });
 
   test('un cinema con logoDataUri null resta nel ramo delle iniziali', () => {
     const withoutLogo = buildMapHtml([CINEMAS[0]]);
     // Con logo null il marker serializza null e il codice sceglie .cinema-initials.
     expect(withoutLogo).toContain('"logo":null');
-    expect(withoutLogo).toContain('.cinema-initials');
+    expect(withoutLogo).not.toContain('data:image');
   });
 });

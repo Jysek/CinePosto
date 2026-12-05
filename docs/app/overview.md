@@ -1,29 +1,10 @@
 # App — React Native + Expo
 
-> Verificato su `main` (`adb050d`) il `2026-12-05`: 26 sale, di cui 23 con logo e 3 a
+> Verificato su `main` (`87161ff`) il `2026-12-05`: 26 sale, di cui 23 con logo e 3 a
 > iniziali; filtro cinema a bottom sheet, hero al 38% (tetto 420 px), marker della mappa
-> da 36 px con `object-fit: cover`; 50 test app (Jest + React Native Testing Library) e
-> 12 smoke Playwright (11 eseguiti + 1 skip previsto).
-> Precedente: `a7878fc` (`2026-12-05`): 26 sale, filtro cinema a bottom sheet, hero al 38%
-> (tetto 420 px), marker della mappa da 36 px; 32 test app (Jest + React Native Testing
-> Library) e 12 smoke Playwright (6 per project, 1 skip previsto).
-> Precedente: `8d8323a` (2026-12-02): 26 sale coperte, nuova entrata il Cinema al Ridotto
-> di Assisi; conteggi dei test 114 backend, 471 scraper (1 `xfail`).
-> Precedente: `b27b223` (2026-11-29): Home, Cerca e dettaglio film ricontrollati sul codice —
-> 3, 2 e 1 richiesta per schermata, nessun fan-out per cinema; `getShowings` passa `date` oppure
-> `date_from`/`date_to`; il dettaglio legge gli orari da `GET /film/{id}`.
-> Precedente: `247a42d` (`2026-11-23`): stack allineato a Expo SDK 58 (React Native 0.88.1,
-> React 19.3.0, react-native-web 0.21.4); le quattro schermate ricontrollate sull'export web con
-> Playwright. Il banner «Programmazione non aggiornata» (`StaleDataBanner`) è quello verificato
-> su fase-7 (2026-10-03) e non è cambiato.
-> Precedente: fase-18 (`2026-10-03`): popup della mappa (rettangolo bianco)
-> interamente cliccabile verso Google Maps, verificato su web con Playwright
-> su export web. Precedente: fase-19 (`2026-10-03`) — apertura di Google Maps dalla
-> schermata Località con la scheda del luogo verificata su web.
-> Precedente: `857c68b` (`2026-09-24`) — struttura, schermate, client API e costanti.
-> Aggiornato il `2026-12-03` (fix titolo per sala): griglia Home con la forma della
-> sala quando il filtro cinema è attivo, sottotitolo nei gruppi del dettaglio, Cerca
-> invariata.
+> da 36 px con `object-fit: cover`; 51 test app (Jest + React Native Testing Library) e
+> 12 smoke Playwright (11 eseguiti + 1 skip previsto). La storia del file sta in
+> `docs/stato-e-diario.md`.
 
 App mobile/web di CinePosto: mostra i film in programmazione nei cinema dell'Umbria,
 con orari per data e cinema, ricerca, dettaglio film e mappa. Consuma il backend
@@ -343,7 +324,7 @@ Due comandi coprono i regressi dell'app.
 
 ```bash
 cd app
-npm test                          # Jest + React Native Testing Library: 50 test
+npm test                          # Jest + React Native Testing Library: 51 test
 npx expo export --platform web    # export necessario prima degli E2E
 npx playwright test               # smoke sull'export web: 12 test (6 per project; 1 skip totale)
 ```

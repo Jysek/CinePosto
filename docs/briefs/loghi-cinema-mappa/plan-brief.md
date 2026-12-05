@@ -45,7 +45,7 @@ Aprendo Località, ogni sala che pubblica un marchio ufficiale leggibile si rico
 
 ## Criteri di successo
 
-1. `CINEMA_LOGOS` contiene le 16 sale con un marchio candidato (o 15/14 se un'icona è scartata con motivazione nella tabella); ogni file referenziato esiste in `app/assets`, è quadrato e pesa ≤80 KB. `cinema-monicelli` e `cinema-don-bosco` restano senza logo.
+1. `CINEMA_LOGOS` contiene le 16 sale con un marchio candidato (o 15 sale su 12 file se un'icona è scartata con motivazione nella tabella); ogni file referenziato esiste in `app/assets`, è quadrato e pesa ≤80 KB. `cinema-monicelli` e `cinema-don-bosco` restano senza logo.
 2. `cd app && npm test` verde, con test che fissano i 16 slug attesi e i 2 esclusi, e verificano che `buildMapHtml` con `logoDataUri` non nullo produca un `<img>`.
 3. `cd app && npx playwright test` verde: Località mostra 26 righe e 26 marker; quando MapLibre parte, i marker con logo contengono un `<img>` e quelli senza mostrano le iniziali.
 4. `cd app && npx expo export --platform web` e `npx expo-doctor` verdi; la somma dei nuovi asset resta ≤1 MB e l'export web non peggiora oltre quell'incremento.

@@ -52,8 +52,11 @@ Per ogni sala con marchio candidato, esito scritto nella tabella di `docs/app/ov
   striscia») e sala lasciata a iniziali.
 - **ASSENTE** — `cinema-monicelli`, `cinema-don-bosco`: nessun marchio ufficiale, iniziali.
 
-`CINEMA_PRESENTATION` deve mappare esattamente le 16 sale TENUTO; 24 sale con logo in totale
-(8 storiche + 16 nuove), 2 a iniziali.
+`CINEMA_PRESENTATION` mappa le 15 sale TENUTO (12 file); in totale 23 sale con logo
+(8 storiche + 15 nuove) e 3 a iniziali. Nota di esecuzione (`2026-12-05`): la stima era
+16 sale TENUTO e 24 con logo, ma il passo 3 ha scartato `cinema-teatro-astra-san-giustino`
+(marchio solo bianco su trasparente, invisibile sulla tela bianca). L'esito 15/23/3 è
+quello coperto dal criterio 1 del brief.
 
 ## Lanes
 

@@ -212,6 +212,11 @@ test('Localita: 26 righe con badge e nome della sala', async ({ page }) => {
 });
 
 test('Mappa: marker da 36 px se MapLibre e partito', async ({ page }, testInfo) => {
+  // La sonda della mappa e il render iniziale si sommano: il budget del test
+  // deve coprirli entrambi, altrimenti un render lento seguito da CDN assente
+  // muore per timeout invece di annotare "MapLibre non partito".
+  test.setTimeout(ATTESA_RENDER + ATTESA_MAPPA + 10000);
+
   await attendiHome(page);
 
   await page.getByText('Località', { exact: true }).click();
@@ -219,6 +224,11 @@ test('Mappa: marker da 36 px se MapLibre e partito', async ({ page }, testInfo) 
 
   const mappa = page.frameLocator('iframe[title="Mappa dei cinema"]');
   const marker = mappa.locator('.cinema-marker');
+
+  // L'iframe deve esserci a prescindere da MapLibre: il fallback WebGL vive
+  // dentro il frame. Se manca e' CinemaMap che non monta, e il catch della
+  // sonda non deve spacciarlo per "MapLibre non partito".
+  await expect(page.locator('iframe[title="Mappa dei cinema"]')).toBeAttached();
 
   // La sonda serve solo a scegliere il ramo: rete o WebGL assenti e il frame
   // mostra il fallback. Quando invece la mappa parte, il fallimento dei
