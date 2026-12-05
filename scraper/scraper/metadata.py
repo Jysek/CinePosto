@@ -19,7 +19,7 @@ from scraper.config import (
     WIKIDATA_USER_AGENT,
 )
 from scraper.models import Film
-from scraper.normalizer import normalize_title
+from scraper.normalizer import _RIEDITION_SUFFIX, normalize_title
 
 logger = logging.getLogger(__name__)
 
@@ -30,6 +30,23 @@ _consecutive_failures: int = 0
 _MAX_CONSECUTIVE_FAILURES = 3
 _rate_limited_until: float = 0.0
 _MISS_SENTINEL = "__NOT_FOUND__"  # distinguishes "searched, not found" from "not yet searched" (absent key)
+_CACHE_VERSION = 2
+_CACHE_VERSION_KEY = "version"
+_CACHE_ENTRIES_KEY = "entries"
+
+# Code di riedizione che le sale appendono al titolo e che Wikidata non conosce:
+# il titolo intero non trova l'entità, la variante senza coda sì. Si tolgono
+# SOLO dalla stringa cercata, mai dalla chiave di cache (che resta quella
+# dell'originale, così un film continua a occupare una sola voce).
+_ANNIVERSARY_TAIL = re.compile(
+    r"(?:\s*[-\u2013]\s*|\s+)\d{1,3}\s*(?:\u00b0|\u00ba|mo|esimo|esima|th)?\s*anniversario\s*$",
+    re.IGNORECASE,
+)
+_RIEDITION_MARKER_TAIL = re.compile(
+    r"\s*\(?\bried\.?\s*(?:\d{4})?\s*\)?\s*$|\s*4k\s*$",
+    re.IGNORECASE,
+)
+_MAX_REEDITION_STRIPS = 3
 # Il P18 è l'«immagine» della voce, non necessariamente la locandina: si accetta
 # solo un nome file Commons che parli di poster/locandina/manifesto.
 _POSTER_FILENAME_HINTS = ("poster", "locandina", "manifesto")
@@ -38,8 +55,15 @@ _POSTER_FILENAME_HINTS = ("poster", "locandina", "manifesto")
 def _load_cache() -> dict[str, dict]:
     """Carica la cache Wikidata da disco (una volta per processo, poi resta in memoria).
 
-    NB: dopo aver modificato la logica di estrazione (nuove property) va
-    invalidata a mano: `rm .wikidata_cache.json` — vedi docs/development.md.
+    Legge sia il formato v1 (dict piatto) sia il v2 (dict versionato) e migra
+    in memoria il v1 scartando i miss: `__NOT_FOUND__` non viene portato nel
+    v2, così un titolo che prima sfuggiva a Wikidata viene ricercato una volta
+    con la nuova forma della query. La scrittura in v2 avviene al primo
+    salvataggio.
+
+    NB: dopo aver modificato la logica di estrazione (nuove property) la cache
+    va comunque invalidata a mano: `rm .wikidata_cache.json` — vedi
+    docs/development.md.
     """
     global _cache
     if _cache:
@@ -47,17 +71,35 @@ def _load_cache() -> dict[str, dict]:
     if WIKIDATA_CACHE.exists():
         try:
             with open(WIKIDATA_CACHE, encoding="utf-8") as f:
-                _cache = json.load(f)
+                raw = json.load(f)
         except Exception:
-            _cache = {}
+            raw = {}
+        _cache = _read_cache_payload(raw)
     return _cache
 
 
+def _read_cache_payload(raw: object) -> dict[str, dict]:
+    """Normalizza il contenuto del file di cache nel formato in memoria.
+
+    v2: {"version": 2, "entries": {chiave: dettaglio}}.
+    v1: dict piatto chiave -> dettaglio oppure `__NOT_FOUND__`.
+    Dalla v1 si conservano solo i hit (dettagli): i miss vengono ricercati di
+    nuovo, perché la query ora prova anche la variante senza coda di riedizione.
+    """
+    if not isinstance(raw, dict):
+        return {}
+    if raw.get(_CACHE_VERSION_KEY) == _CACHE_VERSION:
+        entries = raw.get(_CACHE_ENTRIES_KEY)
+        return dict(entries) if isinstance(entries, dict) else {}
+    return {key: value for key, value in raw.items() if isinstance(value, dict) and value != _MISS_SENTINEL}
+
+
 def _save_cache() -> None:
-    """Persiste la cache su disco a ogni aggiornamento (best-effort)."""
+    """Persiste la cache su disco in formato v2, a ogni aggiornamento (best-effort)."""
     try:
+        payload = {_CACHE_VERSION_KEY: _CACHE_VERSION, _CACHE_ENTRIES_KEY: _cache}
         with open(WIKIDATA_CACHE, "w", encoding="utf-8") as f:
-            json.dump(_cache, f, ensure_ascii=False, indent=2)
+            json.dump(payload, f, ensure_ascii=False, indent=2)
     except Exception as exc:
         logger.warning("Wikidata cache save failed: %s", exc)
 
@@ -120,11 +162,46 @@ def _sparql_query(query: str) -> list[dict] | None:
         return None
 
 
+def _strip_reedition_tail(title: str) -> str:
+    """Toglie dal titolo la coda di riedizione che Wikidata non conosce.
+
+    Riconosce «- 20MO ANNIVERSARIO» / «20esimo anniversario», «(RIED. 2024)» e
+    «4K» (anche combinati). Non è la chiave di cache: è solo la variante
+    cercata quando il titolo intero non trova l'entità.
+    """
+    variant = title.strip()
+    for _ in range(_MAX_REEDITION_STRIPS):
+        before = variant
+        variant = _ANNIVERSARY_TAIL.sub("", variant)
+        variant = _RIEDITION_SUFFIX.sub("", variant)
+        variant = _RIEDITION_MARKER_TAIL.sub("", variant)
+        variant = variant.strip(" -\u2013")
+        if variant == before:
+            break
+    return variant
+
+
+def _query_candidates(title: str) -> list[str]:
+    """Stringhe da cercare in ordine: il titolo intero, poi la variante.
+
+    La variante si aggiunge solo se è diversa dall'originale: una ricerca
+    doppia sulla stessa stringa non porta nulla.
+    """
+    candidates = [title]
+    variant = _strip_reedition_tail(title)
+    if variant and variant != title.strip() and variant not in candidates:
+        candidates.append(variant)
+    return candidates
+
+
 def _search_wikidata(title: str) -> dict | None:
     """Cerca i metadati di un film, passando prima dalla cache.
 
     Anche i MISS vengono cachati (sentinella): un film di nicchia assente da
-    Wikidata non genera una ricerca a ogni run notturna.
+    Wikidata non genera una ricerca a ogni run notturna. La chiave di cache è
+    quella del titolo originale; se il titolo intero non aggancia l'entità si
+    prova la variante senza coda di riedizione, e l'eventuale hit viene salvato
+    sotto la chiave originale.
     """
     cache = _load_cache()
     key = normalize_title(title).lower()
@@ -132,7 +209,11 @@ def _search_wikidata(title: str) -> dict | None:
         cached = cache[key]
         return None if cached == _MISS_SENTINEL else cached
 
-    result = _search_fuzzy(title)
+    result = None
+    for candidate in _query_candidates(title):
+        result = _search_fuzzy(candidate)
+        if result:
+            break
 
     if result:
         cache[key] = result

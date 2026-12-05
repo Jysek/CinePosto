@@ -18,16 +18,6 @@ Una o due righe: cosa dovrebbe succedere e cosa succede invece.
 
 ## Voci aperte
 
-### L'arricchimento Wikidata non aggancia i titoli "urlati" o delle riedizioni
-**Dove**: `scraper/scraper/metadata.py` (`_search_fuzzy` / `enrich_film`) · **Prova**:
-`scraper/.wikidata_cache.json` → `"cars - 20esimo anniversario" → "__NOT_FOUND__"`; in
-`scraper/output/films.json` la forma «CARS - MOTORI RUGGENTI - 20MO ANNIVERSARIO» ha
-`wikidata_id: null` · **Data**: `2026-09-23`
-Entrambe le forme della riedizione del 20° anniversario di *Cars* restano senza entità: se la
-trovassero, la fusione per `wikidata_id` le unirebbe senza bisogno di alias. È il motivo per cui
-`title_aliases.py` esiste (soluzione ripiegata, non quella giusta): migliorare la ricerca
-dell'entità (titolo originale, anno), poi la voce di alias potrà sparire.
-
 ### La tab bar di React Navigation usa la prop pointerEvents deprecata su web
 **Dove**: `node_modules/@react-navigation/bottom-tabs/src/views/BottomTabBar.tsx:385` e
 `BottomTabView.tsx:326` · **Prova**: avvio del dev server (`npx expo start --web`) + console del

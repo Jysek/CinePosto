@@ -416,8 +416,8 @@ Normalizza qualsiasi formato di durata a `"N min"`:
 
 1. Promuove `source_poster` a `poster` se `poster` è vuoto (il poster della sala vince su Wikidata)
 2. Controlla se `poster`, `director` e `duration` sono già presenti — in tal caso, skip
-3. Cerca nel cache in-memory (`_cache: dict[str, dict]`) con chiave `normalize_title(title).lower()`
-4. Se non in cache, chiama `_search_fuzzy(title)` → API `wbsearchentities` di Wikidata
+3. Cerca nella cache in-memory (`_cache: dict[str, dict]`) con chiave `normalize_title(title).lower()` — la chiave resta quella del titolo originale
+4. Se non in cache, chiama `_search_fuzzy(title)` → API `wbsearchentities` di Wikidata; se il titolo intero non trova l'entità, riprova con la variante senza coda di riedizione (`- N° anniversario` / `20MO ANNIVERSARIO`, `(RIED. …)`, `4K`). La variante si cerca solo se differisce dal titolo intero; l'eventuale hit si salva sotto la chiave originale
 5. Per ogni risultato, controlla se la descrizione contiene "film" o "movie"
 6. Se trovato, chiama `_fetch_entity_details(entity_id)` → `EntityData/{id}.json`
 7. **Estrae dalla entity Wikidata**:
@@ -427,7 +427,7 @@ Normalizza qualsiasi formato di durata a `"N min"`:
    - `P577` (data pubblicazione) → `year` (int, primi 4 char del `time` field)
    - `entity_id` stesso → `wikidata_id` (es. `"Q97154362"`)
    - `labels.it` / `labels.en` → `title`, `original_title`
-8. Salva in cache e su disco (`.wikidata_cache.json`)
+8. Salva in cache e su disco (`.wikidata_cache.json`, formato v2 `{"version": 2, "entries": {…}}`)
 
 ### Meccanismi di protezione
 
@@ -449,9 +449,11 @@ Normalizza qualsiasi formato di durata a `"N min"`:
 
 **Nota:** la risoluzione del regista (P57) esegue un secondo `_fetch_entity_details(director_id)` che bypassa il rate limiter di `_sparql_query` (usa direttamente `requests.get`). Questo è accettabile dato che l'endpoint `/wiki/Special:EntityData/` è distinto da SPARQL.
 
-### Cache negativa
+### Cache negativa e formato v2
 
-Un titolo assente da Wikidata viene registrato in cache con la sentinella `__NOT_FOUND__`: la run successiva lo ritrova e non ripete né la ricerca né lo sleep. La distinzione fra «cercato e non trovato» (sentinella) e «mai cercato» (chiave assente) è ciò che rende la cache negativa sicura da riusare.
+Il file `.wikidata_cache.json` è versionato: `{"version": 2, "entries": {chiave: dettaglio}}`. Un titolo assente da Wikidata viene registrato in `entries` con la sentinella `__NOT_FOUND__`: la run successiva lo ritrova e non ripete né la ricerca né lo sleep. La distinzione fra «cercato e non trovato» (sentinella) e «mai cercato» (chiave assente) è ciò che rende la cache negativa sicura da riusare.
+
+Alla lettura di un file v1 (dict piatto chiave → dettaglio o `__NOT_FOUND__`) i hit vengono conservati e i miss scartati: un titolo che prima non agganciava l'entità viene ricercato una volta con la nuova forma della query (titolo intero, poi variante senza coda di riedizione) e poi torna in cache. La riscrittura in v2 avviene al primo salvataggio, senza cancellare il file a mano.
 
 ---
 

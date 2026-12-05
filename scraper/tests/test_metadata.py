@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from unittest.mock import patch
 
 import pytest
@@ -177,6 +178,146 @@ def test_search_stores_sentinel_in_cache_on_miss():
             result = meta._search_wikidata("Unknown Film")
     assert result is None
     assert meta._cache.get("unknown film") == meta._MISS_SENTINEL
+
+
+# --- _search_wikidata: suffissi di riedizione e cache v2 ---
+
+
+def _search_api_response(items: list[dict]) -> object:
+    """Risposta finta di wbsearchentities con gli item indicati."""
+    return type(
+        "R",
+        (),
+        {
+            "status_code": 200,
+            "raise_for_status": lambda self: None,
+            "json": lambda self: {"search": items},
+        },
+    )()
+
+
+def _use_tmp_cache(tmp_path, monkeypatch) -> object:
+    """Punta la cache su un file temporaneo e azzera lo stato in memoria."""
+    cache_file = tmp_path / ".wikidata_cache.json"
+    monkeypatch.setattr(meta, "WIKIDATA_CACHE", cache_file)
+    meta._cache = {}
+    return cache_file
+
+
+def test_title_with_reedition_tail_is_searched_as_normalized_variant(tmp_path, monkeypatch):
+    """«- 20MO ANNIVERSARIO» non è il titolo dell'opera: la variante trova l'entità."""
+    cache_file = _use_tmp_cache(tmp_path, monkeypatch)
+    title = "CARS - MOTORI RUGGENTI - 20MO ANNIVERSARIO"
+    variant = "CARS - MOTORI RUGGENTI"
+    searches: list[str] = []
+
+    def fake_get(url, params=None, headers=None, timeout=None):
+        if params and params.get("action") == "wbsearchentities":
+            searches.append(params["search"])
+            if params["search"] == title:
+                return _search_api_response([])
+            return _search_api_response([{"id": "Q123", "description": "film del 2006"}])
+        return _entity_response("Q123")
+
+    with patch("scraper.metadata.requests.get", side_effect=fake_get), patch("scraper.metadata.time.sleep"):
+        result = meta._search_wikidata(title)
+
+    assert result is not None
+    assert result["wikidata_id"] == "Q123"
+    assert searches == [title, variant]
+    payload = json.loads(cache_file.read_text(encoding="utf-8"))
+    assert payload["version"] == 2
+    assert payload["entries"]["cars - motori ruggenti - 20mo anniversario"]["wikidata_id"] == "Q123"
+
+
+def test_v1_miss_is_searched_once_then_stored_as_v2_miss(tmp_path, monkeypatch):
+    """Un miss nel vecchio formato viene ricercato una volta e poi non più."""
+    cache_file = _use_tmp_cache(tmp_path, monkeypatch)
+    cache_file.write_text(
+        json.dumps({"cars - motori ruggenti - 20mo anniversario": meta._MISS_SENTINEL}),
+        encoding="utf-8",
+    )
+    title = "CARS - MOTORI RUGGENTI - 20MO ANNIVERSARIO"
+
+    with patch.object(meta, "_search_fuzzy", return_value=None) as mock_fuzzy, patch("scraper.metadata.time.sleep"):
+        meta._search_wikidata(title)
+        calls_after_first = mock_fuzzy.call_count
+        meta._search_wikidata(title)
+
+    # Prima chiamata: titolo intero + variante senza coda; la seconda è servita dalla cache.
+    assert calls_after_first == 2
+    assert mock_fuzzy.call_count == calls_after_first
+    payload = json.loads(cache_file.read_text(encoding="utf-8"))
+    assert payload["version"] == 2
+    assert payload["entries"]["cars - motori ruggenti - 20mo anniversario"] == meta._MISS_SENTINEL
+
+
+def test_v1_hit_stays_cached_without_network_calls(tmp_path, monkeypatch):
+    """Un dettaglio nel vecchio formato resta un hit: nessuna richiesta di rete."""
+    cache_file = _use_tmp_cache(tmp_path, monkeypatch)
+    detail = {"wikidata_id": "Q1", "title": "Film"}
+    cache_file.write_text(json.dumps({"oppenheimer": detail}), encoding="utf-8")
+
+    with patch("scraper.metadata.requests.get") as mock_get:
+        result = meta._search_wikidata("Oppenheimer")
+
+    assert result == detail
+    mock_get.assert_not_called()
+
+
+def test_full_title_is_searched_before_the_reedition_variant(tmp_path, monkeypatch):
+    """L'ordine delle ricerche è quello deciso: prima il titolo intero."""
+    _use_tmp_cache(tmp_path, monkeypatch)
+    title = "CARS - MOTORI RUGGENTI - 20MO ANNIVERSARIO"
+    searches: list[str] = []
+    detail = {"wikidata_id": "Q123"}
+
+    def fake_fuzzy(candidate: str):
+        searches.append(candidate)
+        return detail if candidate == "CARS - MOTORI RUGGENTI" else None
+
+    with (
+        patch.object(meta, "_search_fuzzy", side_effect=fake_fuzzy),
+        patch.object(meta, "_save_cache"),
+        patch("scraper.metadata.time.sleep"),
+    ):
+        result = meta._search_wikidata(title)
+
+    assert searches == [title, "CARS - MOTORI RUGGENTI"]
+    assert result == detail
+
+
+def test_plain_title_without_reedition_tail_is_searched_once(tmp_path, monkeypatch):
+    """Senza coda di riedizione la variante coincide: nessuna ricerca doppia."""
+    _use_tmp_cache(tmp_path, monkeypatch)
+    searches: list[str] = []
+
+    def fake_fuzzy(candidate: str):
+        searches.append(candidate)
+        return None
+
+    with (
+        patch.object(meta, "_search_fuzzy", side_effect=fake_fuzzy),
+        patch.object(meta, "_save_cache"),
+        patch("scraper.metadata.time.sleep"),
+    ):
+        meta._search_wikidata("Oppenheimer")
+
+    assert searches == ["Oppenheimer"]
+
+
+@pytest.mark.parametrize(
+    ("title", "expected"),
+    [
+        ("CARS - MOTORI RUGGENTI - 20MO ANNIVERSARIO", "CARS - MOTORI RUGGENTI"),
+        ("CARS - MOTORI RUGGENTI - 20esimo anniversario", "CARS - MOTORI RUGGENTI"),
+        ("CARS - MOTORI RUGGENTI (RIED. 2024)", "CARS - MOTORI RUGGENTI"),
+        ("CARS - MOTORI RUGGENTI 4K (RIED. 2024) C.A.", "CARS - MOTORI RUGGENTI"),
+        ("Oppenheimer", "Oppenheimer"),
+    ],
+)
+def test_strip_reedition_tail_removes_only_the_reedition_suffix(title, expected):
+    assert meta._strip_reedition_tail(title) == expected
 
 
 # --- _sparql_query circuit breaker ---
