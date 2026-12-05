@@ -10,7 +10,6 @@ import {
   RefreshControl,
   StatusBar,
   TouchableOpacity,
-  Modal,
   Image,
   Platform,
 } from 'react-native';
@@ -19,6 +18,7 @@ import SwipeableHero from '../components/SwipeableHero';
 import DateBar from '../components/DateBar';
 import MovieGrid from '../components/MovieGrid';
 import StaleDataBanner from '../components/StaleDataBanner';
+import CinemaFilterSheet from '../components/CinemaFilterSheet';
 import Colors from '../constants/colors';
 import { getToday } from '../utils/dates';
 import { getCinemas, getDatasetInfo, getShowings } from '../api/api';
@@ -207,7 +207,12 @@ export default function FilmsTab({ navigation }) {
         <View style={styles.header}>
           {/* Versione senza tagline: a questa dimensione non sarebbe leggibile */}
           <Image source={require('../../assets/logo_header.png')} style={styles.logo} resizeMode="contain" />
-          <TouchableOpacity onPress={() => setFilterModalVisible(true)} style={styles.iconButton}>
+          <TouchableOpacity
+            onPress={() => setFilterModalVisible(true)}
+            style={styles.iconButton}
+            accessibilityRole="button"
+            accessibilityLabel="Filtra per cinema"
+          >
             <Ionicons name="options" size={22} color={Colors.white} />
           </TouchableOpacity>
         </View>
@@ -260,57 +265,18 @@ export default function FilmsTab({ navigation }) {
         </View>
       </ScrollView>
 
-      {/* Modal filtro cinema */}
-      <Modal
+      {/* Filtro cinema: bottom sheet con ricerca e lista scorrevole */}
+      <CinemaFilterSheet
         visible={filterModalVisible}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setFilterModalVisible(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Filtra per cinema</Text>
-              <TouchableOpacity onPress={() => setFilterModalVisible(false)}>
-                <Ionicons name="close" size={24} color={Colors.white} />
-              </TouchableOpacity>
-            </View>
-
-            {[null, ...cinemas.map((c) => c.slug)].map((slug) => (
-              <TouchableOpacity
-                key={slug || 'all'}
-                style={[
-                  styles.modalOption,
-                  selectedCinema === slug && styles.modalOptionActive,
-                ]}
-                onPress={() => {
-                  setSelectedCinema(slug);
-                  setFilterModalVisible(false);
-                }}
-              >
-                <View style={styles.modalOptionLabel}>
-                  <Text
-                    style={[
-                      styles.modalOptionText,
-                      selectedCinema === slug && styles.modalOptionTextActive,
-                    ]}
-                  >
-                    {slug ? cinemaName(slug) : 'Tutti i cinema'}
-                  </Text>
-                  {/* Sala senza spettacoli nella data scelta: resta
-                      selezionabile, ma lo dice invece di sembrare rotta. */}
-                  {slug && !cinemasWithShowings.has(slug) && (
-                    <Text style={styles.modalOptionEmpty}>(nessun orario)</Text>
-                  )}
-                </View>
-                {selectedCinema === slug && (
-                  <Ionicons name="checkmark" size={20} color={Colors.primary} />
-                )}
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-      </Modal>
+        cinemas={cinemas}
+        selectedSlug={selectedCinema}
+        cinemasWithShowings={cinemasWithShowings}
+        onSelect={(slug) => {
+          setSelectedCinema(slug);
+          setFilterModalVisible(false);
+        }}
+        onClose={() => setFilterModalVisible(false)}
+      />
     </View>
   );
 }
@@ -331,15 +297,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    // Sul telefono i 50px evitano il notch; sul web non servono.
-    marginTop: Platform.OS === 'web' ? 16 : 50,
+    // Sul telefono i 32px bastano per il notch; sul web ne servono meno.
+    marginTop: Platform.OS === 'web' ? 12 : 32,
     marginBottom: 12,
     paddingHorizontal: 16,
   },
-  // ~44% dello schermo invece di ~60%: l'header non domina più la pagina
+  // Logo compatto: lascia spazio al cartellone senza dominare la piega
   logo: {
-    width: 172,
-    height: 52,
+    width: 132,
+    height: 40,
   },
   iconButton: {
     position: 'absolute',
@@ -425,59 +391,5 @@ const styles = StyleSheet.create({
     color: Colors.gray,
     textAlign: 'center',
     padding: 24,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.7)',
-    justifyContent: 'flex-end',
-  },
-  modalContent: {
-    backgroundColor: Colors.surface,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    paddingBottom: 32,
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.card,
-  },
-  modalTitle: {
-    color: Colors.white,
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  modalOption: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.card,
-  },
-  modalOptionActive: {
-    backgroundColor: Colors.card,
-  },
-  modalOptionText: {
-    color: Colors.white,
-    fontSize: 16,
-  },
-  modalOptionTextActive: {
-    color: Colors.primary,
-    fontWeight: '600',
-  },
-  modalOptionLabel: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    flexShrink: 1,
-  },
-  modalOptionEmpty: {
-    color: Colors.gray,
-    fontSize: 13,
   },
 });
