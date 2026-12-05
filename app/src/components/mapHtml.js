@@ -17,9 +17,11 @@ const MAPLIBRE_CDN = `https://unpkg.com/maplibre-gl@${MAPLIBRE_VERSION}/dist`;
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 
 // Geometria e inquadratura: valori nominati, niente numeri sparsi nell'HTML.
-const MARKER_SIZE_PX = 44;
+const MARKER_SIZE_PX = 36;
+const MARKER_INITIALS_PX = 12;
 const MARKER_BORDER_PX = 3;
-const POPUP_OFFSET_PX = 26;
+const POPUP_PADDING_PX = 10;
+const POPUP_OFFSET_PX = 20;
 const FIT_BOUNDS_PADDING_PX = 40;
 // MapLibre usa [longitudine, latitudine] (l'opposto di Leaflet): centro sull'Umbria.
 const UMBRIA_CENTER = [12.33, 43.105];
@@ -76,7 +78,7 @@ export default function buildMapHtml(cinemas) {
       justify-content: center;
       font-family: sans-serif;
       font-weight: 700;
-      font-size: 15px;
+      font-size: ${MARKER_INITIALS_PX}px;
     }
 
     /* Fallback senza WebGL: stesso tema scuro dell'app (constants/colors.js). */
@@ -98,7 +100,7 @@ export default function buildMapHtml(cinemas) {
     /* Popup cliccabile: tutta l'area del contenuto è un link a Google Maps.
       I margini negativi compensano il padding dell'HTML di default di MapLibre
       (senza, i bordi del rettangolo bianco resterebbero zone "morte" da clic). */
-    .cinema-popup { display: block; color: inherit; text-decoration: none; margin: -13px -13px -10px; padding: 13px 13px 10px; cursor: pointer; }
+    .cinema-popup { display: block; color: inherit; text-decoration: none; margin: -${POPUP_PADDING_PX}px; padding: ${POPUP_PADDING_PX}px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -108,7 +110,6 @@ export default function buildMapHtml(cinemas) {
       var cinemas = ${JSON.stringify(markers)};
 
       var MARKER_BORDER = ${MARKER_BORDER_PX};
-      var POPUP_OFFSET = ${POPUP_OFFSET_PX};
       var FIT_PADDING = ${FIT_BOUNDS_PADDING_PX};
       var CENTER = ${JSON.stringify(UMBRIA_CENTER)};
       var ZOOM = ${UMBRIA_ZOOM};
@@ -197,7 +198,7 @@ export default function buildMapHtml(cinemas) {
           // senza bridge non preventDefault: il browser segue l'href (target=_blank)
         });
 
-        return new maplibregl.Popup({ offset: POPUP_OFFSET }).setDOMContent(link);
+        return new maplibregl.Popup({ offset: ${POPUP_OFFSET_PX} }).setDOMContent(link);
       }
 
       var map;
