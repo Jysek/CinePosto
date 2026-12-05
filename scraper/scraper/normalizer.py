@@ -11,7 +11,25 @@ _TITLE_SUFFIXES = re.compile(
 
 _YEAR_SUFFIX = re.compile(r"\s*[\(\[]?\s*(?:19|20)\d{2}\s*[\)\]]?\s*$")
 
-_ROMAN_NUM_SUFFIX = re.compile(r"\s+(I{1,3}V?|IV|VI{0,3}|IX|X{1,3}V?I{0,3}|XI{0,3})\s*$", re.IGNORECASE)
+# I numeri romani sono confrontati MAIUSCOLI: sulla chiave di `title_key`
+# (minuscola, senza spazi) la «x» di «matrix» o la «i» di «taxi» sarebbero
+# indistinguibili da un numero, e la guardia anti-sequel fonderebbe parole
+# comuni con titoli troncati. Il pattern lavora quindi sul titolo normalizzato,
+# dove le maiuscole della fonte sono ancora presenti.
+_ROMAN_NUMERAL = r"(?:I{1,3}V?|IV|V|VI{0,3}|IX|X{1,3}V?I{0,3}|XI{0,3})"
+
+_ROMAN_NUM_SUFFIX = re.compile(rf"\s+{_ROMAN_NUMERAL}\s*$")
+
+# Coda di sequel con marcatore esplicito: «Dune Part Two», «Il Padrino Parte II»,
+# «Kill Bill Capitolo 1». Il marcatore da solo non basta (una «parte» senza
+# numero è parte del titolo), serve un numero arabo, romano o una parola
+# inglese da one a ten. Il separatore ammette «:» e «-» perché le sale scrivono
+# «Dune: Part Two» e «Dune - Parte 2».
+_SEQUEL_MARKER_SUFFIX = re.compile(
+    rf"[\s\-:]+(?:part|parte|capitolo|episodio|chapter|episode)\s+"
+    rf"(?:\d+|{_ROMAN_NUMERAL}|one|two|three|four|five|six|seven|eight|nine|ten)\s*$",
+    re.IGNORECASE,
+)
 
 _RIEDITION_SUFFIX = re.compile(r"\s+4K\s*\(RIED\.?\s*\d{4}\)\s*(C\.A\.?)?\s*$", re.IGNORECASE)
 
@@ -114,14 +132,19 @@ def fuzzy_match(a: str, b: str) -> bool:
     minimo 2): abbastanza larga da unire "alien"/"alein", abbastanza stretta da
     non fondere film diversi. Sotto `_MIN_TYPO_TITLE_LEN` caratteri la distanza
     non si applica: su chiavi corte due sostituzioni sono due film, non un
-    refuso («HOME» vs «Hexe»). Eccezione stretta: se una chiave è l'altra più le
-    cifre finali non si fonde — è il sequel numerato, non un refuso.
+    refuso («HOME» vs «Hexe»). Eccezione stretta: se una chiave è l'altra più una
+    coda di sequel non si fonde — un numero o un marcatore di parte fa parte del
+    titolo, non è un refuso. La coda riconosciuta è: cifre arabe finali, numero
+    romano finale o `part|parte|capitolo|episodio|chapter|episode` seguito da un
+    numero (arabo o romano) o da una parola inglese da one a ten.
     """
     ka = title_key(a)
     kb = title_key(b)
     if ka == kb:
         return True
     if _is_numbered_sequel(ka, kb):
+        return False
+    if _is_sequel_variant(a, kb) or _is_sequel_variant(b, ka):
         return False
     if ka in kb or kb in ka:
         return True
@@ -145,6 +168,39 @@ def _is_numbered_sequel(ka: str, kb: str) -> bool:
     sa = ka.rstrip("0123456789")
     sb = kb.rstrip("0123456789")
     return sa == sb and (sa != ka or sb != kb)
+
+
+def _is_sequel_variant(title: str, other_key: str) -> bool:
+    """True se `title` è `other_key` più una coda di sequel romana o marcata.
+
+    `_is_numbered_sequel` copre solo le cifre arabe finali. Qui si riconoscono
+    le altre due forme: il numero romano diretto («Rocky II» → «Rocky») e il
+    marcatore di parte seguito da numero o parola inglese («Dune Part Two» →
+    «Dune», «Il Padrino Parte II» → «Il Padrino»). Un numero o un «Parte» è
+    parte del titolo: il sequel resta un film diverso dal primo.
+
+    Il confronto è sulla chiave del titolo privato della coda, quindi la guardia
+    scatta solo quando la differenza è *esattamente* quella coda: un refuso
+    (`_edit_distance`) e un contenimento legittimo («LA NOTTE FRAGOLE» dentro
+    «LA NOTTE DELLE FRAGOLE») non tolgono nulla e restano ai rami successivi.
+    """
+    stem = _sequel_stem(title)
+    return bool(stem) and stem == other_key
+
+
+def _sequel_stem(title: str) -> str | None:
+    """Chiave del titolo senza la coda di sequel, o None se non c'è coda.
+
+    La coda si toglie sul titolo normalizzato (maiuscole ancora intatte) perché
+    `_ROMAN_NUM_SUFFIX` deve distinguere «Rocky II» da «matrix»; la chiave si
+    calcola sul risultato, così il confronto resta quello di `title_key`.
+    """
+    normalized = normalize_title(title)
+    stripped = _SEQUEL_MARKER_SUFFIX.sub("", normalized)
+    stripped = _ROMAN_NUM_SUFFIX.sub("", stripped)
+    if stripped == normalized:
+        return None
+    return title_key(stripped)
 
 
 def _edit_distance(s1: str, s2: str) -> int:

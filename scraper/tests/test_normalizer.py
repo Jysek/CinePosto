@@ -74,9 +74,30 @@ def test_fuzzy_matches_after_normalization():
     assert fuzzy_match("Dune (2021)", "Dune")
 
 
-def test_fuzzy_substring_match():
-    # "dune" is contained in title_key("Dune Part Two")
-    assert fuzzy_match("Dune", "Dune Part Two")
+def test_fuzzy_does_not_merge_a_part_two_sequel():
+    # «Dune Part Two» è il seguito, non una variante di «Dune»: il marcatore
+    # «Part» più un numero è una coda di sequel, non un contenimento legittimo
+    assert not fuzzy_match("Dune", "Dune Part Two")
+    assert not fuzzy_match("Dune Part Two", "Dune")
+
+
+def test_fuzzy_does_not_merge_a_roman_numeral_sequel():
+    # «Rocky II» contiene «Rocky» come stringa, ma il numero romano è parte del
+    # titolo: il seguito resta un film diverso dal primo
+    assert fuzzy_match("Rocky II", "Rocky") is False
+    assert fuzzy_match("Rocky", "Rocky II") is False
+
+
+def test_fuzzy_does_not_merge_a_parte_marker_sequel():
+    # «Parte» più numero romano: stesso sequel scritto all'italiana
+    assert fuzzy_match("Il Padrino Parte II", "Il Padrino") is False
+    assert fuzzy_match("Il Padrino", "Il Padrino Parte II") is False
+
+
+def test_fuzzy_still_merges_a_containment_without_sequel_tail():
+    # la guardia anti-sequel non deve spegnere il contenimento legittimo:
+    # la riedizione lunga contiene la forma breve senza essere un seguito
+    assert fuzzy_match("Cars - Motori Ruggenti", "CARS - MOTORI RUGGENTI - 20MO ANNIVERSARIO")
 
 
 def test_fuzzy_small_typo_matches():

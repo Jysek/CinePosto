@@ -121,13 +121,7 @@ def test_non_fonde_un_sequel_numerato_col_primo_film():
     assert not match_cross_source("Amori e incantesimi 2", "Amori e incantesimi")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="problema aperto: il contenimento fonde i sequel con numeri romani "
-    "(docs/problemi-aperti.md «Un sequel con numero romano può essere fuso con il primo film»). "
-    "Quando si risolve lì, questo test diventa passante e la voce si cancella dal registro.",
-)
 def test_non_fonde_sequel_con_numeri_romani():
-    # oggi «Rocky II» contiene «Rocky» e il contenimento le unisce: la guardia
-    # copre solo le cifre arabe, non i numeri romani
+    # «Rocky II» contiene «Rocky» come stringa, ma il numero romano è parte del
+    # titolo: la guardia anti-sequel lo riconosce e non fonde il seguito col primo
     assert not match_cross_source("Rocky II", "Rocky")

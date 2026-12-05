@@ -18,15 +18,6 @@ Una o due righe: cosa dovrebbe succedere e cosa succede invece.
 
 ## Voci aperte
 
-### Un sequel con numero romano può essere fuso con il primo film
-**Dove**: `scraper/scraper/normalizer.py` (`fuzzy_match`, ramo di contenimento) · **Prova**:
-`fuzzy_match("Rocky II", "Rocky")` → `True` (le chiavi `rockyii`/`rocky`, la prima contiene la
-seconda) · **Data**: `2026-09-23`
-La guardia sulle cifre finali protegge «Amori e incantesimi 2» dai numeri arabi, non i numeri
-romani («Rocky II») né i titoli che contengono l'altro («Dune»/«Dune Part Two», caso voluto dal
-test di contenimento). `_ROMAN_NUM_SUFFIX` (`normalizer.py`) è compilato ma mai applicato:
-decidere se usarlo (con un test che «Rocky II» resta «Rocky II») o eliminarlo.
-
 ### L'arricchimento Wikidata non aggancia i titoli "urlati" o delle riedizioni
 **Dove**: `scraper/scraper/metadata.py` (`_search_fuzzy` / `enrich_film`) · **Prova**:
 `scraper/.wikidata_cache.json` → `"cars - 20esimo anniversario" → "__NOT_FOUND__"`; in

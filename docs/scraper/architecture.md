@@ -380,9 +380,9 @@ Pipeline di normalizzazione applicata ai titoli per il confronto cross-cinema:
 9. Collasso spazi multipli
 10. Strip di punteggiatura finale
 
-Le cifre finali **restano**: un numero finale è parte del titolo — «Amori e incantesimi 2» non è «Amori e incantesimi», è il suo sequel (l'`id` nei JSON cambia di conseguenza). Gli anni li toglie il punto 5.
+Le cifre finali **restano**: un numero finale è parte del titolo — «Amori e incantesimi 2» non è «Amori e incantesimi», è il suo sequel (l'`id` nei JSON cambia di conseguenza). Per lo stesso motivo restano i numeri romani finali («Rocky II»). Gli anni li toglie il punto 5.
 
-> Nota: `_ROMAN_NUM_SUFFIX` è compilato ma **non applicato**. Il caso aperto che ne deriva (un sequel con numero romano può ancora fondersi col primo film) è in [`problemi-aperti.md`](../problemi-aperti.md).
+La guardia anti-sequel di `fuzzy_match` usa `_ROMAN_NUM_SUFFIX` sul titolo normalizzato: il pattern è case-sensitive di proposito, perché sulle chiavi minuscole la «x» di «matrix» o la «i» di «taxi» sarebbero indistinguibili da un numero romano.
 
 ### `title_key(title: str) -> str`
 
@@ -392,8 +392,9 @@ Le cifre finali **restano**: un numero finale è parte del titolo — «Amori e 
 
 1. Se `title_key(a) == title_key(b)` → True
 2. Se una chiave è l'altra più le cifre finali («Amori e incantesimi 2» vs «Amori e incantesimi») → **False**: è il sequel numerato, non un refuso
-3. Se uno è sottostringa dell'altro → True
-4. Se entrambe le chiavi hanno almeno 5 caratteri e la distanza di Levenshtein ≤ max(2, len(ka)//4) → True. Sotto i 5 caratteri la distanza non si applica: due sostituzioni su una chiave corta sono due titoli diversi, non un refuso («HOME»/«Hexe»)
+3. Se una chiave è l'altra più una coda di sequel romana o marcata → **False**: numero romano diretto («Rocky II» vs «Rocky») oppure `part`/`parte`/`capitolo`/`episodio`/`chapter`/`episode` seguito da numero arabo, numero romano o parola inglese da one a ten («Dune Part Two» vs «Dune», «Il Padrino Parte II» vs «Il Padrino»). La coda si toglie sul titolo normalizzato e il confronto è sulla chiave, quindi scatta solo quando la differenza è esattamente quella coda: refusi e contenimenti legittimi non vengono toccati
+4. Se uno è sottostringa dell'altro → True
+5. Se entrambe le chiavi hanno almeno 5 caratteri e la distanza di Levenshtein ≤ max(2, len(ka)//4) → True. Sotto i 5 caratteri la distanza non si applica: due sostituzioni su una chiave corta sono due titoli diversi, non un refuso («HOME»/«Hexe»)
 
 Per la fusione cross-cinema `fuzzy_match` non si chiama direttamente: il giudice è
 `match_cross_source` di `title_aliases.py` (vedi [`_deduplicate_films`](#_deduplicate_filmsfilms---listfilm)).
@@ -566,7 +567,7 @@ attivo **oppure** nessuna fonte ha prodotto film freschi (cache e delta non cont
 **Prima fusione** (dentro la run, prima di Wikidata): raggruppa i film con lo stesso titolo provenienti da cinema diversi. «Sono lo stesso film?» ha un solo giudice, `match_cross_source(a, b)` di `title_aliases.py`, applicato ai titoli **grezzi** dei Film (`title_normalized`). Tre prove, in **OR** — mai in sequenza: la canonizzazione *sostituirebbe* il titolo e perderebbe la forma lunga, che è l'unica che contiene la forma breve (difetto del 2026-09-25):
 
 1. stesso titolo canonico (`canonical_title`): è l'uguaglianza curata dell'alias, l'unica che unisce forme che nessuna regola di stringa avvicinerebbe;
-2. `fuzzy_match` sulle forme grezze: il contenimento unisce «Cars - Motori Ruggenti» a «CARS - MOTORI RUGGENTI - 20MO ANNIVERSARIO»;
+2. `fuzzy_match` sulle forme grezze: il contenimento unisce «Cars - Motori Ruggenti» a «CARS - MOTORI RUGGENTI - 20MO ANNIVERSARIO», ma la guardia anti-sequel (cifre arabe finali, numeri romani, marcatori `part`/`parte`/`capitolo`/`episodio`/`chapter`/`episode` più numero) impedisce di fondere un seguito col primo film;
 3. `fuzzy_match` sulle forme canoniche: la tolleranza ai refusi vale anche dopo l'alias.
 
 Il raggruppamento è la **chiusura transitiva** del match: se A~B e B~C, anche A e C finiscono nella stessa scheda. Confrontare ogni film solo col primo risultato già presente dava 1 o 2 schede a seconda dell'ordine in cui arrivano i connettori. Gruppi e membri restano nell'ordine di arrivo; il fuso si costruisce con `_fuse_group`.
