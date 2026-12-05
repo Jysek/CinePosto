@@ -90,10 +90,22 @@ jobs:
       - name: Installa le dipendenze
         run: npm ci
 
+      - name: Test (Jest)
+        # Componenti, utility e schermate: fallisce sui test nominati del ciclo.
+        run: npm test -- --ci
+
       - name: Build web (expo export)
         # La build statica è il modo più veloce per accorgersi di un errore di sintassi,
         # di un import rotto o di un asset corrotto (è così che è emerso il favicon invalido).
         run: npx expo export --platform web
+
+      - name: Installa Chromium (Playwright)
+        # Solo Chromium: lo smoke gira sull'export web appena prodotto.
+        run: npx playwright install --with-deps chromium
+
+      - name: Smoke E2E (Playwright)
+        # Intercetta /api/v1/** con le fixture: nessun backend in CI.
+        run: npx playwright test
 
       - name: Diagnostica (expo-doctor)
         # Controlla che le dipendenze native restino allineate all'SDK di Expo e che
