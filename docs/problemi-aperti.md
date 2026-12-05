@@ -2,7 +2,7 @@
 
 > Verificato su `e7f2929` (2026-12-04): chiusura del ciclo 360 (22 finding risolti, 4 non valutabili
 > per la fonte indiretta del The Space). Le voci risolte sono state cancellate; restano aperti il
-> limite della fonte Astra San Giustino e il debito Ed Lewis.
+> limite della fonte Astra San Giustino e il limite della fonte Ed Lewis.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
 coperto, con la prova che lo dimostra. Quando un problema si risolve, **la voce si cancella**:
@@ -73,6 +73,6 @@ farebbe partire una 404 registrata come errore `detail`. Fix: le due righe gemel
 **Dove**: `scraper/scraper/connectors/cinema_astra_san_giustino.py` · **Prova**: sonde del `2026-12-05` → `GET https://www.astrazioni.net/programmazione/` 200 con 0 eventi; `GET https://www.astrazioni.net/programmazione/cinema` 200 con 0 eventi; `GET https://www.astrazioni.net/programmazione/archivio` 200 con eventi del 2025 (ultimo `16/12/2025`) · **Data**: `2026-12-05`
 Il parser legge il markup reale delle date (`h3` + `.views-field-nothing` + `dc:date`), ma al 2026-12-05 la sala non pubblicava la programmazione corrente: le due pagine attuali restituiscono il contenitore `view-eventi-astra` senza gruppi datati, mentre l'archivio si ferma al 2025. La sala resta `occasionale`: il connettore restituisce `[]` senza errori e il canarino sorveglia la struttura; nessun orario inventato.
 
-### Ed Lewis ha una fonte eventi fragile e non paginata
-**Dove**: `scraper/scraper/connectors/cinema_ed_lewis.py` · **Prova**: `GET https://comune.montone.pg.it/eventi` del `2026-11-30` → il markup dichiara `total="205"` ma incorpora 6 eventi e `load-url` non è paginato · **Data**: `2026-11-30`
-La sala è attiva ma il programma esce su social/WhatsApp: il connettore legge solo la prima pagina di eventi comunali. Se il cinema pubblica con regolarità su un canale raggiungibile, sostituire la fonte. **Rimandato**: piano dedicato dopo la chiusura della copertura (decisione 2026-12-01), non si chiude in `copertura-100-sale`.
+### Ed Lewis: la fonte comunale è paginata ma il tetto lascia fuori gli eventi oltre la quinta pagina
+**Dove**: `scraper/scraper/connectors/cinema_ed_lewis.py:172` (`collect_ed_lewis_events`) · **Prova**: sonde del `2026-12-05` → `GET https://comune.montone.pg.it/eventi` 200 con `total="207"` e `load-url="https://comune.montone.pg.it/menu/2619123/carica"`; `GET …/carica?page=2` 200 JSON `{"data": [6 eventi]}`, `meta.last_page=35`, 0 eventi in comune con la pagina 1 · **Data**: `2026-12-05`
+Il parametro `page` è rispettato: il connettore legge fino a `ED_LEWIS_MAX_PAGES=5` pagine / `ED_LEWIS_MAX_EVENTS=30` eventi, deduplica per `id` e tiene la pagina 1 se una successiva fallisce. Resta il limite reale: la fonte è un elenco di **eventi comunali** (non una programmazione cinematografica) con 207 eventi in 35 pagine, quindi un evento della sala oltre la quinta pagina resta fuori e gli eventi misti richiedono filtro. Se la sala pubblica con regolarità su un canale dedicato, valutare una fonte più diretta.

@@ -8,8 +8,13 @@ de-escaped da BeautifulSoup), tiene solo gli eventi che parlano di «Ed Lewis» 
 «cinema» nel titolo, nell'abstract o nel permalink, e ne ricava titolo e data.
 
 **Fonte fragile, dichiarata**: è un elenco di eventi comunali, non una programmazione
-cinematografica. La pagina incorpora solo i primi eventi del menu (`total="205"` al
-2026-11-30, 6 eventi nel markup): un evento «Ed Lewis» oltre la prima pagina sfugge.
+cinematografica. La pagina incorpora solo i primi eventi del menu (`total="207"` al
+2026-12-05) e il resto vive dietro `load-url` (`/menu/2619123/carica?page=N`, JSON
+`{"data": [...]}`): il connettore legge fino a `ED_LEWIS_MAX_PAGES` pagine e
+`ED_LEWIS_MAX_EVENTS` eventi, deduplicati per `id`. Se una pagina successiva fallisce
+rete, status o JSON, resta la prima pagina con un warning e nessun errore in
+`ScrapeResult`; senza `load-url` legge solo la prima pagina.
+
 `infoable.start_date` è un timestamp UTC (`Z`) e viene convertito in Europe/Rome; una
 settimana senza eventi della sala produce `[]` senza eccezioni («nessuna programmazione
 osservata»). Una pagina senza l'elemento `explore-info` è invece un errore di parsing.
@@ -29,6 +34,8 @@ import requests
 
 from scraper.config import (
     ED_LEWIS_EVENTI_URL,
+    ED_LEWIS_MAX_EVENTS,
+    ED_LEWIS_MAX_PAGES,
     ED_LEWIS_NAME,
     ED_LEWIS_SLUG,
     PROJECT_USER_AGENT,
@@ -82,11 +89,13 @@ class CinemaEdLewisConnector(BaseConnector):
             return ScrapeResult(errors=errors)
 
         try:
+            events = collect_ed_lewis_events(page_html, session)
             films = parse_ed_lewis_events(
                 page_html,
                 target_dates,
                 cinema_name=self.cinema_name,
                 cinema_slug=self.cinema_slug,
+                events=events,
             )
         except Exception as exc:
             logger.error("Ed Lewis parse failed: %s", exc, exc_info=True)
@@ -106,19 +115,23 @@ def parse_ed_lewis_events(
     *,
     cinema_name: str = ED_LEWIS_NAME,
     cinema_slug: str = ED_LEWIS_SLUG,
+    events: list | None = None,
 ) -> list[Film]:
     """Tiene gli eventi «Ed Lewis»/cinema con inizio nelle date richieste.
 
+    `events`, se passato, è la lista già raccolta da più pagine (i test possono
+    fonderla senza costruire HTML finto); altrimenti si legge da `page_html`.
+    Gli eventi sono deduplicati per `id` (o chiave di ripiego) prima del filtro.
     Ogni evento diventa un `Film` con uno `Showing` per data locale; due eventi con lo
     stesso titolo nello stesso giorno uniscono gli orari. Senza `start_date` valida,
     senza data in finestra o senza parole chiave, l'evento si scarta: niente date o
     orari inventati. Una lista eventi vuota restituisce `[]`.
     """
-    events = _events_payload(page_html)
+    raw_events = events if events is not None else _events_payload(page_html)
     wanted = set(dates)
     grouped: dict[str, dict] = {}
 
-    for event in events:
+    for event in _dedupe_events(raw_events):
         if not isinstance(event, dict) or not _mentions_cinema(event):
             continue
         title = _clean_text(event.get("title"))
@@ -154,6 +167,102 @@ def _events_payload(page_html: str) -> list:
     if not isinstance(payload, list):
         raise ValueError(f"{_EVENT_ATTRIBUTE} non è una lista di eventi")
     return payload
+
+
+def collect_ed_lewis_events(page_html: str, session: requests.Session) -> list:
+    """Eventi della prima pagina più le successive dietro `load-url`, deduplicati.
+
+    Senza `load-url` restituisce solo gli eventi incorporati nella pagina 1. Con
+    `load-url` chiede `?page=N` per N da 2 a `ED_LEWIS_MAX_PAGES`, si ferma quando
+    una pagina torna meno eventi della prima (ultima pagina) o quando supera
+    `ED_LEWIS_MAX_EVENTS`. Una pagina successiva rotta (rete, status, JSON non
+    valido) produce un warning e interrompe la paginazione: la pagina 1 resta.
+    """
+    events = _events_payload(page_html)
+    load_url = _load_url(page_html)
+    if not load_url:
+        return _dedupe_events(events)
+
+    page_size = len(events)
+    collected = list(events)
+    page = 2
+    while page <= ED_LEWIS_MAX_PAGES and len(collected) < ED_LEWIS_MAX_EVENTS:
+        url = _page_url(load_url, page)
+        page_events = _fetch_page_events(url, session)
+        if page_events is None:
+            break
+        collected.extend(page_events)
+        if not page_events or len(page_events) < page_size:
+            break
+        page += 1
+
+    return _dedupe_events(collected)[:ED_LEWIS_MAX_EVENTS]
+
+
+def _fetch_page_events(url: str, session: requests.Session) -> list | None:
+    """Eventi di una pagina successiva; None (con warning) se la pagina è rotta."""
+    try:
+        response = retry_request("get", url, session, label="ED-LEWIS")
+        payload = response.json()
+    except Exception as exc:
+        logger.warning("Ed Lewis: pagina successiva ignorata (%s): %s", url, exc)
+        return None
+    page_events = _payload_events(payload)
+    if page_events is None:
+        logger.warning("Ed Lewis: pagina successiva ignorata (%s): JSON senza lista eventi", url)
+    return page_events
+
+
+def _payload_events(payload: object) -> list | None:
+    """Lista eventi da `{"data": [...]}` o da una lista JSON nuda; None se invalida."""
+    data = payload.get("data") if isinstance(payload, dict) else payload
+    return data if isinstance(data, list) else None
+
+
+def _load_url(page_html: str) -> str | None:
+    """URL del caricamento paginato dichiarato dal componente, se presente."""
+    node = BeautifulSoup(page_html, "lxml").find(_EVENT_NODE)
+    value = node.get("load-url") if node is not None else None
+    return value if isinstance(value, str) and value.strip() else None
+
+
+def _page_url(load_url: str, page: int) -> str:
+    """Aggiunge `page=N` all'URL di caricamento, rispettando una query esistente."""
+    separator = "&" if "?" in load_url else "?"
+    return f"{load_url}{separator}page={page}"
+
+
+def _dedupe_events(events: list) -> list:
+    """Prima occorrenza di ogni evento, deduplicata per `id` o chiave di ripiego."""
+    merged: list = []
+    seen: set = set()
+    for event in events:
+        key = _event_key(event)
+        if key is None:
+            merged.append(event)
+            continue
+        if key in seen:
+            continue
+        seen.add(key)
+        merged.append(event)
+    return merged
+
+
+def _event_key(event: object):
+    """Chiave stabile: `id` se c'è, altrimenti permalink/URL + titolo + data."""
+    if not isinstance(event, dict):
+        return None
+    event_id = event.get("id")
+    if event_id is not None and str(event_id).strip():
+        return ("id", str(event_id))
+    permalink = _clean_text(event.get("permalink")) or _clean_text(event.get("share_url")) or ""
+    title = _clean_text(event.get("title")) or ""
+    if not permalink and not title:
+        return None
+    infoable = event.get("infoable")
+    raw_start = infoable.get("start_date") if isinstance(infoable, dict) else None
+    start = raw_start.strip() if isinstance(raw_start, str) else ""
+    return ("fallback", permalink, title, start)
 
 
 def _mentions_cinema(event: dict) -> bool:
