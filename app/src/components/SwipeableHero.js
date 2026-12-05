@@ -17,9 +17,11 @@ import Ionicons from '@react-native-vector-icons/ionicons';
 import Colors from '../constants/colors';
 
 const { width: windowWidth, height } = Dimensions.get('window');
-// Sul telefono il carosello occupa metà schermo; sul browser desktop
-// l'altezza della finestra è molto maggiore, quindi la limitiamo.
-const HERO_HEIGHT = Math.min(height * 0.55, 520);
+// Sul telefono il carosello occupa il 38% dello schermo con un tetto di 420 px:
+// cosi' su un telefono 390x844 (hero 320 px) resta almeno una riga di griglia
+// sopra la piega. Sul browser desktop l'altezza della finestra e' molto
+// maggiore, quindi la limitiamo con lo stesso tetto.
+const HERO_HEIGHT = Math.min(height * 0.38, 420);
 
 // blurRadius (prop nativa) non funziona su react-native-web: sul web la
 // sfocatura va fatta con la CSS filter. Il bordo sfocato ricade sul colore di
