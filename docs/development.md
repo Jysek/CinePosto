@@ -1,6 +1,8 @@
 # Guida allo sviluppo
 
-> Verificato su `main` (`8d8323a`, `2026-12-02`): conteggi allineati (114 backend, 471 scraper di
+> Verificato su `main` (`a7878fc`, `2026-12-05`): conteggi allineati (114 backend, 471 scraper
+> di cui 1 `xfail`, 32 test app).
+> Precedente: `8d8323a` (`2026-12-02`): conteggi allineati (114 backend, 471 scraper di
 > cui 1 `xfail`).
 > Precedente: `c42a931` (`2026-11-30`): 25 sale, 415 scraper.
 > Precedente: `0908be7` (`2026-11-29`): `make deploy-test` e `deploy/` in `make lint`, test
@@ -191,6 +193,14 @@ EXPO_PUBLIC_API_BASE="http://<IP-LAN>:8000/api/v1" npx expo start
 - **Web**: apri `http://localhost:8081` (o premi `w`).
 - **Telefono**: Expo Go → scansiona il QR (telefono e backend sulla stessa Wi-Fi).
 - **Build web statica**: `npx expo export --platform web` → `dist/`.
+- **Test dei componenti**: `npm test` (Jest + React Native Testing Library) — 32 test su
+  griglia, ricerca, `CinemaBadge`, `CinemaFilterSheet` e HTML della mappa.
+- **Smoke E2E**: `npx expo export --platform web` e poi `npx playwright test` — 12 test
+  sull'export web (project `mobile` 390×844 e `desktop` 1280×800). La prima volta serve
+  `npx playwright install chromium`. Il backend **non** serve: le fixture
+  (`app/e2e/fixtures/api.json`) intercettano `/api/v1/**`.
+
+Serve Node.js 22+ per il tooling dell'app (Expo, Jest, Playwright).
 
 Il backend dev'essere in esecuzione su `0.0.0.0:8000` con il DB seedato. Setup
 completo in [docs/app/overview.md](app/overview.md).

@@ -1,6 +1,9 @@
 # App — React Native + Expo
 
-> Verificato su `8d8323a` (2026-12-02): 26 sale coperte, nuova entrata il Cinema al Ridotto
+> Verificato su `main` (`a7878fc`) il `2026-12-05`: 26 sale, filtro cinema a bottom sheet,
+> hero al 38% (tetto 420 px), marker della mappa da 36 px; 32 test app (Jest + React Native
+> Testing Library) e 12 smoke Playwright (6 per project, 1 skip previsto).
+> Precedente: `8d8323a` (2026-12-02): 26 sale coperte, nuova entrata il Cinema al Ridotto
 > di Assisi; conteggi dei test 114 backend, 471 scraper (1 `xfail`).
 > Precedente: `b27b223` (2026-11-29): Home, Cerca e dettaglio film ricontrollati sul codice —
 > 3, 2 e 1 richiesta per schermata, nessun fan-out per cinema; `getShowings` passa `date` oppure
@@ -114,21 +117,27 @@ SplashScreen
 ## Schermate
 
 - **FilmsTab** (Home): **3 richieste** in parallelo — `GET /dataset` (banner di
-  freschezza), `GET /cinema` (modal filtro, tutte le sale) e `GET /showings?date=X`
+  freschezza), `GET /cinema` (filtro cinema, tutte le sale) e `GET /showings?date=X`
   (cartellone della data selezionata). Gli spettacoli arrivano già denormalizzati con
   film e cinema annidati: ne nasce una card per film, con `cinemaSlugs` per il filtro e
   `cinemaNames` per l'hero (`SwipeableHero` lo legge: se resta vuoto i nomi dei cinema
   spariscono senza errori visibili). Così ogni giorno mostra esattamente ciò che è in
-  cartellone, tutti i cinema in una sola chiamata. In cima il carosello con i primi
-  film; sotto la `DateBar` (7 giorni) e la `MovieGrid`. C'è un filtro per cinema (modal)
-  e il pull-to-refresh. **Con un cinema selezionato** ogni card della griglia mostra la
+  cartellone, tutti i cinema in una sola chiamata. In cima un header compatto con il
+  logo 132×40 e `marginTop` 32 px su nativo / 12 px sul web; poi il carosello con i primi
+  film, alto `Math.min(height * 0.38, 420)` (a 390×844 circa 321 px), la
+  `DateBar` (7 giorni) e la `MovieGrid`. Il filtro per cinema è un `CinemaFilterSheet`
+  (bottom sheet) e c'è il pull-to-refresh. **Con un cinema selezionato** ogni card della griglia mostra la
   forma che quella sala pubblica (campo `display_title` dell'API, es. «SHREK - 25MO
   ANNIVERSARIO») e la griglia si ordina per il titolo mostrato; **senza filtro** e
   nell'hero resta il titolo canonico del film. La card legge
   `movie.displayTitle || movie.title`, quindi un `display_title` assente o `null`
-  ricade sul canonico senza rompere nulla. Nel modal una sala senza spettacoli nella data scelta **resta
+  ricade sul canonico senza rompere nulla. Nel filtro una sala senza spettacoli nella data scelta **resta
   elencata**, in grigio con `(nessun orario)`, e resta selezionabile: una sala muta non
-  deve sparire né sembrare rotta.
+  deve sparire né sembrare rotta. Il `CinemaFilterSheet` occupa l'85% dell'altezza
+  (`maxWidth` 560 px su web), in cima ha un campo di ricerca su nome + città senza
+  accenti, poi la riga fissa «Tutti i cinema» e le 26 sale in ordine alfabetico, con
+  badge da 36 px, città come sottotitolo e `(nessun orario)` per le sale mute; le righe
+  sono alte 48 px e la selezione chiude il pannello senza ricaricare i dati già scaricati.
   Sotto l'header compare il banner `StaleDataBanner` quando il backend dice che i
   dati non sono aggiornati (`GET /dataset`, campo `is_stale`): **non bloccante** —
   la programmazione resta leggibile, l'avviso la accompagna — e con il bottone
@@ -144,14 +153,14 @@ SplashScreen
   `film.id` per riempire `cinemaNames`; un film senza orari nella finestra resta senza
   cinema. La schermata **non cambia** col titolo per sala: il backend cerca anche nelle
   forme delle sale, ma l'interfaccia resta quella di sempre (titolo canonico).
-- **LocationTab** (Località): mappa OpenFreeMap con i cinema (marker con logo) e
-  l'elenco con indirizzi; il tap apre il cinema in Google Maps **alla scheda del
+- **LocationTab** (Località): mappa OpenFreeMap con i cinema (marker da 36 px con logo o
+  iniziali) e l'elenco con badge da 40 px e indirizzi; il tap apre il cinema in Google Maps **alla scheda del
   luogo salvato** (nome, foto, recensioni, orari): unica fonte dell'URL è
   `cinemaMapsUrl()` in `utils/mapsUrl.js`, che usa `maps_place_url` dell'API e
   quando manca cade indietro alla ricerca a coordinate (pin senza scheda).
   Anche il **popup della mappa è interamente cliccabile**: il rettangolo bianco
   è un `<a>` DOM puro (`href` via `setAttribute`, testi in `textContent`) con la
-  stessa URL dell'elenco. Comportamento doppio per i due ambienti: dentro la
+  stessa URL dell'elenco, padding 10 px e offset 20 px dal marker. Comportamento doppio per i due ambienti: dentro la
   WebView nativa il click manda un messaggio `openMaps` al contenitore
   (`onMessage` di `CinemaMap.js`, che valida la URL e chiama `Linking`, che passa
   per l'app Maps del sistema); dentro l'iframe web il browser segue
@@ -188,6 +197,13 @@ SplashScreen
   mostra intero sopra una versione sfocata e scurita di sé stesso, senza deformarlo.
 - **CinemaMap**: usa `react-native-webview` sul telefono e un `<iframe>` sul web (Metro
   carica `CinemaMap.web.js` da solo). L'HTML della mappa è condiviso (`mapHtml.js`).
+- **CinemaBadge**: icona di una sala — logo se presente, altrimenti le iniziali nel colore
+  della sala. La prop `size` fissa i pixel: 28 nel dettaglio, 36 nel filtro, 40 nella lista
+  Località.
+- **CinemaFilterSheet**: bottom sheet del filtro cinema — alto l'85% (`maxWidth` 560 px su
+  web), campo di ricerca su nome e città senza accenti, riga fissa «Tutti i cinema» e le 26
+  sale in ordine alfabetico con badge, città e `(nessun orario)` per le sale mute. La
+  selezione chiude il pannello e il filtro agisce sui dati già scaricati, senza reload.
 
 ---
 
@@ -275,6 +291,25 @@ make check-app-web          # build + server statico su http://localhost:3000
 `scripts/check-app-web.sh` costruisce l'export e lo serve, stampando la checklist
 di accettazione (home, filtro cinema, mappa, dettaglio). È il modo ripetibile di
 controllare l'app dopo un upgrade di SDK o una modifica alle schermate.
+
+### Test automatici dell'app
+
+Due comandi coprono i regressi dell'app.
+
+```bash
+cd app
+npm test                          # Jest + React Native Testing Library: 32 test
+npx expo export --platform web    # export necessario prima degli E2E
+npx playwright test               # smoke sull'export web: 12 test (6 per project, 1 skip)
+```
+
+`npm test` esegue i test di componente (griglia, ricerca senza accenti, `CinemaBadge`,
+`CinemaFilterSheet`, HTML della mappa). `npx playwright test` apre l'export statico a
+390×844 (project `mobile`) e 1280×800 (project `desktop`); in ciascun project uno dei 6
+test è saltato perché il controllo della piega si applica solo al telefono. Le fixture
+committate (`app/e2e/fixtures/api.json`) intercettano `/api/v1/**`, quindi **il backend
+non serve** per gli E2E; il primo avvio richiede `npx playwright install chromium`.
+Limite dichiarato: **nessun telefono fisico** — Playwright copre solo il web.
 
 ---
 

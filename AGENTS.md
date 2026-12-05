@@ -29,6 +29,7 @@ L'ambiente primario è **Docker** (funziona uguale su Windows e macOS, e non ric
 | Avvia il backend | `make up` |
 | Test backend (133) | `make test` |
 | Test scraper (506, 1 xfail) | `make test-scraper` |
+| Test app (32) | `cd app; npm test` |
 | Test entrypoint job (8) | `make deploy-test` |
 | Lint | `make lint` |
 | Messaggi di console ASCII | `make check-console` |
@@ -54,6 +55,8 @@ Senza Docker (fallback, richiede Python 3.12 locale), dal componente giusto:
 | Avvio backend | `uvicorn app.main:app --reload --port 8000` |
 | App: web | `npx expo start --web` |
 | App: export statico | `npx expo export --platform web` |
+| Test app | `cd app; npm test` |
+| Smoke E2E app | `npx expo export --platform web` poi `npx playwright test` |
 
 ## Regole di architettura
 
