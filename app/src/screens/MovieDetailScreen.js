@@ -16,8 +16,9 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import PosterImage from '../components/PosterImage';
+import CinemaBadge from '../components/CinemaBadge';
 import Colors from '../constants/colors';
-import { CINEMA_LOGOS, cinemaColor, cinemaInitials } from '../constants/cinemas';
+import { cinemaColor } from '../constants/cinemas';
 import { getToday, getNext7Days, formatShortDate, isToday } from '../utils/dates';
 import { getFilmById } from '../api/api';
 
@@ -294,19 +295,13 @@ export default function MovieDetailScreen({ route, navigation }) {
                   ]}
                 >
                   <View style={styles.showHeader}>
-                    {CINEMA_LOGOS[group.slug] ? (
-                      <Image source={CINEMA_LOGOS[group.slug]} style={styles.cinemaLogo} resizeMode="cover" />
-                    ) : (
-                      <View
-                        style={[
-                          styles.cinemaLogo,
-                          styles.cinemaInitialsBadge,
-                          { backgroundColor: cinemaColor(group.slug) },
-                        ]}
-                      >
-                        <Text style={styles.cinemaInitialsText}>{cinemaInitials(group.name)}</Text>
-                      </View>
-                    )}
+                    {/* Stesso badge della lista Localita' e del filtro: logo se
+                        esiste, altrimenti iniziali nel colore della sala. */}
+                    <CinemaBadge
+                      slug={group.slug}
+                      name={group.name}
+                      size={28}
+                    />
                     <Text style={styles.cinemaName}>{group.name}</Text>
                   </View>
                   {/* Forma della sala: solo se diversa dal titolo canonico in
@@ -522,20 +517,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     marginBottom: 12,
-  },
-  cinemaLogo: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-  },
-  cinemaInitialsBadge: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cinemaInitialsText: {
-    color: Colors.white,
-    fontSize: 11,
-    fontWeight: 'bold',
   },
   cinemaName: {
     color: Colors.white,
