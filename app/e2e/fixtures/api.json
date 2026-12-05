@@ -1,0 +1,733 @@
+{
+  "cinemas": [
+    {
+      "slug": "postmodernissimo",
+      "name": "PostModernissimo",
+      "city": "Perugia",
+      "address": "Via del Carmine 4, 06121 Perugia PG",
+      "region": "Umbria",
+      "lat": 43.1129,
+      "lon": 12.3933,
+      "website": "https://www.postmodernissimo.com",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/PostModernissimo/@43.112795,12.3933012,17z/data=!3m1!4b1!4m6!3m5!1s0x132ea07e158767a5:0xf07683069b4f710c!8m2!3d43.112795!4d12.3933012!16s%2Fg%2F11bbw_zg66"
+    },
+    {
+      "slug": "the-space-corciano",
+      "name": "The Space Cinema Corciano",
+      "city": "Corciano",
+      "address": "Via Pierluigi Nervi, 06073 Corciano PG",
+      "region": "Umbria",
+      "lat": 43.099,
+      "lon": 12.3144,
+      "website": "https://www.thespacecinema.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/The+Space+Cinema+Crociano-Perugia/@43.099009,12.314361,17z/data=!3m1!4b1!4m6!3m5!1s0x132ea711b9c24fdb:0xe2c0ffd36eaeceec!8m2!3d43.099009!4d12.314361!16s%2Fg%2F11b7ln0zcy"
+    },
+    {
+      "slug": "the-space-terni",
+      "name": "The Space Cinema Terni",
+      "city": "Terni",
+      "address": "Viale Donato Bramante, Snc, 05100 Terni TR",
+      "region": "Umbria",
+      "lat": 42.5727,
+      "lon": 12.6355,
+      "website": "https://www.thespacecinema.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/The+Space+Cinema+Terni/@42.571487,12.6365495,17z/data=!3m1!4b1!4m6!3m5!1s0x132efb389b90c005:0x85dc3e8bb721393d!8m2!3d42.571487!4d12.6365495!16s%2Fg%2F1ptw0shwr"
+    },
+    {
+      "slug": "uci-perugia",
+      "name": "UCI Cinemas Perugia",
+      "city": "Perugia",
+      "address": "Viale Centova 1D, 06100 Perugia PG",
+      "region": "Umbria",
+      "lat": 43.0965,
+      "lon": 12.3554,
+      "website": "https://ucicinemas.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/UCI+Cinemas+Perugia/@43.0964489,12.3554245,17z/data=!3m1!4b1!4m6!3m5!1s0x132ea0b98aff92ed:0x3fb73a068f3414bd!8m2!3d43.0964489!4d12.3554245!16s%2Fg%2F1td2q6pc"
+    },
+    {
+      "slug": "cinema-zenith",
+      "name": "Cinema Zenith",
+      "city": "Perugia",
+      "address": "Via Benedetto Bonfigli, 5, 06126 Perugia PG",
+      "region": "Umbria",
+      "lat": 43.10421,
+      "lon": 12.39403,
+      "website": "https://cinemazenith.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Zenith/@43.1041966,12.3941355,17z/data=!3m1!4b1!4m6!3m5!1s0x132ea0628a88a375:0xc2531e10ebbcd02b!8m2!3d43.1041966!4d12.3941355!16s%2Fg%2F1tj357f8"
+    },
+    {
+      "slug": "nuovo-cinema-castello",
+      "name": "Nuovo Cinema Castello",
+      "city": "Città di Castello",
+      "address": "Piazza Gioberti, 06012 Città di Castello PG",
+      "region": "Umbria",
+      "lat": 43.45808,
+      "lon": 12.24147,
+      "website": "https://www.nuovocinemacastello.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Nuovo+Cinema+Castello/@43.4581657,12.241471,17z/data=!3m1!4b1!4m6!3m5!1s0x132c7297beb30feb:0x7a7d23f9e1f320e0!8m2!3d43.4581657!4d12.241471!16s%2Fg%2F11bwqqschp"
+    },
+    {
+      "slug": "cinema-teatro-concordia",
+      "name": "Cinema Teatro Concordia",
+      "city": "Marsciano",
+      "address": "Largo Carlo Goldoni 9, 06055 Marsciano PG",
+      "region": "Umbria",
+      "lat": 42.90966,
+      "lon": 12.33726,
+      "website": "https://www.cineconcordia.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Concordia/@42.9097025,12.3372287,17z/data=!3m1!4b1!4m6!3m5!1s0x132ebbf2fc48d631:0x9f1d3182932cd9de!8m2!3d42.9097025!4d12.3372287!16s%2Fg%2F1tdv8y0c"
+    },
+    {
+      "slug": "cinema-metropolis",
+      "name": "Cinema Metropolis",
+      "city": "Umbertide",
+      "address": "Piazza Carlo Marx, 06019 Umbertide PG",
+      "region": "Umbria",
+      "lat": 43.30572,
+      "lon": 12.33572,
+      "website": "https://www.cinemametropolis.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Metropolis/@43.3057053,12.3360185,17z/data=!3m1!4b1!4m6!3m5!1s0x132c10d0688444b9:0x4c165b5f9f294018!8m2!3d43.3057053!4d12.3360185!16s%2Fg%2F1ptxwc63j"
+    },
+    {
+      "slug": "cinema-esperia",
+      "name": "Cinema Esperia",
+      "city": "Bastia Umbra",
+      "address": "Via Roma 25, 06083 Bastia Umbra PG",
+      "region": "Umbria",
+      "lat": 43.067976,
+      "lon": 12.551408,
+      "website": "https://www.cinemaesperiabastia.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Esperia/@43.067976,12.551408,17z"
+    },
+    {
+      "slug": "cinema-nido-dell-aquila",
+      "name": "Cinema Nido dell'Aquila",
+      "city": "Todi",
+      "address": "Via Paolo Rolli 12, 06059 Todi PG",
+      "region": "Umbria",
+      "lat": 42.783265,
+      "lon": 12.404545,
+      "website": "https://www.cinemanidodellaquila.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Nido+dell%27Aquila/@42.783265,12.404545,17z"
+    },
+    {
+      "slug": "cinema-melies",
+      "name": "Nuovo Cinema Méliès",
+      "city": "Perugia",
+      "address": "Via della Viola 1, 06122 Perugia PG",
+      "region": "Umbria",
+      "lat": 43.111615,
+      "lon": 12.392027,
+      "website": "https://www.cinegatti.it/sale/cinema-melies/",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+M%C3%A9li%C3%A8s/@43.111615,12.392027,17z"
+    },
+    {
+      "slug": "sant-angelo-cinematografo",
+      "name": "Sant'Angelo Cinematografo",
+      "city": "Perugia",
+      "address": "Via Lucida 6, 06122 Perugia PG",
+      "region": "Umbria",
+      "lat": 43.117312,
+      "lon": 12.388545,
+      "website": "https://www.cinegatti.it/sale/cinema-sant-angelo/",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Sant%27Angelo+Cinematografo/@43.117312,12.388545,17z"
+    },
+    {
+      "slug": "multisala-politeama-clarici",
+      "name": "Multisala Politeama",
+      "city": "Foligno",
+      "address": "Via Garibaldi 141, 06034 Foligno PG",
+      "region": "Umbria",
+      "lat": 42.9578779,
+      "lon": 12.7078703,
+      "website": "https://www.cinemaclarici.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Multisala+Politeama/@42.9578779,12.7078703,17z"
+    },
+    {
+      "slug": "multisala-supercinema-clarici",
+      "name": "Multisala Supercinema",
+      "city": "Foligno",
+      "address": "Corso Cavour 84, 06034 Foligno PG",
+      "region": "Umbria",
+      "lat": 42.9539747,
+      "lon": 12.7058513,
+      "website": "https://www.cinemaclarici.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Multisala+Supercinema/@42.9539747,12.7058513,17z"
+    },
+    {
+      "slug": "cinema-astra-gubbio",
+      "name": "Cinema Astra Gubbio",
+      "city": "Gubbio",
+      "address": "Via Giovanni Ansidei 47/c, 06024 Gubbio PG",
+      "region": "Umbria",
+      "lat": 43.3517003,
+      "lon": 12.5804433,
+      "website": "https://www.cinemaastra.com",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Astra+Gubbio/@43.3517003,12.5804433,17z"
+    },
+    {
+      "slug": "cinema-caporali",
+      "name": "Nuovo Cinema Caporali",
+      "city": "Castiglione del Lago",
+      "address": "Piazzetta San Domenico 1, 06061 Castiglione del Lago PG",
+      "region": "Umbria",
+      "lat": 43.1267154,
+      "lon": 12.0526383,
+      "website": "https://www.nuovocinemacaporali.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Nuovo+Cinema+Caporali/@43.1267154,12.0526383,17z"
+    },
+    {
+      "slug": "cinema-sala-frau",
+      "name": "Cinema Sala Frau",
+      "city": "Spoleto",
+      "address": "Vicolo San Filippo 19, 06049 Spoleto PG",
+      "region": "Umbria",
+      "lat": 42.7347318,
+      "lon": 12.7368038,
+      "website": "https://cinemasalafrau.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Frau/@42.7347318,12.7368038,17z"
+    },
+    {
+      "slug": "cinema-sala-pegasus",
+      "name": "Cinéma Sala Pegasus",
+      "city": "Spoleto",
+      "address": "Piazza Bovio 1, 06049 Spoleto PG",
+      "region": "Umbria",
+      "lat": 42.7346316,
+      "lon": 12.735021,
+      "website": "https://cinemasalapegasus.it/",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Sala+Pegasus/@42.7346316,12.735021,17z"
+    },
+    {
+      "slug": "cinema-monicelli",
+      "name": "Cinema Mario Monicelli",
+      "city": "Narni",
+      "address": "Via Vittorio Emanuele 22, 05035 Narni TR",
+      "region": "Umbria",
+      "lat": 42.5166715,
+      "lon": 12.5158509,
+      "website": "https://www.cinemanarni.com",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Mario+Monicelli/@42.5166715,12.5158509,17z"
+    },
+    {
+      "slug": "cinema-don-bosco",
+      "name": "Cinema Teatro Don Bosco",
+      "city": "Gualdo Tadino",
+      "address": "Viale Don Bosco 38, 06023 Gualdo Tadino PG",
+      "region": "Umbria",
+      "lat": 43.2330523,
+      "lon": 12.7842322,
+      "website": "https://www.educareallavitabuona.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Teatro+Don+Bosco/@43.2330523,12.7842322,17z"
+    },
+    {
+      "slug": "multisala-corso",
+      "name": "Multisala Corso Orvieto",
+      "city": "Orvieto",
+      "address": "Via dei Cartari 13, 05018 Orvieto TR",
+      "region": "Umbria",
+      "lat": 42.718139,
+      "lon": 12.1104056,
+      "website": "https://www.cinetusciavillage.it/mco",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Multisala+Corso+Orvieto/@42.718139,12.1104056,17z"
+    },
+    {
+      "slug": "politeama-lucioli",
+      "name": "Cityplex Politeama Lucioli",
+      "city": "Terni",
+      "address": "Largo Stanislao Falchi 3, 05100 Terni TR",
+      "region": "Umbria",
+      "lat": 42.5607416,
+      "lon": 12.6462966,
+      "website": "https://www.cinemapoliteamaterni.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cityplex+Politeama+Lucioli/@42.5607416,12.6462966,17z"
+    },
+    {
+      "slug": "nuovo-cinema-carpine",
+      "name": "Nuovo Cinema Carpine",
+      "city": "Magione",
+      "address": "Piazzale Giacomo Matteotti, 06063 Magione PG",
+      "region": "Umbria",
+      "lat": 43.142613,
+      "lon": 12.203699,
+      "website": "https://www.cinegatti.it/sale/nuovo-cinema-carpine/",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Nuovo+Cinema+Carpine/@43.142613,12.203699,17z"
+    },
+    {
+      "slug": "cinema-teatro-astra-san-giustino",
+      "name": "Cinema Teatro Astra",
+      "city": "San Giustino",
+      "address": "Via Citernese 1/B, 06016 San Giustino PG",
+      "region": "Umbria",
+      "lat": 43.5477097,
+      "lon": 12.1774431,
+      "website": "https://www.astrazioni.net",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Cinema+Teatro+Astra/@43.5477097,12.1774431,17z"
+    },
+    {
+      "slug": "cinema-ed-lewis",
+      "name": "Sala Cinema Ed Lewis",
+      "city": "Montone",
+      "address": "Ex Mattatoio, 06014 Montone PG",
+      "region": "Umbria",
+      "lat": 43.3623727,
+      "lon": 12.3264425,
+      "website": "https://montonein.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Montone/@43.3623727,12.3264425,17z"
+    },
+    {
+      "slug": "cinema-ridotto-assisi",
+      "name": "Cinema al Ridotto",
+      "city": "Assisi",
+      "address": "Ridotto del Teatro Comunale Metastasio, Piazzetta Verdi, 06081 Assisi PG",
+      "region": "Umbria",
+      "lat": 43.071598,
+      "lon": 12.6123285,
+      "website": "https://www.16noniassisi.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/Teatro+Metastasio+di+Assisi/@43.071598,12.6123285,17z/data=!3m1!4b1!4m6!3m5!1s0x132e9d37b823c211:0x63c4f15dbea1377!8m2!3d43.071598!4d12.6123285!16s%2Fg%2F11b5wmp7ds"
+    }
+  ],
+  "films": [
+    {
+      "id": 1,
+      "title": "Il Cinema Ritrovato",
+      "year": 2024,
+      "runtime_minutes": 118,
+      "genres": "Documentario",
+      "poster_url": null
+    },
+    {
+      "id": 2,
+      "title": "La Citta Sommersa",
+      "year": 2023,
+      "runtime_minutes": 126,
+      "genres": "Drammatico,Thriller",
+      "poster_url": null
+    },
+    {
+      "id": 3,
+      "title": "Melies: il prestigiatore",
+      "year": 2025,
+      "runtime_minutes": 104,
+      "genres": "Fantastico",
+      "poster_url": null
+    }
+  ],
+  "showings": [
+    {
+      "id": 1,
+      "date": "2026-12-05",
+      "times": [
+        "21:00"
+      ],
+      "display_title": null,
+      "language": "ITA",
+      "screen": "Sala 1",
+      "buy_url": null,
+      "cinema": {
+        "slug": "postmodernissimo",
+        "name": "PostModernissimo",
+        "city": "Perugia",
+        "address": "Via del Carmine 4, 06121 Perugia PG",
+        "region": "Umbria",
+        "lat": 43.1129,
+        "lon": 12.3933,
+        "website": "https://www.postmodernissimo.com",
+        "phone": null,
+        "maps_place_url": "https://www.google.com/maps/place/PostModernissimo/@43.112795,12.3933012,17z/data=!3m1!4b1!4m6!3m5!1s0x132ea07e158767a5:0xf07683069b4f710c!8m2!3d43.112795!4d12.3933012!16s%2Fg%2F11bbw_zg66"
+      },
+      "film": {
+        "id": 1,
+        "title": "Il Cinema Ritrovato",
+        "year": 2024,
+        "runtime_minutes": 118,
+        "genres": "Documentario",
+        "poster_url": null
+      }
+    },
+    {
+      "id": 2,
+      "date": "2026-12-05",
+      "times": [
+        "18:30",
+        "21:00"
+      ],
+      "display_title": null,
+      "language": "ITA",
+      "screen": "Sala 4",
+      "buy_url": null,
+      "cinema": {
+        "slug": "the-space-corciano",
+        "name": "The Space Cinema Corciano",
+        "city": "Corciano",
+        "address": "Via Pierluigi Nervi, 06073 Corciano PG",
+        "region": "Umbria",
+        "lat": 43.099,
+        "lon": 12.3144,
+        "website": "https://www.thespacecinema.it",
+        "phone": null,
+        "maps_place_url": "https://www.google.com/maps/place/The+Space+Cinema+Crociano-Perugia/@43.099009,12.314361,17z/data=!3m1!4b1!4m6!3m5!1s0x132ea711b9c24fdb:0xe2c0ffd36eaeceec!8m2!3d43.099009!4d12.314361!16s%2Fg%2F11b7ln0zcy"
+      },
+      "film": {
+        "id": 2,
+        "title": "La Citta Sommersa",
+        "year": 2023,
+        "runtime_minutes": 126,
+        "genres": "Drammatico,Thriller",
+        "poster_url": null
+      }
+    },
+    {
+      "id": 3,
+      "date": "2026-12-05",
+      "times": [
+        "20:00"
+      ],
+      "display_title": null,
+      "language": "ITA",
+      "screen": "Sala 2",
+      "buy_url": null,
+      "cinema": {
+        "slug": "the-space-terni",
+        "name": "The Space Cinema Terni",
+        "city": "Terni",
+        "address": "Viale Donato Bramante, Snc, 05100 Terni TR",
+        "region": "Umbria",
+        "lat": 42.5727,
+        "lon": 12.6355,
+        "website": "https://www.thespacecinema.it",
+        "phone": null,
+        "maps_place_url": "https://www.google.com/maps/place/The+Space+Cinema+Terni/@42.571487,12.6365495,17z/data=!3m1!4b1!4m6!3m5!1s0x132efb389b90c005:0x85dc3e8bb721393d!8m2!3d42.571487!4d12.6365495!16s%2Fg%2F1ptw0shwr"
+      },
+      "film": {
+        "id": 3,
+        "title": "Melies: il prestigiatore",
+        "year": 2025,
+        "runtime_minutes": 104,
+        "genres": "Fantastico",
+        "poster_url": null
+      }
+    },
+    {
+      "id": 4,
+      "date": "2026-12-05",
+      "times": [
+        "16:00"
+      ],
+      "display_title": null,
+      "language": "ITA",
+      "screen": "Sala 7",
+      "buy_url": null,
+      "cinema": {
+        "slug": "uci-perugia",
+        "name": "UCI Cinemas Perugia",
+        "city": "Perugia",
+        "address": "Viale Centova 1D, 06100 Perugia PG",
+        "region": "Umbria",
+        "lat": 43.0965,
+        "lon": 12.3554,
+        "website": "https://ucicinemas.it",
+        "phone": null,
+        "maps_place_url": "https://www.google.com/maps/place/UCI+Cinemas+Perugia/@43.0964489,12.3554245,17z/data=!3m1!4b1!4m6!3m5!1s0x132ea0b98aff92ed:0x3fb73a068f3414bd!8m2!3d43.0964489!4d12.3554245!16s%2Fg%2F1td2q6pc"
+      },
+      "film": {
+        "id": 1,
+        "title": "Il Cinema Ritrovato",
+        "year": 2024,
+        "runtime_minutes": 118,
+        "genres": "Documentario",
+        "poster_url": null
+      }
+    },
+    {
+      "id": 5,
+      "date": "2026-12-05",
+      "times": [
+        "21:15"
+      ],
+      "display_title": null,
+      "language": "ITA",
+      "screen": "Sala unica",
+      "buy_url": null,
+      "cinema": {
+        "slug": "cinema-zenith",
+        "name": "Cinema Zenith",
+        "city": "Perugia",
+        "address": "Via Benedetto Bonfigli, 5, 06126 Perugia PG",
+        "region": "Umbria",
+        "lat": 43.10421,
+        "lon": 12.39403,
+        "website": "https://cinemazenith.it",
+        "phone": null,
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Zenith/@43.1041966,12.3941355,17z/data=!3m1!4b1!4m6!3m5!1s0x132ea0628a88a375:0xc2531e10ebbcd02b!8m2!3d43.1041966!4d12.3941355!16s%2Fg%2F1tj357f8"
+      },
+      "film": {
+        "id": 2,
+        "title": "La Citta Sommersa",
+        "year": 2023,
+        "runtime_minutes": 126,
+        "genres": "Drammatico,Thriller",
+        "poster_url": null
+      }
+    },
+    {
+      "id": 6,
+      "date": "2026-12-05",
+      "times": [
+        "19:00"
+      ],
+      "display_title": null,
+      "language": "ITA",
+      "screen": "Sala 1",
+      "buy_url": null,
+      "cinema": {
+        "slug": "cinema-melies",
+        "name": "Nuovo Cinema Méliès",
+        "city": "Perugia",
+        "address": "Via della Viola 1, 06122 Perugia PG",
+        "region": "Umbria",
+        "lat": 43.111615,
+        "lon": 12.392027,
+        "website": "https://www.cinegatti.it/sale/cinema-melies/",
+        "phone": null,
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+M%C3%A9li%C3%A8s/@43.111615,12.392027,17z"
+      },
+      "film": {
+        "id": 3,
+        "title": "Melies: il prestigiatore",
+        "year": 2025,
+        "runtime_minutes": 104,
+        "genres": "Fantastico",
+        "poster_url": null
+      }
+    },
+    {
+      "id": 7,
+      "date": "2026-12-05",
+      "times": [
+        "17:30"
+      ],
+      "display_title": null,
+      "language": "ITA",
+      "screen": "Sala A",
+      "buy_url": null,
+      "cinema": {
+        "slug": "cinema-metropolis",
+        "name": "Cinema Metropolis",
+        "city": "Umbertide",
+        "address": "Piazza Carlo Marx, 06019 Umbertide PG",
+        "region": "Umbria",
+        "lat": 43.30572,
+        "lon": 12.33572,
+        "website": "https://www.cinemametropolis.it",
+        "phone": null,
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Metropolis/@43.3057053,12.3360185,17z/data=!3m1!4b1!4m6!3m5!1s0x132c10d0688444b9:0x4c165b5f9f294018!8m2!3d43.3057053!4d12.3360185!16s%2Fg%2F1ptxwc63j"
+      },
+      "film": {
+        "id": 1,
+        "title": "Il Cinema Ritrovato",
+        "year": 2024,
+        "runtime_minutes": 118,
+        "genres": "Documentario",
+        "poster_url": null
+      }
+    },
+    {
+      "id": 8,
+      "date": "2026-12-05",
+      "times": [
+        "21:30"
+      ],
+      "display_title": null,
+      "language": "ITA",
+      "screen": "Sala B",
+      "buy_url": null,
+      "cinema": {
+        "slug": "cinema-metropolis",
+        "name": "Cinema Metropolis",
+        "city": "Umbertide",
+        "address": "Piazza Carlo Marx, 06019 Umbertide PG",
+        "region": "Umbria",
+        "lat": 43.30572,
+        "lon": 12.33572,
+        "website": "https://www.cinemametropolis.it",
+        "phone": null,
+        "maps_place_url": "https://www.google.com/maps/place/Cinema+Metropolis/@43.3057053,12.3360185,17z/data=!3m1!4b1!4m6!3m5!1s0x132c10d0688444b9:0x4c165b5f9f294018!8m2!3d43.3057053!4d12.3360185!16s%2Fg%2F1ptxwc63j"
+      },
+      "film": {
+        "id": 2,
+        "title": "La Citta Sommersa",
+        "year": 2023,
+        "runtime_minutes": 126,
+        "genres": "Drammatico,Thriller",
+        "poster_url": null
+      }
+    }
+  ],
+  "dataset": {
+    "latest_scraped_at": "2026-12-05T07:00:00+00:00",
+    "age_hours": 2,
+    "is_stale": false,
+    "stale_after_hours": 48,
+    "showings": 8,
+    "cinemas": 26,
+    "sources": [
+      {
+        "slug": "postmodernissimo",
+        "name": "PostModernissimo",
+        "showings": 1
+      },
+      {
+        "slug": "the-space-corciano",
+        "name": "The Space Cinema Corciano",
+        "showings": 1
+      },
+      {
+        "slug": "the-space-terni",
+        "name": "The Space Cinema Terni",
+        "showings": 1
+      },
+      {
+        "slug": "uci-perugia",
+        "name": "UCI Cinemas Perugia",
+        "showings": 1
+      },
+      {
+        "slug": "cinema-zenith",
+        "name": "Cinema Zenith",
+        "showings": 1
+      },
+      {
+        "slug": "nuovo-cinema-castello",
+        "name": "Nuovo Cinema Castello",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-teatro-concordia",
+        "name": "Cinema Teatro Concordia",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-metropolis",
+        "name": "Cinema Metropolis",
+        "showings": 2
+      },
+      {
+        "slug": "cinema-esperia",
+        "name": "Cinema Esperia",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-nido-dell-aquila",
+        "name": "Cinema Nido dell'Aquila",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-melies",
+        "name": "Nuovo Cinema Méliès",
+        "showings": 1
+      },
+      {
+        "slug": "sant-angelo-cinematografo",
+        "name": "Sant'Angelo Cinematografo",
+        "showings": 0
+      },
+      {
+        "slug": "multisala-politeama-clarici",
+        "name": "Multisala Politeama",
+        "showings": 0
+      },
+      {
+        "slug": "multisala-supercinema-clarici",
+        "name": "Multisala Supercinema",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-astra-gubbio",
+        "name": "Cinema Astra Gubbio",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-caporali",
+        "name": "Nuovo Cinema Caporali",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-sala-frau",
+        "name": "Cinema Sala Frau",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-sala-pegasus",
+        "name": "Cinéma Sala Pegasus",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-monicelli",
+        "name": "Cinema Mario Monicelli",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-don-bosco",
+        "name": "Cinema Teatro Don Bosco",
+        "showings": 0
+      },
+      {
+        "slug": "multisala-corso",
+        "name": "Multisala Corso Orvieto",
+        "showings": 0
+      },
+      {
+        "slug": "politeama-lucioli",
+        "name": "Cityplex Politeama Lucioli",
+        "showings": 0
+      },
+      {
+        "slug": "nuovo-cinema-carpine",
+        "name": "Nuovo Cinema Carpine",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-teatro-astra-san-giustino",
+        "name": "Cinema Teatro Astra",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-ed-lewis",
+        "name": "Sala Cinema Ed Lewis",
+        "showings": 0
+      },
+      {
+        "slug": "cinema-ridotto-assisi",
+        "name": "Cinema al Ridotto",
+        "showings": 0
+      }
+    ]
+  }
+}
