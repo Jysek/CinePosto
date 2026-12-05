@@ -1,8 +1,12 @@
 # App — React Native + Expo
 
-> Verificato su `main` (`a7878fc`) il `2026-12-05`: 26 sale, filtro cinema a bottom sheet,
-> hero al 38% (tetto 420 px), marker della mappa da 36 px; 32 test app (Jest + React Native
-> Testing Library) e 12 smoke Playwright (6 per project, 1 skip previsto).
+> Verificato su `main` (`adb050d`) il `2026-12-05`: 26 sale, di cui 23 con logo e 3 a
+> iniziali; filtro cinema a bottom sheet, hero al 38% (tetto 420 px), marker della mappa
+> da 36 px con `object-fit: cover`; 50 test app (Jest + React Native Testing Library) e
+> 12 smoke Playwright (11 eseguiti + 1 skip previsto).
+> Precedente: `a7878fc` (`2026-12-05`): 26 sale, filtro cinema a bottom sheet, hero al 38%
+> (tetto 420 px), marker della mappa da 36 px; 32 test app (Jest + React Native Testing
+> Library) e 12 smoke Playwright (6 per project, 1 skip previsto).
 > Precedente: `8d8323a` (2026-12-02): 26 sale coperte, nuova entrata il Cinema al Ridotto
 > di Assisi; conteggi dei test 114 backend, 471 scraper (1 `xfail`).
 > Precedente: `b27b223` (2026-11-29): Home, Cerca e dettaglio film ricontrollati sul codice —
@@ -66,12 +70,13 @@ app/
 ├── shims/                 ← codegenNativeComponent.web.js (compat web WebView)
 ├── assets/                ← logo, icone, loghi cinema (post.jpg, uci.png, the-space.jpg,
 │                            zenith.png, castello.png, concordia.png, metropolis.png)
+│   └── loghi/             ← 12 PNG 256×256 dei marchi delle sale (vedi «Loghi delle sale»)
 └── src/
     ├── api/api.js         ← client HTTP verso il backend + preferiti locali
     ├── constants/
     │   ├── config.js      ← API_BASE (configurabile via env)
     │   ├── colors.js      ← palette tema scuro
-    │   └── cinemas.js     ← presentazione dei cinema: colore e logo (l'anagrafica arriva dall'API)
+    │   └── cinemas.js     ← registro `CINEMA_PRESENTATION`/`CINEMA_LOGOS`: colore, logo, iniziali
     ├── utils/
     │   ├── dates.js       ← date in ora locale (YYYY-MM-DD), prossimi 7 giorni, data+ora locale
     │   └── mapsUrl.js     ← URL di Google Maps di un cinema (place URL o fallback a coordinate)
@@ -205,6 +210,46 @@ SplashScreen
   sale in ordine alfabetico con badge, città e `(nessun orario)` per le sale mute. La
   selezione chiude il pannello e il filtro agisce sui dati già scaricati, senza reload.
 
+## Loghi delle sale
+
+I marchi sono **presentazione locale**, non un campo dell'API: l'anagrafica dei cinema
+(`getCinemas()`) porta slug, nome, indirizzo e coordinate, mentre `CINEMA_PRESENTATION` e
+`CINEMA_LOGOS` in `app/src/constants/cinemas.js` associano a ogni slug colore, logo e
+iniziali di ripiego. Ogni file serve un marchio, condiviso da più sale quando è lo stesso
+circuito: Cinegatti per tre sale (Méliès, Sant'Angelo, Carpineto) e Clarici per due
+(Politeama e Supercinema). Le 8 sale storiche usano gli asset già in `assets/`; le altre
+15 sono coperte dai 12 PNG in `assets/loghi/`. In totale **26 sale: 23 con logo, 3 a
+iniziali** (Monicelli e Don Bosco senza marchio ufficiale; Astra San Giustino scartato
+perché il marchio è bianco su trasparente, invisibile sulla tela bianca).
+
+I file sono PNG RGB 256×256, ciascuno ≤80 KB, con margine attorno al marchio; il marker
+della mappa resta **36 px** e li mostra con `object-fit: cover`. Nessun hotlink a runtime:
+i PNG sono committati e importati da Metro, così l'app non contatta i siti delle sale. I
+due marchi disponibili solo in SVG (Sala Pegasus, Politeama Lucioli) sono stati
+rasterizzati una volta in locale con il Chromium di Playwright. Il `NOTICE` resta
+invariato: i marchi sono dei rispettivi titolari, uso non commerciale.
+
+| slug | file | URL sorgente | data | esito |
+|---|---|---|---|---|
+| `multisala-politeama-clarici` | `clarici.png` | https://www.cinemaclarici.it/apple-touch-icon.png | 2026-12-05 | TENUTO |
+| `multisala-supercinema-clarici` | `clarici.png` | https://www.cinemaclarici.it/apple-touch-icon.png | 2026-12-05 | TENUTO |
+| `cinema-astra-gubbio` | `astra-gubbio.png` | https://www.cinemaastra.com/wp-content/uploads/2024/03/cropped-Logo-nero-png-192x192.png | 2026-12-05 | TENUTO |
+| `cinema-caporali` | `caporali.png` | https://nuovocinemacaporali.it/wp-content/uploads/2025/12/cropped-favicon_c-192x192.png | 2026-12-05 | TENUTO |
+| `cinema-melies` | `cinegatti.png` | https://www.cinegatti.it/wp-content/uploads/2026/09/cropped-favicon-192x192.png | 2026-12-05 | TENUTO |
+| `sant-angelo-cinematografo` | `cinegatti.png` | https://www.cinegatti.it/wp-content/uploads/2026/09/cropped-favicon-192x192.png | 2026-12-05 | TENUTO |
+| `nuovo-cinema-carpine` | `cinegatti.png` | https://www.cinegatti.it/wp-content/uploads/2026/09/cropped-favicon-192x192.png | 2026-12-05 | TENUTO |
+| `cinema-esperia` | `esperia.png` | https://www.cinemaesperiabastia.it/wp-content/themes/esperia/css-pix/esperialogo.png | 2026-12-05 | TENUTO |
+| `cinema-nido-dell-aquila` | `nido-dell-aquila.png` | https://www.cinemanidodellaquila.it/wp-content/uploads/2018/12/cropped-favicon-1-192x192.png | 2026-12-05 | TENUTO (wordmark crema invisibile su bianco: usata l'icona quadrata ufficiale) |
+| `cinema-sala-frau` | `sala-frau.png` | https://cinemasalafrau.it/wp-content/uploads/2022/02/logo-sala-frau.png | 2026-12-05 | TENUTO |
+| `cinema-sala-pegasus` | `sala-pegasus.png` | https://cinemasalapegasus.it/wp-content/uploads/2020/06/icona.svg | 2026-12-05 | TENUTO (SVG rasterizzato una volta con Chromium) |
+| `politeama-lucioli` | `politeama-lucioli.png` | https://www.cinemapoliteamaterni.it/img/cinema%20politeama%20terni%20-%20favicon.svg | 2026-12-05 | TENUTO (SVG rasterizzato, monogramma) |
+| `multisala-corso` | `cinetuscia.png` | https://www.cinetusciavillage.it/sites/all/themes/CTV/images/hlogo.png | 2026-12-05 | TENUTO |
+| `cinema-ed-lewis` | `montonein.png` | https://montonein.it/wp-content/uploads/2025/07/logo-montonein-colori.png | 2026-12-05 | TENUTO |
+| `cinema-ridotto-assisi` | `16noni.png` | https://www.16noniassisi.it/wp-content/themes/16noni/assets/images/apple-touch-icon.png | 2026-12-05 | TENUTO |
+| `cinema-teatro-astra-san-giustino` | — | https://www.astrazioni.net/sites/default/files/g608_0.png | 2026-12-05 | SCARTATO (marchio bianco su trasparente, invisibile su tela bianca) |
+| `cinema-monicelli` | — | — | 2026-12-05 | ASSENTE |
+| `cinema-don-bosco` | — | — | 2026-12-05 | ASSENTE |
+
 ---
 
 ## Client API (`src/api/api.js`)
@@ -298,15 +343,16 @@ Due comandi coprono i regressi dell'app.
 
 ```bash
 cd app
-npm test                          # Jest + React Native Testing Library: 32 test
+npm test                          # Jest + React Native Testing Library: 50 test
 npx expo export --platform web    # export necessario prima degli E2E
-npx playwright test               # smoke sull'export web: 12 test (6 per project, 1 skip)
+npx playwright test               # smoke sull'export web: 12 test (6 per project; 1 skip totale)
 ```
 
 `npm test` esegue i test di componente (griglia, ricerca senza accenti, `CinemaBadge`,
-`CinemaFilterSheet`, HTML della mappa). `npx playwright test` apre l'export statico a
-390×844 (project `mobile`) e 1280×800 (project `desktop`); in ciascun project uno dei 6
-test è saltato perché il controllo della piega si applica solo al telefono. Le fixture
+`CinemaFilterSheet`, HTML della mappa, registro dei loghi). `npx playwright test` apre
+l'export statico a 390×844 (project `mobile`) e 1280×800 (project `desktop`); dei 12 test
+complessivi 11 girano e 1 è saltato, il controllo della piega nel project `desktop`
+(la piega interessa solo il telefono). Le fixture
 committate (`app/e2e/fixtures/api.json`) intercettano `/api/v1/**`, quindi **il backend
 non serve** per gli E2E; il primo avvio richiede `npx playwright install chromium`.
 Limite dichiarato: **nessun telefono fisico** — Playwright copre solo il web.

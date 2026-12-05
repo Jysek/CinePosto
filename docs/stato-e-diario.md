@@ -613,3 +613,17 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   coinvolto: nessun file Python o seed, quindi `make test`/`make lint`/`make check-app-web`
   `N/A` per questo ciclo. Limite dichiarato: nessun telefono fisico, Playwright copre solo
   il web.
+
+- **2026-12-05** — loghi delle sale nella mappa e nei badge: censite le 18 sale scoperte,
+  15 coperte e 3 no — Astra San Giustino scartato perché il marchio è bianco su trasparente,
+  invisibile sulla tela bianca; Monicelli e Don Bosco senza marchio ufficiale. 12 PNG RGB
+  256×256 (≤80 KB) in `app/assets/loghi/`, condivisi da 15 slug (Cinegatti per tre sale,
+  Clarici per due), per un totale di 26 sale = 23 con logo + 3 a iniziali; i due SVG
+  (Sala Pegasus, Politeama Lucioli) sono stati rasterizzati una volta in locale. Tabella di
+  provenienza (slug, file, URL ufficiale, data, esito) in `docs/app/overview.md`; registro
+  `CINEMA_PRESENTATION`/`CINEMA_LOGOS` in `app/src/constants/cinemas.js`, l'API non ha un
+  campo logo. Marker invariato a 36 px con `object-fit: cover` sui quadrati con margine,
+  nessun hotlink a runtime. Test app da 32 a 50 (Jest + RNTL); smoke Playwright aggiornato
+  a 26 marker, 23 `<img>` e 3 `.cinema-initials`. Gate tutti verdi: `make check-console`,
+  50 test Jest, export web, 11 smoke + 1 skip previsto, `expo-doctor`. Nessuna modifica a
+  scraper, backend e `NOTICE`; nessuna run di scraping live.
