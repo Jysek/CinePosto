@@ -1,8 +1,8 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `e7f2929` (2026-12-04): chiusura del ciclo 360 (22 finding risolti, 4 non valutabili
-> per la fonte indiretta del The Space). Le voci risolte sono state cancellate; restano aperti il
-> limite della fonte Astra San Giustino e il limite della fonte Ed Lewis.
+> Verificato su `ed6d4fb` (2026-12-05): The Space riverificato dalla produzione (fonte ufficiale
+> `403` Cloudflare, CineMap ripiego accettato). Le voci risolte sono state cancellate; restano
+> aperti il limite della fonte Astra San Giustino e il limite della fonte Ed Lewis.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
 coperto, con la prova che lo dimostra. Quando un problema si risolve, **la voce si cancella**:
@@ -37,25 +37,37 @@ query o fragment (`?fbclid=…`, `#trailer`) il segmento non combacia e la risol
 silenzio (film con `source_url` assente, nessun log). Oggi i fixture e i dati committati hanno URL
 puliti, quindi è latente. Fix: `urlparse(permalink).path` prima dello split.
 
-### The Space risponde 403 solo dagli IP datacenter: la fonte primaria è inaccessibile
+### The Space risponde 403 solo dagli IP datacenter: CineMap è il ripiego accettato
 **Dove**: `scraper/scraper/connectors/thespace.py` (`_scrape_via_api`) · **Prova**: la stessa
 `POST https://www.thespacecinema.it/api/microservice/auth/token`, con gli stessi header e lo stesso
 User-Agent, eseguita due volte il 2026-11-29: dalla macchina Fly `80ee113b137e28`
 (`CF-RAY: …-FRA`) → `403 Forbidden`, `Cf-Mitigated: challenge`, body `<title>Just a moment...</title>`;
 dal PC di sviluppo su rete residenziale (`CF-RAY: …-MXP`) → `200 OK` con `microservicesToken`,
-`microservicesRefreshToken`, `accessTokenExpirationTime` · **Data**: `2026-11-29`
-Le due richieste differiscono solo per l'IP: il sito risponde, il connettore è corretto. È Cloudflare
-che applica la managed challenge all'ASN del datacenter. Non esistono host alternativi: la
+`microservicesRefreshToken`, `accessTokenExpirationTime`. Riverifica del `2026-12-05` dalla stessa
+macchina Fly `80ee113b137e28` (regione `fra`): `GET
+https://www.thespacecinema.it/cinema/terni/al-cinema` → `403`, `CF-RAY: a654b6ab8e2a1e1c-FRA`,
+`Cf-Mitigated: challenge`, body `<title>Just a moment...</title>` · **Data**: `2026-12-05`
+Le due richieste del 2026-11-29 differiscono solo per l'IP: il sito risponde, il connettore è
+corretto. È Cloudflare che applica la managed challenge all'ASN del datacenter; la prova del
+2026-12-05 conferma che la pagina venue è ancora chiusa dalla produzione. **Verdetto: CineMap
+ripiego accettato** (`connectors/cinemap.py`), che pubblica le stesse sessioni come
+`schema.org/ScreeningEvent` ed è raggiungibile da Fly. Restano **non valutabili**, finché la fonte
+ufficiale è bloccata, i campi che il ripiego non espone: il numero di sala (`screenName` →
+`Showing.screen` sempre `None`), gli attributi di sessione oltre la lingua (`2D`, `3D`, `IMAX`,
+rassegne, in `Showing.session_attributes`) e l'URL di prenotazione della singola sessione (CineMap
+espone `offers.url` ufficiale ma consolidato per data e lingua, non per orario); anche la
+risoluzione del venue id da `/showings/cinemas` resta fuori dal percorso CineMap. I metadati del
+film (poster, trama, generi, regia, durata, anno) restano coperti dalla pagina film di CineMap.
+Non esistono host alternativi: la
 piattaforma del gruppo Vue (`www.myvue.com`) risponde 200 da Fly ma espone solo i 91 venue UK; gli
 host italiani dei certificati (`api-int`, `sc10api`, `partner`, `api`, `anteprime`) stanno sulla
 stessa zona di `www`; il frontend chiama gli orari su `/api/microservice/showings/...` sullo stesso
-origin e `api-int.thespacecinema.it/prod/api/v1/` serve solo l'area fedeltà. Mitigazione attiva dal
-2026-11-29: ripiego **CineMap** (`connectors/cinemap.py`), che pubblica le stesse sessioni come
-`schema.org/ScreeningEvent` ed è raggiungibile da Fly. Le osservazioni su myvue.com (91 venue GBP,
+origin e `api-int.thespacecinema.it/prod/api/v1/` serve solo l'area fedeltà. Il ripiego **CineMap**
+è attivo dal 2026-11-29. Le osservazioni su myvue.com (91 venue GBP,
 nessun italiano), sul feed RSS di myMovies («Pagina in manutenzione») e sui bundle JS (base
 `/showings` relativa, `api-int…/prod/api/v1/{reward,subscription}`) sono verifiche di sessione del
-2026-11-29, non riproducibili da un comando del repo. Resta aperto il fatto che la fonte ufficiale
-non è leggibile dalla produzione: se Cloudflare smette di bloccare l'ASN, il ripiego non viene
+2026-11-29, non riproducibili da un comando del repo. La fonte ufficiale resta illeggibile dalla
+produzione: se Cloudflare smette di bloccare l'ASN, il ripiego non viene
 usato; se CineMap cambia struttura o chiude l'accesso, le due sale tornano mute. Le alternative a
 pagamento (licenza CloakBrowser, proxy residenziale) sono state scartate per scelta: nessuna spesa.
 

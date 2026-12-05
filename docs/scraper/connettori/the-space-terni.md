@@ -1,7 +1,9 @@
 # The Space Cinema Terni — scheda connettore
 
-> Verificato su `09ae080` (2026-11-30): il ripiego CineMap arricchisce ogni film dalla pagina film
-> (JSON-LD `Movie`). Le chiamate API osservate il 19/09/2026 non sono state ri-verificate.
+> Verificato su `ed6d4fb` (2026-12-05): fonte ufficiale ancora `403` Cloudflare dalla produzione
+> (`GET /cinema/terni/al-cinema`, `CF-RAY …-FRA`, `Cf-Mitigated: challenge`), CineMap ripiego
+> accettato. Il ripiego arricchisce ogni film dalla pagina film (JSON-LD `Movie`). Le chiamate API
+> osservate il 19/09/2026 non sono state ri-verificate.
 
 > **Stato**: 🟢 fonte verificata, pronta per il connettore · **Ondata 1** (riuso del
 > connettore API di Corciano) · Ricognizione **19 settembre 2026**.
@@ -123,7 +125,17 @@ Esempio reale di sessione (Terni, 19/09):
 
 Da fine novembre 2026 la zona `thespacecinema.it` risponde **403** con `Cf-Mitigated: challenge`
 agli IP datacenter: l'API ufficiale funziona da rete residenziale e non dalla macchina Fly
-(diagnosi in `docs/problemi-aperti.md`). Il connettore quindi, prima di degradare al browser,
+(diagnosi in `docs/problemi-aperti.md`). La riverifica del **2026-12-05** dalla macchina Fly
+`80ee113b137e28` (regione `fra`) conferma il blocco: `GET
+https://www.thespacecinema.it/cinema/terni/al-cinema` → `403`, `CF-RAY: a654b6ab8e2a1e1c-FRA`,
+`Cf-Mitigated: challenge`, body `<title>Just a moment...</title>`. **Verdetto: CineMap ripiego
+accettato.** Restano **non valutabili** i campi che il ripiego non espone: il numero di sala
+(`screenName` → `Showing.screen` sempre `None`), gli attributi di sessione oltre la lingua (`2D`,
+`3D`, `IMAX`, rassegne, in `Showing.session_attributes`) e l'URL di prenotazione della singola
+sessione (CineMap espone `offers.url` ufficiale ma consolidato per data e lingua); la risoluzione
+del venue id da `/showings/cinemas` resta fuori dal percorso CineMap. I metadati del film (poster,
+trama, generi, regia, durata, anno) sono coperti dalla pagina film di CineMap, come descritto
+sotto. Il connettore quindi, prima di degradare al browser,
 usa `scraper/connectors/cinemap.py`:
 
 - URL: `https://www.cinemap.it/corciano/cinema/thespace-corciano` e `…/terni/cinema/thespace-terni`

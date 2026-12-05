@@ -1,11 +1,13 @@
 # Cinema in Umbria — registro di copertura e progresso
 
-> Verificato su `0596b86` (2026-12-05): canarino live a due livelli, 26/26 sale per struttura e
-> 24/26 per conteggio atteso (PostModernissimo e UCI solo marcatore). La ricognizione live delle
-> fonti resta quella del `2026-12-02` (CineMap, ANEC Umbria, elenco MiC delle sale storiche,
-> decreti MiC del Piano potenziamento sale, OSM via mirror) e una GET per sito ufficiale.
-> Contatori confrontati col codice (connettori in `main.py`). Nel pomeriggio del 2026-12-01 sono
-> state corrette le fonti di Pegasus, Lucioli e Carpine (vedi le schede in `connettori/`).
+> Verificato su `ed6d4fb` (2026-12-05): canarino live a due livelli, 26/26 sale per struttura e
+> 24/26 per conteggio atteso (PostModernissimo e UCI solo marcatore). The Space riverificato dalla
+> produzione: la fonte ufficiale risponde `403` Cloudflare, CineMap resta ripiego accettato. La
+> ricognizione live delle fonti resta quella del `2026-12-02` (CineMap, ANEC Umbria, elenco MiC
+> delle sale storiche, decreti MiC del Piano potenziamento sale, OSM via mirror) e una GET per sito
+> ufficiale. Contatori confrontati col codice (connettori in `main.py`). Nel pomeriggio del
+> 2026-12-01 sono state corrette le fonti di Pegasus, Lucioli e Carpine (vedi le schede in
+> `connettori/`).
 
 > **Documento di lavoro.** Serve a sapere *tutte* le sale dell'Umbria prima di scrivere i
 > connettori, e a tracciare cosa è implementato e cosa no. Va aggiornato **nello stesso commit**
@@ -274,7 +276,7 @@ pubblico ufficiale, lo stesso che finisce in `cinemas.json`.
 | 5 | Nuovo Cinema Castello | Città di Castello | PG | nuovocinemacastello.it | ok | JSON-LD schema.org (tema `zen25`) | ✅ | già implementato |
 | 6 | Cinema Teatro Concordia | Marsciano | PG | cineconcordia.it | ok | microdata schema.org `startDate` | ✅ | già implementato |
 | 7 | Cinema Metropolis | Umbertide | PG | cinemametropolis.it | ok | microdata schema.org `startDate` (homepage → `/films/<slug>/`) | ✅ | già implementato |
-| 8 | The Space Cinema Terni | Terni | TR | thespacecinema.it | ok | API REST microservice (venue 1006) + ripiego CineMap | ✅ | già implementato |
+| 8 | The Space Cinema Terni | Terni | TR | thespacecinema.it | ok | API REST microservice (venue 1006) + ripiego CineMap | ✅ | `403` Cloudflare da Fly `80ee113b137e28` (2026-12-05, `CF-RAY a654b6ab8e2a1e1c-FRA`, `Cf-Mitigated: challenge`): CineMap ripiego accettato; numero di sala, attributi di sessione e prenotazione per-sessione non valutabili |
 | 9 | Cinema Esperia | Bastia Umbra | PG | cinemaesperiabastia.it | `Disallow:` vuoto → ok | microdata schema.org: 10 `ScreeningEvent`, 37 `Movie` | ✅ | `200`, 126 KB, microdata |
 | 10 | Cinema Nido dell'Aquila | Todi | PG | cinemanidodellaquila.it | `Disallow:` vuoto → ok | microdata schema.org: 14 `ScreeningEvent`, 44 `Movie` | ✅ | `200`, 123 KB, microdata |
 | 11 | Nuovo Cinema Méliès | Perugia | PG | cinegatti.it/sale/cinema-melies/ | `Disallow:` vuoto → ok | microdata schema.org: 16 `ScreeningEvent` | ✅ | `200`, 221 KB; `/melies.asp` oggi `404` |
