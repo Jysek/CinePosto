@@ -31,7 +31,7 @@
 - 13. Aggiornare la checklist di `check-app-web.sh` (loghi o iniziali in filtro e Località, filtro scorrevole), solo caratteri ASCII | files: `scripts/check-app-web.sh` | done: `make check-console` verde | Stato: DONE
 - 14. Documentare filtro, hero 0.38, mappa 36 e comandi di test; intestazioni con lo sha del commit di codice del ciclo | files: `docs/app/overview.md`, `docs/development.md`, `AGENTS.md` | done: `0.38` in `overview.md`, `npx playwright test` in `development.md`, `cd app; npm test` in `AGENTS.md` | Stato: DONE
 - 15. Aggiungere la riga di diario del ciclo: file toccati, gate, limite «nessun telefono fisico», esito marker | files: `docs/stato-e-diario.md` | done: `Get-Content docs/stato-e-diario.md -Tail 5` contiene `2026-12-05` | Stato: DONE
-- 16. Gate finale e controllo dell'albero: tutti i gate del punto 3, baseline dei JSON di scraper, nessun artefatto non tracciato | files: nessuno | done: tutti i gate verdi; `git diff --numstat -- scraper/output` restituisce esattamente `78 119 films.json`, `2946 3346 movies.json`, `2677 3074 showings.json`; `git status --porcelain` non aggiunge file fuori dal piano | Stato: TODO
+- 16. Gate finale e controllo dell'albero: tutti i gate del punto 3, baseline dei JSON di scraper, nessun artefatto non tracciato | files: nessuno | done: tutti i gate verdi; `git diff --numstat -- scraper/output` restituisce esattamente `78 119 films.json`, `2946 3346 movies.json`, `2677 3074 showings.json`; `git status --porcelain` non aggiunge file fuori dal piano | Stato: DONE
 
 ## Criteri di giudizio
 
