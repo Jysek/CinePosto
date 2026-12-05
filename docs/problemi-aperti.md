@@ -1,8 +1,8 @@
 # CinePosto — Problemi aperti
 
 > Verificato su `e7f2929` (2026-12-04): chiusura del ciclo 360 (22 finding risolti, 4 non valutabili
-> per la fonte indiretta del The Space). Le voci risolte sono state cancellate; restano aperti i
-> debiti San Giustino/Ed Lewis.
+> per la fonte indiretta del The Space). Le voci risolte sono state cancellate; restano aperti il
+> limite della fonte Astra San Giustino e il debito Ed Lewis.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
 coperto, con la prova che lo dimostra. Quando un problema si risolve, **la voce si cancella**:
@@ -69,9 +69,9 @@ Nessuna richiesta verso la route morta parte oggi, perché il permalink è già 
 farebbe partire una 404 registrata come errore `detail`. Fix: le due righe gemelle del guard
 `/eventi/`.
 
-### La programmazione di San Giustino è coperta da un campione, non da una riga reale
-**Dove**: `scraper/tests/test_cinema_astra_san_giustino.py` · **Prova**: `GET https://www.astrazioni.net/programmazione/` del `2026-11-30` → la view `view-eventi-astra` è vuota (0 righe) · **Data**: `2026-11-30`
-Il connettore e i test funzionano, ma il ramo positivo usa un campione minimo di markup Views: quando il cinema pubblica la settimana, registrare la riga reale come fixture e sostituire il campione. **Rimandato**: piano dedicato dopo la chiusura della copertura (decisione 2026-12-01), non si chiude in `copertura-100-sale`.
+### La programmazione corrente di Astra San Giustino è vuota: la fonte espone solo l'archivio 2025
+**Dove**: `scraper/scraper/connectors/cinema_astra_san_giustino.py` · **Prova**: sonde del `2026-12-05` → `GET https://www.astrazioni.net/programmazione/` 200 con 0 eventi; `GET https://www.astrazioni.net/programmazione/cinema` 200 con 0 eventi; `GET https://www.astrazioni.net/programmazione/archivio` 200 con eventi del 2025 (ultimo `16/12/2025`) · **Data**: `2026-12-05`
+Il parser legge il markup reale delle date (`h3` + `.views-field-nothing` + `dc:date`), ma al 2026-12-05 la sala non pubblicava la programmazione corrente: le due pagine attuali restituiscono il contenitore `view-eventi-astra` senza gruppi datati, mentre l'archivio si ferma al 2025. La sala resta `occasionale`: il connettore restituisce `[]` senza errori e il canarino sorveglia la struttura; nessun orario inventato.
 
 ### Ed Lewis ha una fonte eventi fragile e non paginata
 **Dove**: `scraper/scraper/connectors/cinema_ed_lewis.py` · **Prova**: `GET https://comune.montone.pg.it/eventi` del `2026-11-30` → il markup dichiara `total="205"` ma incorpora 6 eventi e `load-url` non è paginato · **Data**: `2026-11-30`
