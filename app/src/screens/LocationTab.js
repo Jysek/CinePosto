@@ -5,6 +5,7 @@ import { View, Text, Image, StyleSheet, StatusBar, TouchableOpacity, Platform, A
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { Asset } from 'expo-asset';
 import CinemaMap from '../components/CinemaMap';
+import CinemaBadge from '../components/CinemaBadge';
 import Colors from '../constants/colors';
 import { CINEMA_LOGOS, cinemaColor } from '../constants/cinemas';
 import { getCinemas } from '../api/api';
@@ -108,11 +109,18 @@ export default function LocationTab() {
             {cinemas.map((cinema) => (
               <TouchableOpacity
                 key={cinema.slug}
+                testID={`cinema-row-${cinema.slug}`}
                 style={styles.cinemaRow}
                 onPress={() => openInMaps(cinema)}
                 activeOpacity={0.7}
               >
-                <View style={[styles.dot, { backgroundColor: cinema.color }]} />
+                <CinemaBadge
+                  slug={cinema.slug}
+                  name={cinema.name}
+                  size={40}
+                  accessibilityLabel={cinema.name}
+                  style={styles.cinemaBadge}
+                />
                 <View style={styles.cinemaDetails}>
                   <Text style={styles.cinemaName}>{cinema.name}</Text>
                   <Text style={styles.cinemaAddress}>{cinema.address}</Text>
@@ -190,10 +198,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: Colors.card,
   },
-  dot: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
+  cinemaBadge: {
     marginRight: 12,
   },
   cinemaDetails: {
