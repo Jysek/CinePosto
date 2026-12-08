@@ -1,0 +1,535 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T16:50:37Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 269184853,
+   "lat": 46.0698347,
+   "lon": 11.1240549,
+   "tags": {
+    "addr:city": "Trento",
+    "addr:country": "IT",
+    "addr:housenumber": "72",
+    "addr:postcode": "38122",
+    "addr:street": "Via Giannantonio Manci",
+    "amenity": "cinema",
+    "cinema:3D": "no",
+    "name": "Supercinema Vittoria",
+    "opening_hours": "\"Depending on screenings\"",
+    "operator": "Filmax srl",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 269955384,
+   "lat": 46.3135289,
+   "lon": 11.6006178,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 939451818,
+   "lat": 46.3661143,
+   "lon": 11.0358991,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1098424206,
+   "lat": 46.3530415,
+   "lon": 10.9139295,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Comunale"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1743011198,
+   "lat": 46.417842,
+   "lon": 11.2509636,
+   "tags": {
+    "addr:housenumber": "3",
+    "addr:postcode": "39052",
+    "addr:street": "Bahnhofstraße - Via Stazione",
+    "amenity": "cinema",
+    "email": "info@filmtreff-kaltern.it",
+    "fax": "+39 0471 964671",
+    "name": "Filmtreff Kaltern",
+    "phone": "+39 0471 964671",
+    "ref:vatin": "IT02696200217",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.filmtreff-kaltern.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1806514145,
+   "lat": 45.9172029,
+   "lon": 11.1685025,
+   "tags": {
+    "amenity": "cinema",
+    "contact:website": "https://cinemateatroparadiso.com/",
+    "name": "Cinema Teatro Paradiso"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2140551480,
+   "lat": 46.3486626,
+   "lon": 11.0910096,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Dolomiti"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2208013392,
+   "lat": 46.3134334,
+   "lon": 11.6008139,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Bar Teatro"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2749639855,
+   "lat": 46.7177214,
+   "lon": 11.6570884,
+   "tags": {
+    "addr:city": "Brixen - Bressanone",
+    "addr:city:de": "Brixen",
+    "addr:city:it": "Bressanone",
+    "addr:housenumber": "8f",
+    "addr:postcode": "39042",
+    "addr:street": "Altenmarktgasse - Via Mercato Vecchio",
+    "addr:street:de": "Altenmarktgasse",
+    "addr:street:it": "Via Mercato Vecchio",
+    "amenity": "cinema",
+    "contact:website": "http://www.stellakino.com/",
+    "name": "Cinema Stella",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2853936060,
+   "lat": 46.0622048,
+   "lon": 11.2391965,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2024-02-16",
+    "name": "Cinema Teatro Pergine Valsugana",
+    "office": "government"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3170252310,
+   "lat": 45.9418117,
+   "lon": 11.2511174,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2026-08-21",
+    "name": "Cinema Teatro Dolomiti",
+    "website": "https://www.facebook.com/CinemaTeatroDolomiti"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4233980091,
+   "lat": 46.6268303,
+   "lon": 10.772742,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2024-12-18",
+    "name": "Schönherr Kino",
+    "opening_hours": "\"bei Veranstaltungen\""
+   }
+  },
+  {
+   "type": "node",
+   "id": 4254883371,
+   "lat": 46.486415,
+   "lon": 11.335606,
+   "tags": {
+    "addr:city": "Bolzano - Bozen",
+    "addr:housenumber": "20",
+    "addr:postcode": "39100",
+    "addr:street": "Via Galileo Galilei - Galileo-Galilei-Straße",
+    "amenity": "cinema",
+    "brand:wikidata": "Q521922",
+    "name": "UCI Cinemas",
+    "opening_hours": "Mo-Su 16:00-23:30",
+    "website": "https://ucicinemas.it/cinema/uci-cinemas-bolzano"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4749889182,
+   "lat": 46.3096073,
+   "lon": 10.7311525,
+   "tags": {
+    "addr:city": "Ossana",
+    "addr:housenumber": "12",
+    "addr:postcode": "38026",
+    "addr:street": "Via Bartolomeo Bezzi",
+    "amenity": "cinema",
+    "check_date": "2026-12-05",
+    "name": "Cinema Teatro Comunale di Ossana",
+    "opening_hours": "\"Aperto per la stagione estiva e poche altre occasioni\"",
+    "screen": "1",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5156752512,
+   "lat": 46.2114812,
+   "lon": 11.0945682,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Teatro San Pietro"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6239479972,
+   "lat": 46.0065876,
+   "lon": 11.1287945,
+   "tags": {
+    "addr:city": "Mattarello",
+    "addr:country": "IT",
+    "addr:housenumber": "7",
+    "addr:postcode": "38123",
+    "addr:street": "Via Guido Poli",
+    "amenity": "cinema",
+    "contact:instagram": "cinemattarello",
+    "name": "Cinema Parrocchiale di Mattarello",
+    "phone": "+39 0461 945313",
+    "website": "https://cinema.parrocchiamattarello.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9134974911,
+   "lat": 45.9625117,
+   "lon": 10.9098153,
+   "tags": {
+    "addr:city": "Dro",
+    "addr:housenumber": "7",
+    "addr:postcode": "38074",
+    "addr:street": "Via Cesare Battisti",
+    "amenity": "cinema",
+    "email": "info.cinemadro@gmail.com",
+    "name": "Cinema Dro",
+    "screen": "1",
+    "website": "https://www.cinemadro.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11215793435,
+   "lat": 46.6716405,
+   "lon": 11.1587765,
+   "tags": {
+    "addr:housenumber": "25",
+    "addr:street": "Rennweg - Via delle Corse",
+    "alt_name": "Aristonkino",
+    "amenity": "cinema",
+    "name": "Filmclub Meran",
+    "screen": "1",
+    "website": "https://www.filmclub.it"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12122710913,
+   "lat": 46.2278039,
+   "lon": 10.8296815,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Madonna di Campiglio",
+    "opening_hours": "Mo-Su,PH 17:30-24:00+",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12498159409,
+   "lat": 46.0538973,
+   "lon": 11.460962,
+   "tags": {
+    "amenity": "cinema",
+    "name": "CineTeatro di Borgo Valsugana"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13051603008,
+   "lat": 46.3051637,
+   "lon": 10.8617715,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Folgarida"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13954523587,
+   "lat": 46.6793358,
+   "lon": 11.1345103,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "Cineplexx",
+    "brand:wikidata": "Q873340",
+    "level": "-1",
+    "name": "Cineplexx Algo",
+    "screen": "4"
+   }
+  },
+  {
+   "type": "way",
+   "id": 33889538,
+   "center": {
+    "lat": 46.2895772,
+    "lon": 11.4641294
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "description": "Burned down in 2013",
+    "name": "Cinema Teatro di Cavalese",
+    "wikidata": "Q46502716"
+   }
+  },
+  {
+   "type": "way",
+   "id": 58734647,
+   "center": {
+    "lat": 46.2888527,
+    "lon": 11.5141227
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Cinema Teatro Comunale",
+    "opening_hours": "\"Secondo calendario spettacoli e proiezioni.\""
+   }
+  },
+  {
+   "type": "way",
+   "id": 59272521,
+   "center": {
+    "lat": 46.4767652,
+    "lon": 11.7691514
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Teatro Marmolada",
+    "website": "https://www.cinemacanazei.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 63073877,
+   "center": {
+    "lat": 45.8905647,
+    "lon": 11.0435004
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "email": "info@supercinemarovereto.it",
+    "name": "Supercinema Rosmini",
+    "phone": "+39 0464 421216",
+    "source": "PCN ortofoto_colore 2006 - autorizzazione 10687/TRI",
+    "website": "https://www.supercinemarovereto.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 72225589,
+   "center": {
+    "lat": 46.0667133,
+    "lon": 11.1255245
+   },
+   "tags": {
+    "addr:city": "Trento",
+    "addr:country": "IT",
+    "addr:housenumber": "6",
+    "addr:postcode": "38122",
+    "addr:street": "Via San Francesco d'Assisi",
+    "amenity": "cinema",
+    "building": "cinema",
+    "cinema:3D": "yes",
+    "contact:phone": "+39 0461 260399",
+    "contact:website": "http://www.cineworld.info",
+    "drive_in": "no",
+    "name": "Multisala Gustavo Modena",
+    "operator": "Filmax Srl",
+    "ref:vatin": "IT02262420223",
+    "screen": "3",
+    "short_name": "Cinema Modena",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "way",
+   "id": 75919396,
+   "center": {
+    "lat": 45.9190195,
+    "lon": 11.0627348
+   },
+   "tags": {
+    "addr:street": "Via Stazione",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Oratorio Don Italo Morghen",
+    "screen": "1",
+    "source": "PCN ortofoto_colore 2006 - autorizzazione 10687/TRI"
+   }
+  },
+  {
+   "type": "way",
+   "id": 87032579,
+   "center": {
+    "lat": 46.0339333,
+    "lon": 10.7272175
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema teatro comunale"
+   }
+  },
+  {
+   "type": "way",
+   "id": 149264714,
+   "center": {
+    "lat": 46.7941451,
+    "lon": 11.9351262
+   },
+   "tags": {
+    "amenity": "cinema",
+    "brand": "Odeon",
+    "brand:wikidata": "Q6127470",
+    "building": "cinema",
+    "cinema:3D": "yes",
+    "name": "ODEON CineCenter",
+    "screen": "2",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 165456218,
+   "center": {
+    "lat": 46.500448,
+    "lon": 11.3560042
+   },
+   "tags": {
+    "addr:city": "Bolzano - Bozen",
+    "addr:city:de": "Bozen",
+    "addr:city:it": "Bolzano",
+    "addr:housenumber": "8",
+    "addr:postcode": "39100",
+    "addr:street": "Via Dr. Josef Streiter - Dr.-Josef-Streiter-Gasse",
+    "amenity": "cinema",
+    "building": "civic",
+    "name": "Filmclub - Capitol",
+    "opening_hours": "Mo-Su 15:00-24:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+39 0471 059090",
+    "screen": "3",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.filmclub.it/it",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 165813908,
+   "center": {
+    "lat": 46.49299,
+    "lon": 11.3609441
+   },
+   "tags": {
+    "addr:housenumber": "53a",
+    "addr:street": "Schlachthofstraße",
+    "amenity": "cinema",
+    "brand": "Cineplexx",
+    "brand:wikidata": "Q873340",
+    "building": "yes",
+    "contact:email": "info@cineplexx.bz.it",
+    "name": "Cineplexx",
+    "phone": "+39 0471 054550",
+    "website": "https://www.cineplexx.bz.it",
+    "wheelchair": "yes",
+    "wikidata": "Q37155263"
+   }
+  },
+  {
+   "type": "way",
+   "id": 189995872,
+   "center": {
+    "lat": 46.4402471,
+    "lon": 11.136621
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Teatro Fondo"
+   }
+  },
+  {
+   "type": "way",
+   "id": 407734097,
+   "center": {
+    "lat": 46.1595004,
+    "lon": 10.7661105
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "check_date:opening_hours": "2026-08-23",
+    "contact:facebook": "https://www.facebook.com/CinemaPalaDolomitiPinzolo",
+    "name": "Paladolomiti",
+    "opening_hours:signed": "no",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1391725281,
+   "center": {
+    "lat": 45.8482171,
+    "lon": 10.5817857
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema oratorio Concordia"
+   }
+  }
+ ]
+}

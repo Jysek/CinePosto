@@ -1,0 +1,112 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T16:42:28Z",
+  "timestamp_areas_base": "2026-12-08T12:49:35Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 372793690,
+   "lat": 45.8315629,
+   "lon": 7.7262714,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Sant'Anna",
+    "opening_hours": "\"Apre in basa alla programmazione e alla stagione con spettacoli alle 17.30 o alle 21.00\""
+   }
+  },
+  {
+   "type": "node",
+   "id": 1270415684,
+   "lat": 45.7394343,
+   "lon": 7.3199007,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinéma Théâtre de la Ville"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1729271446,
+   "lat": 45.6615374,
+   "lon": 7.6934133,
+   "tags": {
+    "addr:city": "Verres",
+    "addr:country": "IT",
+    "addr:housenumber": "1",
+    "addr:postcode": "11029",
+    "addr:street": "Via Stazione",
+    "amenity": "cinema",
+    "name": "Cinema Ideal",
+    "phone": "+39 0125 929412"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1842637099,
+   "lat": 45.6083924,
+   "lon": 7.3553116,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Grivola",
+    "old_name": "Gran Paradiso"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1984398245,
+   "lat": 45.7408425,
+   "lon": 7.3665053,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinelandia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2387376837,
+   "lat": 45.7496218,
+   "lon": 7.6500337,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Auditorium",
+    "website": "https://www.vogliadicinema.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3110756774,
+   "lat": 45.7916135,
+   "lon": 6.9699299,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3722861892,
+   "lat": 45.8291262,
+   "lon": 6.9498209,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Sala Cinema delle Alpi"
+   }
+  },
+  {
+   "type": "way",
+   "id": 153360855,
+   "center": {
+    "lat": 45.7140325,
+    "lon": 6.9507186
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Sala manifestazioni Arly"
+   }
+  }
+ ]
+}

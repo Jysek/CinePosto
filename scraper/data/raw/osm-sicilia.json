@@ -1,0 +1,1554 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T17:10:52Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 267186897,
+   "lat": 38.124304,
+   "lon": 13.346234,
+   "tags": {
+    "amenity": "cinema",
+    "created_by": "Potlatch 0.9b",
+    "name": "Cineteatro Dante",
+    "name:en": "Filmtheatre Dante"
+   }
+  },
+  {
+   "type": "node",
+   "id": 268695044,
+   "lat": 38.1246772,
+   "lon": 13.35697,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:housenumber": "160",
+    "addr:postcode": "90139",
+    "addr:street": "Via Emerico Amari",
+    "amenity": "cinema",
+    "contact:facebook": "al.politeama",
+    "name": "Al Politeama Multisala",
+    "phone": "+39 091 274 7799",
+    "website": "https://alpoliteama.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 277642730,
+   "lat": 38.136838,
+   "lon": 13.345546,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:housenumber": "5",
+    "addr:postcode": "90144",
+    "addr:street": "Via Luigi Pirandello",
+    "amenity": "cinema",
+    "contact:facebook": "cinemaaristonpalermo",
+    "name": "Cinema Ariston",
+    "phone": "+39 091 625 8547",
+    "website": "http://www.arlecchinoariston.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 297883789,
+   "lat": 37.5157793,
+   "lon": 15.0803561,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Arena Adua",
+    "operator": "G. e G. srl",
+    "phone": "+39 392 1598411",
+    "website": "https://cinemamodernomascalucia.com/cinema-arena-adua/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 316514588,
+   "lat": 37.5848889,
+   "lon": 15.1053238,
+   "tags": {
+    "addr:floor": "0",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "check_date": "2026-03-21",
+    "cinema:3D": "yes",
+    "drive_in": "no",
+    "internet_access": "no",
+    "level": "0",
+    "name": "Multiplex Cinestar",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+39 095 7515163",
+    "ref:vatin": "IT04419410875",
+    "screen": "9",
+    "website": "https://www.cinestarweb.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 317492309,
+   "lat": 37.578283,
+   "lon": 15.0939255,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Centrale",
+    "operator": "G. e G. srl",
+    "phone": "+39 095 6174628",
+    "website": "https://cinemamodernomascalucia.com/cinema-centrale/",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 412327779,
+   "lat": 38.0766248,
+   "lon": 13.4462085,
+   "tags": {
+    "addr:housenumber": "442",
+    "addr:postcode": "90039",
+    "addr:street": "Corso Vittorio Emanuele",
+    "amenity": "cinema",
+    "contact:facebook": "cinemaambassador",
+    "name": "Cine Ambassador",
+    "phone": "+39 091 492761"
+   }
+  },
+  {
+   "type": "node",
+   "id": 454383800,
+   "lat": 36.7863855,
+   "lon": 14.9117338,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Diana"
+   }
+  },
+  {
+   "type": "node",
+   "id": 573760502,
+   "lat": 38.1305287,
+   "lon": 13.345148,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:housenumber": "32",
+    "addr:postcode": "90141",
+    "addr:street": "Via Damiani Almeyda",
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/pages/Cinema-Gaudium/159324224105980",
+    "name": "Cinema Gaudium",
+    "phone": "+39 091 341535",
+    "website": "https://www.cinemagaudium.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 573760503,
+   "lat": 38.1296262,
+   "lon": 13.3448487,
+   "tags": {
+    "addr:housenumber": "60",
+    "addr:street": "Via Terrasanta",
+    "amenity": "cinema",
+    "contact:facebook": "Golden.Palermo",
+    "name": "Cinema Teatro Golden",
+    "name:en": "Filmtheatre Golden",
+    "opening_hours": "\"dipende dagli spettacoli in programma\"",
+    "website": "https://www.cinemateatrogolden.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 618709524,
+   "lat": 38.1068999,
+   "lon": 13.3408104,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:housenumber": "12",
+    "addr:postcode": "90129",
+    "addr:street": "Via Cuba",
+    "amenity": "cinema",
+    "contact:facebook": "marconicinema",
+    "name": "Cinema Multisala Marconi",
+    "phone": "+39 091 421574",
+    "ref:vatin": "IT06100940821",
+    "screen": "2",
+    "website": "https://www.cinemarconipalermo.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 877283753,
+   "lat": 36.8659992,
+   "lon": 14.7627003,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Nuovo Cineteatro Aurora"
+   }
+  },
+  {
+   "type": "node",
+   "id": 881239511,
+   "lat": 37.7995737,
+   "lon": 12.4325101,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Centrale"
+   }
+  },
+  {
+   "type": "node",
+   "id": 962993052,
+   "lat": 37.314758,
+   "lon": 13.5705508,
+   "tags": {
+    "addr:city": "Agrigento",
+    "addr:postcode": "92100",
+    "addr:street": "Via Venticinque Aprile",
+    "amenity": "cinema",
+    "name": "Cinema multisala Ciak"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1913916305,
+   "lat": 37.3114583,
+   "lon": 13.58651,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cine Astor",
+    "wikidata": "Q36673798"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1913919134,
+   "lat": 37.3018553,
+   "lon": 13.5948953,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Concordia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1913933924,
+   "lat": 37.2889076,
+   "lon": 13.5292238,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema multisala Mezzano"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1956586420,
+   "lat": 37.4625706,
+   "lon": 14.95988,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Midtown 2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2002700577,
+   "lat": 37.7260687,
+   "lon": 15.1807877,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cineteatro Garibaldi"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2324552406,
+   "lat": 36.9207324,
+   "lon": 14.7269444,
+   "tags": {
+    "amenity": "cinema",
+    "closed": "2008",
+    "name": "Cinema La Licata"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2351946827,
+   "lat": 37.2283961,
+   "lon": 14.5237087,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Artanis"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2397539469,
+   "lat": 36.9234744,
+   "lon": 14.7197909,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Lumière"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2560793526,
+   "lat": 36.763452,
+   "lon": 14.635511,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cine-Arena"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2942539216,
+   "lat": 37.9876075,
+   "lon": 13.8856137,
+   "tags": {
+    "addr:city": "Campofelice di Roccella",
+    "addr:housenumber": "38a",
+    "addr:postcode": "90010",
+    "addr:street": "Viale della Provincia",
+    "amenity": "cinema",
+    "name": "Arena Re"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3120571791,
+   "lat": 38.1830394,
+   "lon": 15.5531034,
+   "tags": {
+    "addr:housenumber": "70",
+    "addr:postcode": "98123",
+    "addr:street": "Via Nino Bixio",
+    "amenity": "cinema",
+    "min_age": "18",
+    "name": "Cine Capitol"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3232369112,
+   "lat": 36.9291659,
+   "lon": 14.7203238,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cine Teatro Don Bosco"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3404942513,
+   "lat": 38.1897837,
+   "lon": 15.5548369,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Apollo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3404942516,
+   "lat": 38.18846,
+   "lon": 15.5535887,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Lux"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3483720080,
+   "lat": 38.1522255,
+   "lon": 13.332742,
+   "tags": {
+    "amenity": "cinema",
+    "email": "king@eplanetcinemas.it",
+    "name": "Eplanet King",
+    "phone": "+39 091 6788406",
+    "website": "https://www.eplanetcinemas.it/programmazione/?localid=5487"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3719711777,
+   "lat": 37.079898,
+   "lon": 14.2095104,
+   "tags": {
+    "addr:housenumber": "2",
+    "addr:postcode": "93012",
+    "addr:street": "Via Pandino",
+    "amenity": "cinema",
+    "contact:city": "Gela",
+    "contact:email": "info@cineteatroantidoto.it",
+    "contact:housenumber": "2",
+    "contact:phone": "+39 0933 822707",
+    "contact:postcode": "93012",
+    "contact:street": "Via Pandino",
+    "name": "Cine Teatro Antidoto",
+    "ref:vatin": "IT01486260852",
+    "website": "http://cineteatroantidoto.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3730965262,
+   "lat": 38.1396001,
+   "lon": 13.3442944,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:housenumber": "25",
+    "addr:postcode": "90144",
+    "addr:street": "Via Francesco Paolo di Blasi",
+    "amenity": "cinema",
+    "contact:facebook": "cineteatroluxpalermo",
+    "name": "Cineteatro Lux",
+    "phone": "+39 091 784 2239",
+    "website": "https://luxcineteatro.wixsite.com/luxcineteatro"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3826590511,
+   "lat": 38.0380447,
+   "lon": 14.0218366,
+   "tags": {
+    "addr:city": "Cefalù",
+    "addr:housenumber": "65",
+    "addr:postcode": "90015",
+    "addr:street": "Corso Ruggero",
+    "amenity": "cinema",
+    "check_date": "2022-11-12",
+    "email": "info@cinemadifrancesca.it",
+    "name": "Cinema Di Francesca",
+    "phone": "+39 0921923330",
+    "website": "https://www.cinemadifrancesca.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4285087181,
+   "lat": 38.1365113,
+   "lon": 15.521837,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "name": "Uci Cinemas",
+    "website": "https://www.ucicinemas.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4578766489,
+   "lat": 38.2569,
+   "lon": 15.6058721,
+   "tags": {
+    "addr:housenumber": "240",
+    "addr:street": "Via Consolare Pompea",
+    "amenity": "cinema",
+    "name": "Multisala Iris",
+    "phone": "+39 090 395332",
+    "website": "https://www.multisalairis.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4866215899,
+   "lat": 38.0797172,
+   "lon": 13.5142501,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Nuovo Capitol"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4866215901,
+   "lat": 38.0795124,
+   "lon": 13.5143011,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cineteatro Multisala Roma"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4936242075,
+   "lat": 36.9067756,
+   "lon": 15.1357953,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Arena Odeon"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5253605377,
+   "lat": 36.7257456,
+   "lon": 14.8458767,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Giardino"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5305600672,
+   "lat": 38.1606745,
+   "lon": 14.8428485,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Alter Cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5353578164,
+   "lat": 38.1198118,
+   "lon": 13.3581258,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:housenumber": "8",
+    "addr:postcode": "90134",
+    "addr:street": "Piazza Giuseppe Verdi",
+    "amenity": "cinema",
+    "contact:facebook": "Cinema-Rouge-et-Noir-546301532104613",
+    "name": "Cinema Rouge et noir",
+    "phone": "+39 091 324651",
+    "website": "https://www.rougeetnoirpalermo.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5469824430,
+   "lat": 38.0792062,
+   "lon": 13.5091239,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Nuovo Excelsior"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5579847852,
+   "lat": 37.4907422,
+   "lon": 14.0633905,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Multisala Teatro Rosso di San Secondo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6302986138,
+   "lat": 38.1451717,
+   "lon": 13.3467461,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:housenumber": "12",
+    "addr:postcode": "90143",
+    "addr:street": "Via Imperatore Federico",
+    "amenity": "cinema",
+    "name": "Cine Arlecchino",
+    "phone": "+39 091 362660",
+    "website": "http://arlecchinoariston.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6383476999,
+   "lat": 38.1368355,
+   "lon": 14.9662898,
+   "tags": {
+    "addr:city": "Patti",
+    "addr:housenumber": "85",
+    "addr:postcode": "98066",
+    "addr:street": "Via Venti Settembre",
+    "amenity": "cinema",
+    "cinema:3D": "yes",
+    "name": "Cinema Tyndaris",
+    "phone": "+39 0941 22566",
+    "website": "https://www.cinematyndaris.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6782852526,
+   "lat": 38.1864237,
+   "lon": 15.2670707,
+   "tags": {
+    "amenity": "cinema",
+    "email": "info@thescreen.it",
+    "name": "The Screen Cinemas",
+    "start_date": "2019-08-07",
+    "website": "http://www.thescreen.it/milazzo/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7132143184,
+   "lat": 38.1416457,
+   "lon": 13.3408677,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:housenumber": "38",
+    "addr:postcode": "90144",
+    "addr:street": "Via Giorgio Boris Giuliano",
+    "amenity": "cinema",
+    "contact:facebook": "cityplextiffany",
+    "name": "Cityplex Tiffany",
+    "phone": "+39 091 307006",
+    "website": "https://cityplexpalermo.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7132152499,
+   "lat": 38.1570312,
+   "lon": 13.325654,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:housenumber": "358",
+    "addr:postcode": "90146",
+    "addr:street": "Viale Strasburgo",
+    "amenity": "cinema",
+    "contact:facebook": "cityplexmetropolitan",
+    "contact:instagram": "cityplexmetropolitan",
+    "name": "Cityplex Metropolitan",
+    "phone": "+39 091 688 7513",
+    "screen": "5",
+    "website": "https://cityplexpalermo.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7142303570,
+   "lat": 38.0819767,
+   "lon": 13.358383,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:housenumber": "7",
+    "addr:postcode": "90125",
+    "addr:street": "Via Rossa Guido",
+    "amenity": "cinema",
+    "contact:facebook": "cineteatrocolosseum",
+    "name": "Cineteatro Colosseum",
+    "phone": "+39 091 442265",
+    "theatre": "yes",
+    "website": "https://cineteatrocolosseum.wixsite.com/colosseum"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7142313335,
+   "lat": 38.0902824,
+   "lon": 13.4125087,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:postcode": "90124",
+    "addr:street": "Via Filipo Pecoraino",
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "contact:facebook": "ucicinemasitalia",
+    "contact:instagram": "ucicinemasit",
+    "contact:twitter": "UCI_Cinemas",
+    "name": "UCI Cinemas Palermo",
+    "phone": "+39 892 960",
+    "screen": "7",
+    "website": "https://www.ucicinemas.it/cinema/sicilia/palermo/uci-cinemas-palermo/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7142329394,
+   "lat": 38.1870349,
+   "lon": 13.2897768,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:housenumber": "177",
+    "addr:postcode": "90147",
+    "addr:street": "Via Tommaso Natale",
+    "amenity": "cinema",
+    "contact:facebook": "cineauroraigiea",
+    "name": "Cinema Multisala Aurora",
+    "phone": "+39 091 533192",
+    "website": "https://www.auroramultisalapalermo.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7563897893,
+   "lat": 36.7660219,
+   "lon": 11.9725751,
+   "tags": {
+    "addr:city": "Scauri (Pantelleria)",
+    "addr:housenumber": "30",
+    "addr:postcode": "91017",
+    "addr:street": "Via Padre Piccirilli",
+    "alt_name": "Cinema San Gaetano",
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/cinemapantelleria/",
+    "contact:mobile": "+39 331 748 8817",
+    "name": "Cineteatro San Gaetano",
+    "theatre": "yes",
+    "theatre:type": "stage",
+    "website": "https://www.cinemapantelleria.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8866283725,
+   "lat": 38.2569385,
+   "lon": 15.6055105,
+   "tags": {
+    "addr:city": "Messina",
+    "amenity": "cinema",
+    "name": "Area Iris",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8951993917,
+   "lat": 37.5098769,
+   "lon": 15.0857855,
+   "tags": {
+    "amenity": "cinema",
+    "email": "lopo@eplanetcinemas.it",
+    "name": "Eplanet Lo Pò",
+    "website": "https://www.eplanetcinemas.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8957972929,
+   "lat": 37.5164867,
+   "lon": 15.0809046,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Arena Corsaro"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9007315760,
+   "lat": 37.5064577,
+   "lon": 15.0936551,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cine King",
+    "wikidata": "Q37155397"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9684038604,
+   "lat": 38.1338587,
+   "lon": 13.3017269,
+   "tags": {
+    "amenity": "cinema",
+    "email": "latorre@eplanetcinemas.it",
+    "name": "Eplanet La Torre",
+    "website": "https://www.eplanetcinemas.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9684038606,
+   "lat": 37.3871137,
+   "lon": 13.7698111,
+   "tags": {
+    "amenity": "cinema",
+    "email": "levigne@eplanetcinemas.it",
+    "name": "Eplanet Le Vigne",
+    "website": "https://www.eplanetcinemas.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9764164273,
+   "lat": 38.1108449,
+   "lon": 13.3646768,
+   "tags": {
+    "addr:city": "Palermo",
+    "addr:housenumber": "25",
+    "addr:postcode": "90133",
+    "addr:street": "Via Maqueda",
+    "amenity": "cinema",
+    "name": "Cinema Orfeo",
+    "wikidata": "Q37164957"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10604810015,
+   "lat": 37.9285718,
+   "lon": 14.363844,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Comunale Falcone e Borsellino"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10657251951,
+   "lat": 37.6786639,
+   "lon": 12.7921821,
+   "tags": {
+    "addr:city": "Castelvetrano",
+    "addr:housenumber": "6",
+    "addr:postcode": "91022",
+    "addr:province": "Trapani",
+    "addr:street": "Via Vespri",
+    "amenity": "cinema",
+    "name": "cinema marconi"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10735719558,
+   "lat": 37.6113923,
+   "lon": 15.1674145,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Spadaro",
+    "website": "https://www.cinemaspadaro.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10940190347,
+   "lat": 37.7849696,
+   "lon": 14.5984375,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11147894729,
+   "lat": 37.1917944,
+   "lon": 13.76187,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Nuovo Cineteatro Chiaramonte"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11229697428,
+   "lat": 36.9466078,
+   "lon": 14.5249115,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Multisala Golden"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11347992944,
+   "lat": 37.7479159,
+   "lon": 13.6001408,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cine Teatro Ideal"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11556867882,
+   "lat": 38.0158683,
+   "lon": 12.506474,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema King",
+    "survey:date": "2024-01-27",
+    "wheelchair": "limited",
+    "wikidata": "Q37172216"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11892462941,
+   "lat": 37.5359957,
+   "lon": 14.9333985,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema",
+    "ref": "33"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13108870491,
+   "lat": 37.510535,
+   "lon": 13.0842348,
+   "tags": {
+    "amenity": "cinema",
+    "indoor": "no",
+    "name": "Badia Grande Multisala"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13157097477,
+   "lat": 36.7137982,
+   "lon": 15.0878374,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Politeama",
+    "phone": "+39 389 8065157"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13398022126,
+   "lat": 38.0192335,
+   "lon": 12.5232916,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Royal"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13760588201,
+   "lat": 38.0202947,
+   "lon": 12.526475,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2026-04-25",
+    "name": "Diana"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13901504403,
+   "lat": 37.6511047,
+   "lon": 12.5889446,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14079058852,
+   "lat": 37.7263563,
+   "lon": 15.1824199,
+   "tags": {
+    "addr:city": "Giarre",
+    "addr:housenumber": "45",
+    "addr:postcode": "95014",
+    "addr:street": "Via Alcide De Gasperi",
+    "amenity": "cinema",
+    "name": "Cinema Eden"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14150171090,
+   "lat": 37.2625285,
+   "lon": 15.1415902,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14234010598,
+   "lat": 38.0146833,
+   "lon": 12.5104799,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2026-09-30",
+    "name": "Ariston"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14337133312,
+   "lat": 38.0845349,
+   "lon": 13.5319829,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Arena Paradiso"
+   }
+  },
+  {
+   "type": "way",
+   "id": 34849586,
+   "center": {
+    "lat": 37.6511175,
+    "lon": 12.5912399
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Grillo"
+   }
+  },
+  {
+   "type": "way",
+   "id": 34849587,
+   "center": {
+    "lat": 37.6501397,
+    "lon": 12.5923408
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Eden"
+   }
+  },
+  {
+   "type": "way",
+   "id": 35035689,
+   "center": {
+    "lat": 37.6131782,
+    "lon": 15.1647247
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "check_date:opening_hours": "2024-03-06",
+    "name": "Margherita Multisala",
+    "opening_hours:signed": "no",
+    "website": "http://www.margheritamultisala.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 49134890,
+   "center": {
+    "lat": 37.5428152,
+    "lon": 14.9544287
+   },
+   "tags": {
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "building": "yes",
+    "name": "The Space Cinema"
+   }
+  },
+  {
+   "type": "way",
+   "id": 71911794,
+   "center": {
+    "lat": 38.0777403,
+    "lon": 13.502614
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "building:levels": "4",
+    "name": "Supercinema Bagheria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 74268248,
+   "center": {
+    "lat": 37.5110543,
+    "lon": 15.0888024
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Arena Argentina",
+    "operator": "cinestudio SRL",
+    "ref:vatin": "IT04493970877"
+   }
+  },
+  {
+   "type": "way",
+   "id": 75031831,
+   "center": {
+    "lat": 37.7249309,
+    "lon": 12.5157753
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 77743356,
+   "center": {
+    "lat": 37.6135826,
+    "lon": 15.0782638
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cineteatro Metropolitan"
+   }
+  },
+  {
+   "type": "way",
+   "id": 88669721,
+   "center": {
+    "lat": 37.5178172,
+    "lon": 15.0885534
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "email": "ariston@eplanetcinemas.it",
+    "name": "Eplanet Ariston",
+    "website": "https://www.eplanetcinemas.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 121751538,
+   "center": {
+    "lat": 37.5356276,
+    "lon": 15.0952338
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "contact:facebook": "eplanetcinemacatania",
+    "email": "catania@eplanetcinemas.it",
+    "name": "Eplanet Catania",
+    "phone": "+39 095 334 866",
+    "website": "https://www.eplanetcinemas.it"
+   }
+  },
+  {
+   "type": "way",
+   "id": 179467855,
+   "center": {
+    "lat": 37.4766951,
+    "lon": 15.0125995
+   },
+   "tags": {
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "brand:wikipedia": "it:United Cinemas International",
+    "building": "yes",
+    "name": "Uci Cinemas",
+    "opening_hours": "Mo-Fr 00:00-01:30,16:30-24:00; Sa,Su 00:00-01:30,14:30-24:00"
+   }
+  },
+  {
+   "type": "way",
+   "id": 211466194,
+   "center": {
+    "lat": 36.9978589,
+    "lon": 14.6059517
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 226525843,
+   "center": {
+    "lat": 37.2334468,
+    "lon": 14.5151084
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Multisala Politeama"
+   }
+  },
+  {
+   "type": "way",
+   "id": 233083574,
+   "center": {
+    "lat": 37.5724632,
+    "lon": 15.0516404
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Moderno",
+    "operator": "G. e G. srl",
+    "phone": "+39 095 6174628",
+    "website": "https://cinemamodernomascalucia.com/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 239080138,
+   "center": {
+    "lat": 37.0829605,
+    "lon": 15.2926767
+   },
+   "tags": {
+    "amenity": "cinema",
+    "email": "vasquez@eplanetcinemas.it",
+    "name": "Eplanet Vasquez",
+    "website": "https://www.eplanetcinemas.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 255378666,
+   "center": {
+    "lat": 37.068266,
+    "lon": 14.2508484
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "capacity": "772",
+    "contact:phone": "+39 0933 924461",
+    "email": "hollywood@eplanetcinemas.it",
+    "name": "Eplanet Hollywood",
+    "old_name": "Cine Teatro Royal",
+    "ref:vatin": "IT01892430859",
+    "website": "https://www.eplanetcinemas.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 258020955,
+   "center": {
+    "lat": 37.5659556,
+    "lon": 14.8991829
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cine Teatro Excelsior"
+   }
+  },
+  {
+   "type": "way",
+   "id": 286837675,
+   "center": {
+    "lat": 37.4042822,
+    "lon": 13.6187964
+   },
+   "tags": {
+    "addr:city": "Aragona",
+    "addr:postcode": "92021",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Ex Cinema Cav. Raimondo Salamone"
+   }
+  },
+  {
+   "type": "way",
+   "id": 288011950,
+   "center": {
+    "lat": 37.4043786,
+    "lon": 13.6179096
+   },
+   "tags": {
+    "addr:city": "Aragona",
+    "addr:postcode": "92021",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "ex Cinema Astor",
+    "opening_hours": "\"Non in attività\""
+   }
+  },
+  {
+   "type": "way",
+   "id": 317811687,
+   "center": {
+    "lat": 38.1185677,
+    "lon": 13.3376002
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "building:levels": "1",
+    "contact:facebook": "Cinema-De-Seta",
+    "name": "Cinema De Seta"
+   }
+  },
+  {
+   "type": "way",
+   "id": 394688776,
+   "center": {
+    "lat": 37.0931318,
+    "lon": 15.2109099
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cine teatro Aurora"
+   }
+  },
+  {
+   "type": "way",
+   "id": 420361225,
+   "center": {
+    "lat": 36.7878539,
+    "lon": 14.5220939
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Arena Giardino d'Estate",
+    "operator": "G. e G. Teatri Arena Srl",
+    "ref:vatin": "IT01196220881",
+    "screen": "1",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 509500784,
+   "center": {
+    "lat": 37.2392646,
+    "lon": 15.2216772
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Cinema La Ferla",
+    "phone": "+39 352 0624180",
+    "roof:levels": "0",
+    "roof:shape": "gabled",
+    "website": "https://www.cinemalaferla.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 551322582,
+   "center": {
+    "lat": 37.6473605,
+    "lon": 14.3968886
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Evolution"
+   }
+  },
+  {
+   "type": "way",
+   "id": 598105177,
+   "center": {
+    "lat": 38.156689,
+    "lon": 14.7388357
+   },
+   "tags": {
+    "addr:city": "Capo d'Orlando",
+    "addr:housenumber": "112a",
+    "addr:postcode": "98071",
+    "addr:street": "Lungomare Andrea Doria",
+    "alt_name": "Multimedia",
+    "amenity": "cinema",
+    "building": "yes",
+    "contact:facebook": "cinemamultimedia.it",
+    "name": "Cineteatro Rosso Di San Secondo",
+    "phone": "+39 0941 913019",
+    "website": "https://www.cinemamultimedia.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 749463921,
+   "center": {
+    "lat": 37.5668128,
+    "lon": 14.2777533
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cine Teatro Grivi",
+    "opening_hours": "Mo-Sa 18:00-23:00",
+    "screen": "2",
+    "website": "https://www.cinemagrivi.it/",
+    "wheelchair": "yes",
+    "wikidata": "Q133466243"
+   }
+  },
+  {
+   "type": "way",
+   "id": 952409750,
+   "center": {
+    "lat": 38.8075223,
+    "lon": 15.2342034
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "layer": "1",
+    "name": "Villaggio Stromboli Cinema sotto le stelle"
+   }
+  },
+  {
+   "type": "way",
+   "id": 975726323,
+   "center": {
+    "lat": 38.0016242,
+    "lon": 12.9551806
+   },
+   "tags": {
+    "addr:city": "Alcamo",
+    "addr:housenumber": "22",
+    "addr:postcode": "91011",
+    "addr:street": "Via San Gaetano",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Starplace Multisala",
+    "phone": "+39 0924 21766",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1103917952,
+   "center": {
+    "lat": 37.2944714,
+    "lon": 14.8462672
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Metropol"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1125028774,
+   "center": {
+    "lat": 37.3619131,
+    "lon": 13.8522393
+   },
+   "tags": {
+    "addr:city": "Canicattì",
+    "addr:housenumber": "25",
+    "addr:postcode": "92024",
+    "addr:province": "Agrigento",
+    "addr:street": "Via Rosolino Pilo",
+    "amenity": "cinema",
+    "architect": "Caronia",
+    "building": "theatre",
+    "name": "Cine Teatro Odeon",
+    "wikidata": "Q56476968"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1326492723,
+   "center": {
+    "lat": 38.1449537,
+    "lon": 15.2107912
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "cinema",
+    "name": "Cinema Nuovo Corallo"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1408147400,
+   "center": {
+    "lat": 37.9873465,
+    "lon": 13.6980056
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cine Teatro Eden"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1425949962,
+   "center": {
+    "lat": 36.6839501,
+    "lon": 15.1331203
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cine Teatro Salvatore Gozzo",
+    "source:name": "Delibera GM n. 20/2020"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1481607081,
+   "center": {
+    "lat": 38.0797237,
+    "lon": 13.5143353
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1558207846,
+   "center": {
+    "lat": 37.7287136,
+    "lon": 15.2053111
+   },
+   "tags": {
+    "addr:housenumber": "243;245",
+    "addr:street": "Via Antonio Gramsci",
+    "amenity": "cinema",
+    "name": "Arena Giardino",
+    "outdoor": "yes",
+    "seasonal": "summer"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1585096787,
+   "center": {
+    "lat": 36.8823716,
+    "lon": 14.6816698
+   },
+   "tags": {
+    "amenity": "cinema",
+    "branch": "Ragusa",
+    "name": "Madison Cinemas",
+    "phone": "+39 0932 1836176",
+    "website": "https://madisoncinemas.it/"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 5896407,
+   "center": {
+    "lat": 37.9812477,
+    "lon": 12.9683414
+   },
+   "tags": {
+    "addr:city": "Alcamo",
+    "addr:postcode": "91011",
+    "addr:street": "Corso Sei Aprile",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Esperia",
+    "type": "multipolygon"
+   }
+  }
+ ]
+}

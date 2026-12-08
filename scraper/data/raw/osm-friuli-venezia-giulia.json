@@ -1,0 +1,392 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T16:52:40Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 255711607,
+   "lat": 45.652488,
+   "lon": 13.7829029,
+   "tags": {
+    "addr:city": "Trieste",
+    "addr:housenumber": "30",
+    "addr:postcode": "34125",
+    "addr:street": "Viale Venti Settembre",
+    "amenity": "cinema",
+    "name": "Cinema Nazionale"
+   }
+  },
+  {
+   "type": "node",
+   "id": 314394320,
+   "lat": 45.6349542,
+   "lon": 13.7803713,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "brand:wikipedia": "it:The Space Cinema",
+    "cinema:3D": "yes",
+    "drive_in": "no",
+    "email": "multicinema.trieste@thespacecinema.it",
+    "name": "The Space Cinema",
+    "operator": "The Space Cinema",
+    "phone": "+39 892 111",
+    "screen": "7",
+    "website": "https://www.thespacecinema.it/portal/en/default/cinema/trieste"
+   }
+  },
+  {
+   "type": "node",
+   "id": 314396371,
+   "lat": 45.6522097,
+   "lon": 13.7825503,
+   "tags": {
+    "addr:city": "Trieste",
+    "addr:housenumber": "37",
+    "addr:postcode": "34126",
+    "addr:street": "Viale Venti Settembre",
+    "amenity": "cinema",
+    "name": "Cinema d'essai Federico Fellini"
+   }
+  },
+  {
+   "type": "node",
+   "id": 316495408,
+   "lat": 45.9455772,
+   "lon": 13.6256299,
+   "tags": {
+    "addr:housenumber": "41",
+    "addr:street": "Piazza della Vittoria",
+    "amenity": "cinema",
+    "name": "Kinemax Gorizia / Gorica",
+    "website": "https://www.kinemax.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 343320780,
+   "lat": 45.6413783,
+   "lon": 13.7552326,
+   "tags": {
+    "addr:city": "Trieste",
+    "addr:housenumber": "14",
+    "addr:postcode": "34123",
+    "addr:street": "Viale Romolo Gessi",
+    "amenity": "cinema",
+    "name": "Cinema Ariston"
+   }
+  },
+  {
+   "type": "node",
+   "id": 527332536,
+   "lat": 46.0215574,
+   "lon": 13.2853646,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "name": "The Space"
+   }
+  },
+  {
+   "type": "node",
+   "id": 630794527,
+   "lat": 46.0698615,
+   "lon": 13.2497801,
+   "tags": {
+    "amenity": "cinema",
+    "min_age": "18",
+    "name": "Cinema Diana"
+   }
+  },
+  {
+   "type": "node",
+   "id": 795959692,
+   "lat": 46.0647909,
+   "lon": 13.2291118,
+   "tags": {
+    "addr:housenumber": "33",
+    "addr:postcode": "33100",
+    "addr:street": "Via Fabio Asquini",
+    "amenity": "cinema",
+    "contact:phone": "+39 0432 204933",
+    "email": "cec@cecudine.org",
+    "name": "Visionario",
+    "opening_hours": "Mo-Su 14:30-22:00",
+    "website": "https://visionario.movie/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1119814211,
+   "lat": 46.0616254,
+   "lon": 13.2325812,
+   "tags": {
+    "addr:housenumber": "8",
+    "addr:postcode": "33100",
+    "addr:street": "Via Poscolle",
+    "amenity": "cinema",
+    "check_date": "2025-11-19",
+    "contact:phone": "+39 0432 227798",
+    "email": "cec@cecudine.org",
+    "name": "Centrale",
+    "opening_hours": "Mo-Su 14:45-22:00",
+    "website": "https://visionario.movie/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1309384861,
+   "lat": 45.962851,
+   "lon": 12.6529162,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Don Bosco"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1822587745,
+   "lat": 45.6530741,
+   "lon": 13.7829718,
+   "tags": {
+    "addr:city": "Trieste",
+    "addr:housenumber": "8",
+    "addr:postcode": "34125",
+    "addr:street": "Via Giotto",
+    "amenity": "cinema",
+    "name": "Cinema Giotto"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1822587746,
+   "lat": 45.6521118,
+   "lon": 13.7820727,
+   "tags": {
+    "addr:city": "Trieste",
+    "addr:housenumber": "35",
+    "addr:postcode": "34126",
+    "addr:street": "Viale Venti Settembre",
+    "amenity": "cinema",
+    "name": "Cinema Ambasciatori"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2414220134,
+   "lat": 45.6462406,
+   "lon": 13.7655868,
+   "tags": {
+    "addr:housenumber": "2a",
+    "addr:postcode": "34124",
+    "addr:street": "Via dei Fabbri",
+    "amenity": "cinema",
+    "name": "Ariston dei Fabbri",
+    "phone": "+39 040 302193",
+    "website": "http://www.aristontrieste.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3427386912,
+   "lat": 46.1692945,
+   "lon": 12.7096386,
+   "tags": {
+    "addr:city": "Maniago",
+    "addr:postcode": "33085",
+    "addr:street": "Via Regina Elena",
+    "amenity": "cinema",
+    "name": "Cinema Manzoni"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6810005059,
+   "lat": 46.0852934,
+   "lon": 13.1831449,
+   "tags": {
+    "amenity": "cinema",
+    "level": "2",
+    "name": "Cine Città Fiera"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12905395945,
+   "lat": 46.0865646,
+   "lon": 13.2342789,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2025-06-11"
+   }
+  },
+  {
+   "type": "way",
+   "id": 36016507,
+   "center": {
+    "lat": 46.4050996,
+    "lon": 13.0138403
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "height": "14 m",
+    "it:fvg:ctrn:code": "4AED",
+    "it:fvg:ctrn:revision": "1A0",
+    "name": "Cinema Teatro \"David\"",
+    "opening_hours": "closed",
+    "website": "http://www.cinemadavid.it",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 36037063,
+   "center": {
+    "lat": 46.2769414,
+    "lon": 13.1393866
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "height": "16 m",
+    "it:fvg:ctrn:code": "4AED",
+    "it:fvg:ctrn:revision": "1A0",
+    "name": "Cinema Teatro Sociale"
+   }
+  },
+  {
+   "type": "way",
+   "id": 36266041,
+   "center": {
+    "lat": 45.9456581,
+    "lon": 12.7227918
+   },
+   "tags": {
+    "addr:city": "Fiume Veneto",
+    "addr:housenumber": "51",
+    "addr:postcode": "33080",
+    "addr:street": "Via Maestri del Lavoro",
+    "amenity": "cinema",
+    "brand": "Notorius",
+    "building": "yes",
+    "height": "13 m",
+    "it:fvg:ctrn:code": "4AED",
+    "it:fvg:ctrn:revision": "1AN",
+    "name": "Notorius Cinemas",
+    "old_name": "UCI Cinemas",
+    "screen": "9",
+    "start_date": "2026-11-16",
+    "was:brand": "UCI",
+    "was:name": "UCI Cinemas",
+    "website": "https://www.notoriouscinemas.it/fiumeveneto/index.php"
+   }
+  },
+  {
+   "type": "way",
+   "id": 36706225,
+   "center": {
+    "lat": 45.6868245,
+    "lon": 13.1336822
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "retail",
+    "it:fvg:ctrn:code": "4AED",
+    "it:fvg:ctrn:revision": "1A0",
+    "name": "Cinecity"
+   }
+  },
+  {
+   "type": "way",
+   "id": 173453512,
+   "center": {
+    "lat": 45.7971577,
+    "lon": 13.5238654
+   },
+   "tags": {
+    "addr:housenumber": "54",
+    "addr:postcode": "34074",
+    "addr:street": "Via Grado",
+    "amenity": "cinema",
+    "building": "cinema",
+    "check_date": "2026-05-15",
+    "cinema:3D": "yes",
+    "height": "13 m",
+    "it:fvg:ctrn:code": "4AED",
+    "it:fvg:ctrn:revision": "1AN",
+    "name": "Kinemax Monfalcone",
+    "operator": "Transmedia S.p.A.",
+    "phone": "+39 0481 712020",
+    "ref:vatin": "IT00461210312",
+    "website": "https://www.kinemax.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 461916871,
+   "center": {
+    "lat": 45.8656122,
+    "lon": 13.4286542
+   },
+   "tags": {
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "check_date": "2025-10-28",
+    "check_date:opening_hours": "2024-10-14",
+    "indoor": "room",
+    "layer": "2",
+    "level": "2",
+    "name": "UCI Cinemas",
+    "opening_hours:signed": "no",
+    "ref": "132",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 538462047,
+   "center": {
+    "lat": 45.9633659,
+    "lon": 12.6571116
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "check_date": "2026-04-25",
+    "height": "14 m",
+    "internet_access": "no",
+    "it:fvg:ctrn:code": "4AED",
+    "it:fvg:ctrn:revision": "1A0",
+    "name": "CinemaZero",
+    "operator": "Associazione Culturale CinemaZero",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "screen": "4"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1082147659,
+   "center": {
+    "lat": 45.6854715,
+    "lon": 13.1306771
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Adventure 5D",
+    "source": "survey"
+   }
+  }
+ ]
+}

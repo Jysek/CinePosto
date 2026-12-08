@@ -770,3 +770,15 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   `legal.js`, conteggi test stantii in `app/overview.md` e `AGENTS.md`, intestazioni di verifica
   ferme al commit precedente) e annotati i due P2 chiusi di passata dal fix. Nessun file di codice
   toccato: gate `N/A`.
+
+- **2026-12-08** ? ciclo `v1-registro-sale`, registro nazionale delle sale. Nuovo
+  `scraper/data/cinemas_master.json` con 1.141 sale su 20 regioni: 26 coperte, 1.078 in
+  attesa, 8 escluse, 29 stagionali. Fonti: MiC DGCA (elenco sale storiche attive, giugno
+  2026: 980 righe, 977 uniche) e OpenStreetMap via Overpass (20 regioni, 1.373 record, una
+  regione alla volta con cache in `scraper/data/raw/`); tabella di supporto comuni ISTAT/ANCI
+  solo per comune/provincia/CAP. Nuovi `scraper/scraper/tools/registry_data.py`,
+  `registry_sources.py`, `registry_merge.py` e il CLI `ingest_cinemas.py` (build, `--check`,
+  dedup); `scraper/tests/test_registry.py` con 43 test. Nessuno scraping dei siti dei cinema.
+  Gate: `ruff check`/`ruff format --check` e `pytest tests/` (598 test) verdi, equivalenti
+  locali di `make lint`/`make test-scraper` perch? Docker non ? disponibile nella sessione;
+  backend N/A. Aggiornati `copertura.md`, `architecture.md` e `index.md`.

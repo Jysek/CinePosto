@@ -1,0 +1,334 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T17:11:51Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 867589445,
+   "lat": 39.2450833,
+   "lon": 9.1627547,
+   "tags": {
+    "addr:city": "Quartucciu",
+    "addr:postcode": "09044",
+    "addr:street": "Via delle Serre",
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "brand:wikipedia": "it:The Space Cinema",
+    "facebook": "https://www.facebook.com/TheSpaceCinemaCagliariQuartucciu",
+    "level": "1",
+    "name": "The Space Cinema",
+    "screen": "13",
+    "website": "https://www.thespacecinema.it/al-cinema/quartucciu"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1388397483,
+   "lat": 39.2171694,
+   "lon": 9.110896,
+   "tags": {
+    "addr:city": "Cagliari",
+    "addr:housenumber": "67",
+    "addr:postcode": "09124",
+    "addr:street": "Via Sassari",
+    "amenity": "cinema",
+    "facebook": "https://www.facebook.com/greenwich.dessai/",
+    "name": "Cinema Greenwich d'essai",
+    "phone": "+39 070 666859",
+    "screen": "2",
+    "website": "http://www.greenwichdessai.org/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1452759826,
+   "lat": 39.2272644,
+   "lon": 9.0977525,
+   "tags": {
+    "addr:city": "Cagliari",
+    "addr:housenumber": "18",
+    "addr:postcode": "09122",
+    "addr:street": "Via Santa Gilla",
+    "amenity": "cinema",
+    "name": "Notorious Cinemas Cagliari",
+    "phone": "+39 070 779 7732",
+    "screen": "8",
+    "website": "https://www.notoriouscinemas.it/cagliari/index.php",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2006430322,
+   "lat": 39.1731436,
+   "lon": 8.5186367,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Supercinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2254697969,
+   "lat": 40.2950593,
+   "lon": 9.586417,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2278931518,
+   "lat": 40.727619,
+   "lon": 8.5637731,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Moderno"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3227058661,
+   "lat": 40.1193765,
+   "lon": 8.8337165,
+   "tags": {
+    "addr:city": "Ilartzi/Ghilarza",
+    "addr:housenumber": "211",
+    "addr:postcode": "09074",
+    "addr:street": "Corso Umberto Primo",
+    "amenity": "cinema",
+    "name": "Cinema Joseph"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3275219840,
+   "lat": 39.9080909,
+   "lon": 8.5880778,
+   "tags": {
+    "addr:city": "Oristano",
+    "addr:housenumber": "1b",
+    "addr:postcode": "09170",
+    "addr:street": "Viale Armando Diaz",
+    "amenity": "cinema",
+    "name": "Cinema Multisala Ariston"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4229657514,
+   "lat": 39.2196446,
+   "lon": 9.1042767,
+   "tags": {
+    "addr:city": "Cagliari",
+    "addr:housenumber": "84",
+    "addr:postcode": "09123",
+    "addr:street": "Viale Trieste",
+    "alt_name": "Cinema Spazio Odissea",
+    "amenity": "cinema",
+    "contact:mobile": "+39 391 137 5730",
+    "facebook": "https://www.facebook.com/spaziodissea/",
+    "name": "Cinema Odissea",
+    "opening_hours": "Mo 09:30-23:30; Tu-Su 17:00-23:30",
+    "phone": "+39 070 8582676",
+    "screen": "2",
+    "source": "Regione Autonoma della Sardegna (www.sardegnageoportale.it)",
+    "website": "https://www.cinemaodissea.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4400790567,
+   "lat": 39.9264073,
+   "lon": 9.6591247,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Garibaldi"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4473484701,
+   "lat": 40.5554389,
+   "lon": 8.3160123,
+   "tags": {
+    "addr:city": "Alghero",
+    "addr:housenumber": "1",
+    "addr:postcode": "07041",
+    "addr:street": "Via Giosuè Carducci",
+    "amenity": "cinema",
+    "name": "Miramare"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4914960017,
+   "lat": 39.3049933,
+   "lon": 9.0666209,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "brand:wikipedia": "it:The Space Cinema",
+    "check_date": "2026-09-08",
+    "internet_access": "no",
+    "level": "3",
+    "name": "The Space Cinema",
+    "opening_hours": "\"Orari di apertura variabili in base agli spettacoli proiettati nelle sale\"",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "screen": "5",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5349328209,
+   "lat": 39.4813926,
+   "lon": 8.9054985,
+   "tags": {
+    "addr:housenumber": "4",
+    "addr:street": "Piazza Italia",
+    "amenity": "cinema",
+    "name": "Cinema Italia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9346811920,
+   "lat": 40.5884221,
+   "lon": 9.0042916,
+   "tags": {
+    "addr:city": "Ozieri",
+    "addr:postcode": "07014",
+    "addr:street": "Largo Oriana Fallaci",
+    "amenity": "cinema",
+    "amenity_1": "theatre",
+    "contact:facebook": "https://www.facebook.com/cineteatroozieri/",
+    "email": "saenaozieri@gmail.com",
+    "name": "Cineteatro Oriana Fallaci",
+    "opening_hours": "Mo-Sa 09:00-00:00; Su 09:00-24:00",
+    "phone": "+39 389 282 4122",
+    "website": "https://cineteatro-orianna-fallaci.business.site/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12198960101,
+   "lat": 41.2419506,
+   "lon": 9.1886311,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13414803625,
+   "lat": 40.900343,
+   "lon": 9.1041733,
+   "tags": {
+    "addr:city": "Tempio Pausania",
+    "addr:housenumber": "2",
+    "addr:postcode": "07029",
+    "addr:street": "Via Asilo",
+    "amenity": "cinema",
+    "name": "CineTempio Teatro Giordo",
+    "opening_hours": "Su",
+    "payment:bancomat": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "website": "https://www.cinetempio.it",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 154981760,
+   "center": {
+    "lat": 39.5387317,
+    "lon": 8.6261011
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Cineteatro murgia"
+   }
+  },
+  {
+   "type": "way",
+   "id": 217558585,
+   "center": {
+    "lat": 40.3273245,
+    "lon": 9.2807111
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Multiplex Prato"
+   }
+  },
+  {
+   "type": "way",
+   "id": 283514820,
+   "center": {
+    "lat": 39.3058172,
+    "lon": 8.5663629
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cineworld Multisala"
+   }
+  },
+  {
+   "type": "way",
+   "id": 565490049,
+   "center": {
+    "lat": 41.2168883,
+    "lon": 9.4150425
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "cinema": "yes",
+    "name": "Cinema all'aperto"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1508965055,
+   "center": {
+    "lat": 39.2875722,
+    "lon": 8.9602687
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Antico Cinema Vittoria"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16806721,
+   "center": {
+    "lat": 40.6506245,
+    "lon": 9.3303411
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema",
+    "type": "multipolygon"
+   }
+  }
+ ]
+}

@@ -15,6 +15,7 @@ WORKDIR /app
 # bind-montato, quindi le modifiche al codice sono attive senza ricostruire l'immagine.
 COPY pyproject.toml ./
 COPY scraper ./scraper
+COPY data ./data
 ARG INSTALL_EXTRAS="[dev]"
 RUN pip install -e ".${INSTALL_EXTRAS}"
 

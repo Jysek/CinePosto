@@ -1,0 +1,478 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T17:00:50Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 75251540,
+   "lat": 42.5218808,
+   "lon": 14.1503445,
+   "tags": {
+    "addr:city": "Montesilvano",
+    "addr:floor": "1",
+    "addr:housenumber": "1",
+    "addr:postcode": "65015",
+    "addr:street": "Viale Alberto D'Andrea",
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "brand:wikipedia": "it:The Space Cinema",
+    "check_date": "2026-05-07",
+    "level": "1",
+    "name": "The Space Cinema",
+    "opening_hours": "Mo-Fr 15:00-01:00, Sa,Su 14:00-01:00",
+    "screen": "11",
+    "website": "https://www.thespacecinema.it/al-cinema/montesilvano",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 135133652,
+   "lat": 42.4567888,
+   "lon": 14.1785708,
+   "tags": {
+    "addr:city": "Spoltore",
+    "addr:housenumber": "2",
+    "addr:postcode": "65010",
+    "addr:street": "Via Federico Fellini",
+    "amenity": "cinema",
+    "name": "Cinema Multiplex Arca",
+    "operator": "MultiCinema s.r.l.",
+    "phone": "+39 085 415 1523",
+    "ref:vatin": "IT01714480686",
+    "screen": "12",
+    "website": "https://multicinema.it/Programmazione?cinema=arca"
+   }
+  },
+  {
+   "type": "node",
+   "id": 734442785,
+   "lat": 42.348125,
+   "lon": 14.1644665,
+   "tags": {
+    "addr:city": "Chieti",
+    "addr:housenumber": "26",
+    "addr:street": "Via Silvio e Bertrando Spaventa",
+    "amenity": "cinema",
+    "contact:mobile": "+39 347 078 5003",
+    "facebook": "https://www.facebook.com/BAR-SUPERCINEMA-nà-cosetta-leggera--160922903705",
+    "name": "Teatro Auditorium Supercinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1084506648,
+   "lat": 42.6605423,
+   "lon": 13.6988825,
+   "tags": {
+    "addr:city": "Teramo",
+    "addr:street": "Piazza Benvenuto Cellini",
+    "alt_name": "Cinema Teatro Comunale",
+    "amenity": "cinema",
+    "name": "Cineteatro Comunale",
+    "phone": "+39 0861 246773"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4427470489,
+   "lat": 41.7859328,
+   "lon": 14.1052727,
+   "tags": {
+    "addr:city": "Castel di Sangro",
+    "addr:postcode": "67031",
+    "alt_name": "Cineteatro Italia",
+    "amenity": "cinema",
+    "facebook": "https://www.facebook.com/cinemateatroitaliacds",
+    "name": "Cinema Teatro Italia",
+    "operator": "NG Communication",
+    "phone": "+39 0864 840427",
+    "website": "http://www.cineteatroitalia.it"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6295028634,
+   "lat": 42.2949233,
+   "lon": 14.3030879,
+   "tags": {
+    "addr:city": "Canosa Sannita",
+    "addr:street": "Via dell Piane",
+    "amenity": "cinema",
+    "check_date": "2021-07-19",
+    "note": "not found the location. while searching for a name."
+   }
+  },
+  {
+   "type": "node",
+   "id": 7017895384,
+   "lat": 42.4667691,
+   "lon": 14.2087684,
+   "tags": {
+    "addr:city": "Pescara",
+    "addr:housenumber": "9",
+    "addr:postcode": "65122",
+    "addr:street": "Via Lanciano",
+    "alt_name": "Cinema Teatro Circus",
+    "amenity": "cinema",
+    "facebook": "https://www.facebook.com/pescara.cityplex/",
+    "name": "Cineteatro Circus",
+    "phone": "+39 085 421 2225",
+    "screen": "1",
+    "theatre": "yes",
+    "website": "https://www.pescaracityplex.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7017905342,
+   "lat": 42.4665959,
+   "lon": 14.2154065,
+   "tags": {
+    "addr:city": "Pescara",
+    "addr:housenumber": "7",
+    "addr:postcode": "65121",
+    "addr:street": "Piazza Sant'Andrea",
+    "alt_name": "Cinema Teatro Sant'Andrea",
+    "amenity": "cinema",
+    "cinema": "screen",
+    "facebook": "https://www.facebook.com/pescara.cityplex/",
+    "name": "Cineteatro Sant'Andrea",
+    "open_air": "yes",
+    "phone": "+39 085 421 5797",
+    "screen": "1",
+    "theatre": "yes",
+    "website": "https://www.pescaracityplex.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7132166047,
+   "lat": 42.001617,
+   "lon": 13.4325157,
+   "tags": {
+    "addr:city": "Avezzano",
+    "addr:housenumber": "62",
+    "addr:postcode": "67051",
+    "addr:street": "Via C. Cavour",
+    "amenity": "cinema",
+    "facebook": "https://www.facebook.com/Multiplex-Astra-434489506704046/",
+    "name": "Multiplex Astra",
+    "phone": "+39 0863 445590",
+    "website": "https://www.multicinema.it/programmazione/astra"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7142356395,
+   "lat": 42.2664211,
+   "lon": 14.4338977,
+   "tags": {
+    "addr:city": "Rocca San Giovanni",
+    "amenity": "cinema",
+    "facebook": "https://www.facebook.com/lancianorocca.ciakcity",
+    "name": "CiakCity",
+    "phone": "+39 0872 714455",
+    "website": "https://www.ciakcity.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7142385868,
+   "lat": 42.6612179,
+   "lon": 13.710686,
+   "tags": {
+    "addr:city": "Teramo",
+    "addr:housenumber": "4",
+    "addr:postcode": "64100",
+    "addr:street": "Via Maestri del Lavoro",
+    "amenity": "cinema",
+    "facebook": "https://www.facebook.com/smeraldocinema",
+    "name": "Cinema Smeraldo",
+    "phone": "+39 0861 415778",
+    "website": "https://www.smeraldocinema.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7158887751,
+   "lat": 42.1922855,
+   "lon": 14.2218304,
+   "tags": {
+    "addr:city": "Guardiagrele",
+    "addr:postcode": "66016",
+    "addr:street": "Largo Pignatari",
+    "amenity": "cinema",
+    "name": "CiakCity",
+    "opening_hours": "Fr-We 18:15+",
+    "website": "https://www.ciakcity.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7247164858,
+   "lat": 42.4585418,
+   "lon": 14.2137546,
+   "tags": {
+    "addr:city": "Pescara",
+    "addr:housenumber": "102",
+    "addr:postcode": "65127",
+    "addr:street": "Via Gabriele D'Annunzio",
+    "amenity": "cinema",
+    "check_date": "2025-05-02",
+    "description": "Cinema porno",
+    "facebook": "https://www.facebook.com/altrocinemapescara/",
+    "min_age": "18",
+    "name": "L'AltroCinema",
+    "opening_hours": "Mo-Su 15:00-22:00",
+    "phone": "+39 085 64400",
+    "website": "https://www.pescaraporno.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7632282048,
+   "lat": 42.1091357,
+   "lon": 13.845882,
+   "tags": {
+    "addr:city": "Corfinio",
+    "addr:postcode": "67030",
+    "addr:street": "Strada Provinciale Corfiniense",
+    "amenity": "cinema",
+    "facebook": "https://www.facebook.com/igioland/",
+    "name": "Igioland Multisala",
+    "phone": "+39 0864 732034",
+    "website": "https://www.igioland.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7632294666,
+   "lat": 42.0488244,
+   "lon": 13.9253778,
+   "tags": {
+    "addr:city": "Sulmona",
+    "addr:housenumber": "27",
+    "addr:postcode": "67039",
+    "addr:street": "Via Roma",
+    "amenity": "cinema",
+    "facebook": "https://www.facebook.com/cinemapacificosulmona",
+    "name": "Cinema Pacifico",
+    "phone": "+39 0864 435558",
+    "website": "https://pacifico.corfinio.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7632378499,
+   "lat": 41.8492461,
+   "lon": 14.0791919,
+   "tags": {
+    "addr:city": "Roccaraso",
+    "addr:housenumber": "64",
+    "addr:postcode": "67037",
+    "addr:street": "Viale Roma",
+    "amenity": "cinema",
+    "facebook": "https://www.facebook.com/CinemaRomaRoccaraso/",
+    "name": "Cinema Roma",
+    "phone": "+39 0864 62164",
+    "website": "https://www.cinemaroccaraso.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7632592392,
+   "lat": 42.5726685,
+   "lon": 14.0969256,
+   "tags": {
+    "addr:city": "Silvi",
+    "addr:postcode": "64028",
+    "addr:street": "Via Nazionale Nord",
+    "amenity": "cinema",
+    "bar": "yes",
+    "contact:facebook": "multicinemasrl",
+    "contact:instagram": "multicinemaofficial",
+    "contact:linkedin": "multicinemaofficial",
+    "email": "multicinema@multicinema.it",
+    "level": "2",
+    "name": "Multiplex Universo",
+    "phone": "+39 085 935 2142",
+    "screen": "8",
+    "website": "https://multicinema.it/Programmazione?cinema=universo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7632635088,
+   "lat": 42.8374983,
+   "lon": 13.8986883,
+   "tags": {
+    "addr:city": "Colonnella",
+    "addr:postcode": "64010",
+    "addr:street": "Contrada Vibrata",
+    "alt_name": "Cinema Arcobaleno",
+    "amenity": "cinema",
+    "name": "Cineplex Arcobaleno",
+    "phone": "+39 0861 185 5727",
+    "website": "https://cineplexarcobaleno.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8521569840,
+   "lat": 42.3436104,
+   "lon": 14.1287767,
+   "tags": {
+    "addr:city": "Chieti",
+    "addr:floor": "1",
+    "addr:postcode": "66100",
+    "addr:street": "Via Tirino",
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "level": "1",
+    "name": "UCI Cinemas Megalò",
+    "ref:vatin": "IT04342801000",
+    "screen": "9",
+    "website": "https://www.ucicinemas.it/cinema/abruzzo/chieti/uci-cinemas-megalo/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9922818397,
+   "lat": 42.647952,
+   "lon": 14.0391128,
+   "tags": {
+    "amenity": "cinema",
+    "note": "name on entrance is simply Cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13205494385,
+   "lat": 42.4637776,
+   "lon": 14.2128492,
+   "tags": {
+    "addr:city": "Pescara",
+    "addr:housenumber": "15",
+    "addr:postcode": "65121",
+    "addr:street": "Via Caduta del Forte",
+    "alt_name": "Cinema Teatro Massimo",
+    "amenity": "cinema",
+    "check_date": "2025-05-21",
+    "contact:facebook": "https://www.facebook.com/pescara.cityplex/",
+    "email": "info@pescaracityplex.it",
+    "name": "Cineteatro Massimo",
+    "opening_hours": "Tu-Su 15:30-22:00",
+    "phone": "+39 085 421 2225",
+    "screen": "6",
+    "theatre": "yes",
+    "website": "https://www.pescaracityplex.it/",
+    "wikidata": "Q62715722",
+    "wikipedia": "it:Teatro Massimo (Pescara)"
+   }
+  },
+  {
+   "type": "way",
+   "id": 28379456,
+   "center": {
+    "lat": 42.2271878,
+    "lon": 14.4068694
+   },
+   "tags": {
+    "addr:city": "Lanciano",
+    "addr:housenumber": "41",
+    "addr:postcode": "66034",
+    "addr:street": "Via Vincenzo Bellisario",
+    "amenity": "cinema",
+    "building": "commercial",
+    "check_date": "2025-07-18",
+    "contact:phone": "+39 0872 714455",
+    "facebook": "https://www.facebook.com/lancianorocca.ciakcity",
+    "name": "CiakCity Lanciano",
+    "website": "https://www.ciakcity.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 619150125,
+   "center": {
+    "lat": 42.7520058,
+    "lon": 13.9583181
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Teatro Moderno"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1055707437,
+   "center": {
+    "lat": 42.1218684,
+    "lon": 14.7083896
+   },
+   "tags": {
+    "addr:city": "Vasto",
+    "addr:postcode": "66054",
+    "addr:street": "Corso Europa",
+    "amenity": "cinema",
+    "building": "cinema",
+    "drive_in": "no",
+    "email": "info@cittadelcinemavasto.it",
+    "facebook": "https://www.facebook.com/cinemavasto/",
+    "height": "0",
+    "name": "Città del Cinema Vasto",
+    "not:brand:wikidata": "Q38076",
+    "open_air": "no",
+    "operator": "McDonald's",
+    "phone": "+39 0871 549 487",
+    "ref:vatin": "IT02412740710",
+    "website": "https://cittadelcinemavasto.it/?playlist=cd48870&video=5a7bbdd"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1197349996,
+   "center": {
+    "lat": 42.3488563,
+    "lon": 14.405944
+   },
+   "tags": {
+    "addr:city": "Ortona",
+    "addr:postcode": "66026",
+    "addr:street": "Via Don Giovanni Bosco",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Auditorium \"Dino Zambra\"",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1543018398,
+   "center": {
+    "lat": 42.3665228,
+    "lon": 13.3724897
+   },
+   "tags": {
+    "addr:city": "L'Aquila",
+    "addr:housenumber": "7",
+    "addr:postcode": "67100",
+    "addr:street": "Via Leonardo da Vinci",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Movieplex",
+    "phone": "+39 0862 317441",
+    "website": "https://www.movieplex.it"
+   }
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T16:55:42Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 1449350664,
+   "lat": 42.718139,
+   "lon": 12.1104056,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Corso"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1480423640,
+   "lat": 43.4593688,
+   "lon": 12.2386246,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Eden",
+    "opening_hours": "closed"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1514200378,
+   "lat": 43.0965704,
+   "lon": 12.3551064,
+   "tags": {
+    "amenity": "cinema",
+    "name": "UCI Cinemas"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1664061614,
+   "lat": 43.3057234,
+   "lon": 12.3357228,
+   "tags": {
+    "addr:city": "Umbertide",
+    "addr:postcode": "06019",
+    "addr:street": "Piazza Carlo Marx",
+    "amenity": "cinema",
+    "email": "metropolis@anonimaimpresasociale.com",
+    "name": "Metropolis cinema",
+    "screen": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1728788965,
+   "lat": 43.1173118,
+   "lon": 12.3885452,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Sant'Angelo Cinematografo Teatro"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1731560125,
+   "lat": 43.1042132,
+   "lon": 12.3940266,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Zenith"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1737773293,
+   "lat": 43.0985969,
+   "lon": 12.3143491,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "brand:wikipedia": "it:The Space Cinema",
+    "name": "The Space Cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1942098827,
+   "lat": 43.110345,
+   "lon": 12.3881866,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Pavone"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2494949679,
+   "lat": 43.111615,
+   "lon": 12.3920275,
+   "tags": {
+    "addr:city": "Perugia",
+    "addr:country": "IT",
+    "addr:housenumber": "1",
+    "addr:postcode": "06122",
+    "addr:street": "Via della Viola",
+    "amenity": "cinema",
+    "check_date": "2024-05-18",
+    "internet_access": "no",
+    "name": "Nuovo Cinema Méliès",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+39 075 573 2208",
+    "toilets": "yes",
+    "website": "https://www.cinegatti.it/sale/cinema-melies-en-plein-air/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2616045820,
+   "lat": 42.9539747,
+   "lon": 12.7058513,
+   "tags": {
+    "addr:city": "Foligno",
+    "addr:housenumber": "84",
+    "addr:street": "Corso Cavour",
+    "amenity": "cinema",
+    "name": "Multisala Supercinema Clarici"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3154005232,
+   "lat": 43.3517003,
+   "lon": 12.5804433,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Astra"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3227768173,
+   "lat": 42.9096633,
+   "lon": 12.3372559,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Concordia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3366294910,
+   "lat": 43.112821,
+   "lon": 12.3933117,
+   "tags": {
+    "addr:city": "Perugia",
+    "addr:country": "IT",
+    "addr:housenumber": "4",
+    "addr:postcode": "06122",
+    "addr:street": "Via del Carmine",
+    "amenity": "cinema",
+    "check_date": "2024-05-31",
+    "name": "PostModernissimo",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+39 075 966 4527",
+    "screen": "3",
+    "toilets": "yes",
+    "website": "https://postmodernissimo.com",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3833641114,
+   "lat": 43.4580816,
+   "lon": 12.2414675,
+   "tags": {
+    "addr:city": "Città di Castello",
+    "addr:postcode": "06012",
+    "addr:street": "Piazza Gioberti",
+    "amenity": "cinema",
+    "name": "Nuovo Cinema Castello"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4748438540,
+   "lat": 42.7347318,
+   "lon": 12.7368038,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Sala Frau",
+    "phone": "+39 0743 223653"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5117036310,
+   "lat": 42.9578498,
+   "lon": 12.7078009,
+   "tags": {
+    "addr:city": "Foligno",
+    "addr:housenumber": "137",
+    "addr:street": "Via Giuseppe Garibaldi",
+    "amenity": "cinema",
+    "name": "Multisala Politeama Clarici",
+    "network": "Teatro Stabile dell'Umbria",
+    "website": "https://www.cinemaclarici.it",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5203142521,
+   "lat": 43.5476478,
+   "lon": 12.1776363,
+   "tags": {
+    "addr:city": "San Giustino",
+    "addr:housenumber": "1b",
+    "addr:postcode": "06016",
+    "addr:street": "Via Citernese",
+    "amenity": "cinema",
+    "email": "astra@anonimaimpresasociale.com",
+    "name": "Cinema Teatro Astra",
+    "opening_hours": "Sa-Su",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6173256429,
+   "lat": 43.1267154,
+   "lon": 12.0526383,
+   "tags": {
+    "addr:city": "Castiglione del Lago",
+    "addr:country": "IT",
+    "addr:housenumber": "1",
+    "addr:postcode": "06061",
+    "addr:street": "Piazzetta San Domenico",
+    "amenity": "cinema",
+    "cinema:3D": "yes",
+    "name": "Cinema Teatro Cesare Caporali",
+    "phone": "+39 335 5858310",
+    "screen": "2",
+    "website": "https://www.cinemacaporali.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6722954603,
+   "lat": 42.7346316,
+   "lon": 12.735021,
+   "tags": {
+    "addr:street": "Piazza Giovanni Bovio",
+    "amenity": "cinema",
+    "email": "cinemasalapegasus@gmail.com",
+    "name": "Sala Pegasus",
+    "phone": "+39 0743 522620",
+    "screen": "1",
+    "wikidata": "Q18691591"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6899472873,
+   "lat": 42.7178316,
+   "lon": 13.0126438,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Sala multimediale"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12409850301,
+   "lat": 42.5607819,
+   "lon": 12.6461674,
+   "tags": {
+    "addr:city": "Terni",
+    "addr:housenumber": "3",
+    "addr:postcode": "05100",
+    "addr:street": "Largo Stanislao Falchi",
+    "amenity": "cinema",
+    "name": "Cityplex Politeama Lucioli"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13620289065,
+   "lat": 43.3634661,
+   "lon": 12.3251131,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Ed Lewis"
+   }
+  },
+  {
+   "type": "way",
+   "id": 86257887,
+   "center": {
+    "lat": 42.570887,
+    "lon": 12.6368775
+   },
+   "tags": {
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "name": "The Space Cinema"
+   }
+  },
+  {
+   "type": "way",
+   "id": 952021179,
+   "center": {
+    "lat": 43.1276752,
+    "lon": 12.0564595
+   },
+   "tags": {
+    "amenity": "cinema",
+    "open_air": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1282915872,
+   "center": {
+    "lat": 42.5173814,
+    "lon": 12.5149089
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Mario Monicelli"
+   }
+  }
+ ]
+}

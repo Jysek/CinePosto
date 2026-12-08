@@ -1,0 +1,2313 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T16:53:39Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 246493836,
+   "lat": 44.3556772,
+   "lon": 11.7156613,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2025-11-13",
+    "contact:housenumber": "90",
+    "contact:street": "Via Appia",
+    "name": "Cinema Cristallo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 256784755,
+   "lat": 44.1329278,
+   "lon": 12.2441133,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Astra"
+   }
+  },
+  {
+   "type": "node",
+   "id": 290278246,
+   "lat": 44.26613,
+   "lon": 10.5094672,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinemalux"
+   }
+  },
+  {
+   "type": "node",
+   "id": 343657223,
+   "lat": 44.7993322,
+   "lon": 10.341811,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "brand:wikipedia": "it:The Space Cinema",
+    "contact:housenumber": "29a",
+    "contact:street": "Largo Fausto Bocchi",
+    "contact:website": "https://www.thespacecinema.it/cinema/parma-centro/al-cinema",
+    "level": "1",
+    "name": "The Space Cinema",
+    "operator": "Warner",
+    "screen": "7",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 531294965,
+   "lat": 44.6570912,
+   "lon": 11.1380196,
+   "tags": {
+    "addr:city": "Sant'Agata Bolognese",
+    "addr:country": "IT",
+    "addr:housenumber": "2",
+    "addr:postcode": "40019",
+    "addr:street": "Via De Gasperi",
+    "amenity": "cinema",
+    "name": "CineCì"
+   }
+  },
+  {
+   "type": "node",
+   "id": 564669262,
+   "lat": 44.7659765,
+   "lon": 10.3211673,
+   "tags": {
+    "addr:housenumber": "7a",
+    "addr:postcode": "43124",
+    "addr:street": "Largo Sergio Leone",
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "brand:wikipedia": "it:The Space Cinema",
+    "check_date": "2026-01-17",
+    "contact:housenumber": "7a",
+    "contact:street": "Largo Sergio Leone",
+    "contact:website": "https://www.thespacecinema.it/cinema/parma-campus/al-cinema",
+    "name": "The Space Cinema",
+    "payment:bancomat": "yes",
+    "payment:cash": "yes",
+    "payment:cash:EUR": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "ref:vatin": "IT01669640565",
+    "screen": "12",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 612940040,
+   "lat": 44.7618293,
+   "lon": 10.4471995,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Forum"
+   }
+  },
+  {
+   "type": "node",
+   "id": 657853385,
+   "lat": 44.4181358,
+   "lon": 12.1713082,
+   "tags": {
+    "addr:housenumber": "7",
+    "addr:postcode": "48100",
+    "addr:street": "Via Secondo Bini",
+    "amenity": "cinema",
+    "name": "Cinema City",
+    "phone": "+39 0544 500410",
+    "website": "https://www.cinemacity.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 667881374,
+   "lat": 44.2613494,
+   "lon": 12.3483523,
+   "tags": {
+    "addr:housenumber": "98/a",
+    "addr:street": "Via Venti Settembre",
+    "amenity": "cinema",
+    "name": "Cinema Sarti"
+   }
+  },
+  {
+   "type": "node",
+   "id": 853173714,
+   "lat": 44.4844013,
+   "lon": 11.269124,
+   "tags": {
+    "addr:postcode": "40033",
+    "addr:street": "Via Aldo Moro",
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "layer": "0",
+    "name": "Uci Cinemas",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 920542484,
+   "lat": 44.6823757,
+   "lon": 10.626574,
+   "tags": {
+    "addr:city": "Reggio Emilia",
+    "addr:country": "IT",
+    "addr:housenumber": "4",
+    "addr:postcode": "42123",
+    "addr:street": "Via Alessandro Tassoni",
+    "amenity": "cinema",
+    "email": "info@cinemaolimpia.com",
+    "name": "Cinema Olimpia",
+    "phone": "+39 0522292694",
+    "screen": "1",
+    "website": "https://www.cinemaolimpia.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 955208721,
+   "lat": 45.0579467,
+   "lon": 9.4336143,
+   "tags": {
+    "addr:city": "Castel San Giovanni",
+    "addr:postcode": "29015",
+    "amenity": "cinema",
+    "name": "Cinema Moderno",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 964932949,
+   "lat": 44.5015083,
+   "lon": 11.3132902,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "14",
+    "addr:postcode": "40133",
+    "addr:street": "Via Cimabue",
+    "amenity": "cinema",
+    "email": "info@orionecineteatro.it",
+    "name": "Cinema Orione",
+    "phone": "+39 051 382403",
+    "website": "https://www.orionecineteatro.it/",
+    "wheelchair": "yes",
+    "wikidata": "Q36839651"
+   }
+  },
+  {
+   "type": "node",
+   "id": 971825810,
+   "lat": 44.2238502,
+   "lon": 12.0405934,
+   "tags": {
+    "addr:city": "Forlì",
+    "addr:postcode": "47121",
+    "amenity": "cinema",
+    "name": "Cinema Apollo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1104914492,
+   "lat": 44.1869835,
+   "lon": 12.0350612,
+   "tags": {
+    "addr:city": "Forlì",
+    "addr:housenumber": "480",
+    "addr:postcode": "47121",
+    "addr:street": "Viale dell'Appennino",
+    "air_conditioning": "yes",
+    "alt_name": "Cinema Saffi",
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/people/Cinema-Saffi-dessai/100052160275862/",
+    "contact:instagram": "https://www.instagram.com/cinemasaffi/",
+    "email": "info@cinemasaffi.com",
+    "level": "0,1",
+    "name": "Cinema Saffi D'Essai",
+    "payment:bancomat": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:satispay": "yes",
+    "phone": "+39 0543 840 70",
+    "screen": "2",
+    "short_name": "Saffi",
+    "website": "https://www.cinemasaffi.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1140049300,
+   "lat": 44.2042261,
+   "lon": 12.0289953,
+   "tags": {
+    "addr:city": "Forlì",
+    "addr:housenumber": "313",
+    "addr:postcode": "47121",
+    "addr:street": "Viale dell'Appennino",
+    "air_conditioning": "yes",
+    "alt_name": "Cinema Astoria",
+    "amenity": "cinema",
+    "check_date": "2024-10-05",
+    "contact:facebook": "https://www.facebook.com/MultisalaAstoriaForli/",
+    "contact:instagram": "https://www.instagram.com/cinemaastoria_forli/",
+    "email": "info@cinemaastoria.it",
+    "level": "0,1",
+    "name": "Multisala Astoria",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:satispay": "yes",
+    "phone": "+39 0543 60064",
+    "ref:vatin": "IT04110920404",
+    "screen": "4",
+    "short_name": "Astoria",
+    "website": "https://www.cinemaastoria.it/",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1172710312,
+   "lat": 44.5136607,
+   "lon": 11.828927,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema parrocchiale"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1213592776,
+   "lat": 44.6455323,
+   "lon": 11.5335535,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Santa Maria"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1216084409,
+   "lat": 44.6185165,
+   "lon": 11.4523994,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Mandrioli",
+    "phone": "+39 051 6605013"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1235745384,
+   "lat": 44.8417044,
+   "lon": 11.614619,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema parrocchiale di San Benedetto",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1249700590,
+   "lat": 44.8383779,
+   "lon": 11.6218262,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Boldini",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1251039469,
+   "lat": 44.8326787,
+   "lon": 11.6195356,
+   "tags": {
+    "addr:city": "Ferrara",
+    "addr:housenumber": "35",
+    "addr:street": "Via del Carbone",
+    "alt_name": "Cinema Apollo",
+    "amenity": "cinema",
+    "email": "info@apollocinepark.it",
+    "name": "Cinema Multisala Apollo Cinepark",
+    "phone": "+39 0532 762002",
+    "website": "https://www.apollocinepark.it"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1255267630,
+   "lat": 44.8366596,
+   "lon": 11.6019878,
+   "tags": {
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "name": "Notorious Cinemas",
+    "screen": "10",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1312716242,
+   "lat": 44.4958632,
+   "lon": 11.3406775,
+   "tags": {
+    "addr:housenumber": "9/b/c/d",
+    "addr:postcode": "40122",
+    "addr:street": "Via Monte Grappa",
+    "amenity": "cinema",
+    "cinema:3D": "yes",
+    "name": "Pop Up Cinema Medica 4K",
+    "phone": "+39 051 498 7068",
+    "website": "https://medica.popupcinema.18tickets.it/",
+    "wheelchair": "limited",
+    "wikidata": "Q3982057",
+    "wikipedia": "it:Teatro Medica Palace"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1319770562,
+   "lat": 44.1939308,
+   "lon": 12.10604,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Multisala \"Cineflash\""
+   }
+  },
+  {
+   "type": "node",
+   "id": 1320140157,
+   "lat": 44.6404637,
+   "lon": 10.9111142,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Michelangelo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1538272387,
+   "lat": 44.7773741,
+   "lon": 10.3136542,
+   "tags": {
+    "amenity": "cinema",
+    "check_date:opening_hours": "2024-08-19",
+    "name": "Cinema Edison d'essai",
+    "opening_hours:signed": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1618024194,
+   "lat": 44.7854692,
+   "lon": 10.8835687,
+   "tags": {
+    "addr:housenumber": "91",
+    "addr:street": "Corso Manfredo Fanti",
+    "amenity": "cinema",
+    "email": "corsocinemacarpi@gmail.com",
+    "name": "Cinema Del Corso",
+    "phone": "+39 059 863 5181"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1621390104,
+   "lat": 44.511329,
+   "lon": 11.3728853,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:country": "IT",
+    "addr:housenumber": "5",
+    "addr:postcode": "40127",
+    "addr:street": "Viale Europa",
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "brand:wikipedia": "it:The Space Cinema",
+    "facebook": "https://www.facebook.com/TheSpaceCinema",
+    "name": "The Space Cinema",
+    "old_name": "Medusa",
+    "website": "https://www.thespacecinema.it/al-cinema/bologna",
+    "wheelchair": "yes",
+    "wikidata": "Q36839807"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1685235409,
+   "lat": 44.4992572,
+   "lon": 11.3353131,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:country": "IT",
+    "addr:housenumber": "59a",
+    "addr:postcode": "40121",
+    "addr:street": "Via delle Lame",
+    "amenity": "cinema",
+    "name": "Pop Up Cinema Arlecchino",
+    "phone": "+39 051 023 8087",
+    "website": "https://arlecchino.popupcinema.18tickets.it/",
+    "wheelchair": "limited",
+    "wheelchair:description": "Probabilmente c'è anche il bagno, ma non ho controllato",
+    "wikidata": "Q36839164"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1735448480,
+   "lat": 44.5023982,
+   "lon": 11.3342452,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "3b",
+    "addr:postcode": "40122",
+    "addr:street": "Piazza Pierpaolo Pasolini",
+    "amenity": "cinema",
+    "email": "cassa.cinemalumiere@gmail.com",
+    "name": "Cinema Lumière",
+    "phone": "+39 051 2194810",
+    "screen": "2",
+    "website": "https://cinetecadibologna.it/luogo/cinema-lumiere/",
+    "wheelchair": "yes",
+    "wikidata": "Q36839449"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1737593750,
+   "lat": 44.0619387,
+   "lon": 12.4451517,
+   "tags": {
+    "addr:city": "Santarcangelo di Romagna",
+    "addr:housenumber": "1",
+    "addr:postcode": "47822",
+    "addr:street": "Piazza Guglielmo Marconi",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/supercinemasantarcangelo/",
+    "contact:instagram": "https://www.instagram.com/supercinemasantarcangelo/",
+    "email": "info@centrosupercinema.com",
+    "level": "0,1",
+    "mobile": "+39 331 735 7720",
+    "name": "C'entro - Supercinema Santarcangelo",
+    "opening_hours": "Mo-We 17:30-24:00; Th-Su 16:00-24:00",
+    "payment:bancomat": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:satispay": "yes",
+    "phone": "+39 0541 624 385",
+    "screen": "2",
+    "short_name": "Supercinema",
+    "website": "https://www.centrosupercinema.com/",
+    "wheelchair": "limited",
+    "wikidata": "Q43087275"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1938073113,
+   "lat": 45.0493999,
+   "lon": 9.8712191,
+   "tags": {
+    "amenity": "cinema",
+    "check_date:opening_hours": "2024-09-10",
+    "name": "Cine Fox",
+    "opening_hours:signed": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2181326211,
+   "lat": 44.3548821,
+   "lon": 11.7004532,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2025-06-20",
+    "name": "CineCircolo Cappuccini"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2199578727,
+   "lat": 44.7482109,
+   "lon": 11.3034407,
+   "tags": {
+    "addr:city": "Cento",
+    "addr:country": "IT",
+    "addr:housenumber": "17",
+    "addr:postcode": "44042",
+    "addr:street": "Via Matteo Loves",
+    "amenity": "cinema",
+    "name": "Cinepark Cinema Multisala",
+    "phone": "+39 051 6831584",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.cinepark.it/5105/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2297852636,
+   "lat": 44.5884398,
+   "lon": 10.7406463,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema nuovo roma"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2313747032,
+   "lat": 44.2841469,
+   "lon": 11.8821405,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Italia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2313747051,
+   "lat": 44.2846844,
+   "lon": 11.8804212,
+   "tags": {
+    "amenity": "cinema",
+    "building": "cinema",
+    "cinema:3D": "no",
+    "drive_in": "no",
+    "name": "Sarti",
+    "open_air": "no",
+    "operator": "Cinema In Centro",
+    "phone": "+39 0546 21358",
+    "screen": "1",
+    "website": "https://www.cinemaincentro.com/",
+    "wikidata": "Q46501481"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2317280590,
+   "lat": 45.0564981,
+   "lon": 9.609153,
+   "tags": {
+    "addr:city": "San Nicolò a Trebbia",
+    "addr:postcode": "29010",
+    "addr:street": "Via Emilia",
+    "amenity": "cinema",
+    "name": "Cinema Jolly2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2450671594,
+   "lat": 44.7260677,
+   "lon": 11.2888018,
+   "tags": {
+    "addr:city": "Cento",
+    "addr:housenumber": "19",
+    "addr:postcode": "44042",
+    "addr:street": "Via Guercino",
+    "amenity": "cinema",
+    "name": "Don Zucchini",
+    "screen": "1",
+    "website": "https://www.cinemadonzucchini.it/",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2582050278,
+   "lat": 44.7015469,
+   "lon": 10.6346194,
+   "tags": {
+    "addr:city": "Reggio nell'Emilia",
+    "addr:housenumber": "4",
+    "addr:postcode": "42121",
+    "addr:street": "Via Giuseppe Ferrari Bonini",
+    "amenity": "cinema",
+    "name": "Cristallo",
+    "phone": "+39 0522 580720",
+    "wikidata": "Q37166640"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2585089489,
+   "lat": 44.4194575,
+   "lon": 12.1991387,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Mariani",
+    "screen": "1",
+    "website": "https://www.cinemaincentro.com/Cinema-Mariani-Ravenna"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2718124487,
+   "lat": 44.0615607,
+   "lon": 12.5658635,
+   "tags": {
+    "addr:street": "Corso d'Augusto",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/cinemafulgor/",
+    "contact:instagram": "https://www.instagram.com/cinema.fulgor.rimini/",
+    "email": "info@cinemafulgor.com",
+    "level": "0-1",
+    "name": "Cinema Fulgor",
+    "opening_hours": "Mo 20:30-23:00; Tu-Fr 16:30-23:00; Sa-Su 16:00-23:00",
+    "payment:bancomat": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+39 0541 709 545",
+    "ref:vatin": "IT02097780411",
+    "screen": "2",
+    "short_name": "Fulgor",
+    "source:wheelchair": "survey",
+    "website": "https://www.cinemafulgor.com/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2858050764,
+   "lat": 43.8192722,
+   "lon": 12.2659444,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Gambrinus"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2900666154,
+   "lat": 44.2189504,
+   "lon": 12.0454738,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Eliseo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3012937610,
+   "lat": 44.6203879,
+   "lon": 10.6018859,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Apollo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3181344021,
+   "lat": 44.4988757,
+   "lon": 11.336705,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:street": "Via Riva di Reno",
+    "amenity": "cinema",
+    "name": "Cineteca di Bologna",
+    "wheelchair": "yes",
+    "wikidata": "Q1092493"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3181441641,
+   "lat": 44.4970588,
+   "lon": 11.3370501,
+   "tags": {
+    "addr:housenumber": "14",
+    "addr:postcode": "40122",
+    "addr:street": "Via Guglielmo Marconi",
+    "amenity": "cinema",
+    "name": "Pop Up Cinema Jolly 4K",
+    "phone": "+39 051 0072148",
+    "website": "https://jolly.popupcinema.18tickets.it/",
+    "wikidata": "Q36839420"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3181504341,
+   "lat": 44.489365,
+   "lon": 11.3254947,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "6",
+    "addr:postcode": "40135",
+    "addr:street": "Via Bellinzona",
+    "amenity": "cinema",
+    "name": "Cinema Bellinzona d'Essai",
+    "phone": "+39 051 6446940",
+    "website": "https://www.cinemateatrobellinzona.it/",
+    "wheelchair": "yes",
+    "wikidata": "Q36839252"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3181507492,
+   "lat": 44.4907846,
+   "lon": 11.3311906,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "5a",
+    "addr:postcode": "40123",
+    "addr:street": "Piazza di Porta Saragozza",
+    "amenity": "cinema",
+    "name": "Chaplin",
+    "website": "https://www.capitolmultisala.com/le-sale/chaplin/",
+    "wikidata": "Q36839194",
+    "wikimedia_commons": "Category:Cinema Chaplin (Bologna)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3182766145,
+   "lat": 44.4997077,
+   "lon": 11.3582776,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "34/2",
+    "addr:postcode": "40127",
+    "addr:street": "Via San Donato",
+    "amenity": "cinema",
+    "name": "Cinema Perla",
+    "phone": "+39 051 5061557",
+    "website": "https://www.cinemaperlabologna.org/",
+    "wikidata": "Q36839497"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3419889951,
+   "lat": 44.4121968,
+   "lon": 12.0251245,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3499819542,
+   "lat": 44.1395335,
+   "lon": 12.2468393,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Eliseo Multisala",
+    "source": "bing",
+    "wikidata": "Q99228709"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3645563600,
+   "lat": 44.4955803,
+   "lon": 11.333804,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "23",
+    "addr:postcode": "40122",
+    "addr:street": "Via del Pratello",
+    "amenity": "cinema",
+    "name": "Bloom Culture Teatri"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3909471987,
+   "lat": 44.6425546,
+   "lon": 11.1862078,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Giada",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4041780683,
+   "lat": 44.487607,
+   "lon": 9.7651166,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cine-Teatro Farnese"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4280446568,
+   "lat": 44.4863554,
+   "lon": 11.3593961,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "3",
+    "addr:postcode": "40125",
+    "addr:street": "Via Guido Guinizelli",
+    "amenity": "cinema",
+    "name": "Antoniano",
+    "phone": "+39 051 3940212",
+    "website": "https://antonianobologna.it/categoria-prodotto/cinema-teatro/",
+    "wikidata": "Q36839549"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4358935492,
+   "lat": 44.0648736,
+   "lon": 12.5625393,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Tiberio",
+    "source:wheelchair": "survey",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4394789693,
+   "lat": 44.4884504,
+   "lon": 11.3491087,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "19",
+    "addr:postcode": "40126",
+    "addr:street": "Via Rialto",
+    "alt_name": "Cinema Rialto",
+    "amenity": "cinema",
+    "check_date": "2025-05-23",
+    "email": "rialto-1@circuitocinemabologna.it",
+    "name": "Rialto Studio",
+    "name:it": "Rialto Studio",
+    "phone": "+39 051 227926",
+    "website": "https://www.circuitocinemabologna.it/sale/",
+    "wikidata": "Q36839763"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4434149062,
+   "lat": 44.5077541,
+   "lon": 11.3467798,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "27",
+    "addr:street": "Via Giacomo Matteotti",
+    "amenity": "cinema",
+    "check_date": "2025-05-23",
+    "contact:facebook": "cinemateatrogalliera",
+    "email": "info@cinemateatrogalliera.it",
+    "facebook": "https://www.facebook.com/cinemateatrogalliera",
+    "name": "Cinema Galliera",
+    "phone": "+39 051 6313808",
+    "website": "https://www.cinemateatrogalliera.it/",
+    "wheelchair": "yes",
+    "wikidata": "Q36839395"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4515927860,
+   "lat": 44.6537259,
+   "lon": 10.9329595,
+   "tags": {
+    "addr:city": "Modena",
+    "addr:country": "IT",
+    "addr:housenumber": "50",
+    "addr:postcode": "41126",
+    "addr:street": "Via Nicolò Dell'Abate",
+    "addr:suburb": "Centro Storico",
+    "amenity": "cinema",
+    "cinema:3D": "no",
+    "drive_in": "no",
+    "name": "Filmstudio 7B"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4516047425,
+   "lat": 44.6456653,
+   "lon": 10.9215313,
+   "tags": {
+    "addr:city": "Modena",
+    "addr:country": "IT",
+    "addr:housenumber": "4",
+    "addr:postcode": "41121",
+    "addr:street": "Via degli Adelardi",
+    "addr:suburb": "Centro Storico",
+    "amenity": "cinema",
+    "cinema:3D": "no",
+    "drive_in": "no",
+    "email": "info@salatruffaut.it",
+    "name": "Sala Truffaut",
+    "screen": "1",
+    "website": "https://www.circuitocinema.mo.it/sala-truffaut"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4712467185,
+   "lat": 44.6474534,
+   "lon": 10.9258724,
+   "tags": {
+    "addr:city": "Modena",
+    "addr:country": "IT",
+    "addr:housenumber": "21",
+    "addr:postcode": "41121",
+    "addr:street": "Via Francesco Rismondo",
+    "addr:suburb": "Centro Storico",
+    "amenity": "cinema",
+    "name": "Astra",
+    "source": "dati.emilia-romagna.it"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4748571676,
+   "lat": 44.2230982,
+   "lon": 11.7729077,
+   "tags": {
+    "addr:housenumber": "16",
+    "addr:street": "Via della Fossa",
+    "amenity": "cinema",
+    "name": "Teatro Cinema Giardino",
+    "website": "https://www.cinemagiardino.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4762745116,
+   "lat": 44.6819024,
+   "lon": 11.2957272,
+   "tags": {
+    "addr:housenumber": "5",
+    "addr:postcode": "40050",
+    "addr:street": "Via Guglielmo Marconi",
+    "amenity": "cinema",
+    "name": "Don Bosco",
+    "name:en": "Teatro Cinema Don Bosco",
+    "name:it": "Teatro Cinema Don Bosco"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4764142934,
+   "lat": 44.1181933,
+   "lon": 12.3388188,
+   "tags": {
+    "addr:city": "Gambettola",
+    "addr:housenumber": "51",
+    "addr:postcode": "47035",
+    "addr:street": "Corso Mazzini",
+    "alt_name": "Cinema Abbondanza",
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/MultisalaAbbondanza/",
+    "contact:instagram": "https://www.instagram.com/multisalaabbondanza/",
+    "email": "multisalaabbondanzacinema@gmail.com",
+    "level": "0",
+    "mobile": "+39 348 746 2187",
+    "name": "Multisala Abbondanza",
+    "opening_hours": "Tu-Sa 20:30-24:00; Su 14:30-24:00",
+    "payment:bancomat": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "ref:vatin": "IT01363380401",
+    "screen": "3",
+    "website": "https://www.multisalaabbondanza.it/home/index.html",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4766715913,
+   "lat": 44.6384106,
+   "lon": 10.3816362,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Grand'Italia",
+    "website": "https://www.cinemagranditalia.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4771020778,
+   "lat": 44.5953934,
+   "lon": 11.050568,
+   "tags": {
+    "addr:city": "Castelfranco Emilia",
+    "addr:country": "IT",
+    "addr:housenumber": "11",
+    "addr:street": "Via Don Luigi Roncagli",
+    "amenity": "cinema",
+    "check_date": "2026-09-22",
+    "name": "Cinema Nuovo",
+    "opening_hours": "\"dipende dai film proiettati\"",
+    "screen": "2",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4879356158,
+   "lat": 44.6930831,
+   "lon": 12.2203876,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinepark Comacchio",
+    "website": "https://www.cinepark.it/comacchio"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5243023002,
+   "lat": 44.6999733,
+   "lon": 11.4044077,
+   "tags": {
+    "addr:city": "San Pietro in Casale",
+    "addr:postcode": "40018",
+    "addr:street": "Via Venti Settembre",
+    "amenity": "cinema",
+    "description": "450 posti",
+    "email": "cinema@parrocchiasanpietroincasale.it",
+    "name": "Cinema Teatro Italia",
+    "phone": "+39 051 818100",
+    "website": "http://cinemateatroitalia.altervista.org/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5266543336,
+   "lat": 44.4901842,
+   "lon": 11.3557984,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "4",
+    "addr:postcode": "40125",
+    "addr:street": "Via Fondazza",
+    "alt_name": "Roma D'Essai;Cinema Roma d'essai",
+    "amenity": "cinema",
+    "email": "roma@circuitocinemabologna.it",
+    "name": "Roma",
+    "operator": "Circuito cinema Bologna",
+    "phone": "+39 051 347470",
+    "website": "https://www.circuitocinemabologna.it/sale/",
+    "wikidata": "Q36839785"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5349277804,
+   "lat": 45.0139038,
+   "lon": 9.4458311,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Teatro Capitol"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5777592654,
+   "lat": 44.2420898,
+   "lon": 12.3626472,
+   "tags": {
+    "addr:housenumber": "189",
+    "addr:postcode": "48015",
+    "addr:street": "Via Pinarella",
+    "amenity": "cinema",
+    "name": "Cinearena Pinarella"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5800912484,
+   "lat": 44.4989591,
+   "lon": 11.3371396,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "72",
+    "addr:postcode": "40122",
+    "addr:street": "Via Riva di Reno",
+    "amenity": "cinema",
+    "email": "cassa.cinemalumiere@gmail.com",
+    "name": "Cineteca - Sala Cervi",
+    "payment:cash": "yes",
+    "phone": "+39 051 2194811",
+    "website": "https://cinetecadibologna.it/luogo/cinema-cervi/",
+    "wikidata": "Q134546933"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5951078910,
+   "lat": 44.4942398,
+   "lon": 11.3432075,
+   "tags": {
+    "addr:postcode": "40124",
+    "addr:street": "Voltone del Podestà",
+    "amenity": "cinema",
+    "email": "bookshop@cineteca.bologna.it",
+    "name": "Bookshop Cineteca di Bologna",
+    "opening_hours": "Mo-Su 09:30-20:00",
+    "phone": "+39 051 219 4150",
+    "website": "https://cinetecadibologna.it/luogo/bookshop-della-cineteca-di-bologna/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6189886364,
+   "lat": 44.7697849,
+   "lon": 10.7672611,
+   "tags": {
+    "addr:housenumber": "3",
+    "addr:street": "Piazzale Riccardo Finzi",
+    "alt_name": "cinepiù",
+    "amenity": "cinema",
+    "email": "cinepiu.correggio@gmail.com",
+    "name": "Cine+",
+    "opening_hours": "Mo off",
+    "phone": "+39 0522 732287",
+    "website": "https://www.cinepiucorreggio.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6195722441,
+   "lat": 44.2825324,
+   "lon": 11.1126878,
+   "tags": {
+    "addr:city": "Vergato",
+    "addr:housenumber": "5",
+    "addr:postcode": "40038",
+    "addr:street": "Via Giuseppe Garibaldi",
+    "amenity": "cinema",
+    "email": "cinema_nuovo_vergato@libero.it",
+    "name": "Nuovo",
+    "opening_hours": "Sa-Su 20:30-23:00",
+    "payment:cash": "yes",
+    "payment:coins": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6230099737,
+   "lat": 44.7220611,
+   "lon": 11.1496161,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6450745672,
+   "lat": 44.3460389,
+   "lon": 11.6824308,
+   "tags": {
+    "addr:city": "Imola",
+    "addr:housenumber": "70",
+    "addr:postcode": "40026",
+    "addr:street": "Via Antonio Vivaldi",
+    "amenity": "cinema",
+    "email": "cinepedagna@gmail.com",
+    "name": "Cinema Teatro Pedagna",
+    "phone": "+390542682488",
+    "website": "https://www.cinemapedagna.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7099574243,
+   "lat": 44.715078,
+   "lon": 10.6509743,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "check_date": "2024-12-10",
+    "cinema:3D": "yes",
+    "level": "1",
+    "name": "UCI Cinemas",
+    "operator": "UCI Italia S.p.A.",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "screen": "11",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7549147023,
+   "lat": 45.049361,
+   "lon": 9.6904443,
+   "tags": {
+    "addr:city": "Piacenza",
+    "addr:housenumber": "7",
+    "addr:postcode": "29121",
+    "addr:street": "Via San Siro",
+    "amenity": "cinema",
+    "name": "Politeama"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7923599680,
+   "lat": 44.0406392,
+   "lon": 12.5861528,
+   "tags": {
+    "addr:housenumber": "20",
+    "addr:street": "Via Caduti di Nassiriya",
+    "amenity": "cinema",
+    "name": "Multiplex Le Befane",
+    "operator": "Giometti Cinema",
+    "screen": "12",
+    "website": "https://www.giomettirealestatecinema.it/cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8698977446,
+   "lat": 44.7671598,
+   "lon": 9.3862575,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Le Grazie"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10602685637,
+   "lat": 44.3531439,
+   "lon": 11.7151744,
+   "tags": {
+    "addr:city": "Imola",
+    "addr:housenumber": "210a",
+    "addr:postcode": "40026",
+    "addr:street": "Via Emilia",
+    "amenity": "cinema",
+    "check_date": "2025-08-12",
+    "name": "Sala BCC Città e Cultura",
+    "old_name": "Cinema Centrale",
+    "website": "https://www.cinemaincentro.com/Cinema-Centrale-Imola"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10840051722,
+   "lat": 44.5044154,
+   "lon": 11.3401235,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:street": "Via Cesare Boldrini",
+    "amenity": "cinema",
+    "name": "Dis.Film.",
+    "phone": "+39 051 255236"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10979661745,
+   "lat": 44.5024965,
+   "lon": 11.3345087,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2026-09-21",
+    "name": "Cineteca di Bologna"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11037552257,
+   "lat": 44.4935117,
+   "lon": 11.3554765,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Nuova Arena Orfeonica"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11190763606,
+   "lat": 44.7864127,
+   "lon": 10.8844642,
+   "tags": {
+    "addr:housenumber": "22",
+    "addr:street": "Via Santa Chiara",
+    "amenity": "cinema",
+    "email": "edencinemacarpi@gmail.com",
+    "name": "Eden",
+    "phone": "+39 059 803 0795",
+    "website": "https://www.cinemaedencarpi.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11295402984,
+   "lat": 44.4945212,
+   "lon": 11.3439516,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "1",
+    "addr:postcode": "40125",
+    "addr:street": "Piazza Re Enzo",
+    "amenity": "cinema",
+    "capacity:disabled": "2",
+    "capacity:seats": "331",
+    "email": "biglietteriamodernissimo@cineteca.bologna.it",
+    "level": "-1",
+    "name": "Cinema Modernissimo",
+    "phone": "+39 051 219 4150",
+    "source": "https://www.finestresullarte.info/attualita/bologna-riapre-cinema-modernissimo-dopo-quasi-20-anni-di-chiusura",
+    "website": "https://cinetecadibologna.it/luogo/cinema-modernissimo/",
+    "wheelchair": "yes",
+    "wikidata": "Q124218571"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11368118403,
+   "lat": 44.6258819,
+   "lon": 10.5632166,
+   "tags": {
+    "addr:city": "Quattro Castella",
+    "addr:housenumber": "1",
+    "addr:postcode": "42020",
+    "addr:street": "Via Armando Teneggi",
+    "amenity": "cinema",
+    "name": "Cinema Eden",
+    "phone": "+39 0522 889889",
+    "screen": "2",
+    "website": "https://www.cinemaeden.org/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11524492718,
+   "lat": 44.6958711,
+   "lon": 10.6283534,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Corso"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11899196805,
+   "lat": 44.8888288,
+   "lon": 10.631961,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11908118907,
+   "lat": 44.4938047,
+   "lon": 11.3838647,
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "418",
+    "addr:postcode": "40138",
+    "addr:street": "Via Giuseppe Massarenti",
+    "amenity": "cinema",
+    "email": "info@cinemativoli.it",
+    "name": "Cinema Teatro Tivoli",
+    "operator": "Parrocchia di Santa Rita",
+    "operator:type": "religious",
+    "phone": "+39 051 532417",
+    "website": "https://www.cinemativoli.it/",
+    "wikidata": "Q36839675"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11919407519,
+   "lat": 44.832167,
+   "lon": 11.2971972,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12388653872,
+   "lat": 44.8679972,
+   "lon": 10.0580088,
+   "tags": {
+    "amenity": "cinema",
+    "name": "MyCinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13519519401,
+   "lat": 44.3718494,
+   "lon": 12.0333646,
+   "tags": {
+    "addr:city": "Russi",
+    "addr:housenumber": "4",
+    "addr:postcode": "48026",
+    "addr:street": "Via Aurelio Saffi",
+    "amenity": "cinema",
+    "name": "Cinema Teatro Jolly"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14196078754,
+   "lat": 44.7262298,
+   "lon": 11.2833307,
+   "tags": {
+    "amenity": "cinema",
+    "email": "info@cinemino.it",
+    "man_made": "telephone_box",
+    "name": "Cinemino",
+    "operator": "Tararì tararera",
+    "operator:type": "private",
+    "panoramax": "b644dfaa-3de7-4c1d-903e-7c3160397f26",
+    "panoramax:1": "22b435a6-9657-485e-9e23-a08145abe51c",
+    "screen": "1",
+    "website": "https://www.cinemino.it"
+   }
+  },
+  {
+   "type": "way",
+   "id": 68580893,
+   "center": {
+    "lat": 44.5494916,
+    "lon": 10.766298
+   },
+   "tags": {
+    "amenity": "cinema",
+    "landuse": "retail",
+    "name": "Cinema Perla"
+   }
+  },
+  {
+   "type": "way",
+   "id": 73904819,
+   "center": {
+    "lat": 44.5256548,
+    "lon": 10.8659556
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Auditorium Enzo Ferrari",
+    "source": "PCN 2006 - Italy",
+    "wikidata": "Q87347467"
+   }
+  },
+  {
+   "type": "way",
+   "id": 104589391,
+   "center": {
+    "lat": 44.698071,
+    "lon": 10.6375686
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Estivo Ex Stalloni"
+   }
+  },
+  {
+   "type": "way",
+   "id": 105396820,
+   "center": {
+    "lat": 44.4253603,
+    "lon": 12.2300026
+   },
+   "tags": {
+    "addr:housenumber": "233",
+    "addr:postcode": "48122",
+    "addr:street": "Via Trieste",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Astoria multisala",
+    "phone": "+39 0544 421026",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 109794165,
+   "center": {
+    "lat": 44.2238739,
+    "lon": 11.6235776
+   },
+   "tags": {
+    "addr:city": "Casola Valsenio",
+    "addr:housename": "Cinema senio",
+    "addr:housenumber": "46",
+    "addr:street": "Via Roma",
+    "amenity": "cinema",
+    "building": "yes",
+    "check_date": "2024-08-31",
+    "name": "Cinema Senio",
+    "phone": "+39 054673647",
+    "website": "http://cinemasenio.blogspot.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 148745336,
+   "center": {
+    "lat": 44.4961301,
+    "lon": 11.330991
+   },
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "55/A",
+    "addr:postcode": "40100",
+    "addr:street": "Via Pietralata",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Europa",
+    "phone": "+39 051 523812",
+    "source": "Regione Emilia Romagna",
+    "website": "https://www.circuitocinemabologna.it/sale/",
+    "wikidata": "Q36839309"
+   }
+  },
+  {
+   "type": "way",
+   "id": 148826404,
+   "center": {
+    "lat": 44.5069255,
+    "lon": 11.3517489
+   },
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "25/2",
+    "addr:postcode": "40128",
+    "addr:street": "Via Sebastiano Serlio",
+    "amenity": "cinema",
+    "barrier": "hedge",
+    "contact:facebook": "CinetecaBologna",
+    "contact:instagram": "cinetecabologna",
+    "contact:mobile": "+39 366 930 8566",
+    "contact:twitter": "cinetecabologna",
+    "email": "infopuccini@cineteca.bologna.it",
+    "name": "Arena Puccini",
+    "website": "https://cinetecadibologna.it/luogo/arena-puccini/",
+    "wikidata": "Q36673969"
+   }
+  },
+  {
+   "type": "way",
+   "id": 150252120,
+   "center": {
+    "lat": 44.5025076,
+    "lon": 11.3294289
+   },
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "2/7",
+    "addr:postcode": "40131",
+    "addr:street": "Via Lodovico Berti",
+    "alt_name": "Nuovo Nosadella;Sala Berti;Sala Scalo",
+    "amenity": "cinema",
+    "building": "yes",
+    "email": "cinema@nosadella.it",
+    "name": "Cinema Nuovo Nosadella",
+    "phone": "+39 051 521550",
+    "screen": "2",
+    "source": "Regione Emilia Romagna",
+    "website": "https://www.nosadella.it/",
+    "wikidata": "Q36839742"
+   }
+  },
+  {
+   "type": "way",
+   "id": 150394274,
+   "center": {
+    "lat": 44.397014,
+    "lon": 11.5891526
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema-Teatro Jolly",
+    "source": "Regione Emilia Romagna",
+    "website": "https://cineteatrojolly.com/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 150684319,
+   "center": {
+    "lat": 44.4821084,
+    "lon": 11.3878299
+   },
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "3",
+    "addr:postcode": "40139",
+    "addr:street": "Viale Abramo Lincoln",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Fossolo",
+    "phone": "+39 051 0140909",
+    "source": "Regione Emilia Romagna",
+    "website": "https://cinemafossolo.it/",
+    "wikidata": "Q36839338"
+   }
+  },
+  {
+   "type": "way",
+   "id": 151399895,
+   "center": {
+    "lat": 44.311976,
+    "lon": 11.8973762
+   },
+   "tags": {
+    "addr:city": "Faenza",
+    "addr:housenumber": "55",
+    "addr:postcode": "48018",
+    "addr:street": "Via Granarolo",
+    "amenity": "cinema",
+    "building": "cinema",
+    "check_date": "2024-12-25",
+    "cinema:3D": "yes",
+    "contact:facebook": "https://www.facebook.com/cinedreamfaenza",
+    "drive_in": "no",
+    "name": "Cinedream",
+    "open_air": "no",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+39 0546 646033",
+    "ref:vatin": "IT01910191202",
+    "screen": "8",
+    "source": "Regione Emilia Romagna",
+    "website": "http://www.cinedream.it"
+   }
+  },
+  {
+   "type": "way",
+   "id": 166772935,
+   "center": {
+    "lat": 44.7855565,
+    "lon": 10.8635309
+   },
+   "tags": {
+    "addr:city": "Carpi",
+    "addr:housenumber": "9",
+    "addr:street": "Viale dell'Industria",
+    "amenity": "cinema",
+    "building": "warehouse",
+    "name": "Space City",
+    "source": "Regione Emilia Romagna"
+   }
+  },
+  {
+   "type": "way",
+   "id": 167305592,
+   "center": {
+    "lat": 44.6589932,
+    "lon": 10.920536
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "check_date": "2026-09-09",
+    "name": "Cinema Victoria",
+    "phone": "+39 059454622",
+    "source": "Regione Emilia Romagna"
+   }
+  },
+  {
+   "type": "way",
+   "id": 167548287,
+   "center": {
+    "lat": 44.6537668,
+    "lon": 10.7726312
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "commercial",
+    "name": "Emiro",
+    "source": "Regione Emilia Romagna",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 167959616,
+   "center": {
+    "lat": 44.6830516,
+    "lon": 10.6407263
+   },
+   "tags": {
+    "addr:city": "Reggio Emilia",
+    "addr:housenumber": "4",
+    "addr:postcode": "42122",
+    "addr:street": "Via Medaglie d'Oro della Resistenza",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema d'Essay Rosebud",
+    "source": "Regione Emilia Romagna"
+   }
+  },
+  {
+   "type": "way",
+   "id": 168213108,
+   "center": {
+    "lat": 44.6946873,
+    "lon": 10.5284179
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema '900",
+    "screen": "2",
+    "source": "Regione Emilia Romagna"
+   }
+  },
+  {
+   "type": "way",
+   "id": 168527766,
+   "center": {
+    "lat": 44.5093638,
+    "lon": 10.7315237
+   },
+   "tags": {
+    "addr:housenumber": "6",
+    "addr:street": "Via Radici Nord",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Belvedere",
+    "phone": "+390536254329",
+    "source": "Regione Emilia Romagna",
+    "website": "https://www.cinemabelvedere.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 168694882,
+   "center": {
+    "lat": 44.6005286,
+    "lon": 10.6883282
+   },
+   "tags": {
+    "addr:housenumber": "3",
+    "addr:postcode": "42019",
+    "addr:street": "Via Venticinque Aprile",
+    "amenity": "cinema",
+    "building": "industrial",
+    "height": "7 m",
+    "name": "Cinema Teatro Boiardo",
+    "source": "Regione Emilia Romagna"
+   }
+  },
+  {
+   "type": "way",
+   "id": 182288768,
+   "center": {
+    "lat": 44.8162145,
+    "lon": 9.977414
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Odeon",
+    "source": "Regione Emilia Romagna"
+   }
+  },
+  {
+   "type": "way",
+   "id": 183727221,
+   "center": {
+    "lat": 45.0285629,
+    "lon": 9.6951418
+   },
+   "tags": {
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "building": "yes",
+    "name": "UCI",
+    "screen": "10",
+    "source": "Regione Emilia Romagna"
+   }
+  },
+  {
+   "type": "way",
+   "id": 184116231,
+   "center": {
+    "lat": 45.0507364,
+    "lon": 9.690857
+   },
+   "tags": {
+    "addr:city": "Piacenza",
+    "addr:housenumber": "81",
+    "addr:postcode": "29121",
+    "addr:street": "Corso Vittorio Emanuele Secondo",
+    "amenity": "cinema",
+    "building": "commercial",
+    "name": "Cinema Corso",
+    "phone": "+39 327 2618537",
+    "screen": "1",
+    "source": "Regione Emilia Romagna",
+    "website": "https://www.cinemacorsopc.com/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 184954342,
+   "center": {
+    "lat": 44.1634747,
+    "lon": 12.445629
+   },
+   "tags": {
+    "addr:city": "San Mauro a Mare",
+    "addr:postcode": "47030",
+    "addr:street": "Via della Libertà",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Arcobaleno",
+    "source": "Regione Emilia Romagna"
+   }
+  },
+  {
+   "type": "way",
+   "id": 185149658,
+   "center": {
+    "lat": 44.1568657,
+    "lon": 12.4273224
+   },
+   "tags": {
+    "addr:housenumber": "2",
+    "addr:street": "Piazza Fratelli Lumière",
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "building": "yes",
+    "name": "UCI",
+    "source": "Regione Emilia Romagna"
+   }
+  },
+  {
+   "type": "way",
+   "id": 186645391,
+   "center": {
+    "lat": 44.5386755,
+    "lon": 10.8110583
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Teatro Primavera",
+    "source": "Regione Emilia Romagna"
+   }
+  },
+  {
+   "type": "way",
+   "id": 215552691,
+   "center": {
+    "lat": 44.2831156,
+    "lon": 11.8760566
+   },
+   "tags": {
+    "addr:city": "Faenza",
+    "addr:postcode": "48018",
+    "addr:street": "Viale Stradone",
+    "amenity": "cinema",
+    "check_date": "2025-03-31",
+    "name": "Arena Borghesi",
+    "website": "https://www.cineclubilraggioverde.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 223732934,
+   "center": {
+    "lat": 44.0009455,
+    "lon": 12.6627363
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "check_date": "2026-08-16",
+    "name": "Sala Parrocchiale Africa",
+    "rer_edi_id:ref": "0e9d7ee1-9f80-4994-b073-12294ed61ed8",
+    "source": "Regione Emilia Romagna"
+   }
+  },
+  {
+   "type": "way",
+   "id": 223834318,
+   "center": {
+    "lat": 44.060935,
+    "lon": 12.5766048
+   },
+   "tags": {
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "building": "yes",
+    "contact:facebook": "https://www.facebook.com/settebellorimini/",
+    "contact:instagram": "https://www.instagram.com/cinema.settebello.rimini/",
+    "email": "cinemasettebellorimini@gmail.com",
+    "name": "Cinema Multisala Settebello",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+39 0541 571 97",
+    "ref:vatin": "IT02097780411",
+    "rer_edi_id:ref": "55caf945-e0ff-42ef-a665-e2572c2062f3",
+    "screen": "3",
+    "short_name": "Settebello",
+    "source": "Regione Emilia Romagna",
+    "website": "https://www.cinemasettebello.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 224120864,
+   "center": {
+    "lat": 44.2821514,
+    "lon": 11.8914219
+   },
+   "tags": {
+    "addr:city": "Faenza",
+    "addr:housenumber": "4",
+    "addr:postcode": "48018",
+    "addr:street": "Via Sant'Antonino",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Europa",
+    "phone": "+39 0546 32335",
+    "screen": "1",
+    "website": "https://www.cinemaeuropa.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 261785268,
+   "center": {
+    "lat": 43.9874262,
+    "lon": 12.6460789
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Oltremare Theater"
+   }
+  },
+  {
+   "type": "way",
+   "id": 383647731,
+   "center": {
+    "lat": 44.6355456,
+    "lon": 10.8929149
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "commercial",
+    "name": "Cinema Raffaello"
+   }
+  },
+  {
+   "type": "way",
+   "id": 389802131,
+   "center": {
+    "lat": 44.062023,
+    "lon": 12.4447442
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema all'aperto"
+   }
+  },
+  {
+   "type": "way",
+   "id": 421957114,
+   "center": {
+    "lat": 45.0563253,
+    "lon": 9.6973095
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Estivo"
+   }
+  },
+  {
+   "type": "way",
+   "id": 421958934,
+   "center": {
+    "lat": 45.0513537,
+    "lon": 9.6917693
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "commercial",
+    "name": "Iris2000"
+   }
+  },
+  {
+   "type": "way",
+   "id": 513703217,
+   "center": {
+    "lat": 44.1636259,
+    "lon": 12.4458836
+   },
+   "tags": {
+    "addr:city": "San Mauro a Mare",
+    "addr:postcode": "47030",
+    "addr:street": "Via della Libertà",
+    "amenity": "cinema",
+    "indoor": "no",
+    "name": "Arena Arcobaleno",
+    "operator": "Comune di San Mauro Pascoli",
+    "outdoor_seating": "yes",
+    "screen": "1",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 597502127,
+   "center": {
+    "lat": 43.8922054,
+    "lon": 12.290781
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "cinema",
+    "name": "Cinema - Teatro Parrocchiale di Novafeltria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 651635083,
+   "center": {
+    "lat": 44.7913432,
+    "lon": 10.325966
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Astra",
+    "wikidata": "Q37165072"
+   }
+  },
+  {
+   "type": "way",
+   "id": 680748282,
+   "center": {
+    "lat": 44.4570874,
+    "lon": 11.3704644
+   },
+   "tags": {
+    "addr:city": "Bologna",
+    "addr:housenumber": "146",
+    "addr:street": "Via Toscana",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Bristol",
+    "phone": "+39 051 477672",
+    "wikidata": "Q36839573",
+    "wikimedia_commons": "Category:Cinema teatro Bristol (San Ruffillo, Bologna)"
+   }
+  },
+  {
+   "type": "way",
+   "id": 696275087,
+   "center": {
+    "lat": 44.8033617,
+    "lon": 10.320528
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema D'Azeglio",
+    "wikidata": "Q37165099"
+   }
+  },
+  {
+   "type": "way",
+   "id": 724792483,
+   "center": {
+    "lat": 44.0015571,
+    "lon": 12.6568234
+   },
+   "tags": {
+    "addr:housenumber": "19",
+    "addr:postcode": "47838",
+    "addr:street": "Viale Publio Virgilio Marone",
+    "amenity": "cinema",
+    "check_date": "2025-08-11",
+    "level": "2",
+    "name": "Cinepalace",
+    "ref:vatin": "IT01451060410"
+   }
+  },
+  {
+   "type": "way",
+   "id": 785920840,
+   "center": {
+    "lat": 44.7383812,
+    "lon": 10.9237457
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Italia"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1151442341,
+   "center": {
+    "lat": 44.6388783,
+    "lon": 10.9249166
+   },
+   "tags": {
+    "addr:city": "Modena",
+    "addr:country": "IT",
+    "addr:housenumber": "386",
+    "addr:postcode": "41125",
+    "addr:street": "Via Carlo Sigonio",
+    "addr:suburb": "Buon Pastore- Sant’Agnese-San Damaso",
+    "amenity": "cinema",
+    "name": "Cinema Estivo"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1183610618,
+   "center": {
+    "lat": 44.2819789,
+    "lon": 11.8919054
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Arena Cinema Europa"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1201880991,
+   "center": {
+    "lat": 44.37081,
+    "lon": 11.6943528
+   },
+   "tags": {
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/driveinimola/",
+    "contact:instagram": "https://www.instagram.com/drivein_imola/",
+    "drive_in": "yes",
+    "name": "Drive In Imola",
+    "operator": "App&Down",
+    "outdoor": "yes",
+    "screen": "1",
+    "seasonal": "summer",
+    "surface": "unpaved",
+    "website": "https://www.driveinimola.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1252019079,
+   "center": {
+    "lat": 44.3611572,
+    "lon": 11.7107968
+   },
+   "tags": {
+    "addr:housenumber": "31a",
+    "addr:street": "Viale Guglielmo Marconi",
+    "amenity": "cinema",
+    "check_date": "2025-03-18",
+    "cinema:3D": "no",
+    "drive_in": "no",
+    "name": "Cinema Teatro Don Fiorentini",
+    "operator": "Parrocchia San Giacomo Maggiore Del Carmine",
+    "ref:vatin": "IT00705601201",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1292894429,
+   "center": {
+    "lat": 44.5074537,
+    "lon": 12.0392361
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Gulliver"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1387384715,
+   "center": {
+    "lat": 44.5014197,
+    "lon": 11.335261
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "roof",
+    "layer": "1",
+    "open_air": "yes"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 2005846,
+   "center": {
+    "lat": 44.4980713,
+    "lon": 11.3493674
+   },
+   "tags": {
+    "amenity": "cinema",
+    "brand": "Odeon",
+    "brand:wikidata": "Q6127470",
+    "building": "yes",
+    "email": "odeon-a@circuitocinemabologna.it",
+    "name": "Odeon",
+    "phone": "+39 051 227916",
+    "source": "Regione Emilia Romagna",
+    "type": "multipolygon",
+    "website": "https://www.circuitocinemabologna.it/sale/",
+    "wikidata": "Q36839472"
+   }
+  }
+ ]
+}

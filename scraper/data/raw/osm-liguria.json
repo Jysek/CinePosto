@@ -1,0 +1,1007 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T16:52:40Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 252806062,
+   "lat": 44.4082236,
+   "lon": 8.9214789,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "brand:wikipedia": "it:The Space Cinema",
+    "name": "The Space Cinema",
+    "wheelchair": "yes",
+    "wikidata": "Q37155803"
+   }
+  },
+  {
+   "type": "node",
+   "id": 253266745,
+   "lat": 44.4086467,
+   "lon": 8.9323264,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2025-10-03",
+    "name": "Ariston",
+    "phone": "+39 010 2473549",
+    "url": "http://www.circuitocinemagenova.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 253267452,
+   "lat": 44.4135442,
+   "lon": 8.8799778,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "level": "2",
+    "name": "UCI Cinemas Fiumara",
+    "ref:vatin": "IT04342801000",
+    "website": "https://ucicinemas.it/cinema/uci-cinemas-fiumara-genova",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 253268182,
+   "lat": 44.4064408,
+   "lon": 8.942127,
+   "tags": {
+    "addr:city": "Genova",
+    "addr:housenumber": "11",
+    "addr:postcode": "16121",
+    "addr:street": "Via Colombo",
+    "amenity": "cinema",
+    "check_date": "2025-09-26",
+    "name": "America",
+    "phone": "+39 010 4559703",
+    "url": "https://circuitocinemagenova.com/america/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 253486824,
+   "lat": 44.4091765,
+   "lon": 8.9344257,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2025-10-02",
+    "name": "City",
+    "phone": "+39 010 8690073",
+    "url": "http://www.circuitocinemagenova.com/",
+    "wikidata": "Q37155711"
+   }
+  },
+  {
+   "type": "node",
+   "id": 302324772,
+   "lat": 44.4264205,
+   "lon": 8.8499972,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2025-04-07",
+    "description:en": "Film shows, theatre, concerts, conferences",
+    "description:it": "Proiezioni cinematografiche, spettacoli teatrali, intrattenimenti musicali,conferenze",
+    "name": "Cinema teatro Verdi",
+    "wheelchair": "yes",
+    "wikidata": "Q16612535"
+   }
+  },
+  {
+   "type": "node",
+   "id": 303163729,
+   "lat": 44.42969,
+   "lon": 8.8520087,
+   "tags": {
+    "amenity": "cinema",
+    "created_by": "Potlatch 0.10d",
+    "name": "San Giovanni Battista"
+   }
+  },
+  {
+   "type": "node",
+   "id": 413995262,
+   "lat": 44.4098903,
+   "lon": 8.9369744,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2025-04-06",
+    "name": "Sìvori",
+    "phone": "+39 010 5532054",
+    "url": "http://www.circuitocinemagenova.com/",
+    "wikidata": "Q37155757"
+   }
+  },
+  {
+   "type": "node",
+   "id": 413995838,
+   "lat": 44.4062187,
+   "lon": 8.9413425,
+   "tags": {
+    "addr:city": "Genova",
+    "addr:housenumber": "5 rosso",
+    "addr:postcode": "16121",
+    "addr:street": "Via della Consolazione",
+    "amenity": "cinema",
+    "check_date": "2025-09-26",
+    "name": "Nickelodeon",
+    "phone": "+39 010 589640",
+    "screen": "1",
+    "url": "http://www.cineclubnickelodeon.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 442709467,
+   "lat": 44.4275114,
+   "lon": 8.7748279,
+   "tags": {
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "changing_table": "no",
+    "name": "Nuovo Cinema Palmaro",
+    "toilets": "yes",
+    "toilets:access": "customers",
+    "website": "https://www.nuovocinemapalmaro.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 472445152,
+   "lat": 43.8890162,
+   "lon": 8.0413873,
+   "tags": {
+    "amenity": "cinema",
+    "contact:housenumber": "9",
+    "contact:street": "Via dell'Unione",
+    "name": "Cinema Imperia",
+    "operator": "Dianorama",
+    "phone": "+39 0183 292745",
+    "screen": "2",
+    "website": "https://cinemaimperia.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 601477594,
+   "lat": 44.3107358,
+   "lon": 8.4787927,
+   "tags": {
+    "addr:city": "Savona",
+    "addr:housenumber": "1r",
+    "addr:postcode": "17100",
+    "addr:street": "Via Giuseppe Brignoni",
+    "amenity": "cinema",
+    "check_date": "2025-01-13",
+    "cinema:3D": "yes",
+    "name": "Multisala Diana",
+    "operator": "Famiglia Savonese Snc",
+    "ref:vatin": "IT07610120961",
+    "screen": "6",
+    "website": "http://www.multisaladiana.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 602511004,
+   "lat": 44.3074888,
+   "lon": 8.4880209,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2026-05-22",
+    "name": "Nuovo Filmstudio"
+   }
+  },
+  {
+   "type": "node",
+   "id": 686595637,
+   "lat": 44.5622388,
+   "lon": 8.6703203,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Comunale"
+   }
+  },
+  {
+   "type": "node",
+   "id": 750786139,
+   "lat": 44.4124524,
+   "lon": 8.9373157,
+   "tags": {
+    "alt_name": "Cineclub Charles Chaplin",
+    "amenity": "cinema",
+    "name": "Cinema Cappuccini",
+    "phone": "+39 010 880069",
+    "wikidata": "Q37155671"
+   }
+  },
+  {
+   "type": "node",
+   "id": 966304779,
+   "lat": 44.409583,
+   "lon": 8.8943025,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2026-03-28",
+    "min_age": "18",
+    "name": "Cinema Eldorado"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1321427854,
+   "lat": 43.8770002,
+   "lon": 8.014365,
+   "tags": {
+    "amenity": "cinema",
+    "contact:city": "Imperia",
+    "contact:housenumber": "52",
+    "contact:postcode": "18100",
+    "contact:street": "Via Felice Cascione",
+    "name": "Cinema Centrale",
+    "operator": "Dianorama",
+    "ref:vatin": "IT00886660083",
+    "screen": "1",
+    "website": "https://cinemacentrale.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1417138880,
+   "lat": 44.1588653,
+   "lon": 8.3047851,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Teatro Gassmann"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2027126976,
+   "lat": 44.1077784,
+   "lon": 9.8156546,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Controluce"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2178108475,
+   "lat": 44.4023346,
+   "lon": 8.9354965,
+   "tags": {
+    "addr:housenumber": "13 rosso",
+    "addr:street": "Via Innocenzo Quarto",
+    "amenity": "cinema",
+    "check_date:opening_hours": "2022-01-02",
+    "name": "Cinema Corallo",
+    "phone": "+39 010 586419",
+    "url": "http://www.circuitocinemagenova.com/",
+    "wikidata": "Q37155731"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3120670438,
+   "lat": 44.406733,
+   "lon": 8.9300911,
+   "tags": {
+    "amenity": "cinema",
+    "min_age": "18",
+    "name": "Chiabrera"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3468419999,
+   "lat": 44.6126922,
+   "lon": 8.9508915,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Columbia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3610446816,
+   "lat": 44.3181396,
+   "lon": 9.3231559,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Mignon"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3725430216,
+   "lat": 43.9208667,
+   "lon": 8.0997629,
+   "tags": {
+    "addr:city": "San Bartolomeo al Mare",
+    "addr:housenumber": "106",
+    "addr:postcode": "18016",
+    "addr:street": "Via Aurelia",
+    "amenity": "cinema",
+    "name": "Smeraldo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4007074950,
+   "lat": 44.384224,
+   "lon": 9.0388597,
+   "tags": {
+    "addr:city": "Genova",
+    "addr:housenumber": "6 rosso",
+    "addr:postcode": "16167",
+    "addr:street": "Via alla Chiesa Plebana",
+    "amenity": "cinema",
+    "name": "Cinema San Siro",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4261436118,
+   "lat": 44.1703575,
+   "lon": 9.6127839,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2025-07-30",
+    "name": "Cinema Roma"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4587394431,
+   "lat": 44.2727924,
+   "lon": 9.3987767,
+   "tags": {
+    "addr:housenumber": "12",
+    "addr:street": "Via E. Fico",
+    "amenity": "cinema",
+    "name": "Cinema Ariston"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4622308193,
+   "lat": 44.3351856,
+   "lon": 9.2131687,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2024-10-13",
+    "name": "Cinema Centrale"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4726254230,
+   "lat": 44.350311,
+   "lon": 9.2295507,
+   "tags": {
+    "addr:city": "Rapallo",
+    "addr:housenumber": "6",
+    "addr:postcode": "16035",
+    "addr:street": "Via Canonico Gaetano Muzio",
+    "amenity": "cinema",
+    "name": "Cinema Augustus",
+    "phone": "+39 0185 61951"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5012362667,
+   "lat": 43.7776679,
+   "lon": 7.6696503,
+   "tags": {
+    "addr:housenumber": "4",
+    "addr:street": "Via Sant'Ampelio",
+    "amenity": "cinema",
+    "name": "Zeni"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5078615379,
+   "lat": 44.3877792,
+   "lon": 9.0156196,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Teatro San Pietro"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5959457075,
+   "lat": 44.183006,
+   "lon": 9.5839271,
+   "tags": {
+    "amenity": "cinema",
+    "check_date:opening_hours": "2024-01-13",
+    "name": "Arena La Bussola",
+    "opening_hours:signed": "no",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6796657257,
+   "lat": 44.1153018,
+   "lon": 9.8459415,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Megacine",
+    "website": "https://www.megacine.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8437126959,
+   "lat": 43.9087445,
+   "lon": 8.0810973,
+   "tags": {
+    "addr:housenumber": "35",
+    "addr:street": "Via Cairoli",
+    "amenity": "cinema",
+    "name": "Cinema Teatro Politeama Dianese",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9695510050,
+   "lat": 44.1121211,
+   "lon": 9.9628988,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Italia",
+    "screen": "1",
+    "website": "https://www.cattedraledisarzana.it/main.php?m=9&s=200&l=0"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9840289660,
+   "lat": 44.4162878,
+   "lon": 8.8879003,
+   "tags": {
+    "addr:city": "Genova",
+    "addr:housenumber": "15",
+    "addr:postcode": "16151",
+    "addr:street": "Via Carlo Rolando",
+    "amenity": "cinema",
+    "name": "Club Amici del Cinema",
+    "phone": "+39 010 413838"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11360813048,
+   "lat": 44.33553,
+   "lon": 8.3379341,
+   "tags": {
+    "addr:city": "Altare",
+    "amenity": "cinema",
+    "name": "Cimema Roma Vallechiara",
+    "source": "https://www.lastampa.it/savona/2023/11/17/news/altare_riapre_dopo_tre_anni_il_cinema_vallechiara-13869521/",
+    "start_date": "2023-11-18"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13283177937,
+   "lat": 43.8503701,
+   "lon": 7.625195,
+   "tags": {
+    "amenity": "cinema",
+    "cinema:3D": "yes",
+    "name": "Visionarium",
+    "operator": "Eugenio Andrighetto",
+    "phone": "+39 0184 206638",
+    "website": "https://visionarium-3d.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14029090064,
+   "lat": 44.3910154,
+   "lon": 8.9819142,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Circuito sul mare",
+    "website": "https://circuitocinemagenova.com/circuito-sul-mare/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 43805251,
+   "center": {
+    "lat": 44.4022034,
+    "lon": 8.952877
+   },
+   "tags": {
+    "amenity": "cinema",
+    "brand": "Odeon",
+    "brand:wikidata": "Q6127470",
+    "brand:wikipedia": "en:Odeon Cinemas",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Odeon",
+    "website": "https://circuitocinemagenova.com/odeon/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 106590624,
+   "center": {
+    "lat": 44.3988578,
+    "lon": 8.9601996
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "building:levels": "4",
+    "disused": "yes",
+    "name": "Ritz",
+    "phone": "+39 010314141",
+    "roof:shape": "hipped",
+    "url": "http://www.cinemagenovacentro.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 109995148,
+   "center": {
+    "lat": 44.5041405,
+    "lon": 8.7124973
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Teatro Opera Monsignor Macciò"
+   }
+  },
+  {
+   "type": "way",
+   "id": 160935569,
+   "center": {
+    "lat": 43.8165048,
+    "lon": 7.7750468
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Centrale",
+    "wikidata": "Q37166952"
+   }
+  },
+  {
+   "type": "way",
+   "id": 170775767,
+   "center": {
+    "lat": 44.5184481,
+    "lon": 9.1594982
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema di Torriglia"
+   }
+  },
+  {
+   "type": "way",
+   "id": 200520865,
+   "center": {
+    "lat": 43.8493008,
+    "lon": 7.6233313
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cristallo",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 200721181,
+   "center": {
+    "lat": 43.7842829,
+    "lon": 7.6440698
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Don Bosco",
+    "source": "Regione Liguria",
+    "wikimedia_commons": "File:Cinema teatro Don Bosco.jpg"
+   }
+  },
+  {
+   "type": "way",
+   "id": 200831597,
+   "center": {
+    "lat": 43.7916834,
+    "lon": 7.6072738
+   },
+   "tags": {
+    "addr:city": "Ventimiglia",
+    "addr:housenumber": "24",
+    "addr:postcode": "18039",
+    "addr:street": "Via Lodovico Aprosio",
+    "amenity": "cinema",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Cinema Teatro Comunale",
+    "source": "Regione Liguria",
+    "website": "https://aristonsanremo.com/",
+    "wheelchair": "yes",
+    "wikidata": "Q46501511"
+   }
+  },
+  {
+   "type": "way",
+   "id": 201206105,
+   "center": {
+    "lat": 43.8174947,
+    "lon": 7.7779307
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Teatro Ariston",
+    "source": "Regione Liguria",
+    "wheelchair": "yes",
+    "wikidata": "Q1871404",
+    "wikipedia": "it:Teatro Ariston"
+   }
+  },
+  {
+   "type": "way",
+   "id": 201961150,
+   "center": {
+    "lat": 44.108858,
+    "lon": 8.2398584
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Vittoria",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 202198231,
+   "center": {
+    "lat": 43.7783049,
+    "lon": 7.665883
+   },
+   "tags": {
+    "addr:city": "Bordighera",
+    "addr:housenumber": "3",
+    "addr:postcode": "18012",
+    "addr:street": "Via Cadorna",
+    "amenity": "cinema",
+    "building": "yes",
+    "check_date": "2024-09-12",
+    "name": "Olimpia",
+    "source": "Regione Liguria",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "way",
+   "id": 202328876,
+   "center": {
+    "lat": 44.1525573,
+    "lon": 8.2868422
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 202332157,
+   "center": {
+    "lat": 44.1504722,
+    "lon": 8.2850594
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Teatro Comunale",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 202436496,
+   "center": {
+    "lat": 44.3968172,
+    "lon": 8.277217
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 202597923,
+   "center": {
+    "lat": 44.1692166,
+    "lon": 8.3470819
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "noname": "yes",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 202604388,
+   "center": {
+    "lat": 44.2058148,
+    "lon": 8.4137923
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 203198900,
+   "center": {
+    "lat": 44.3297589,
+    "lon": 8.5140409
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "house",
+    "check_date": "2026-10-10",
+    "name": "Cinema Teatro D.N. Leone",
+    "operator": "Associazione S.A.S. Liguria",
+    "ref:vatin": "IT03652340104",
+    "source": "Regione Liguria",
+    "toilets:wheelchair": "no",
+    "website": "https://www.cinealbisola.com/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 203604717,
+   "center": {
+    "lat": 44.4030199,
+    "lon": 8.6839992
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Nuovo Cinema Italia",
+    "owner": "municipal",
+    "source": "Regione Liguria",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 204454652,
+   "center": {
+    "lat": 44.447139,
+    "lon": 9.0908863
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 204698949,
+   "center": {
+    "lat": 44.3463292,
+    "lon": 9.1698935
+   },
+   "tags": {
+    "addr:housenumber": "153",
+    "addr:street": "Via Romana",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "San Giuseppe",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 204741411,
+   "center": {
+    "lat": 44.4031928,
+    "lon": 9.2492642
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 205484093,
+   "center": {
+    "lat": 44.1658732,
+    "lon": 9.8872371
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 205835557,
+   "center": {
+    "lat": 44.1034604,
+    "lon": 9.8216582
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 205837489,
+   "center": {
+    "lat": 44.1081232,
+    "lon": 9.8151367
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 205839763,
+   "center": {
+    "lat": 44.1079557,
+    "lon": 9.8154189
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Teatro Don Bosco",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 205904242,
+   "center": {
+    "lat": 44.0760995,
+    "lon": 9.9117898
+   },
+   "tags": {
+    "addr:city": "Lerici",
+    "addr:housenumber": "40",
+    "addr:postcode": "19032",
+    "addr:street": "Via Nino Gerini",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema-Teatro Astoria",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 205926464,
+   "center": {
+    "lat": 44.1127143,
+    "lon": 9.9574417
+   },
+   "tags": {
+    "addr:city": "Sarzana",
+    "addr:housenumber": "35",
+    "addr:postcode": "19038",
+    "addr:street": "Via del Carmine",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Moderno",
+    "screen": "6",
+    "source": "Regione Liguria",
+    "website": "https://www.moderno.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 206023264,
+   "center": {
+    "lat": 44.0667309,
+    "lon": 10.0321507
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 207331923,
+   "center": {
+    "lat": 44.457944,
+    "lon": 8.9011268
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 225242105,
+   "center": {
+    "lat": 44.0698892,
+    "lon": 8.1699286
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Multiplex Albenga",
+    "source": "Regione Liguria"
+   }
+  },
+  {
+   "type": "way",
+   "id": 242339662,
+   "center": {
+    "lat": 44.4031194,
+    "lon": 8.6837699
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Arena estiva cinema",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 801091428,
+   "center": {
+    "lat": 44.3605898,
+    "lon": 8.5740142
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes"
+   }
+  }
+ ]
+}

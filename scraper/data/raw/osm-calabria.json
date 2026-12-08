@@ -1,0 +1,456 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T17:10:52Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 811798512,
+   "lat": 38.1042279,
+   "lon": 15.650836,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Nuova Pergola",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1310845517,
+   "lat": 39.0818227,
+   "lon": 17.127849,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Sala Raimondi"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1414409471,
+   "lat": 39.6779404,
+   "lon": 15.821406,
+   "tags": {
+    "addr:housenumber": "6",
+    "addr:street": "Piazza Carlo Alberto Dalla Chiesa",
+    "amenity": "cinema",
+    "contact:email": "info@cinemavittoriadiamante.it",
+    "contact:phone": "+39 098581055",
+    "contact:website": "https://cinemavittoriadiamante.it/",
+    "name": "Cinema Vittoria"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1787826504,
+   "lat": 38.904657,
+   "lon": 16.59464,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Teatro Masciari",
+    "wikidata": "Q37155499"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1856099751,
+   "lat": 38.8432939,
+   "lon": 16.6455881,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "brand:wikipedia": "it:The Space Cinema",
+    "name": "The Space Cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1923309770,
+   "lat": 39.1352396,
+   "lon": 16.0746687,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Arena Sicoli",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4310488708,
+   "lat": 39.8125389,
+   "lon": 16.2034344,
+   "tags": {
+    "addr:city": "Castrovillari",
+    "addr:postcode": "87012",
+    "addr:street": "Via Giuseppe Salerni",
+    "amenity": "cinema",
+    "name": "Ciminelli"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4310500488,
+   "lat": 39.8123144,
+   "lon": 16.2029784,
+   "tags": {
+    "addr:city": "Castrovillari",
+    "addr:postcode": "87012",
+    "addr:street": "Via Roma",
+    "amenity": "cinema",
+    "name": "Cineteatro Vittoria"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5589899898,
+   "lat": 38.9054711,
+   "lon": 16.5909763,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Supercinema Nuovo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8578171527,
+   "lat": 39.3149875,
+   "lon": 16.2634005,
+   "tags": {
+    "addr:city": "Zumpano",
+    "addr:postcode": "87040",
+    "addr:street": "Via Beato Francesco Marino",
+    "amenity": "cinema",
+    "name": "Andromeda River"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11285510317,
+   "lat": 38.1028035,
+   "lon": 15.6361873,
+   "tags": {
+    "addr:city": "Reggio di Calabria",
+    "addr:housenumber": "44",
+    "addr:postcode": "89127",
+    "addr:street": "Via Nino Bixio",
+    "amenity": "cinema",
+    "name": "Cine-Teatro Metropolitano"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12169976729,
+   "lat": 38.6737857,
+   "lon": 16.1044017,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Moderno"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12177103211,
+   "lat": 39.3602713,
+   "lon": 16.0391306,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "Odeon",
+    "brand:wikidata": "Q6127470",
+    "name": "Odeon"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12425287262,
+   "lat": 39.2925451,
+   "lon": 16.2560929,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema San Nicola"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12439680282,
+   "lat": 39.2964667,
+   "lon": 16.2538363,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Citrigno"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13321784141,
+   "lat": 39.7739779,
+   "lon": 16.1581783,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Auditorium degli orti Mastromarchi"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13345364987,
+   "lat": 39.5970778,
+   "lon": 16.6404925,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Teatro San Marco",
+    "screen": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13806351780,
+   "lat": 39.8123632,
+   "lon": 16.2064996,
+   "tags": {
+    "addr:city": "Castrovillari",
+    "addr:housenumber": "71/77",
+    "addr:postcode": "87012",
+    "addr:street": "Via Giuseppe Mazzini",
+    "amenity": "cinema",
+    "name": "Atomic Cafè"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13898424438,
+   "lat": 39.8878351,
+   "lon": 15.9869988,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cine Teatro Comunale"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14115769277,
+   "lat": 39.478294,
+   "lon": 15.9933998,
+   "tags": {
+    "amenity": "cinema",
+    "name": "La Sirenetta"
+   }
+  },
+  {
+   "type": "way",
+   "id": 146019870,
+   "center": {
+    "lat": 39.0814455,
+    "lon": 17.1262375
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Teatro Apollo"
+   }
+  },
+  {
+   "type": "way",
+   "id": 233314491,
+   "center": {
+    "lat": 38.0894885,
+    "lon": 15.6540508
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Multisala \"Lumiere\""
+   }
+  },
+  {
+   "type": "way",
+   "id": 260920890,
+   "center": {
+    "lat": 39.3250241,
+    "lon": 16.2415754
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Garden"
+   }
+  },
+  {
+   "type": "way",
+   "id": 271095962,
+   "center": {
+    "lat": 38.4084371,
+    "lon": 16.07373
+   },
+   "tags": {
+    "addr:city": "Polistena",
+    "addr:postcode": "89024",
+    "addr:street": "Via Immacolata",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema \"Garibaldi\""
+   }
+  },
+  {
+   "type": "way",
+   "id": 306843122,
+   "center": {
+    "lat": 38.9598444,
+    "lon": 17.0970393
+   },
+   "tags": {
+    "addr:city": "Isola di Capo Rizzuto",
+    "addr:postcode": "88841",
+    "addr:street": "Piazza del POPOLO",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema - Sala Multimediale"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443919062,
+   "center": {
+    "lat": 38.1236485,
+    "lon": 15.6537846
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Aurora"
+   }
+  },
+  {
+   "type": "way",
+   "id": 501409029,
+   "center": {
+    "lat": 39.7799271,
+    "lon": 16.4803632
+   },
+   "tags": {
+    "amenity": "cinema",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 570399564,
+   "center": {
+    "lat": 38.2645806,
+    "lon": 16.2930697
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Nuovo Siderno"
+   }
+  },
+  {
+   "type": "way",
+   "id": 578540200,
+   "center": {
+    "lat": 39.4891848,
+    "lon": 16.3812808
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 610574978,
+   "center": {
+    "lat": 38.349968,
+    "lon": 16.0821061
+   },
+   "tags": {
+    "addr:city": "Cittanova",
+    "addr:postcode": "89022",
+    "addr:street": "Via Cav. Rocco Gentile",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Teatro Rocco Gentile",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "way",
+   "id": 966133542,
+   "center": {
+    "lat": 38.23664,
+    "lon": 16.2632311
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Vittoria - Sala Blu"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1005304188,
+   "center": {
+    "lat": 38.8220807,
+    "lon": 16.4264167
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1090578522,
+   "center": {
+    "lat": 39.2539214,
+    "lon": 16.6974505
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Teatro Italia"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1204157892,
+   "center": {
+    "lat": 38.4277875,
+    "lon": 15.8999491
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Politeama-Sturniolo"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1214808473,
+   "center": {
+    "lat": 38.4866148,
+    "lon": 15.9773601
+   },
+   "tags": {
+    "addr:city": "Rosarno",
+    "addr:postcode": "89025",
+    "addr:street": "Via Carlo Alberto",
+    "amenity": "cinema",
+    "building": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1553741825,
+   "center": {
+    "lat": 38.2292532,
+    "lon": 16.2602263
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Vittoria - Sala Rossa"
+   }
+  }
+ ]
+}

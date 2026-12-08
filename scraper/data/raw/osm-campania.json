@@ -1,0 +1,1079 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T17:04:51Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 499479012,
+   "lat": 40.8361147,
+   "lon": 14.2409794,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Filangieri",
+    "phone": "+39 081 251 2408",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.cinemafilangieri.it/",
+    "wheelchair": "yes",
+    "wikidata": "Q37161857"
+   }
+  },
+  {
+   "type": "node",
+   "id": 499480400,
+   "lat": 40.8358978,
+   "lon": 14.2428999,
+   "tags": {
+    "addr:city": "Napoli",
+    "addr:housenumber": "149",
+    "addr:postcode": "80121",
+    "addr:street": "Vía Chiaia",
+    "amenity": "cinema",
+    "check_date": "2026-11-08",
+    "name": "Cinema Metropolitan",
+    "website": "https://www.circuitocinema.com/cinema/metropolitan/",
+    "wheelchair": "yes",
+    "wikidata": "Q37161968"
+   }
+  },
+  {
+   "type": "node",
+   "id": 499480599,
+   "lat": 40.8375547,
+   "lon": 14.2392155,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema delle Palme",
+    "wheelchair": "limited",
+    "wikidata": "Q37161715"
+   }
+  },
+  {
+   "type": "node",
+   "id": 679074648,
+   "lat": 40.626421,
+   "lon": 14.3777921,
+   "tags": {
+    "addr:city": "Sorrento",
+    "addr:country": "IT",
+    "addr:housenumber": "217",
+    "addr:postcode": "80067",
+    "addr:street": "Corso Italia",
+    "amenity": "cinema",
+    "name": "Armida",
+    "website": "http://www.armida.eu/",
+    "wikidata": "Q37172195"
+   }
+  },
+  {
+   "type": "node",
+   "id": 966077292,
+   "lat": 40.9510345,
+   "lon": 14.487078,
+   "tags": {
+    "addr:city": "Nola",
+    "addr:postcode": "80035",
+    "addr:street": "Centro Commerciale Vulcano Buono",
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "name": "The Space Cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1089138269,
+   "lat": 40.6085787,
+   "lon": 14.9812379,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Garofalo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1105027089,
+   "lat": 40.6157429,
+   "lon": 15.0557833,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Italia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1418558868,
+   "lat": 40.8451204,
+   "lon": 14.2317145,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Plaza - ingresso Bernini"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1418558871,
+   "lat": 40.8451825,
+   "lon": 14.2324842,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Plaza - ingresso Kerbaker"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1481651330,
+   "lat": 40.9085289,
+   "lon": 14.3901901,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Teatro Cinema Gloria"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1631084455,
+   "lat": 40.6960795,
+   "lon": 14.483608,
+   "tags": {
+    "addr:city": "Castellammare di Stabia",
+    "addr:housenumber": "50",
+    "addr:postcode": "80053",
+    "addr:street": "Via Regina Margherita",
+    "amenity": "cinema",
+    "name": "Stabia Hall",
+    "source": "www.stabiahall.it"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1631087510,
+   "lat": 40.6948227,
+   "lon": 14.4782838,
+   "tags": {
+    "addr:city": "Castellammare di Stabia",
+    "addr:housenumber": "10",
+    "addr:postcode": "80053",
+    "addr:street": "Via Giuseppe Bonito",
+    "amenity": "cinema",
+    "name": "Cinema Montil",
+    "source": "http://www.montil.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1643376287,
+   "lat": 40.8791438,
+   "lon": 15.1815781,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Multisala Cinema Nuovo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1654201977,
+   "lat": 40.7365065,
+   "lon": 13.8576677,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Delle Vittorie"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1693972997,
+   "lat": 40.9120004,
+   "lon": 14.7485728,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Movieplex"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1704639198,
+   "lat": 40.9340168,
+   "lon": 14.358754,
+   "tags": {
+    "addr:city": "Afragola",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "cinema:IMAX": "yes",
+    "name": "Happy MaxiCinema",
+    "website": "https://happy.stellafilm.stellafilm.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1879168101,
+   "lat": 40.7386821,
+   "lon": 13.9520429,
+   "tags": {
+    "addr:city": "Ischia",
+    "addr:postcode": "80077",
+    "addr:street": "Via Francesco Sogliuzzo",
+    "amenity": "cinema",
+    "name": "Cinema Excelsior",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2126186960,
+   "lat": 40.7651908,
+   "lon": 14.0321411,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Procida Hall"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2397899318,
+   "lat": 40.7002579,
+   "lon": 14.7059801,
+   "tags": {
+    "alt_name": "Cine Alambra",
+    "amenity": "cinema",
+    "check_date": "2025-03-28",
+    "name": "Cinema Alambra"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2465270827,
+   "lat": 41.0769572,
+   "lon": 14.2739895,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Fellini"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2796871163,
+   "lat": 40.6786748,
+   "lon": 14.7557799,
+   "tags": {
+    "addr:city": "Salerno",
+    "addr:housenumber": "3",
+    "addr:postcode": "84121",
+    "addr:street": "Piazza Giovanni Amendola",
+    "amenity": "cinema",
+    "name": "Cinema Teatro Augusteo",
+    "website": "http://www.cinemaaugusteo.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2841282795,
+   "lat": 40.6816701,
+   "lon": 14.7654468,
+   "tags": {
+    "addr:city": "Salerno",
+    "addr:postcode": "84125",
+    "addr:street": "Via Michele Vernieri",
+    "amenity": "cinema",
+    "name": "Cinema Apollo",
+    "website": "http://www.apollosalerno.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2841285453,
+   "lat": 40.6781388,
+   "lon": 14.7716645,
+   "tags": {
+    "addr:city": "Salerno",
+    "addr:housenumber": "4",
+    "addr:postcode": "84124",
+    "addr:street": "Via Dalmazia",
+    "amenity": "cinema",
+    "name": "Cinema Teatro San Demetrio",
+    "website": "https://www.cineteatrosandemetrio.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2847372915,
+   "lat": 40.6643171,
+   "lon": 14.7933274,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Fatima",
+    "screen": "1",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3750393937,
+   "lat": 40.9122277,
+   "lon": 14.3622879,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Multisala Magic Vision"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4172077389,
+   "lat": 40.8221019,
+   "lon": 14.1772682,
+   "tags": {
+    "addr:city": "Napoli",
+    "addr:housenumber": "46",
+    "addr:postcode": "80125",
+    "addr:street": "Viale Giochi del Mediterraneo",
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "name": "The Space Cinema Napoli",
+    "ref:vatin": "IT01669640565",
+    "screen": "11",
+    "website": "https://www.thespacecinema.it/cinema/napoli/al-cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4172077391,
+   "lat": 40.8528709,
+   "lon": 14.2295177,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Vittoria",
+    "wikidata": "Q37162181"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4172077392,
+   "lat": 40.849617,
+   "lon": 14.2302077,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Teatro Acacia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4172098341,
+   "lat": 40.8454846,
+   "lon": 14.2379901,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2024-11-22",
+    "name": "Cinema America Hall",
+    "wikidata": "Q37161586"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4176685634,
+   "lat": 40.8195084,
+   "lon": 14.1748707,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2026-10-11",
+    "name": "Cinema La Perla"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5170068630,
+   "lat": 40.6352136,
+   "lon": 14.6025648,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Iris"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5240918409,
+   "lat": 40.7494225,
+   "lon": 14.5277503,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "Odeon",
+    "brand:wikidata": "Q6127470",
+    "name": "Odeon",
+    "wikidata": "Q65558447"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5240968443,
+   "lat": 40.6997235,
+   "lon": 14.4827403,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Supercinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5298897436,
+   "lat": 40.8457157,
+   "lon": 14.2315935,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2025-11-02",
+    "name": "Cinema Plaza",
+    "wikidata": "Q37162041"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5531121514,
+   "lat": 40.7418368,
+   "lon": 14.6126716,
+   "tags": {
+    "addr:city": "Pagani",
+    "addr:housenumber": "65",
+    "addr:postcode": "84016",
+    "addr:street": "Via Guglielmo Marconi",
+    "alt_name": "Cinema La Fenice",
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/multisalalafenice/",
+    "drive_in": "no",
+    "email": "info@multisalalafenice.it",
+    "name": "Multisala La Fenice",
+    "opening_hours": "Mo-Su 16:00-24:00",
+    "phone": "+39 081916896",
+    "screen": "2",
+    "website": "https://www.multisalalafenice.it/web/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7209573795,
+   "lat": 40.9470513,
+   "lon": 14.2532607,
+   "tags": {
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/cinemalendi/",
+    "contact:instagram": "https://www.instagram.com/cinemalendi/",
+    "email": "info@cinemateatrolendi.it",
+    "fax": "+39 081 891 9735",
+    "indoor": "yes",
+    "name": "Cinema Lendi",
+    "opening_hours": "Mo-Su 16:00-22:30",
+    "payment:cash": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+39 081 891 9735;+39 339 356 4605",
+    "screen": "4",
+    "website": "https://www.cinemateatrolendi.it/Cinema/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7276474569,
+   "lat": 41.0040164,
+   "lon": 14.3295152,
+   "tags": {
+    "addr:city": "Marcianise",
+    "addr:postcode": "81025",
+    "addr:street": "Località Aurno",
+    "alt_name": "UCI Cinemas Centro Commerciale Campania",
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "indoor": "yes",
+    "level": "1",
+    "name": "UCI Cinemas Cinepolis Marcianise",
+    "opening_hours": "PH,Mo-Su 17:00-24:00",
+    "screen": "11"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7783655844,
+   "lat": 40.0026657,
+   "lon": 15.3716459,
+   "tags": {
+    "amenity": "cinema",
+    "bar": "yes",
+    "name": "Bar Cinema Bolivar",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8339775940,
+   "lat": 41.0910264,
+   "lon": 14.5040651,
+   "tags": {
+    "addr:city": "Sant'Agata de' Goti",
+    "addr:street": "Via Asilo Infantile",
+    "amenity": "cinema",
+    "name": "Cinema Storico",
+    "opening_hours": "closed"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8974832978,
+   "lat": 40.9908624,
+   "lon": 14.2522647,
+   "tags": {
+    "access": "private",
+    "amenity": "cinema",
+    "name": "Reel Times 2 Cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9748814417,
+   "lat": 40.852777,
+   "lon": 14.2670821,
+   "tags": {
+    "amenity": "cinema",
+    "min_age": "18",
+    "name": "Cinema Iride",
+    "wikidata": "Q37161923"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10138046411,
+   "lat": 40.6350909,
+   "lon": 14.9056676,
+   "tags": {
+    "amenity": "cinema",
+    "level": "1",
+    "name": "CineMaximall",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10240567526,
+   "lat": 40.855671,
+   "lon": 14.2676502,
+   "tags": {
+    "amenity": "cinema",
+    "min_age": "18",
+    "name": "Odeon"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10606445889,
+   "lat": 40.6320713,
+   "lon": 14.4092825,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema delle Rose"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10979128039,
+   "lat": 41.3445755,
+   "lon": 14.3660698,
+   "tags": {
+    "addr:city": "Piedimonte Matese",
+    "addr:street": "Via Canneto",
+    "amenity": "cinema",
+    "name": "Cotton Movie"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13127478434,
+   "lat": 40.3378127,
+   "lon": 15.5623645,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cine Teatro Totò"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13173957933,
+   "lat": 40.3979521,
+   "lon": 15.596621,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cine Teatro Adriano"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13195682367,
+   "lat": 40.9731551,
+   "lon": 14.2095824,
+   "tags": {
+    "addr:city": "Aversa",
+    "addr:housenumber": "38-39",
+    "addr:postcode": "81031",
+    "addr:street": "Piazza Vittorio Emanuele III",
+    "amenity": "cinema",
+    "name": "Cinema Vittoria",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "screen": "1",
+    "website": "https://www.cinemavittoriaaversa.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13294553966,
+   "lat": 40.8475875,
+   "lon": 14.2505179,
+   "tags": {
+    "addr:housenumber": "46",
+    "addr:street": "Via Cisterna dell'Olio",
+    "amenity": "cinema",
+    "bar": "yes",
+    "check_date": "2025-11-22",
+    "contact:phone": "+39 081 213 5084",
+    "contact:website": "https://www.casacinemanapoli.it/programmazione-casacinema-napoli/",
+    "email": "info@casacinemanapoli.it",
+    "name": "CasaCinema",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "screen": "3",
+    "toilets": "yes",
+    "toilets:wheelchair": "no",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13296726846,
+   "lat": 40.6631945,
+   "lon": 14.4256687,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2025-11-11",
+    "name": "Aequa"
+   }
+  },
+  {
+   "type": "way",
+   "id": 148117235,
+   "center": {
+    "lat": 40.7125563,
+    "lon": 14.940322
+   },
+   "tags": {
+    "addr:city": "Giffoni Valle Piana",
+    "addr:street": "Via Aldo Moro",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cittadella del Cinema"
+   }
+  },
+  {
+   "type": "way",
+   "id": 152768746,
+   "center": {
+    "lat": 40.610613,
+    "lon": 14.9819965
+   },
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "way",
+   "id": 163203708,
+   "center": {
+    "lat": 41.077854,
+    "lon": 14.3536483
+   },
+   "tags": {
+    "addr:city": "Caserta",
+    "addr:postcode": "81100",
+    "addr:street": "Vicolo Pietro Mascagni",
+    "air_conditioning": "yes",
+    "alt_name": "Duel Village Cinema Teatro Multisala Caserta",
+    "amenity": "cinema",
+    "brand": "DUEL",
+    "building": "yes",
+    "description": "Eventi culturali, ultime novità e film d'autore in un multisala con spazio giochi per bambini e sala teatro.",
+    "name": "DUEL Village Cinema",
+    "note": "https://www.duelvillage.net",
+    "official_name": "Duel Village Cinema Teatro Multisala Caserta",
+    "opening_hours": "closed",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "phone": "+393297032641",
+    "screen": "2",
+    "website": "https://www.facebook.com/191160194246682",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "way",
+   "id": 185556771,
+   "center": {
+    "lat": 40.9144458,
+    "lon": 14.7884005
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "cinema",
+    "name": "Cinema Teatro Partenio",
+    "wikidata": "Q59824825"
+   }
+  },
+  {
+   "type": "way",
+   "id": 222123242,
+   "center": {
+    "lat": 40.2275745,
+    "lon": 15.2632377
+   },
+   "tags": {
+    "addr:city": "Vallo della Lucania",
+    "addr:postcode": "84078",
+    "addr:street": "Via Valenzani",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cineteatro \"La Provvidenza\"",
+    "website": "http://www.diocesivallodellalucania.it/provvidenza/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 224374507,
+   "center": {
+    "lat": 40.6478312,
+    "lon": 14.8211237
+   },
+   "tags": {
+    "addr:city": "Salerno",
+    "addr:postcode": "84131",
+    "addr:street": "Viale Antonio Bandiera",
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "building": "yes",
+    "name": "The Space Cinema - Salerno",
+    "opening_hours": "16:00-02:00",
+    "phone": "+39 892111",
+    "website": "https://www.thespacecinema.it/portal/default/cinema/salerno"
+   }
+  },
+  {
+   "type": "way",
+   "id": 249691528,
+   "center": {
+    "lat": 41.1320535,
+    "lon": 14.7782145
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "check_date": "2024-11-24",
+    "name": "Cinema Teatro San Marco"
+   }
+  },
+  {
+   "type": "way",
+   "id": 261422963,
+   "center": {
+    "lat": 40.8474627,
+    "lon": 14.2553019
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Academy Astra",
+    "wikidata": "Q37161360"
+   }
+  },
+  {
+   "type": "way",
+   "id": 270212726,
+   "center": {
+    "lat": 40.8477118,
+    "lon": 14.2502694
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "check_date": "2025-11-23",
+    "contact:email": "infomod@andromedacinema.it",
+    "contact:housenumber": "49;59",
+    "contact:phone": "+39 3423206083",
+    "contact:street": "Via Cisterna dell'Olio",
+    "internet_access": "no",
+    "name": "Multicinema Modernissimo",
+    "operator": "Andromeda",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "roof:shape": "flat",
+    "short_name": "Modernissimo",
+    "toilets": "yes",
+    "wikidata": "Q37161991"
+   }
+  },
+  {
+   "type": "way",
+   "id": 277981874,
+   "center": {
+    "lat": 41.1295839,
+    "lon": 14.7834464
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Teatro Massimo"
+   }
+  },
+  {
+   "type": "way",
+   "id": 300632212,
+   "center": {
+    "lat": 40.7415501,
+    "lon": 14.6386251
+   },
+   "tags": {
+    "addr:housenumber": "24",
+    "addr:street": "Via Vittorio Sellitti",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Sala Roma"
+   }
+  },
+  {
+   "type": "way",
+   "id": 302037572,
+   "center": {
+    "lat": 40.8232022,
+    "lon": 14.1258381
+   },
+   "tags": {
+    "addr:city": "Pozzuoli",
+    "addr:housenumber": "12",
+    "addr:postcode": "80078",
+    "addr:street": "Via Carlo Maria Rosini",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Sofia",
+    "phone": "+39 081 303 1114",
+    "website": "http://www.multisalasofia.com/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 303650386,
+   "center": {
+    "lat": 41.1035486,
+    "lon": 14.8255997
+   },
+   "tags": {
+    "addr:city": "Benevento",
+    "addr:postcode": "82100",
+    "addr:street": "Contrada Piano Cappelle",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Multisala Gaveli",
+    "phone": "+39 0824 778413",
+    "website": "https://www.gaveli.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 352842291,
+   "center": {
+    "lat": 41.1966813,
+    "lon": 14.7373915
+   },
+   "tags": {
+    "addr:city": "Torrecuso",
+    "addr:street": "Zona Industriale, Torrepalazzo",
+    "amenity": "cinema",
+    "building": "yes",
+    "cinema:3D": "yes",
+    "drive_in": "no",
+    "name": "Torrevillage Multiplex",
+    "phone": "+39 0824 876586",
+    "website": "http://torrevillage.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 404427458,
+   "center": {
+    "lat": 40.7562016,
+    "lon": 14.445906
+   },
+   "tags": {
+    "addr:city": "Torre Annunziata",
+    "addr:housenumber": "374",
+    "addr:postcode": "80058",
+    "addr:street": "Corso Vittorio Emanuele III",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Politeama",
+    "phone": "+39 081 861 1737",
+    "source": "survey",
+    "source:geometry": "bing",
+    "website": "http://www.cinematorreannunziata.it"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443259852,
+   "center": {
+    "lat": 40.9735783,
+    "lon": 14.2040936
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "building:levels": "4",
+    "name": "Teatro Domenico Cimarosa",
+    "wikidata": "Q46505009",
+    "wikimedia_commons": "Category:Teatro Domenico Cimarosa (Aversa)"
+   }
+  },
+  {
+   "type": "way",
+   "id": 729497863,
+   "center": {
+    "lat": 40.8690547,
+    "lon": 14.3993809
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Metropolitan"
+   }
+  },
+  {
+   "type": "way",
+   "id": 751446015,
+   "center": {
+    "lat": 40.5533083,
+    "lon": 14.2177084
+   },
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "way",
+   "id": 796401579,
+   "center": {
+    "lat": 40.7199314,
+    "lon": 14.7668755
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1060033990,
+   "center": {
+    "lat": 40.8418936,
+    "lon": 15.0207937
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "ex Cinema Fierro"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1083895652,
+   "center": {
+    "lat": 41.2180971,
+    "lon": 14.5254949
+   },
+   "tags": {
+    "addr:city": "Telese Terme",
+    "addr:street": "Via Giuseppe Garibaldi",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Modernissimo",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1261876821,
+   "center": {
+    "lat": 40.7468701,
+    "lon": 14.4712144
+   },
+   "tags": {
+    "addr:city": "Torre Annunziata",
+    "addr:postcode": "80058",
+    "addr:street": "Via Castriota",
+    "amenity": "cinema",
+    "building": "cinema",
+    "name": "NEXUS CineTeatro"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1327840139,
+   "center": {
+    "lat": 40.0754127,
+    "lon": 15.6261747
+   },
+   "tags": {
+    "addr:housenumber": "24",
+    "addr:postcode": "84073",
+    "addr:street": "Piazza Regina Elena",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Ferrari",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "phone": "+39 0973 296231",
+    "website": "https://www.facebook.com/cineteatroferrari/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1531729819,
+   "center": {
+    "lat": 41.0436454,
+    "lon": 14.9959284
+   },
+   "tags": {
+    "addr:city": "Mirabella Eclano",
+    "addr:postcode": "83036",
+    "addr:street": "Via Variante",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Carmen CityPlex"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9053557,
+   "center": {
+    "lat": 40.8974099,
+    "lon": 14.3153657
+   },
+   "tags": {
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "building": "yes",
+    "name": "UCI Cinemas Casoria",
+    "type": "multipolygon"
+   }
+  }
+ ]
+}

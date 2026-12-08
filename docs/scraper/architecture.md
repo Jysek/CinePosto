@@ -1,8 +1,10 @@
 # DOCS — Documentazione tecnica CinePosto Scraper
 
-> Verificato su `8c2971b` (2026-12-05): canarino a due livelli (offline sulle fixture, live
-> con marcatore e history); 26 sale coperte, nuova entrata il Cinema al Ridotto di Assisi;
-> conteggi dei test 114 backend, 555 scraper.
+> Verificato su `main` (`76ce8fb`) il `2026-12-08`: registro nazionale delle sale in
+> `data/cinemas_master.json` (MiC + OSM, 20 regioni, 26 coperte); canarino a due livelli
+> (offline sulle fixture, live con marcatore e history); 26 sale coperte, nuova entrata il
+> Cinema al Ridotto di Assisi. Conteggi: 598 test scraper; backend non toccato in questa
+> sessione.
 > Precedente: `09ae080` (2026-11-30): metadati film presi dalle pagine delle sale (CineMap,
 > pagine film schema.org, UCI), trama solo dalle sale, poster della sala prima di Wikidata e
 > sinossi ridotta a testo semplice al seed.
@@ -26,7 +28,8 @@
 11. [Modulo main.py — Orchestrazione](#modulo-mainpy--orchestrazione)
 12. [Modello dati output](#modello-dati-output)
 13. [Flusso completo di un run](#flusso-completo-di-un-run)
-14. [Deploy e systemd](#deploy-e-systemd)
+14. [Registro delle sale](#registro-delle-sale)
+15. [Deploy e systemd](#deploy-e-systemd)
 
 ---
 
@@ -812,6 +815,52 @@ main.run_scraper()
 ├── scrittura atomica → output/showings.json       [tabella showings DB-ready]
 └── scrittura atomica → output/cinemas.json        [tabella cinemas DB-ready]
 ```
+
+---
+
+## Registro delle sale
+
+Il registro nazionale è un **file dati versionato**, non un dizionario Python:
+`scraper/data/cinemas_master.json`. Contiene le sale di tutta Italia con `slug`, nome, comune,
+provincia, regione, coordinate, stato e fonte. Le 26 sale coperte restano la base manuale
+(`CINEMA_LOCATIONS` in `config.py`) con gli stessi slug; il resto del registro è il catalogo da
+cui partiranno i connettori nazionali.
+
+| Aspetto | Scelta |
+|---|---|
+| File | `data/cinemas_master.json` (dato), `tools/ingest_cinemas.py` (costruzione e verifica) |
+| Fonti | MiC-DGCA (elenco sale storiche attive, giugno 2026), OpenStreetMap via Overpass, le 26 sale manuali |
+| Cache | `data/raw/mic-sale-storiche-2026-06.pdf` e `.csv`, `data/raw/osm-<regione>.json`, `data/raw/comuni-italiani.json` (supporto comune/provincia/CAP) |
+| Stati | `covered`, `pending`, `excluded`, `seasonal` |
+| Fonti della voce | `manual`, `mic`, `osm` |
+| Chiave stabile | `slug`: invariato per le 26 sale, generato per le nuove |
+
+La logica è divisa in tre moduli: `tools/registry_data.py` (costanti, normalizzazione e
+lettura di MiC/comuni/26 sale), `tools/registry_sources.py` (cache Overpass e caricamento OSM)
+e `tools/registry_merge.py` (fusione, deduplica e `--check`). `tools/ingest_cinemas.py` è il
+CLI e l'unico punto d'ingresso.
+
+Comandi:
+
+```text
+python -m scraper.tools.ingest_cinemas --source mic
+python -m scraper.tools.ingest_cinemas --source osm --region Umbria
+python -m scraper.tools.ingest_cinemas --source all
+python -m scraper.tools.ingest_cinemas --source all --fetch-missing
+python -m scraper.tools.ingest_cinemas --check
+```
+
+`--source osm --region <regione>` scarica una sola regione e usa la cache se esiste:
+`fetch_osm_region()` non chiama Overpass quando il file `data/raw/osm-<regione>.json` è
+presente. `--source all --fetch-missing` è il comando per completare più cache mancanti; le
+scarica una alla volta con attesa esponenziale, senza cicli infiniti. `--check` valida schema,
+20 regioni, 26 coperte, coordinate, slug, `osm_id`, `mic_id` e la regola di deduplica
+(nome normalizzato + comune + distanza < 150 m). La tabella per regione e i numeri veri sono in
+[copertura.md](copertura.md).
+
+La pipeline giornaliera (`main.py`) **non legge ancora** `cinemas_master.json`: oggi registra i
+26 connettori uno per uno. Il refactor che legge il registro è il ciclo
+`v1-scraper-nazionale`; questo ciclo lascia `main.py` intatto di proposito.
 
 ---
 

@@ -1,0 +1,1775 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T16:59:48Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 248663946,
+   "lat": 41.8911942,
+   "lon": 12.5320826,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cineclub Alphaville"
+   }
+  },
+  {
+   "type": "node",
+   "id": 248674890,
+   "lat": 41.8842185,
+   "lon": 12.4726722,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:postcode": "00153",
+    "addr:street": "Via Girolamo Induno",
+    "amenity": "cinema",
+    "name": "Nuovo Sacher",
+    "wikidata": "Q2972777",
+    "wikimedia_commons": "Category:Cinema Nuovo Sacher (Rome)",
+    "wikipedia": "it:Cinema Nuovo Sacher"
+   }
+  },
+  {
+   "type": "node",
+   "id": 248676601,
+   "lat": 41.8893204,
+   "lon": 12.4743782,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:country": "IT",
+    "addr:housenumber": "3",
+    "addr:street": "Piazza Sidney Sonnino",
+    "amenity": "cinema",
+    "check_date": "2024-12-22",
+    "name": "Reale",
+    "phone": "+39 06 5810234"
+   }
+  },
+  {
+   "type": "node",
+   "id": 250884088,
+   "lat": 41.8338771,
+   "lon": 12.4684719,
+   "tags": {
+    "addr:housenumber": "32",
+    "addr:postcode": "00144",
+    "addr:street": "Via Liszt",
+    "amenity": "cinema",
+    "name": "EUR Cine"
+   }
+  },
+  {
+   "type": "node",
+   "id": 250889369,
+   "lat": 41.9013587,
+   "lon": 12.4920263,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:country": "IT",
+    "addr:housenumber": "23",
+    "addr:postcode": "00184",
+    "addr:street": "Via delle Quattro Fontane",
+    "alt_name": "4 Fontane",
+    "amenity": "cinema",
+    "check_date": "2025-06-07",
+    "contact:facebook": "share/12HrrrU39a4",
+    "contact:instagram": "circuito_cinema",
+    "email": "customercare@circuitocinema.com",
+    "name": "Quattro Fontane",
+    "phone": "+3906 8880 1283",
+    "website": "https://www.circuitocinema.com/cinema/quattro-fontane",
+    "wheelchair": "yes",
+    "wikidata": "Q36673428"
+   }
+  },
+  {
+   "type": "node",
+   "id": 251888861,
+   "lat": 41.8788587,
+   "lon": 12.4741095,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "59",
+    "addr:postcode": "00153",
+    "addr:street": "Via Giovanni Battista Bodoni",
+    "amenity": "cinema",
+    "contact:email": "multisalagreenwich@gmail.com",
+    "contact:facebook": "https://www.facebook.com/greenwichmultisala/",
+    "contact:phone": "+39 06 5745825",
+    "contact:website": "https://www.multisalagreenwichroma.com/",
+    "name": "Greenwich",
+    "operator": "Greenwich Srl",
+    "ref:vatin": "IT04131581003",
+    "screen": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 257352141,
+   "lat": 41.8952366,
+   "lon": 12.4726508,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Farnese",
+    "wheelchair": "limited",
+    "wikidata": "Q37000354"
+   }
+  },
+  {
+   "type": "node",
+   "id": 260540041,
+   "lat": 41.853415,
+   "lon": 12.4793038,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:country": "IT",
+    "addr:housenumber": "121",
+    "addr:postcode": "00145",
+    "addr:street": "Via Gabriello Chiabrera",
+    "amenity": "cinema",
+    "cinema:3D": "yes",
+    "name": "Madison",
+    "phone": "+39 06 5417926",
+    "url": "http://www.mymovies.it/cinema/roma/4916/",
+    "website": "https://www.cinemamadison.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 266493853,
+   "lat": 41.8607808,
+   "lon": 12.555606,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "745",
+    "addr:postcode": "00174",
+    "addr:street": "Via Tuscolana",
+    "amenity": "cinema",
+    "email": "atlantic@ferrerocinemas.com",
+    "name": "Multisala Atlantic",
+    "phone": "+39 06 76 10 65",
+    "website": "https://www.ferrerocinemas.it/index.php?id_menu=37",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 267112900,
+   "lat": 41.8964559,
+   "lon": 12.464133,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Filmstudio"
+   }
+  },
+  {
+   "type": "node",
+   "id": 276555836,
+   "lat": 41.8898212,
+   "lon": 12.5067479,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "175",
+    "addr:street": "Via Emanuele Filiberto",
+    "amenity": "cinema",
+    "name": "Royal",
+    "website": "https://www.ferrerocinemas.it/royal/index.php"
+   }
+  },
+  {
+   "type": "node",
+   "id": 301336161,
+   "lat": 41.9113102,
+   "lon": 12.4995899,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:country": "IT",
+    "addr:housenumber": "25",
+    "addr:postcode": "00198",
+    "addr:street": "Via Bergamo",
+    "amenity": "cinema",
+    "cinema:3D": "yes",
+    "name": "Savoy Cityplex",
+    "operator": "Mycityplex",
+    "screen": "4",
+    "toilets": "yes",
+    "website": "https://www.mycityplex.it/savoy/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 309569303,
+   "lat": 41.9060169,
+   "lon": 12.4697046,
+   "tags": {
+    "addr:housenumber": "22",
+    "addr:postcode": "00193",
+    "addr:street": "Piazza Cavour",
+    "amenity": "cinema",
+    "contact:facebook": "100079556004022",
+    "contact:instagram": "ferrero_cinemas",
+    "email": "info@ferrerocinemas.com",
+    "name": "Cinema Adriano",
+    "note": "now multiplex cinema, ex-theatre",
+    "phone": "+3906367671",
+    "website": "http://www.ferrerocinemas.it/adriano/index.php#inside",
+    "wikidata": "Q3981895",
+    "wikimedia_commons": "Category:Teatro Adriano",
+    "wikipedia": "en:Teatro Adriano"
+   }
+  },
+  {
+   "type": "node",
+   "id": 388097156,
+   "lat": 41.7462203,
+   "lon": 12.2869288,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "515",
+    "addr:postcode": "00121",
+    "addr:street": "Viale dei Romagnoli",
+    "amenity": "cinema",
+    "name": "Cineland",
+    "payment:bancomat": "yes",
+    "payment:cards": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:notes": "yes",
+    "phone": "+39 06 561841",
+    "website": "http://cineland.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 422034617,
+   "lat": 41.909533,
+   "lon": 12.4505748,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Doria"
+   }
+  },
+  {
+   "type": "node",
+   "id": 442495480,
+   "lat": 41.4483242,
+   "lon": 12.6281504,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Astoria"
+   }
+  },
+  {
+   "type": "node",
+   "id": 442495672,
+   "lat": 41.4467965,
+   "lon": 12.626807,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Moderno"
+   }
+  },
+  {
+   "type": "node",
+   "id": 610928412,
+   "lat": 41.921442,
+   "lon": 12.4166332,
+   "tags": {
+    "amenity": "cinema",
+    "closed": "yes",
+    "name": "Galaxy",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 610928685,
+   "lat": 41.9130107,
+   "lon": 12.4180813,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Andromeda",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 612601679,
+   "lat": 41.9087349,
+   "lon": 12.4560902,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Giulio Cesare"
+   }
+  },
+  {
+   "type": "node",
+   "id": 665482026,
+   "lat": 41.6894061,
+   "lon": 12.7889412,
+   "tags": {
+    "addr:city": "Velletri",
+    "addr:country": "IT",
+    "addr:housenumber": "5",
+    "addr:postcode": "00049",
+    "addr:street": "Viale Filippo Turati",
+    "amenity": "cinema",
+    "contact:instagram": "ambra.cinema",
+    "email": "info@ambracinema.com",
+    "name": "Ambra Multiplex",
+    "opening_hours": "Mo-Su 16:30-23:30",
+    "phone": "+39 0686783983",
+    "website": "https://www.ambracinema.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 669812227,
+   "lat": 41.3569707,
+   "lon": 13.4279919,
+   "tags": {
+    "addr:housenumber": "22",
+    "amenity": "cinema",
+    "name": "SuperCinema",
+    "phone": "+39 0771 501284"
+   }
+  },
+  {
+   "type": "node",
+   "id": 757452223,
+   "lat": 42.5499778,
+   "lon": 12.0307265,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Gallery"
+   }
+  },
+  {
+   "type": "node",
+   "id": 764449194,
+   "lat": 41.4631368,
+   "lon": 12.9046949,
+   "tags": {
+    "addr:city": "Latina",
+    "addr:housenumber": "279",
+    "addr:postcode": "04100",
+    "addr:street": "Corso della Repubblica",
+    "amenity": "cinema",
+    "contact:instagram": "https://www.instagram.com/cinemalatina.it/",
+    "email": "info@cinemalatina.it",
+    "name": "Supercinema 2.0",
+    "payment:bancomat": "yes",
+    "payment:coins": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:notes": "yes",
+    "payment:visa": "yes",
+    "phone": "+39 0773 481260",
+    "screen": "2",
+    "toilets": "yes",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.cinemalatina.it/supercinema-2-0.html",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 764449199,
+   "lat": 41.4663865,
+   "lon": 12.9037266,
+   "tags": {
+    "addr:city": "Latina",
+    "addr:housenumber": "148",
+    "addr:postcode": "04100",
+    "addr:street": "Corso della Repubblica",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "contact:instagram": "https://www.instagram.com/cinemalatina.it/",
+    "email": "info@cinemalatina.it",
+    "name": "Multisala Corso",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "phone": "+39 0773 693183",
+    "screen": "4",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.cinemalatina.it/multisala-corso.html",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 861012765,
+   "lat": 41.584543,
+   "lon": 12.6450421,
+   "tags": {
+    "amenity": "cinema",
+    "cinema:3D": "yes",
+    "name": "Multiplex Village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 899270724,
+   "lat": 41.8495342,
+   "lon": 12.5744684,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:country": "IT",
+    "addr:street": "Via Tuscolana",
+    "amenity": "cinema",
+    "name": "Cinecittà"
+   }
+  },
+  {
+   "type": "node",
+   "id": 916498660,
+   "lat": 41.9656167,
+   "lon": 12.4443985,
+   "tags": {
+    "addr:housenumber": "20",
+    "addr:street": "Via Vibo Mariano",
+    "amenity": "cinema",
+    "name": "Cinestar Cassia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1000774083,
+   "lat": 41.7111303,
+   "lon": 12.6898291,
+   "tags": {
+    "addr:city": "Genzano di Roma",
+    "addr:housenumber": "9",
+    "addr:postcode": "00045",
+    "addr:street": "Viale Giuseppe Mazzini",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "name": "Cinema Multisala Cynthianum",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "phone": "+39 06 936 4484",
+    "screen": "4",
+    "website": "https://www.cinemagenzano.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1023823864,
+   "lat": 41.9101282,
+   "lon": 12.5006645,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:country": "IT",
+    "addr:housenumber": "107/a",
+    "addr:postcode": "00198",
+    "addr:street": "Corso d'Italia",
+    "amenity": "cinema",
+    "check_date:opening_hours": "2024-11-27",
+    "cinema:3D": "yes",
+    "name": "Cinema Europa",
+    "opening_hours": "Mo-Su 15:30-24:00",
+    "opening_hours:signed": "no",
+    "operator": "Mycityplex",
+    "phone": "+39 06 44292378",
+    "toilets": "yes",
+    "website": "https://www.mycityplex.it/europa/index.php"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1118787065,
+   "lat": 41.9053985,
+   "lon": 12.4926426,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:country": "IT",
+    "addr:housenumber": "47",
+    "addr:postcode": "00187",
+    "addr:street": "Via Leonida Bissolati",
+    "amenity": "cinema",
+    "check_date": "2025-06-07",
+    "name": "Fiamma",
+    "wheelchair": "yes",
+    "wikidata": "Q37000377"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1160046238,
+   "lat": 41.9086186,
+   "lon": 12.468822,
+   "tags": {
+    "addr:housenumber": "74",
+    "addr:street": "Piazza Cola di Rienzo",
+    "amenity": "cinema",
+    "check_date": "2025-11-29",
+    "name": "Eden",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1222037500,
+   "lat": 41.902004,
+   "lon": 12.4964182,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:country": "IT",
+    "addr:housenumber": "45",
+    "addr:postcode": "00185",
+    "addr:street": "Piazza della Repubblica",
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "brand:wikipedia": "it:The Space Cinema",
+    "contact:facebook": "share/1BNsgnSgvX",
+    "contact:instagram": "thespacecinema",
+    "contact:twitter": "TheSpaceCinema",
+    "email": "servizioclienti@thespacecinema.it",
+    "name": "The Space Cinema - Moderno Roma",
+    "website": "https://www.thespacecinema.it/al-cinema/roma-moderno",
+    "wikidata": "Q37000649"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1257246656,
+   "lat": 41.9028706,
+   "lon": 12.4789734,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Nuovo Olimpia",
+    "wikidata": "Q37000496"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1334091777,
+   "lat": 41.9084895,
+   "lon": 12.4582398,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:country": "IT",
+    "addr:housenumber": "82",
+    "addr:postcode": "00192",
+    "addr:street": "Via degli Scipioni",
+    "amenity": "cinema",
+    "name": "Azzurro Scipioni",
+    "phone": "+39 06 39737161",
+    "website": "https://www.azzurroscipioni.com/",
+    "wikidata": "Q37000279"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1507335546,
+   "lat": 41.9146213,
+   "lon": 12.6605589,
+   "tags": {
+    "amenity": "cinema",
+    "check_date:opening_hours": "2026-08-27",
+    "description": "cinema con 8 sale",
+    "level": "0",
+    "name": "UCI",
+    "note": "posizione approssimativa",
+    "opening_hours": "Mo-Su 14:00-01:30",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1528875622,
+   "lat": 41.887269,
+   "lon": 12.4720752,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Alcazar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1542593183,
+   "lat": 41.8962008,
+   "lon": 12.493962,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:country": "IT",
+    "addr:housenumber": "107",
+    "addr:postcode": "00184",
+    "addr:street": "Via Urbana",
+    "amenity": "cinema",
+    "description": "Film indipendenti nella piccola sala cinematografica di un'associazione culturale con spazio espositivo e bar.",
+    "email": "detourcinema@gmail.com",
+    "name": "Cineclub Detour",
+    "name:zh": "Detour电影院",
+    "phone": "+39 06 4871579",
+    "ref:vatin": "IT96331750586",
+    "website": "https://www.cinedetour.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1575174523,
+   "lat": 41.2879338,
+   "lon": 13.2517115,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Rio Cinema Multisala",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1575191420,
+   "lat": 41.2867484,
+   "lon": 13.2539407,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Teatro Traiano"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1601383258,
+   "lat": 41.9439294,
+   "lon": 12.5652715,
+   "tags": {
+    "amenity": "cinema",
+    "name": "CineClub Podere Rosa"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1701670092,
+   "lat": 41.8822396,
+   "lon": 12.5657929,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "26",
+    "addr:postcode": "00172",
+    "addr:street": "Via dei Narcisi",
+    "amenity": "cinema",
+    "name": "Broadway",
+    "phone": "+39 06 69 344 712",
+    "screen": "3",
+    "website": "https://www.cinemabroadway.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1929283107,
+   "lat": 41.6174808,
+   "lon": 13.3394226,
+   "tags": {
+    "addr:city": "Frosinone",
+    "addr:postcode": "03100",
+    "addr:street": "Via Giovanni Jacobucci",
+    "amenity": "cinema",
+    "name": "Dream Cinema",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1996953352,
+   "lat": 42.0524634,
+   "lon": 12.6174646,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Mancini"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2188746694,
+   "lat": 41.2916727,
+   "lon": 13.5320074,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2338289231,
+   "lat": 41.6797219,
+   "lon": 13.5709352,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2887215843,
+   "lat": 41.2549659,
+   "lon": 13.7099624,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Arena Eden",
+    "source": "Personal Knowledge"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3394164813,
+   "lat": 41.2151293,
+   "lon": 13.5700004,
+   "tags": {
+    "addr:city": "Gaeta",
+    "addr:housenumber": "19",
+    "addr:postcode": "04024",
+    "addr:street": "Piazza della Libertà",
+    "amenity": "cinema",
+    "name": "Cinema Teatro Ariston",
+    "website": "http://www.aristongaeta.it"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3422166427,
+   "lat": 42.5673713,
+   "lon": 11.8176412,
+   "tags": {
+    "addr:city": "Valentano",
+    "addr:housenumber": "16",
+    "addr:postcode": "01018",
+    "addr:street": "Via Monte Grappa",
+    "amenity": "cinema",
+    "name": "Cinema Colombo",
+    "phone": "+39 0761 453138",
+    "website": "https://www.facebook.com/CinemaColomboValentanoVTt"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3476234693,
+   "lat": 41.9004038,
+   "lon": 12.427464,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "4/6",
+    "addr:postcode": "00165",
+    "addr:street": "Via Pier delle Vigne",
+    "amenity": "cinema",
+    "name": "Alhambra",
+    "phone": "+39 06 66012154",
+    "wheelchair": "limited",
+    "wheelchair:description": "la sala 1 ha il montacarichi, ma è piccolo x le sedie a rotelle motore."
+   }
+  },
+  {
+   "type": "node",
+   "id": 3889651820,
+   "lat": 41.8576523,
+   "lon": 12.5670715,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "63",
+    "addr:street": "Via Publio Valerio",
+    "amenity": "cinema",
+    "name": "Cinema Teatro Don Bosco",
+    "phone": "+39 06 71587612"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4156236205,
+   "lat": 42.1547321,
+   "lon": 12.2489705,
+   "tags": {
+    "addr:city": "Trevignano Romano",
+    "addr:country": "IT",
+    "addr:housenumber": "101",
+    "addr:postcode": "00069",
+    "addr:street": "Via Giuseppe Garibaldi",
+    "amenity": "cinema",
+    "cinema:3D": "yes",
+    "email": "info@cinemapalma.com",
+    "name": "Cinema Palma",
+    "phone": "+39 06 9999796",
+    "screen": "2",
+    "website": "https://www.cinemapalma.com/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4257289831,
+   "lat": 41.8038696,
+   "lon": 12.6041789,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Il Piccolissimo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4263163054,
+   "lat": 41.7868901,
+   "lon": 12.6688795,
+   "tags": {
+    "addr:city": "Grottaferrata",
+    "addr:housenumber": "82",
+    "addr:postcode": "00046",
+    "addr:street": "Viale Primo Maggio",
+    "amenity": "cinema",
+    "name": "Cinema Alfellini",
+    "phone": "+39 069411664",
+    "website": "http://www.cinemaalfellini.it/alfellini/index.php"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4644044267,
+   "lat": 41.9264215,
+   "lon": 12.5147436,
+   "tags": {
+    "addr:housenumber": "31",
+    "addr:street": "Via Massaciuccoli",
+    "amenity": "cinema",
+    "entrance": "yes",
+    "name": "Multisala Lux",
+    "phone": "+39 06 86391361"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5473504103,
+   "lat": 41.8947882,
+   "lon": 12.5045825,
+   "tags": {
+    "amenity": "cinema",
+    "outdoor": "yes",
+    "seasonal": "summer"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5486810534,
+   "lat": 42.1006299,
+   "lon": 12.1760164,
+   "tags": {
+    "addr:city": "Bracciano",
+    "addr:housenumber": "44",
+    "addr:postcode": "00062",
+    "addr:street": "Via Salvatore Negretti",
+    "amenity": "cinema",
+    "name": "Multisala Virgilio",
+    "phone": "+39069987996",
+    "screen": "2",
+    "website": "https://www.fronteracinemas.com/#virgilio"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5641913675,
+   "lat": 41.6241809,
+   "lon": 13.3297602,
+   "tags": {
+    "addr:housenumber": "12",
+    "addr:street": "Via Palestrina",
+    "amenity": "cinema",
+    "name": "Cinema \"Arci\""
+   }
+  },
+  {
+   "type": "node",
+   "id": 6023597888,
+   "lat": 41.8983995,
+   "lon": 12.482186,
+   "tags": {
+    "addr:housenumber": "20",
+    "addr:postcode": "00187",
+    "addr:street": "Via dei Santi Apostoli",
+    "amenity": "cinema",
+    "name": "Time Elevator",
+    "name:it": "Time Elevator"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6143503366,
+   "lat": 41.929071,
+   "lon": 12.4679184,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "2",
+    "addr:street": "Via Guido Reni",
+    "amenity": "cinema",
+    "name": "Cinema Tiziano",
+    "name:etymology:wikidata": "Q47551",
+    "phone": "+39 06 323 6588",
+    "website": "https://www.facebook.com/Cinema-Tiziano-sito-ufficiale-159721814065333/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6153871304,
+   "lat": 41.8849464,
+   "lon": 12.4716375,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "1",
+    "addr:postcode": "00153",
+    "addr:street": "Via Girolamo Induno",
+    "amenity": "cinema",
+    "check_date": "2026-08-09",
+    "name": "Cinema Troisi",
+    "name:etymology:wikidata": "Q53035",
+    "website": "https://cinematroisi.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6726992581,
+   "lat": 41.9714063,
+   "lon": 12.541205,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "201",
+    "addr:postcode": "00139",
+    "addr:street": "Via Alberto Lionello",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "cinema:IMAX": "yes",
+    "layer": "1",
+    "name": "UCI Cinemas",
+    "screen": "14",
+    "website": "https://www.ucicinemas.it/cinema/lazio/roma/uci-cinemas-porta-di-roma-roma/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8109664046,
+   "lat": 42.1413295,
+   "lon": 12.6010369,
+   "tags": {
+    "addr:city": "Fiano Romano",
+    "addr:housenumber": "19",
+    "addr:postcode": "00065",
+    "addr:street": "Via Milano",
+    "amenity": "cinema",
+    "name": "Cineferonia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8816323812,
+   "lat": 41.8921527,
+   "lon": 12.468573,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "3",
+    "addr:street": "Vicolo Moroni",
+    "amenity": "cinema",
+    "name": "Cinema Intrastevere"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8922782799,
+   "lat": 41.2119468,
+   "lon": 13.5691293,
+   "tags": {
+    "addr:city": "Gaeta",
+    "addr:housenumber": "3",
+    "addr:postcode": "04024",
+    "addr:street": "Via Amalfi",
+    "amenity": "cinema",
+    "covered": "no",
+    "name": "Cinema Nautilus"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9947517717,
+   "lat": 41.2330389,
+   "lon": 13.0887775,
+   "tags": {
+    "addr:city": "San Felice Circeo",
+    "addr:housenumber": "201",
+    "addr:place": "Piazza Vittorio Veneto",
+    "addr:postcode": "04017",
+    "amenity": "cinema",
+    "name": "Cinema Anna Magnani",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10091745724,
+   "lat": 41.9066414,
+   "lon": 12.5015099,
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "101",
+    "addr:postcode": "00185",
+    "addr:street": "Via Montebello",
+    "amenity": "cinema",
+    "name": "Ambasciatori",
+    "phone": "+39 06 4941290"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10259405992,
+   "lat": 41.4590296,
+   "lon": 12.8889597,
+   "tags": {
+    "addr:city": "Latina",
+    "addr:housenumber": "124",
+    "addr:postcode": "04100",
+    "addr:province": "LT",
+    "addr:street": "Viale Pier Luigi Nervi",
+    "amenity": "cinema",
+    "cinema:3D": "yes",
+    "email": "multisala.oxer@alice.it",
+    "facebook": "https://www.facebook.com/oxermultiplex3d/",
+    "name": "Multisala Oxer",
+    "operator": "Torre La Felce Srl",
+    "screen": "7",
+    "toilets": "yes",
+    "toilets:access": "customers",
+    "toilets:wheelchair": "designated",
+    "website": "https://multisalaoxer.18tickets.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13737083807,
+   "lat": 42.2731624,
+   "lon": 12.9659429,
+   "tags": {
+    "addr:city": "Longone Sabino",
+    "addr:postcode": "02020",
+    "addr:street": "Via Borgo, 3",
+    "amenity": "cinema",
+    "email": "prenotazioni@ucinemittu.it",
+    "name": "'U Cinemittu",
+    "phone": "+39 339 445 9932",
+    "website": "https://www.ucinemittu.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14014954901,
+   "lat": 41.8625375,
+   "lon": 12.4821251,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Arena di Garbatella"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14283199101,
+   "lat": 41.9394059,
+   "lon": 12.4659675,
+   "tags": {
+    "addr:housenumber": "11",
+    "addr:street": "Via Cassia",
+    "amenity": "cinema",
+    "name": "Palomar Produzione Cnematografica"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14299398301,
+   "lat": 41.8724866,
+   "lon": 12.5104282,
+   "tags": {
+    "addr:housenumber": "46",
+    "addr:street": "Via Lidia",
+    "amenity": "cinema",
+    "name": "The Cineclub"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14321531962,
+   "lat": 41.9385149,
+   "lon": 12.5350797,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Antares"
+   }
+  },
+  {
+   "type": "way",
+   "id": 27242290,
+   "center": {
+    "lat": 41.9585142,
+    "lon": 12.709256
+   },
+   "tags": {
+    "addr:city": "Guidonia Montecelio",
+    "addr:postcode": "00012",
+    "addr:street": "Via Antonio De Curtis",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "The Space Cinema Guidonia"
+   }
+  },
+  {
+   "type": "way",
+   "id": 32659685,
+   "center": {
+    "lat": 41.8151681,
+    "lon": 12.4113329
+   },
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "3",
+    "addr:postcode": "00148",
+    "addr:street": "Viale Salvatore Rebecchini",
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "brand:wikipedia": "it:The Space Cinema",
+    "building": "yes",
+    "name": "The Space Cinema",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "payment:visa_electron": "yes",
+    "screen": "18",
+    "website": "https://www.thespacecinema.it/i-nostri-cinema/roma-parco-de-medici/info-cinema",
+    "wikipedia": "it:The Space Cinema"
+   }
+  },
+  {
+   "type": "way",
+   "id": 33858908,
+   "center": {
+    "lat": 41.7469485,
+    "lon": 12.2864893
+   },
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "515",
+    "addr:postcode": "00121",
+    "addr:street": "Viale dei Romagnoli",
+    "amenity": "cinema",
+    "building": "cinema",
+    "building:levels": "3",
+    "name": "Cineland",
+    "smoking": "no",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 73222804,
+   "center": {
+    "lat": 41.5143317,
+    "lon": 12.6188845
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "commercial",
+    "covered": "yes",
+    "name": "Multisala Lido"
+   }
+  },
+  {
+   "type": "way",
+   "id": 76022009,
+   "center": {
+    "lat": 41.6325468,
+    "lon": 12.4554574
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema 4D"
+   }
+  },
+  {
+   "type": "way",
+   "id": 94720460,
+   "center": {
+    "lat": 41.9116216,
+    "lon": 12.4877602
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema dei Piccoli",
+    "wikidata": "Q37000332",
+    "wikimedia_commons": "Category:Villa Borghese (Rome) - Cinema dei Piccoli"
+   }
+  },
+  {
+   "type": "way",
+   "id": 111166275,
+   "center": {
+    "lat": 41.8749919,
+    "lon": 12.5260315
+   },
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "99",
+    "addr:postcode": "00181",
+    "addr:street": "Via Muzio Scevola",
+    "amenity": "cinema",
+    "building": "yes",
+    "building:levels": "1",
+    "name": "Trianon",
+    "phone": "+39 06 7858158",
+    "screen": "5"
+   }
+  },
+  {
+   "type": "way",
+   "id": 116698124,
+   "center": {
+    "lat": 41.7983136,
+    "lon": 12.2953131
+   },
+   "tags": {
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "building": "apartments",
+    "name": "UCI Cinemas Parco Leonardo"
+   }
+  },
+  {
+   "type": "way",
+   "id": 121145794,
+   "center": {
+    "lat": 41.2571461,
+    "lon": 13.4355125
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Augusto"
+   }
+  },
+  {
+   "type": "way",
+   "id": 124901521,
+   "center": {
+    "lat": 41.9679794,
+    "lon": 12.0838849
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "public",
+    "name": "Cineteatro \"Massimo Freccia\""
+   }
+  },
+  {
+   "type": "way",
+   "id": 172023404,
+   "center": {
+    "lat": 42.6455631,
+    "lon": 11.9877011
+   },
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "way",
+   "id": 175159434,
+   "center": {
+    "lat": 42.3237199,
+    "lon": 11.6116261
+   },
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "way",
+   "id": 192667225,
+   "center": {
+    "lat": 42.4434846,
+    "lon": 12.173978
+   },
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2026-08-17",
+    "name": "CineTusciaVillage"
+   }
+  },
+  {
+   "type": "way",
+   "id": 197242829,
+   "center": {
+    "lat": 41.8080004,
+    "lon": 12.6774935
+   },
+   "tags": {
+    "addr:housenumber": "5",
+    "addr:street": "Largo Augusto Panizza",
+    "amenity": "cinema",
+    "building": "apartments",
+    "building:colour": "red",
+    "building:levels": "8",
+    "name": "Politeama Cityplex",
+    "phone": "+39 06 9760 8149",
+    "roof:shape": "flat",
+    "website": "https://politeama.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 201286882,
+   "center": {
+    "lat": 41.9109048,
+    "lon": 12.4875242
+   },
+   "tags": {
+    "addr:city": "Roma",
+    "addr:postcode": "00198",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Casa del Cinema",
+    "website": "https://www.casadelcinema.it/",
+    "wikidata": "Q3661242",
+    "wikipedia": "it:Casa del cinema"
+   }
+  },
+  {
+   "type": "way",
+   "id": 201588734,
+   "center": {
+    "lat": 41.9034035,
+    "lon": 12.4892397
+   },
+   "tags": {
+    "addr:housenumber": "25",
+    "addr:street": "P.za Barberini",
+    "amenity": "cinema",
+    "building": "yes",
+    "building:levels": "1",
+    "check_date": "2025-06-07",
+    "contact:facebook": "https://www.facebook.com/Cinema.Barberini",
+    "contact:instagram": "https://www.instagram.com/cinema.barberini/",
+    "contact:linkedin": "https://www.linkedin.com/company/cinema-barberini/",
+    "name": "Cinema Barberini",
+    "source": "Bing, Local knowledge",
+    "website": "https://www.cinemabarberini.it/",
+    "wikidata": "Q37000295",
+    "wikimedia_commons": "File:Piazza Barberini 1963, il Gattopardo Fortepan 58009.jpg"
+   }
+  },
+  {
+   "type": "way",
+   "id": 222567495,
+   "center": {
+    "lat": 41.9109306,
+    "lon": 12.5214211
+   },
+   "tags": {
+    "addr:housenumber": "41",
+    "addr:street": "Viale delle Provincie",
+    "amenity": "cinema",
+    "building": "retail",
+    "building:levels": "1",
+    "check_date": "2026-02-09",
+    "name": "Sala delle Provincie d'Essai",
+    "opening_hours:signed": "no",
+    "roof:levels": "0",
+    "roof:shape": "flat",
+    "website": "https://www.cinemadelleprovincie.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 222891776,
+   "center": {
+    "lat": 41.9086808,
+    "lon": 12.5227871
+   },
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housename": "Multisala Jolly",
+    "addr:housenumber": "4",
+    "addr:postcode": "00162",
+    "addr:street": "Via Giano della Bella",
+    "amenity": "cinema",
+    "building": "yes",
+    "check_date": "2024-12-29",
+    "name": "Multisala Jolly",
+    "website": "https://multisalajolly.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 290147108,
+   "center": {
+    "lat": 41.7135356,
+    "lon": 12.4518379
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Volarium",
+    "tourism": "attraction",
+    "website": "https://www.cinecittaworld.it/it/parco/attrazioni/volarium"
+   }
+  },
+  {
+   "type": "way",
+   "id": 318434482,
+   "center": {
+    "lat": 41.9587021,
+    "lon": 12.3996767
+   },
+   "tags": {
+    "addr:housenumber": "90",
+    "addr:street": "Via della Lucchina",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Starplex",
+    "phone": "+39 06 3081 9887",
+    "website": "romaottavia.starplex.it"
+   }
+  },
+  {
+   "type": "way",
+   "id": 332765465,
+   "center": {
+    "lat": 42.0910874,
+    "lon": 11.7979331
+   },
+   "tags": {
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "building": "yes",
+    "email": "cinemateatrobuonarroti@donbosco.it",
+    "name": "Cineteatro Buonarroti",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "screen": "1",
+    "website": "www.cineteatrobuonarroti.it",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 395167011,
+   "center": {
+    "lat": 41.8189159,
+    "lon": 12.4452654
+   },
+   "tags": {
+    "addr:housenumber": "72",
+    "addr:street": "Via di Decima",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Stardust Village",
+    "phone": "+39 06 529 1223",
+    "website": "https://stardustvillage.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 399284728,
+   "center": {
+    "lat": 42.4235881,
+    "lon": 12.107088
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Lux"
+   }
+  },
+  {
+   "type": "way",
+   "id": 425075832,
+   "center": {
+    "lat": 42.1293613,
+    "lon": 12.1277049
+   },
+   "tags": {
+    "addr:city": "Manziana",
+    "addr:country": "IT",
+    "addr:postcode": "00066",
+    "addr:street": "Via IV Novembre",
+    "amenity": "cinema",
+    "building": "yes",
+    "cinema:3D": "no",
+    "name": "QuanteStorie",
+    "phone": "+3906996 3536",
+    "screen": "1",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 426886640,
+   "center": {
+    "lat": 42.4028756,
+    "lon": 12.8578109
+   },
+   "tags": {
+    "addr:city": "Rieti",
+    "addr:housenumber": "56",
+    "addr:postcode": "02100",
+    "addr:street": "Via Cintia",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Multisala Moderno",
+    "website": "https://www.multisalamoderno.com/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 445893612,
+   "center": {
+    "lat": 41.9612575,
+    "lon": 12.8000983
+   },
+   "tags": {
+    "addr:city": "Tivoli",
+    "addr:housenumber": "5",
+    "addr:postcode": "00019",
+    "addr:street": "vicolo dell'Inversata",
+    "amenity": "cinema",
+    "building": "yes",
+    "building:levels": "3",
+    "name": "Cinema Giuseppetti"
+   }
+  },
+  {
+   "type": "way",
+   "id": 479004134,
+   "center": {
+    "lat": 41.7236171,
+    "lon": 13.0134473
+   },
+   "tags": {
+    "addr:city": "Colleferro",
+    "addr:country": "IT",
+    "addr:housenumber": "5",
+    "addr:postcode": "00034",
+    "addr:street": "Via degli Atleti",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Ariston",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:contactless": "yes",
+    "payment:debit_cards": "yes",
+    "payment:maestro": "yes",
+    "payment:visa": "yes",
+    "phone": "+39 06 69407336",
+    "screen": "8",
+    "website": "https://multisale-ariston.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 683230253,
+   "center": {
+    "lat": 41.9112056,
+    "lon": 12.4873051
+   },
+   "tags": {
+    "amenity": "cinema",
+    "location": "outdoor",
+    "name": "Teatro all'aperto Ettore Scola",
+    "name:etymology:wikidata": "Q53037"
+   }
+  },
+  {
+   "type": "way",
+   "id": 710614143,
+   "center": {
+    "lat": 42.1561229,
+    "lon": 12.2483654
+   },
+   "tags": {
+    "addr:city": "Trevignano Romano",
+    "addr:country": "IT",
+    "addr:postcode": "00069",
+    "amenity": "cinema",
+    "cinema:3D": "yes",
+    "email": "info@cinemapalma.com",
+    "name": "Arena Cinema Palma",
+    "open_air": "yes",
+    "phone": "+39 06 9999796",
+    "screen": "2",
+    "seasonal": "yes",
+    "website": "https://www.cinemapalma.com/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 772708158,
+   "center": {
+    "lat": 41.6761614,
+    "lon": 12.4970092
+   },
+   "tags": {
+    "addr:housenumber": "4",
+    "addr:street": "Via della Motomeccanica",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Multiplex Cinema",
+    "website": "http://www.multiplexcinemapomezia.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 782347439,
+   "center": {
+    "lat": 42.4178555,
+    "lon": 11.8737066
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Supercinema"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1026722791,
+   "center": {
+    "lat": 42.3065534,
+    "lon": 12.0831424
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Excelsior"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1132982024,
+   "center": {
+    "lat": 41.8067248,
+    "lon": 12.4864407
+   },
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "865",
+    "addr:postcode": "00143",
+    "addr:street": "Via Laurentina",
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "cinema:3D": "yes",
+    "cinema:IMAX": "no",
+    "indoor": "room",
+    "level": "2",
+    "name": "UCI Luxe",
+    "phone": "+39 892960",
+    "website": "https://www.ucicinemas.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1242605146,
+   "center": {
+    "lat": 41.5461284,
+    "lon": 13.5161626
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1274871875,
+   "center": {
+    "lat": 41.8083294,
+    "lon": 12.4452597
+   },
+   "tags": {
+    "amenity": "cinema",
+    "indoor": "room",
+    "level": "-1"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1274871916,
+   "center": {
+    "lat": 41.8082704,
+    "lon": 12.4451843
+   },
+   "tags": {
+    "amenity": "cinema",
+    "indoor": "room",
+    "level": "0"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1288335400,
+   "center": {
+    "lat": 41.26921,
+    "lon": 13.6291397
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Multisala Del Mare",
+    "website": "http://www.multisaladelmare.com"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 1940222,
+   "center": {
+    "lat": 41.8970276,
+    "lon": 12.5151409
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "cinema",
+    "name": "Tibur",
+    "type": "multipolygon"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 13289280,
+   "center": {
+    "lat": 41.890419,
+    "lon": 12.5255786
+   },
+   "tags": {
+    "addr:city": "Roma",
+    "addr:housenumber": "68",
+    "addr:postcode": "00176",
+    "addr:street": "Via L'Aquila",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Nuovo Cinema Aquila",
+    "screen": "3",
+    "type": "multipolygon",
+    "website": "https://www.cinemaaquila.it/"
+   }
+  }
+ ]
+}

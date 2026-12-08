@@ -1,0 +1,80 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T17:03:51Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "way",
+   "id": 55698920,
+   "center": {
+    "lat": 41.9995957,
+    "lon": 14.996828
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "check_date": "2025-02-23",
+    "check_date:opening_hours": "2025-02-23",
+    "contact:facebook": "https://www.facebook.com/cinemaoddo",
+    "name": "Cinema Oddo",
+    "opening_hours": "Mo-Su 15:30-23:00",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 261652603,
+   "center": {
+    "lat": 41.588675,
+    "lon": 14.6619634
+   },
+   "tags": {
+    "addr:city": "Campobasso",
+    "addr:country": "IT",
+    "addr:housenumber": "1",
+    "addr:postcode": "86100",
+    "addr:street": "Contrada Colle delle Api",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Multisala Maestoso",
+    "phone": "+39 0874 484770"
+   }
+  },
+  {
+   "type": "way",
+   "id": 266042767,
+   "center": {
+    "lat": 41.7969145,
+    "lon": 14.9116352
+   },
+   "tags": {
+    "addr:street": "Via dell'Emigrante",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Teatro Risorgimento"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1223078349,
+   "center": {
+    "lat": 41.5948759,
+    "lon": 14.233115
+   },
+   "tags": {
+    "addr:housenumber": "13",
+    "addr:street": "Via Alcide De Gasperi",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema \"Il Proscenio\"",
+    "phone": "+39 339 680 1542",
+    "screen": "1",
+    "website": "https://www.salvatoremincioneguarino.com/"
+   }
+  }
+ ]
+}

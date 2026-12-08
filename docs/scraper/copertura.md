@@ -1,21 +1,171 @@
-# Cinema in Umbria — registro di copertura e progresso
+# Registro nazionale delle sale cinematografiche
 
-> Verificato su `8c2971b` (2026-12-05): canarino live a due livelli, 26/26 sale per struttura e
-> 24/26 per conteggio atteso (PostModernissimo e UCI solo marcatore). The Space riverificato dalla
-> produzione: la fonte ufficiale risponde `403` Cloudflare, CineMap resta ripiego accettato. La
-> ricognizione live delle fonti resta quella del `2026-12-02` (CineMap, ANEC Umbria, elenco MiC
-> delle sale storiche, decreti MiC del Piano potenziamento sale, OSM via mirror) e una GET per sito
-> ufficiale. Contatori confrontati col codice (connettori in `main.py`). Nel pomeriggio del
-> 2026-12-01 sono state corrette le fonti di Pegasus, Lucioli e Carpine (vedi le schede in
-> `connettori/`).
+> Verificato su `main` (`76ce8fb`) il `2026-12-08`. Dato versionato:
+> `scraper/data/cinemas_master.json`. Le 26 sale dell'Umbria restano la base manuale con gli
+> stessi slug; il resto del registro è classificato con uno stato esplicito. Questo ciclo non
+> scrape nessun sito di cinema: costruisce solo l'elenco.
 
-> **Documento di lavoro.** Serve a sapere *tutte* le sale dell'Umbria prima di scrivere i
-> connettori, e a tracciare cosa è implementato e cosa no. Va aggiornato **nello stesso commit**
-> in cui si aggiunge o si toglie una sala (regola di `AGENTS.md`).
->
-> Ultima ricognizione: **1 dicembre 2026** (fonti pubbliche e spunta dei 92 comuni).
-> Legenda stato: ✅ implementato o pronto per il connettore · 🟠 fonte nota ma non ancora
-> implementabile · ⛔ escluso (motivo indicato).
+## A cosa serve
+
+Il registro è un file dati versionato, non un dizionario Python. Ogni voce ha `slug`, `name`,
+`city`, `province`, `region`, `lat`, `lon`, `status` e `source`; i campi opzionali sono
+`address`, `website`, `phone`, `chain`, `mic_id`, `osm_id`, `verified_at` e `note`. La chiave
+`slug` è stabile: le 26 sale già coperte la mantengono identica a `CINEMA_LOCATIONS`.
+`mic_id` è un identificativo sintetico e stabile (hash dei campi MiC), non un codice
+ministeriale: il PDF non ne espone uno.
+
+Gli stati sono quattro: `covered` (connettore e run live), `pending` (sala nel registro, in
+attesa di connettore), `excluded` (sala chiusa, con nota) e `seasonal` (arena o drive-in
+all'aperto, fuori perimetro per la regola stagionale). Le fonti sono `manual` (le 26 sale),
+`mic` (anagrafica MiC + coordinate OSM) e `osm` (solo OpenStreetMap).
+
+## Fonti
+
+| Fonte | URL | Licenza | Accesso | Cosa fornisce |
+|---|---|---|---|---|
+| MiC - DGCA, Elenco sale storiche attive (giugno 2026) | [https://cinema.cultura.gov.it/wp-content/uploads/2026/07/Elenco-Sale-Storiche-Attive_06-26.pdf](https://cinema.cultura.gov.it/wp-content/uploads/2026/07/Elenco-Sale-Storiche-Attive_06-26.pdf) | Documento pubblico della PA; la pagina non dichiara una licenza, riuso con attribuzione | 2026-12-08 | 980 righe, 977 uniche, 3 duplicati interni |
+| OpenStreetMap / Overpass | [https://overpass-api.de/api/interpreter](https://overpass-api.de/api/interpreter) | ODbL 1.0 (OpenStreetMap contributors) | 2026-12-08 | 20 regioni, 1373 elementi grezzi, 1373 cinema con nome e coordinate |
+| Tabella di supporto comuni (ISTAT/ANCI, comuni-json) | [https://raw.githubusercontent.com/matteocontrini/comuni-json/master/comuni.json](https://raw.githubusercontent.com/matteocontrini/comuni-json/master/comuni.json) | Dati ISTAT/ANCI; i CAP non sono garantiti | 2026-12-08 | 7904 comuni per comune -> provincia/regione e CAP -> provincia; non è una fonte di sale |
+
+`dati.gov.it` non espone un dataset nazionale delle sale: la ricerca CKAN (`package_search`)
+su "cinema" e "anagrafica sale" restituisce solo dataset locali o regionali. La fonte MiC
+disponibile è quindi l'elenco DGCA delle sale storiche attive, aggiornato a giugno 2026. Il PDF
+grezzo è in `scraper/data/raw/mic-sale-storiche-2026-06.pdf`; la tabella è stata estratta in
+`scraper/data/raw/mic-sale-storiche-2026-06.csv` e il PDF resta la fonte. La tabella dei comuni
+serve solo a normalizzare comune, provincia e CAP di MiC e OSM: le sale vengono da MiC e OSM.
+
+## Metodo
+
+1. **MiC**: l'elenco legale delle sale storiche attive viene letto dal CSV, normalizzato e
+   deduplicato per nome, comune, provincia e regione.
+2. **OSM**: una query per regione con `area["ISO3166-2"]`, una cache per regione in
+   `scraper/data/raw/osm-<regione>.json`, nessun ciclo e nessun retry illimitato. Se la cache
+   esiste, il comando non esce in rete.
+3. **Fusione**: MiC e OSM si incontrano per nome normalizzato + comune; le 26 sale manuali
+   assorbono la riga MiC e l'elemento OSM corrispondenti. Le sale OSM senza riga MiC entrano
+   solo se hanno un comune e una provincia ricavabili da OSM, dalla tabella comuni o dal CAP;
+   in ultima istanza si usa la sala georeferenziata più vicina entro 3 km per il comune e
+   15 km per la provincia, con una nota nella voce. Oltre quelle soglie la sala resta fuori.
+4. **Deduplica**: stesso nome normalizzato, stesso comune e distanza inferiore a 150 m. I casi
+   dubbi restano `pending` con una nota.
+5. **Verifica**: `python -m scraper.tools.ingest_cinemas --check` controlla schema, 20 regioni,
+   26 coperte, coordinate, slug, id e distanze.
+
+## Numeri veri
+
+| Regione | Totale | Coperte | In attesa | Escluse | Stagionali |
+|---|---:|---:|---:|---:|---:|
+| Valle d'Aosta | 1 | 0 | 1 | 0 | 0 |
+| Piemonte | 92 | 0 | 92 | 0 | 0 |
+| Lombardia | 191 | 0 | 187 | 2 | 2 |
+| Trentino-Alto Adige | 19 | 0 | 19 | 0 | 0 |
+| Veneto | 98 | 0 | 97 | 1 | 0 |
+| Friuli-Venezia Giulia | 18 | 0 | 17 | 1 | 0 |
+| Liguria | 52 | 0 | 50 | 0 | 2 |
+| Emilia-Romagna | 122 | 0 | 117 | 0 | 5 |
+| Toscana | 123 | 0 | 111 | 0 | 12 |
+| Umbria | 28 | 26 | 1 | 1 | 0 |
+| Marche | 34 | 0 | 33 | 0 | 1 |
+| Lazio | 89 | 0 | 88 | 0 | 1 |
+| Abruzzo | 23 | 0 | 22 | 0 | 1 |
+| Molise | 1 | 0 | 1 | 0 | 0 |
+| Campania | 56 | 0 | 54 | 2 | 0 |
+| Puglia | 63 | 0 | 61 | 0 | 2 |
+| Basilicata | 9 | 0 | 8 | 1 | 0 |
+| Calabria | 25 | 0 | 25 | 0 | 0 |
+| Sicilia | 84 | 0 | 81 | 0 | 3 |
+| Sardegna | 13 | 0 | 13 | 0 | 0 |
+| **Italia** | **1141** | **26** | **1078** | **8** | **29** |
+
+I numeri sono quelli del JSON, non stime. `--check` confronta i conteggi e la tabella per
+regione con le voci, quindi una modifica a mano che li lascia disallineati fa fallire il gate.
+Le colonne `Escluse` e `Stagionali` sono incluse nel totale: una sala chiusa non si cancella,
+si dichiara.
+
+## Le 26 sale coperte
+
+| # | Slug | Sala | Comune | Provincia | OSM |
+|---|---|---|---|---|---|
+| 1 | `postmodernissimo` | PostModernissimo | Perugia | Perugia | node/3366294910 |
+| 2 | `the-space-corciano` | The Space Cinema Corciano | Corciano | Perugia | node/1737773293 |
+| 3 | `the-space-terni` | The Space Cinema Terni | Terni | Terni | way/86257887 |
+| 4 | `uci-perugia` | UCI Cinemas Perugia | Perugia | Perugia | node/1514200378 |
+| 5 | `cinema-zenith` | Cinema Zenith | Perugia | Perugia | node/1731560125 |
+| 6 | `nuovo-cinema-castello` | Nuovo Cinema Castello | Città di Castello | Perugia | node/3833641114 |
+| 7 | `cinema-teatro-concordia` | Cinema Teatro Concordia | Marsciano | Perugia | node/3227768173 |
+| 8 | `cinema-metropolis` | Cinema Metropolis | Umbertide | Perugia | node/1664061614 |
+| 9 | `cinema-esperia` | Cinema Esperia | Bastia Umbra | Perugia | — |
+| 10 | `cinema-nido-dell-aquila` | Cinema Nido dell'Aquila | Todi | Perugia | — |
+| 11 | `cinema-melies` | Nuovo Cinema Méliès | Perugia | Perugia | node/2494949679 |
+| 12 | `sant-angelo-cinematografo` | Sant'Angelo Cinematografo | Perugia | Perugia | node/1728788965 |
+| 13 | `multisala-politeama-clarici` | Multisala Politeama | Foligno | Perugia | node/5117036310 |
+| 14 | `multisala-supercinema-clarici` | Multisala Supercinema | Foligno | Perugia | node/2616045820 |
+| 15 | `cinema-astra-gubbio` | Cinema Astra Gubbio | Gubbio | Perugia | node/3154005232 |
+| 16 | `cinema-caporali` | Nuovo Cinema Caporali | Castiglione del Lago | Perugia | node/6173256429 |
+| 17 | `cinema-sala-frau` | Cinema Sala Frau | Spoleto | Perugia | node/4748438540 |
+| 18 | `cinema-sala-pegasus` | Cinéma Sala Pegasus | Spoleto | Perugia | node/6722954603 |
+| 19 | `cinema-monicelli` | Cinema Mario Monicelli | Narni | Terni | way/1282915872 |
+| 20 | `cinema-don-bosco` | Cinema Teatro Don Bosco | Gualdo Tadino | Perugia | — |
+| 21 | `multisala-corso` | Multisala Corso Orvieto | Orvieto | Terni | node/1449350664 |
+| 22 | `politeama-lucioli` | Cityplex Politeama Lucioli | Terni | Terni | node/12409850301 |
+| 23 | `nuovo-cinema-carpine` | Nuovo Cinema Carpine | Magione | Perugia | — |
+| 24 | `cinema-teatro-astra-san-giustino` | Cinema Teatro Astra | San Giustino | Perugia | node/5203142521 |
+| 25 | `cinema-ed-lewis` | Sala Cinema Ed Lewis | Montone | Perugia | node/13620289065 |
+| 26 | `cinema-ridotto-assisi` | Cinema al Ridotto | Assisi | Perugia | — |
+
+Tutte e 26 sono in Umbria, hanno `status: covered` e `source: manual`. Lo slug è la chiave
+stabile già usata da database, API e documentazione; il test di regressione confronta nome,
+città e coordinate a meno di 50 metri da `CINEMA_LOCATIONS`. Il dettaglio della ricognizione
+umbra, con le esclusioni e le arene, resta in appendice.
+
+## Da verificare
+
+| Regione | Righe MiC senza coordinate | Elementi OSM senza comune/provincia |
+|---|---:|---:|
+| Valle d'Aosta | 1 | 7 |
+| Piemonte | 18 | 14 |
+| Lombardia | 50 | 31 |
+| Trentino-Alto Adige | 3 | 15 |
+| Veneto | 18 | 22 |
+| Friuli-Venezia Giulia | 2 | 5 |
+| Liguria | 13 | 7 |
+| Emilia-Romagna | 36 | 17 |
+| Toscana | 30 | 10 |
+| Umbria | 2 | 1 |
+| Marche | 14 | 10 |
+| Lazio | 13 | 14 |
+| Abruzzo | 2 | 1 |
+| Molise | 1 | 3 |
+| Campania | 12 | 16 |
+| Puglia | 16 | 19 |
+| Basilicata | 5 | 1 |
+| Calabria | 6 | 7 |
+| Sicilia | 29 | 23 |
+| Sardegna | 4 | 7 |
+
+Queste righe non entrano nel registro. Le righe MiC non hanno coordinate; gli elementi OSM
+hanno coordinate ma non un comune/provincia ricavabile entro le soglie (3 km per il comune,
+15 km per la provincia dalla sala georeferenziata più vicina). Non si inventa un'etichetta:
+l'elenco completo è in `meta.unmatched_mic` e `meta.skipped_osm` del JSON, il dato grezzo resta
+in `scraper/data/raw/`. Duplicati rimossi nella fusione: 7.
+
+## Regola di espansione
+
+1. **Catene nazionali** (The Space, UCI e le altre catene con una fonte unica).
+2. **Capoluoghi di provincia**.
+3. **Resto dei comuni**.
+
+Il registro è l'elenco di partenza; i connettori arrivano nel ciclo `v1-scraper-nazionale`. Le
+arene restano fuori perimetro con la regola stagionale: lo scope si apre ogni anno almeno 30
+giorni prima dell'apertura della stagione e si chiude a settembre.
+
+---
+
+# Umbria — dettaglio della ricognizione 2026-12-01
+
+> Questa parte è il verbale della ricognizione umbra che ha portato alle 26 sale coperte.
+> Resta come prova delle esclusioni e delle arene; il registro nazionale sopra è la fonte di
+> verità per le sale e i conteggi.
 
 ## Perimetro
 

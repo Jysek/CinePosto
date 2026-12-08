@@ -1,0 +1,1261 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T17:13:53Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 448683033,
+   "lat": 41.2168229,
+   "lon": 16.5469299,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "name": "UCI Cinemas multisala",
+    "website": "https://www.ucicinemas.it/cinema/puglia/bari/uci-cinemas-molfetta-bari/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 477498744,
+   "lat": 40.7015287,
+   "lon": 17.3353099,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Teatro Nuovo",
+    "office": "architect"
+   }
+  },
+  {
+   "type": "node",
+   "id": 563766858,
+   "lat": 41.1307602,
+   "lon": 16.5453735,
+   "tags": {
+    "addr:city": "Terlizzi",
+    "addr:housenumber": "13",
+    "addr:postcode": "70038",
+    "addr:street": "Largo Don Pietro Pappagallo",
+    "amenity": "cinema",
+    "check_date": "2025-07-05",
+    "contact:website": "https://www.piccologarzia.it/",
+    "name": "Piccolo Osservatorio Garzia",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 565693494,
+   "lat": 41.3164654,
+   "lon": 16.2764789,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Opera",
+    "wheelchair": "yes",
+    "wikidata": "Q36673878"
+   }
+  },
+  {
+   "type": "node",
+   "id": 578119728,
+   "lat": 41.1529148,
+   "lon": 16.4089136,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Elia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 592016534,
+   "lat": 40.7047125,
+   "lon": 17.3395439,
+   "tags": {
+    "addr:city": "Martina Franca",
+    "addr:housenumber": "5",
+    "addr:postcode": "74015",
+    "addr:street": "Piazza XX Settembre",
+    "amenity": "cinema",
+    "facebook": "https://www.facebook.com/CinemaTeatroVerdi/",
+    "name": "Cinema Teatro Verdi",
+    "opening_hours": "Mo-Tu,Th-Su 19:00-21:00",
+    "screen": "1",
+    "website": "https://www.teatroverdi.eu/",
+    "wheelchair": "limited",
+    "wikidata": "Q46505411"
+   }
+  },
+  {
+   "type": "node",
+   "id": 617187895,
+   "lat": 41.4451801,
+   "lon": 15.5376664,
+   "tags": {
+    "amenity": "cinema",
+    "name": "La città del cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 620120661,
+   "lat": 41.1179704,
+   "lon": 16.8642494,
+   "tags": {
+    "amenity": "cinema",
+    "name": "AncheCinema Teatro Polifunzionale",
+    "old_name": "Cinema Teatro Royal",
+    "operator": "AncheCinema s.r.l.",
+    "screen": "1",
+    "website": "https://www.anchecinema.com/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 643883764,
+   "lat": 41.1185756,
+   "lon": 16.8832022,
+   "tags": {
+    "addr:housenumber": "19",
+    "addr:postcode": "70121",
+    "addr:street": "Largo Monsignore Augusto Curi",
+    "amenity": "cinema",
+    "name": "Cinema Esedra",
+    "website": "http://www.cinemaesedra.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1242093379,
+   "lat": 41.1106541,
+   "lon": 16.8699432,
+   "tags": {
+    "addr:housenumber": "24",
+    "addr:postcode": "70125",
+    "addr:street": "Via Buccari",
+    "amenity": "cinema",
+    "name": "Nuovo Splendor"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1307041456,
+   "lat": 40.5913542,
+   "lon": 17.1120958,
+   "tags": {
+    "addr:city": "Massafra",
+    "addr:housenumber": "10",
+    "addr:postcode": "74016",
+    "addr:street": "Piazza dei Martiri",
+    "amenity": "cinema",
+    "amenity_1": "theatre",
+    "name": "Cinema Teatro Spadaro",
+    "phone": "+39 0998801200"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1517625256,
+   "lat": 41.4650073,
+   "lon": 15.554564,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Ariston"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1634080143,
+   "lat": 40.9711274,
+   "lon": 16.9262251,
+   "tags": {
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "name": "The Space Cinema - Casamassima",
+    "old_name": "Warner Village Cinema",
+    "website": "https://www.thespacecinema.it/al-cinema/casamassima",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2069339077,
+   "lat": 41.1992951,
+   "lon": 16.6015305,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Odeon"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2173154835,
+   "lat": 40.1741784,
+   "lon": 18.1672174,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2184740610,
+   "lat": 40.4657791,
+   "lon": 17.2668993,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Lumiere"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2306636080,
+   "lat": 40.4878279,
+   "lon": 16.9482248,
+   "tags": {
+    "amenity": "cinema",
+    "name": "IMAX"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2353348298,
+   "lat": 39.9813876,
+   "lon": 18.087972,
+   "tags": {
+    "addr:housenumber": "1",
+    "addr:street": "Via Donatori Volontari Sangue",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "check_date": "2026-09-04",
+    "name": "Multiplex Fasano",
+    "opening_hours": "15:30-24:00",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "phone": "+39 0833 912242",
+    "screen": "3",
+    "website": "https://multiplexteatrofasano.it"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2410441862,
+   "lat": 40.553404,
+   "lon": 17.7184583,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cine-teatro Olmi"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3109427880,
+   "lat": 41.2241035,
+   "lon": 16.2965508,
+   "tags": {
+    "addr:city": "Andria",
+    "addr:postcode": "76123",
+    "addr:street": "Via Flavio Giugno",
+    "amenity": "cinema",
+    "name": "Multisala Roma"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3580537995,
+   "lat": 40.1230901,
+   "lon": 18.3015285,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Moderno"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3699804523,
+   "lat": 41.8848679,
+   "lon": 16.1798803,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2025-12-30",
+    "name": "Adriatico"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4143467613,
+   "lat": 41.2768999,
+   "lon": 16.4187785,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Impero",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4244258728,
+   "lat": 40.7331714,
+   "lon": 17.5763671,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Teatro Roma"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4518764972,
+   "lat": 41.1383759,
+   "lon": 16.8422523,
+   "tags": {
+    "amenity": "cinema",
+    "name": "ABCinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4836570478,
+   "lat": 40.4734661,
+   "lon": 17.2410203,
+   "tags": {
+    "addr:city": "Taranto",
+    "addr:housenumber": "78",
+    "addr:postcode": "74123",
+    "addr:street": "Via Pitagora",
+    "amenity": "cinema",
+    "check_date": "2026-10-06",
+    "entrance": "yes",
+    "name": "Cinema Teatro Orfeo",
+    "phone": "+39 099 453 3590",
+    "website": "https://www.teatrorfeo.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4945134278,
+   "lat": 40.4726457,
+   "lon": 17.2474567,
+   "tags": {
+    "access": "private",
+    "amenity": "cinema",
+    "name": "Sala Cinema",
+    "operator": "Marina Militare",
+    "screen": "1",
+    "wheelchair": "designated"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5099987813,
+   "lat": 39.9328612,
+   "lon": 18.3587178,
+   "tags": {
+    "addr:city": "Tricase",
+    "addr:housenumber": "15",
+    "addr:postcode": "73039",
+    "addr:street": "Via Roberto Caputo",
+    "amenity": "cinema",
+    "entrance": "yes",
+    "name": "Cinema Paradiso",
+    "phone": "+39 0833 545386"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5513438076,
+   "lat": 41.1372163,
+   "lon": 16.8388862,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Sala Cinema Cineporto",
+    "operator": "Fondazione Apulia Film Commission",
+    "wheelchair": "yes",
+    "wheelchair:description:en": "2 places",
+    "wheelchair:description:it": "2 posti"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5638027279,
+   "lat": 40.7953721,
+   "lon": 16.9297305,
+   "tags": {
+    "amenity": "cinema",
+    "description": "Gradinata usata in estate per proiezione di film all'aperto.",
+    "name": "Cinema all'aperto"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6449228875,
+   "lat": 41.207098,
+   "lon": 16.5811747,
+   "tags": {
+    "addr:housenumber": "775",
+    "addr:street": "Via Bisceglie",
+    "amenity": "cinema",
+    "name": "La Cittadella degli Artisti"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6504688858,
+   "lat": 40.8388176,
+   "lon": 17.3564163,
+   "tags": {
+    "amenity": "cinema",
+    "min_age": "18",
+    "name": "Cinema Fioriti",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6521581137,
+   "lat": 40.1490381,
+   "lon": 18.0649405,
+   "tags": {
+    "amenity": "cinema",
+    "fixme": "check position, this appear to be a school",
+    "name": "Nano Calabrese",
+    "opening_hours": "\"chiuso\""
+   }
+  },
+  {
+   "type": "node",
+   "id": 7100149211,
+   "lat": 40.0559851,
+   "lon": 17.9819442,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Teatro Italia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9233582188,
+   "lat": 40.7323585,
+   "lon": 17.5695164,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Slow Cinema",
+    "screen": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9234998281,
+   "lat": 40.9658633,
+   "lon": 16.0944311,
+   "tags": {
+    "addr:city": "Spinazzola",
+    "addr:postcode": "76014",
+    "addr:street": "Corso Umberto I",
+    "amenity": "cinema",
+    "check_date": "2026-09-20",
+    "contact:facebook": "buccominobistrot",
+    "contact:instagram": "buccomino_bistrot",
+    "name": "Cineteatro Buccomino",
+    "opening_hours": "Tu-Su 05:30-24:00",
+    "restaurant": "yes",
+    "website": "https://buccominobistrot.it/cinema/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9666138325,
+   "lat": 41.3179981,
+   "lon": 16.2796968,
+   "tags": {
+    "addr:city": "Barletta",
+    "addr:country": "IT",
+    "addr:housenumber": "25, 29",
+    "addr:postcode": "76121",
+    "addr:province": "Barletta-Andria-Trani",
+    "addr:street": "Corso Giuseppe Garibaldi",
+    "amenity": "cinema",
+    "check_date": "2022-10-05",
+    "description": "Historic Cinema first opened in 1914",
+    "internet_access": "no",
+    "name": "Multisala Paolillo",
+    "payment:credit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+39 0883 531022",
+    "website": "https://cinemapaolillo.it",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10280646269,
+   "lat": 39.9713489,
+   "lon": 18.1276115,
+   "tags": {
+    "addr:city": "Melissano",
+    "addr:postcode": "73040",
+    "addr:street": "Via Antonio Canova",
+    "amenity": "cinema",
+    "name": "Nuovo Cinema Aurora"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11111467931,
+   "lat": 40.4666293,
+   "lon": 17.2515232,
+   "tags": {
+    "addr:housenumber": "25",
+    "addr:postcode": "74121",
+    "addr:street": "Via Leonida",
+    "amenity": "cinema",
+    "name": "Savoia",
+    "screen": "6"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11418304184,
+   "lat": 41.118706,
+   "lon": 16.8683224,
+   "tags": {
+    "addr:city": "Bari",
+    "addr:housenumber": "17",
+    "addr:postcode": "70123",
+    "addr:street": "Corso Italia",
+    "amenity": "cinema",
+    "name": "Multicinema Galleria",
+    "opening_hours": "Mo-Su 15:30-21:30; Sa-Su 10:00-13:00",
+    "phone": "+39 0805214563",
+    "screen": "8",
+    "website": "https://www.multicinemagalleria.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12103982645,
+   "lat": 41.1629075,
+   "lon": 16.7489786,
+   "tags": {
+    "addr:city": "Santo Spirito",
+    "addr:housenumber": "4",
+    "addr:postcode": "70127",
+    "addr:street": "Via Giannone de Maioribus",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "email": "info@cinemapiccolo.it",
+    "name": "Il Piccolo",
+    "phone": "+39 080 411 7036",
+    "screen": "1",
+    "website": "https://www.cinemapiccolo.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12153556515,
+   "lat": 41.1109827,
+   "lon": 16.691617,
+   "tags": {
+    "addr:city": "Bitonto",
+    "addr:housenumber": "45",
+    "addr:postcode": "70032",
+    "addr:street": "Via della Repubblica Italiana",
+    "amenity": "cinema",
+    "name": "Coviello"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12527044976,
+   "lat": 41.4625697,
+   "lon": 15.5443947,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2025-01-23",
+    "name:it": "L'Altrocinema Cicolella",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12536147093,
+   "lat": 40.5316692,
+   "lon": 17.5801541,
+   "tags": {
+    "addr:city": "Francavilla Fontana",
+    "addr:housenumber": "16b",
+    "addr:postcode": "72021",
+    "addr:street": "Via Santa Cesarea",
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/people/Cinema-Teatro-Italia/100054341329428/",
+    "name": "Cinema Teatro Italia Srl"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12635657088,
+   "lat": 40.4632059,
+   "lon": 17.3641971,
+   "tags": {
+    "addr:city": "San Giorgio Ionico",
+    "addr:postcode": "74027",
+    "addr:street": "SS7",
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/CasablancaMulticine/",
+    "description": "Cinema multisala essenziale con proiezioni di film internazionali e vendita di snack.",
+    "email": "casablancamulticine@gmail.com",
+    "name": "Casablanca Multicinema",
+    "name:en": "Casablanca Multicine",
+    "website": "https://casablancamulticine.com/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13031960143,
+   "lat": 40.406562,
+   "lon": 17.5591101,
+   "tags": {
+    "addr:city": "Sava",
+    "addr:housenumber": "32",
+    "addr:postcode": "74028",
+    "addr:street": "Via Undici Febbraio",
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/MultisalaVittoriaSava/",
+    "email": "savacinemavittoria@gmail.com",
+    "name": "Multisala Vittoria Salerno Cinema",
+    "note": "the official website doesn't work",
+    "phone": "+39 099 9726070"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13968146901,
+   "lat": 40.958199,
+   "lon": 17.2692523,
+   "tags": {
+    "addr:street": "Via Baione",
+    "amenity": "cinema",
+    "name": "Red Carpet Cinema - Monopoli",
+    "website": "https://redcarpetcinema.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14022302964,
+   "lat": 40.8829381,
+   "lon": 17.1675488,
+   "tags": {
+    "addr:city": "Castellana Grotte",
+    "addr:housenumber": "58",
+    "addr:postcode": "70013",
+    "addr:street": "Via Guglielmo Marconi",
+    "amenity": "cinema",
+    "name": "Milleluci",
+    "screen": "1",
+    "website": "https://cinemamilleluci.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14061575388,
+   "lat": 40.3995428,
+   "lon": 17.6354594,
+   "tags": {
+    "amenity": "cinema",
+    "contact:city": "Manduria",
+    "contact:housenumber": "6",
+    "contact:postcode": "74024",
+    "contact:street": "Piazza Garibaldi",
+    "name": "Ideal",
+    "phone": "0999712637"
+   }
+  },
+  {
+   "type": "way",
+   "id": 44196931,
+   "center": {
+    "lat": 41.4230355,
+    "lon": 15.5869548
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Drive in"
+   }
+  },
+  {
+   "type": "way",
+   "id": 102515738,
+   "center": {
+    "lat": 40.9922449,
+    "lon": 17.2195059
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Arena Vignola"
+   }
+  },
+  {
+   "type": "way",
+   "id": 163959695,
+   "center": {
+    "lat": 41.0907937,
+    "lon": 16.8877972
+   },
+   "tags": {
+    "addr:city": "Bari",
+    "addr:housenumber": "9",
+    "addr:postcode": "70125",
+    "addr:street": "Via Mario Giannini",
+    "amenity": "cinema",
+    "branch": "Bari",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "building": "yes",
+    "cinema:3D": "yes",
+    "name": "UCI Cinemas Showville",
+    "screen": "8",
+    "website": "https://www.ucicinemas.it/cinema/puglia/bari/uci-cinemas-showville-bari/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 164794699,
+   "center": {
+    "lat": 40.992307,
+    "lon": 17.2195899
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Arena Vignola",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "way",
+   "id": 198901648,
+   "center": {
+    "lat": 41.0621555,
+    "lon": 17.0800814
+   },
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2023-06-19",
+    "name": "Multisala Metropolis",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:visa": "yes",
+    "screen": "4",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 222475000,
+   "center": {
+    "lat": 41.508059,
+    "lon": 15.3277129
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema dell'Opera San Giuseppe"
+   }
+  },
+  {
+   "type": "way",
+   "id": 227678147,
+   "center": {
+    "lat": 40.0097112,
+    "lon": 18.1598305
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Araldo"
+   }
+  },
+  {
+   "type": "way",
+   "id": 230956511,
+   "center": {
+    "lat": 40.809472,
+    "lon": 16.9218837
+   },
+   "tags": {
+    "addr:city": "Gioia del Colle",
+    "addr:housenumber": "80",
+    "addr:postcode": "70023",
+    "addr:street": "Via Federico Fellini",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "branch": "Gioia Del Colle",
+    "brand": "UCI",
+    "brand:wikidata": "Q521922",
+    "building": "cinema",
+    "name": "UCI Cinemas Seven Gioia Del Colle",
+    "payment:cash": "yes",
+    "phone": "+39 080 3483295",
+    "screen": "8",
+    "website": "https://www.ucicinemas.it/cinema/puglia/bari/uci-cinemas-seven-gioia-del-colle/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 264284988,
+   "center": {
+    "lat": 40.7925468,
+    "lon": 17.5465114
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "anfiteatro"
+   }
+  },
+  {
+   "type": "way",
+   "id": 279967216,
+   "center": {
+    "lat": 40.2737081,
+    "lon": 18.3365964
+   },
+   "tags": {
+    "addr:city": "Melendugno",
+    "addr:postcode": "73026",
+    "addr:street": "piazza Risorgimento",
+    "amenity": "cinema",
+    "name": "Cinema Paradiso",
+    "screen": "2"
+   }
+  },
+  {
+   "type": "way",
+   "id": 292876548,
+   "center": {
+    "lat": 39.9293804,
+    "lon": 18.3603995
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "contact:housenumber": "32",
+    "contact:street": "Via Stella D'Italia",
+    "name": "Cinema Aurora"
+   }
+  },
+  {
+   "type": "way",
+   "id": 297449665,
+   "center": {
+    "lat": 40.3766902,
+    "lon": 18.1468708
+   },
+   "tags": {
+    "addr:city": "Surbo",
+    "addr:street": "Via Rosanna Benzi",
+    "amenity": "cinema",
+    "brand": "The Space Cinema",
+    "brand:wikidata": "Q3989406",
+    "building": "yes",
+    "name": "The Space Cinema",
+    "operator": "The Space Cinema 2 S.p.a.",
+    "phone": "+39 0832 986225",
+    "ref:vatin": "IT04313721005",
+    "website": "https://www.thespacecinema.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 299718318,
+   "center": {
+    "lat": 40.3514766,
+    "lon": 18.1741683
+   },
+   "tags": {
+    "addr:city": "Lecce",
+    "addr:housenumber": "3",
+    "addr:postcode": "73100",
+    "addr:street": "Viale Francesco Lo Re",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Massimo",
+    "phone": "+39 0832 307433",
+    "website": "https://www.multisalamassimo.it/",
+    "wheelchair": "yes",
+    "wikidata": "Q56153546"
+   }
+  },
+  {
+   "type": "way",
+   "id": 340164145,
+   "center": {
+    "lat": 40.6286638,
+    "lon": 17.9423039
+   },
+   "tags": {
+    "addr:city": "Brindisi",
+    "addr:housenumber": "1",
+    "addr:street": "Viale Bozzano",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Multisala Andromeda",
+    "opening_hours": "Sep-Jun Mo-Su 17:00-22:00",
+    "phone": "+39 0831 546880"
+   }
+  },
+  {
+   "type": "way",
+   "id": 345583218,
+   "center": {
+    "lat": 40.6266037,
+    "lon": 17.9416979
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Arena Eden",
+    "opening_hours": "\"Opens July, August, hours established each year\"",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 379547036,
+   "center": {
+    "lat": 39.9296592,
+    "lon": 18.3557779
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Moderno"
+   }
+  },
+  {
+   "type": "way",
+   "id": 385281712,
+   "center": {
+    "lat": 41.1526138,
+    "lon": 16.4105464
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Alfieri"
+   }
+  },
+  {
+   "type": "way",
+   "id": 402973061,
+   "center": {
+    "lat": 40.0125766,
+    "lon": 18.1611972
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cine-teatro Manzoni"
+   }
+  },
+  {
+   "type": "way",
+   "id": 406094791,
+   "center": {
+    "lat": 41.265088,
+    "lon": 15.9009036
+   },
+   "tags": {
+    "addr:street": "Corso Roma",
+    "amenity": "cinema",
+    "building": "yes",
+    "description": "www.multisalacorso.com",
+    "drive_in": "no",
+    "name": "Multisala Corso",
+    "phone": "+39 3341011807",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 406305471,
+   "center": {
+    "lat": 41.6340029,
+    "lon": 15.9263577
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "church",
+    "name": "Cinema Armillotta"
+   }
+  },
+  {
+   "type": "way",
+   "id": 407143888,
+   "center": {
+    "lat": 41.2457799,
+    "lon": 16.2953915
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinemars",
+    "website": "https://www.cinemars.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 407566149,
+   "center": {
+    "lat": 41.2383893,
+    "lon": 16.5019342
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Politeama Italia"
+   }
+  },
+  {
+   "type": "way",
+   "id": 410248727,
+   "center": {
+    "lat": 40.1945188,
+    "lon": 18.0743977
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Pianeta Cinema - Multisala"
+   }
+  },
+  {
+   "type": "way",
+   "id": 422754895,
+   "center": {
+    "lat": 40.4319215,
+    "lon": 16.8887976
+   },
+   "tags": {
+    "addr:city": "Marina di Ginosa",
+    "addr:housenumber": "116",
+    "addr:postcode": "74025",
+    "addr:street": "Viale Trieste",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Arena \"La Pineta\"",
+    "screen": "2",
+    "website": "https://cinemamarinadiginosa.blogspot.com/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 454684345,
+   "center": {
+    "lat": 40.3631161,
+    "lon": 18.1834719
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "DB d'Essai Cineteatro",
+    "website": "https://www.dbdessai.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 470202046,
+   "center": {
+    "lat": 40.4065701,
+    "lon": 17.5591259
+   },
+   "tags": {
+    "addr:city": "Sava",
+    "addr:housenumber": "32",
+    "addr:postcode": "74028",
+    "addr:street": "Via 11 Febbraio",
+    "amenity": "cinema",
+    "building": "yes",
+    "contact:facebook": "https://www.facebook.com/MultisalaVittoriaSava/",
+    "email": "savacinemavittoria@gmail.com",
+    "name": "Multisala Vittoria Salerno Cinema",
+    "opening_hours": "Mo,Tu off; We-Su 17:30-22:00",
+    "phone": "+39 099 9726070"
+   }
+  },
+  {
+   "type": "way",
+   "id": 519266387,
+   "center": {
+    "lat": 40.4631682,
+    "lon": 17.364318
+   },
+   "tags": {
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "building": "yes",
+    "changing_table": "no",
+    "cinema:3D": "yes",
+    "screen": "8",
+    "toilets": "yes",
+    "toilets:access": "customers",
+    "wheelchair": "designated"
+   }
+  },
+  {
+   "type": "way",
+   "id": 553207770,
+   "center": {
+    "lat": 40.0714767,
+    "lon": 18.1643444
+   },
+   "tags": {
+    "addr:city": "Collepasso",
+    "addr:country": "IT",
+    "addr:housenumber": "31",
+    "addr:postcode": "73040",
+    "addr:province": "LE",
+    "addr:street": "Via Roma",
+    "amenity": "cinema",
+    "building": "cinema",
+    "building:levels": "2",
+    "facebook": "https://www.facebook.com/Cinema.Ariston.Collepasso/",
+    "name": "Cinema Ariston",
+    "operator": "Pasquale Marra",
+    "phone": "+39 0833 345408",
+    "phone:mobile": "+39 366 5945972"
+   }
+  },
+  {
+   "type": "way",
+   "id": 554342728,
+   "center": {
+    "lat": 41.2647752,
+    "lon": 15.9026649
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "drive_in": "no",
+    "name": "Cineteatro Roma"
+   }
+  },
+  {
+   "type": "way",
+   "id": 560425723,
+   "center": {
+    "lat": 41.6874011,
+    "lon": 15.3755085
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cicolella"
+   }
+  },
+  {
+   "type": "way",
+   "id": 797371005,
+   "center": {
+    "lat": 41.1067622,
+    "lon": 16.8474221
+   },
+   "tags": {
+    "amenity": "cinema",
+    "contact:facebook": "https://www.facebook.com/CinemaAiriciclotteri/",
+    "drive_in": "no",
+    "name": "Cinema Arena Airiciclotteri",
+    "open_air": "yes",
+    "opening_hours": "Jun-Aug",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "way",
+   "id": 818016444,
+   "center": {
+    "lat": 40.7988578,
+    "lon": 16.7600259
+   },
+   "tags": {
+    "addr:city": "Santeramo in Colle",
+    "addr:housenumber": "49",
+    "addr:postcode": "70029",
+    "addr:street": "Via Stazione",
+    "amenity": "cinema",
+    "building": "yes",
+    "check_date": "2026-09-29",
+    "name": "Pixel Cinema",
+    "screen": "4"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1265905620,
+   "center": {
+    "lat": 41.1268649,
+    "lon": 16.8523174
+   },
+   "tags": {
+    "amenity": "cinema",
+    "landuse": "commercial",
+    "name": "ExpostModerno"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1299072490,
+   "center": {
+    "lat": 41.1193133,
+    "lon": 16.868297
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Arena 4 Palme",
+    "operator": "Multicinema Galleria",
+    "outdoor": "yes",
+    "website": "https://www.multicinemagalleria.it/arena-4-palme-2/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1375623371,
+   "center": {
+    "lat": 41.0809412,
+    "lon": 16.7798666
+   },
+   "tags": {
+    "abandoned:building": "yes",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Santa Lucia"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1375643849,
+   "center": {
+    "lat": 40.5316799,
+    "lon": 17.5801484
+   },
+   "tags": {
+    "addr:city": "Francavilla Fontana",
+    "addr:housenumber": "16",
+    "addr:postcode": "72021",
+    "addr:street": "Via Cesare Milone",
+    "addr:unit": "B",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Teatro Italia Srl"
+   }
+  }
+ ]
+}

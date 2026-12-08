@@ -1,0 +1,191 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T17:09:51Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 2505383729,
+   "lat": 40.6669575,
+   "lon": 16.6059013,
+   "tags": {
+    "addr:housenumber": "23",
+    "addr:street": "Piazza Vittorio Veneto",
+    "amenity": "cinema",
+    "check_date": "2026-09-26",
+    "description": "Il cineteatro si trova in pieno centro storico",
+    "name": "CineTeatro Comunale \"Gerardo Guerrieri\"",
+    "phone": "+39 0835 334116",
+    "website": "https://www.comingsoon.it/cinema/matera/cinema-comunale-guerrieri/2635/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3654413788,
+   "lat": 40.647521,
+   "lon": 15.796186,
+   "tags": {
+    "addr:city": "Potenza",
+    "addr:postcode": "85100",
+    "addr:province": "Potenza",
+    "addr:street": "Piazza Don Bosco",
+    "amenity": "cinema",
+    "check_date:opening_hours": "2023-12-24",
+    "contact:phone": "+39 0971 445921",
+    "contact:website": "http://www.cineteatrodonbosco.com",
+    "name": "Cineteatro Don Bosco",
+    "opening_hours:signed": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6789313482,
+   "lat": 40.6397109,
+   "lon": 15.8048687,
+   "tags": {
+    "amenity": "cinema",
+    "name": "2Torri"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13830878502,
+   "lat": 40.9619003,
+   "lon": 15.8172548,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Lovaglio"
+   }
+  },
+  {
+   "type": "way",
+   "id": 214194544,
+   "center": {
+    "lat": 41.0463737,
+    "lon": 15.790456
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cine-teatro San Mauro"
+   }
+  },
+  {
+   "type": "way",
+   "id": 243602068,
+   "center": {
+    "lat": 40.6531131,
+    "lon": 16.6189583
+   },
+   "tags": {
+    "addr:city": "Matera",
+    "addr:housenumber": "23",
+    "addr:postcode": "75100",
+    "addr:street": "Via Cappuccini",
+    "amenity": "cinema",
+    "building": "cinema",
+    "check_date": "2022-05-27",
+    "disused:amenity": "cinema",
+    "name": "Cinema Kennedy",
+    "source": "http://dati.comune.matera.it/dataset/mappa-matera-con-civici-solo-dei-sassi",
+    "website": "http://www.cinemamatera.it/kennedy/index.asp"
+   }
+  },
+  {
+   "type": "way",
+   "id": 243924526,
+   "center": {
+    "lat": 40.6070415,
+    "lon": 15.7130972
+   },
+   "tags": {
+    "addr:city": "Tito",
+    "addr:postcode": "85050",
+    "addr:province": "Potenza",
+    "addr:street": "Raccordo Autostradale Sicignano-Potenza",
+    "amenity": "cinema",
+    "building": "yes",
+    "contact:phone": "+39 0971651244",
+    "contact:website": "http://www.multicinemaranieri.it",
+    "name": "Multicinema Ranieri",
+    "screen": "7",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 371944166,
+   "center": {
+    "lat": 40.1965573,
+    "lon": 16.7035644
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "email": "cinemahollywoodpolicoro@gmail.com",
+    "name": "Cinema Hollywood",
+    "phone": "+39 0835 910428"
+   }
+  },
+  {
+   "type": "way",
+   "id": 831199232,
+   "center": {
+    "lat": 40.0883574,
+    "lon": 16.2087554
+   },
+   "tags": {
+    "addr:city": "Francavilla in Sinni",
+    "addr:postcode": "85034",
+    "addr:street": "Via Passeggeri",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "name": "Columbia Multisala",
+    "phone": "+39 0973574447",
+    "screen": "2",
+    "website": "https://columbiamultisala.it/index.html"
+   }
+  },
+  {
+   "type": "way",
+   "id": 966614175,
+   "center": {
+    "lat": 39.953321,
+    "lon": 16.0369822
+   },
+   "tags": {
+    "addr:city": "Rotonda",
+    "amenity": "cinema",
+    "name": "Selena"
+   }
+  },
+  {
+   "type": "way",
+   "id": 968020025,
+   "center": {
+    "lat": 40.9310295,
+    "lon": 15.9846867
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 968075465,
+   "center": {
+    "lat": 40.8046813,
+    "lon": 15.7355583
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes"
+   }
+  }
+ ]
+}

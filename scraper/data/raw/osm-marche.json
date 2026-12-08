@@ -1,0 +1,733 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-08T17:12:53Z",
+  "timestamp_areas_base": "2026-12-08T12:14:38Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 259723419,
+   "lat": 43.6064769,
+   "lon": 12.9761296,
+   "tags": {
+    "addr:city": "Castelleone di Suasa",
+    "addr:housenumber": "3",
+    "addr:postcode": "60010",
+    "addr:street": "Viale della Repubblica",
+    "amenity": "cinema",
+    "name": "Cinema Suasa",
+    "opening_hours": "Fr,Sa 20:00-24:00; Su,PH 15:00-24:00",
+    "wheelchair": "yes",
+    "wikidata": "Q130314390"
+   }
+  },
+  {
+   "type": "node",
+   "id": 462246099,
+   "lat": 43.2779941,
+   "lon": 13.5047179,
+   "tags": {
+    "addr:city": "Piediripa",
+    "addr:country": "IT",
+    "addr:postcode": "62100",
+    "addr:street": "Via Giambattista Velluti",
+    "amenity": "cinema",
+    "name": "Multiplex2000",
+    "phone": "+39 0733 288107"
+   }
+  },
+  {
+   "type": "node",
+   "id": 639343069,
+   "lat": 42.8527261,
+   "lon": 13.5780016,
+   "tags": {
+    "amenity": "cinema",
+    "check_date": "2024-06-08",
+    "name": "Piceno Multisala"
+   }
+  },
+  {
+   "type": "node",
+   "id": 644068429,
+   "lat": 42.8582282,
+   "lon": 13.7096668,
+   "tags": {
+    "addr:city": "Campolungo",
+    "addr:housenumber": "106",
+    "addr:postcode": "63100",
+    "addr:street": "Viale dei Mutilati e Invalidi del Lavoro",
+    "amenity": "cinema",
+    "check_date": "2025-03-12",
+    "level": "1",
+    "local_ref": "8pp",
+    "name": "Multiplex delle Stelle",
+    "operator": "Publiodeon Srl",
+    "phone": "+39 0736 815220",
+    "website": "https://www.multiplexdellestelle.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 859523964,
+   "lat": 42.9424034,
+   "lon": 13.1393302,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 893969287,
+   "lat": 43.5625792,
+   "lon": 13.5120524,
+   "tags": {
+    "addr:city": "Ancona",
+    "addr:housenumber": "4",
+    "addr:postcode": "60131",
+    "addr:street": "Via Pietro Filonzi",
+    "amenity": "cinema",
+    "capacity": "1788",
+    "capacity:disabled": "18",
+    "charge": "9 EUR",
+    "check_date": "2026-02-01",
+    "cinema:3D": "yes",
+    "name": "Multiplex Giometti Ancona",
+    "old_name": "UCI Cinemas Ancona",
+    "operator": "Giometti Real Estate & Cinema Srl",
+    "ref:vatin": "IT01673460406",
+    "screen": "9",
+    "website": "https://www.giomettirealestatecinema.it/cinema/multiplex-ancona/programmazione"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1000475955,
+   "lat": 43.6158688,
+   "lon": 13.5131994,
+   "tags": {
+    "addr:city": "Ancona",
+    "addr:housenumber": "64",
+    "addr:postcode": "60122",
+    "addr:street": "Via Montebello",
+    "amenity": "cinema",
+    "check_date": "2026-04-03",
+    "contact:facebook": "MultisalaMovielandGoldoni",
+    "name": "Movieland Goldoni",
+    "screen": "6",
+    "website": "https://ancona.movieland.18tickets.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1202391037,
+   "lat": 43.3475881,
+   "lon": 12.922566,
+   "tags": {
+    "addr:city": "Fabriano",
+    "addr:housenumber": "19",
+    "addr:postcode": "60044",
+    "addr:street": "Viale Beniamino Gigli",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "level": "1",
+    "name": "Movieland Fabriano",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "phone": "+39 0732 281192",
+    "screen": "4",
+    "website": "https://fabriano.movieland.18tickets.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1217649652,
+   "lat": 43.0802132,
+   "lon": 13.4926011,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Multisala"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1311371745,
+   "lat": 43.6122833,
+   "lon": 13.5318064,
+   "tags": {
+    "addr:city": "Ancona",
+    "addr:housenumber": "35",
+    "addr:postcode": "60124",
+    "addr:street": "Via Tagliamento",
+    "amenity": "cinema",
+    "capacity": "192",
+    "check_date": "2025-10-18",
+    "contact:facebook": "https://www.facebook.com/cinema.azzurro/",
+    "email": "cinema.azzurro@gmail.com",
+    "name": "Cinema Azzurro",
+    "name:start_date": "1999",
+    "operator": "Teorema Cinema s.r.l.s.",
+    "phone": "+39 071 097 3884",
+    "ref:vatin": "IT02793600426",
+    "screen": "1",
+    "website": "http://azzurrocinema.altervista.org/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1352788356,
+   "lat": 43.3001813,
+   "lon": 13.4518173,
+   "tags": {
+    "addr:housenumber": "25",
+    "addr:postcode": "62100",
+    "addr:street": "Via Antonio Gramsci",
+    "amenity": "cinema",
+    "name": "Cinema Teatro Italia",
+    "phone": "+39 0733 171 2698",
+    "website": "https://www.cinemaitaliamacerata.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1388726771,
+   "lat": 43.2183637,
+   "lon": 13.308296,
+   "tags": {
+    "addr:city": "Tolentino",
+    "addr:postcode": "62029",
+    "addr:street": "Contrada Pace",
+    "amenity": "cinema",
+    "name": "Multiplex Giometti",
+    "nohousenumber": "yes",
+    "website": "https://www.giomettirealestatecinema.it/cinema/multiplex-tolentino/programmazione"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1484736353,
+   "lat": 43.7088408,
+   "lon": 13.2111658,
+   "tags": {
+    "addr:city": "Senigallia",
+    "addr:housenumber": "8",
+    "addr:postcode": "60019",
+    "addr:street": "Via Nicola Abbagnano",
+    "amenity": "cinema",
+    "check_date": "2026-03-13",
+    "name": "Multiplex Giometti Senigallia",
+    "old_name": "Uci Cinemas Senigallia",
+    "operator": "Real Estate e Cinema S.r.l.",
+    "ref:vatin": "IT01673460406"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1597985102,
+   "lat": 43.8451456,
+   "lon": 13.0169115,
+   "tags": {
+    "addr:housenumber": "57",
+    "addr:postcode": "61032",
+    "addr:street": "Via Arco d'Augusto",
+    "amenity": "cinema",
+    "contact:website": "https://www.politeamafano.it/",
+    "mobile": "+39 3388336092",
+    "name": "Cinema Politeama",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+39 0721 581250"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1598153211,
+   "lat": 43.8465934,
+   "lon": 13.0166075,
+   "tags": {
+    "addr:housenumber": "1",
+    "addr:postcode": "61032",
+    "addr:street": "Via Mura Malatestiane",
+    "amenity": "cinema",
+    "name": "Cinema Malatesta"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1717069517,
+   "lat": 43.0245908,
+   "lon": 13.8578771,
+   "tags": {
+    "addr:city": "Cupra Marittima",
+    "addr:housenumber": "23",
+    "addr:postcode": "63064",
+    "addr:street": "Via Cavour",
+    "amenity": "cinema",
+    "name": "Cinema Margherita",
+    "phone": "+39 0735 778983",
+    "website": "https://www.cinemamargherita.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1839733066,
+   "lat": 43.2539828,
+   "lon": 13.0074817,
+   "tags": {
+    "amenity": "cinema"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1870966935,
+   "lat": 43.4637421,
+   "lon": 13.5518396,
+   "tags": {
+    "addr:housenumber": "34",
+    "addr:postcode": "60022",
+    "addr:street": "Via Giacomo Matteotti",
+    "amenity": "cinema",
+    "check_date:opening_hours": "2026-01-01",
+    "name": "Cinema Teatro Astra",
+    "opening_hours:signed": "no",
+    "phone": "+39 071 780063",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2089791115,
+   "lat": 43.9045573,
+   "lon": 12.8673422,
+   "tags": {
+    "addr:city": "Pesaro",
+    "addr:housenumber": "15",
+    "addr:postcode": "61122",
+    "addr:street": "Piazza Marcello Stefanini",
+    "amenity": "cinema",
+    "brand": "UCI Cinemas",
+    "name": "Giometti Cinema Pesaro",
+    "operator": "UCI Adriatica",
+    "ref:vatin": "IT10977371003",
+    "website": "https://www.ucicinemas.it/uci_pesaro/index.php/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2532660693,
+   "lat": 43.5142256,
+   "lon": 13.6217243,
+   "tags": {
+    "addr:city": "Numana",
+    "addr:housenumber": "17",
+    "addr:postcode": "60026",
+    "addr:street": "Via Giacomo Matteotti",
+    "amenity": "cinema",
+    "name": "Cinema Arena Italia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3229582465,
+   "lat": 43.667003,
+   "lon": 12.5202328,
+   "tags": {
+    "addr:city": "Urbania",
+    "addr:postcode": "61049",
+    "amenity": "cinema",
+    "name": "Sala Lux"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4471997631,
+   "lat": 43.6626603,
+   "lon": 12.4176783,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Apollo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5059198921,
+   "lat": 43.5436373,
+   "lon": 13.3876401,
+   "tags": {
+    "addr:housenumber": "2",
+    "addr:postcode": "60020",
+    "addr:street": "Via Martiri della Resistenza",
+    "amenity": "cinema",
+    "name": "Cinema Ariston",
+    "phone": "+39 071 907807"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5517232493,
+   "lat": 43.4009035,
+   "lon": 13.5531646,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Video Time"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5697440058,
+   "lat": 43.4865545,
+   "lon": 13.4830924,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Concerto"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6908480993,
+   "lat": 43.4118791,
+   "lon": 13.4401792,
+   "tags": {
+    "addr:city": "Montefano",
+    "addr:postcode": "62010",
+    "addr:street": "Piazza Mercato",
+    "amenity": "cinema",
+    "name": "Cinema Montefano"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7165005747,
+   "lat": 43.1622125,
+   "lon": 13.7196002,
+   "tags": {
+    "addr:city": "Fermo",
+    "addr:housenumber": "2",
+    "addr:postcode": "63900",
+    "addr:street": "Via Goffredo Mameli",
+    "amenity": "cinema",
+    "name": "Cinema Sala degli Artisti",
+    "phone": "+390734221714",
+    "website": "https://cinema27.wixsite.com/saladegliartisti/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8132393209,
+   "lat": 43.1846747,
+   "lon": 13.7965635,
+   "tags": {
+    "addr:city": "Porto San Giorgio",
+    "addr:housenumber": "155",
+    "addr:postcode": "63822",
+    "addr:street": "Lungomare Antonio Gramsci",
+    "amenity": "cinema",
+    "name": "Cinemagnolie",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11245138920,
+   "lat": 43.7259031,
+   "lon": 12.6376306,
+   "tags": {
+    "addr:city": "Urbino",
+    "addr:housenumber": "9,11",
+    "addr:postcode": "61029",
+    "addr:street": "Via Francesco Budassi",
+    "amenity": "cinema",
+    "name": "Ducale",
+    "opening_hours": "\"Generalmente 18-21 quando aperto\"",
+    "phone": "+39 0722 32 03 15"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11245235443,
+   "lat": 43.7246176,
+   "lon": 12.6379708,
+   "tags": {
+    "addr:city": "Urbino",
+    "addr:housenumber": "17a",
+    "addr:postcode": "61029",
+    "addr:street": "Via Federico Veterani",
+    "amenity": "cinema",
+    "facebook": "https://www.facebook.com/cinemanuovaluce/",
+    "name": "Nuova Luce",
+    "opening_hours": "Mo-Su 20:15-23:45",
+    "phone": "+390722 4059"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11392380037,
+   "lat": 43.2452869,
+   "lon": 13.0145215,
+   "tags": {
+    "amenity": "cinema",
+    "name": "Multiplex Giometti"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11768533315,
+   "lat": 43.518788,
+   "lon": 13.2540176,
+   "tags": {
+    "addr:city": "Jesi",
+    "addr:housenumber": "5",
+    "addr:postcode": "60035",
+    "addr:street": "Via Marco Polo",
+    "amenity": "cinema",
+    "name": "Cinema Multiplex Giometti",
+    "phone": "+39 0731 254665",
+    "screen": "5",
+    "website": "https://www.giomettirealestatecinema.it/cinema/multiplex-jesi/programmazione"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12093492745,
+   "lat": 43.2854409,
+   "lon": 13.6446596,
+   "tags": {
+    "addr:city": "Montecosaro Scalo",
+    "addr:housenumber": "60",
+    "addr:postcode": "62010",
+    "addr:street": "Via Roma",
+    "amenity": "cinema",
+    "name": "Cine teatro Moderno"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12766142141,
+   "lat": 43.8380562,
+   "lon": 13.0158212,
+   "tags": {
+    "addr:city": "Fano",
+    "addr:housenumber": "12",
+    "addr:postcode": "61032",
+    "addr:street": "Via Don Giovanni Bosco",
+    "amenity": "cinema",
+    "contact:phone": "+39 0721 1391037",
+    "name": "Masetti Cinema",
+    "screen": "1",
+    "website": "https://www.masetticinema.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12804358901,
+   "lat": 43.8984476,
+   "lon": 12.9037068,
+   "tags": {
+    "addr:housenumber": "42",
+    "addr:postcode": "61122",
+    "addr:street": "Via Filippo Turati",
+    "amenity": "cinema",
+    "name": "Premiato Cinema multisala SOLARIS - Pesaro",
+    "phone": "+390721 410615",
+    "website": "https://solarispesaro.it/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13176477301,
+   "lat": 43.7130465,
+   "lon": 13.2148728,
+   "tags": {
+    "addr:housenumber": "2",
+    "addr:postcode": "60019",
+    "addr:street": "Via Angelo Maierini",
+    "amenity": "cinema",
+    "check_date": "2026-07-12",
+    "contact:facebook": "gabbianosenigallia",
+    "name": "Cinema Gabbiano",
+    "website": "https://www.cinemagabbiano.it/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 23398357,
+   "center": {
+    "lat": 43.2887668,
+    "lon": 13.7366796
+   },
+   "tags": {
+    "addr:city": "Porto Sant'Elpidio",
+    "addr:housenumber": "41",
+    "addr:postcode": "63821",
+    "addr:street": "Via Fratte",
+    "amenity": "cinema",
+    "building": "cinema",
+    "check_date": "2026-12-05",
+    "name": "Giometti Cinema",
+    "screen": "9",
+    "website": "https://www.giomettirealestatecinema.it/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 54845604,
+   "center": {
+    "lat": 43.5019276,
+    "lon": 13.1296247
+   },
+   "tags": {
+    "amenity": "cinema",
+    "name": "Cinema Nuovo Ariston",
+    "old_name": "Cinema Ariston",
+    "start_date": "1955-09-08"
+   }
+  },
+  {
+   "type": "way",
+   "id": 61896004,
+   "center": {
+    "lat": 42.9205895,
+    "lon": 13.8980238
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "cinema:3D": "yes",
+    "name": "Madison Cinemas Palariviera",
+    "old_name": "Cinema Palariviera Multisala",
+    "operator": "Madison Cinemas Srl"
+   }
+  },
+  {
+   "type": "way",
+   "id": 371227625,
+   "center": {
+    "lat": 43.6170904,
+    "lon": 12.6710635
+   },
+   "tags": {
+    "addr:city": "Acqualagna",
+    "addr:housenumber": "12",
+    "addr:postcode": "61041",
+    "addr:street": "Piazza Enrico Mattei",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Conti",
+    "phone": "+39 0721 79671; +39 328 1115550",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "way",
+   "id": 436938683,
+   "center": {
+    "lat": 43.6056689,
+    "lon": 13.5049467
+   },
+   "tags": {
+    "addr:city": "Ancona",
+    "addr:housenumber": "77",
+    "addr:postcode": "60127",
+    "addr:street": "Corso Carlo Alberto di Savoia",
+    "amenity": "cinema",
+    "contact:facebook": "cinemateatro.italia.ancona",
+    "name": "Cinema Teatro Italia",
+    "open_air": "yes",
+    "operator": "Teorema Cinema",
+    "phone": "+39 071 0983342",
+    "screen": "2",
+    "website": "https://www.teoremacinema.it/cinema-teatro-italia/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 743142812,
+   "center": {
+    "lat": 43.8021994,
+    "lon": 13.0143674
+   },
+   "tags": {
+    "addr:housenumber": "20",
+    "addr:postcode": "61032",
+    "addr:street": "Via Luigi Einaudi",
+    "amenity": "cinema",
+    "name": "Giometti Cinema",
+    "operator": "UCI Adriatica Srl",
+    "screen": "6",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1019813222,
+   "center": {
+    "lat": 43.174928,
+    "lon": 13.6755617
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Multiplex \"Super 8\"",
+    "screen": "8"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1342695107,
+   "center": {
+    "lat": 43.9044389,
+    "lon": 12.917208
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Loreto",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "screen": "1"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1456776176,
+   "center": {
+    "lat": 43.3218626,
+    "lon": 13.7168942
+   },
+   "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Capitol"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 13273468,
+   "center": {
+    "lat": 42.8603166,
+    "lon": 13.5786175
+   },
+   "tags": {
+    "addr:city": "Ascoli Piceno",
+    "addr:housenumber": "82",
+    "addr:postcode": "63100",
+    "addr:street": "Viale Marcello Federici",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Odeon 6",
+    "not:brand:wikidata": "Q6127470",
+    "old_name": "Odeon Multisala",
+    "screen": "6",
+    "type": "multipolygon",
+    "website": "https://www.odeon6.it/"
+   }
+  }
+ ]
+}

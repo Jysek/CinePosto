@@ -33,7 +33,8 @@ Nessuna registrazione utente.
 | `development-windows.md` | Setup su Windows con Docker, app sul telefono, firewall | completo |
 | `deploy.md` | Produzione su Fly.io: macchina, volume, segreti, scraping, backup, costi | completo |
 | `scraper/architecture.md` | Connettori, normalizzazione, Wikidata, delta, deploy systemd | completo |
-| `scraper/copertura.md` | Registro delle sale dell'Umbria: le 26 sale coperte, i 92 comuni spuntati, cosa è escluso e perché | si aggiorna a ogni sala |
+| `scraper/copertura.md` | Registro nazionale delle sale: fonti, tabella per regione (totale, coperte, in attesa, escluse, stagionali), le 26 sale coperte e il dettaglio Umbria | si rigenera con il registro |
+| `scraper/data/cinemas_master.json` | Dato versionato del registro nazionale: slug, comune, provincia, coordinate, stato e fonte | generato da `scraper/tools/ingest_cinemas.py` |
 | `scraper/connettori/README.md` | Come si scrive un connettore e quali esistono | completo |
 | `scraper/connettori/*.md` | Schede di implementazione per connettore: le sei storiche (PostModernissimo, Zenith, Castello, Concordia, Metropolis, The Space Terni) e le diciannove sale dell'ondata 2-4 (schema.org, Clarici, HTML, CineMap) | si aggiorna a ogni sala |
 | `backend/architecture.md` | Layering, modelli, endpoint | completo |
