@@ -22,8 +22,8 @@
 ## Passi
 
 - 0. Committare prodotto, brief e piano | files: `docs/product.md`, `docs/briefs/v1-legal-prodotto/plan-brief.md`, `docs/briefs/v1-legal-prodotto/plan.md` | done: `git log -1 --name-only` elenca i tre file | Stato: DONE
-- 1. Scrivere la privacy policy come dato strutturato in `legal.js`: sezioni, versione, data, titolare | files: `app/src/constants/legal.js` | done: `grep -c "PRIVACY_VERSION\|titolare\|Garante" app/src/constants/legal.js` ≥ 3 | Stato: TODO
-- 2. Scrivere termini d'uso e note legali nello stesso file, con la procedura di rimozione per una sala | files: `app/src/constants/legal.js` | done: `grep -c "rimozione\|marchi\|biglietti" app/src/constants/legal.js` ≥ 3 | Stato: TODO
+- 1. Scrivere la privacy policy come dato strutturato in `legal.js`: sezioni, versione, data, titolare | files: `app/src/constants/legal.js` | done: `grep -c "PRIVACY_VERSION\|titolare\|Garante" app/src/constants/legal.js` ≥ 3 | Stato: DONE
+- 2. Scrivere termini d'uso e note legali nello stesso file, con la procedura di rimozione per una sala | files: `app/src/constants/legal.js` | done: `grep -c "rimozione\|marchi\|biglietti" app/src/constants/legal.js` ≥ 3 | Stato: DONE
 - 3. Archiviare le tre pagine in `docs/legal/` con la stessa versione dichiarata | files: `docs/legal/privacy-policy.md`, `docs/legal/termini.md`, `docs/legal/note-legali.md`, `docs/legal/README.md` | done: `grep -l "PRIVACY_VERSION\|TERMS_VERSION" docs/legal/*.md | wc -l` = 2, e `docs/legal/README.md` esiste | Stato: TODO
 - 4. Sostituire il segnaposto del contatto con l'email fornita dall'utente | files: `app/src/constants/legal.js`, `docs/legal/note-legali.md` | done: un test Jest verifica che `EMAIL_CONTATTO` contenga `@` e non la parola `da-definire` | Stato: TODO
 - 5. Creare `LegalScreen` che rende le tre sezioni, con titolo, data di versione e link al contatto | files: `app/src/screens/LegalScreen.js` | done: `npx jest src/screens/__tests__/LegalScreen.test.js` verde | Stato: TODO
