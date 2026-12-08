@@ -6,11 +6,11 @@
 
 CinePosto è un progetto personale di Andrea Cestelli (Sansepolcro, AR), non una società e non un servizio commerciale.
 
-Per segnalazioni, richieste sui dati o comunicazioni sulle sale si scrive a da-definire.
+Per segnalazioni, richieste sui dati o comunicazioni sulle sale si scrive a cineposto@protonmail.com.
 
 ## Rimozione di una sala
 
-Se gestisci una sala cinematografica e non vuoi comparire su CinePosto, è sufficiente una richiesta: scrivi a da-definire indicando la sala.
+Se gestisci una sala cinematografica e non vuoi comparire su CinePosto, è sufficiente una richiesta: scrivi a cineposto@protonmail.com indicando la sala.
 
 La rimozione avviene entro 7 giorni lavorativi dalla richiesta. Non è richiesta alcuna giustificazione e non ci sono costi.
 

@@ -7,8 +7,9 @@
 // I testi citano solo servizi che esistono oggi nell'architettura (hosting,
 // repository, mappe) e nessuna funzione che il servizio non ha: niente analisi,
 // niente pubblicità, niente account.
-// EMAIL_CONTATTO è un segnaposto finché l'utente non fornisce l'indirizzo vero;
-// va usato sempre tramite interpolazione, mai riscritto a mano nelle stringhe.
+// EMAIL_CONTATTO è l'indirizzo pubblico fornito dall'utente, una casella dedicata
+// al progetto; va usato sempre tramite interpolazione, mai riscritto a mano nelle
+// stringhe, così i testi e la copia d'archivio restano allineati.
 
 // Versione delle sezioni: si incrementa quando cambia il testo.
 export const PRIVACY_VERSION = '1.0';
@@ -22,8 +23,9 @@ export const LEGAL_LAST_UPDATED = '2026-12-08';
 export const TITOLARE = 'Andrea Cestelli';
 export const TITOLARE_CITTA = 'Sansepolcro (AR)';
 
-// Segnaposto: l'utente non ha ancora comunicato l'indirizzo definitivo.
-export const EMAIL_CONTATTO = 'da-definire';
+// Casella gratuita dedicata al progetto: è il canale dei diritti GDPR e delle
+// richieste di rimozione delle sale, quindi deve restare attiva e letta.
+export const EMAIL_CONTATTO = 'cineposto@protonmail.com';
 
 export const PRIVACY_SECTIONS = [
   {

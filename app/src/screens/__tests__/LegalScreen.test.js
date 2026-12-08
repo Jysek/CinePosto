@@ -70,12 +70,13 @@ test('mostra la versione e la data scritta in italiano', async () => {
   expect(versione.props.children).toContain('8 dicembre 2026');
 });
 
-test('con il contatto segnaposto non mostra nessun link email', async () => {
+test('con un contatto vero mostra il link email e nessuna nota', async () => {
   const view = await renderPrivacy();
 
   const contatto = view.getByTestId('legal-contact');
   expect(within(contatto).getByText(EMAIL_CONTATTO)).toBeTruthy();
-  expect(view.queryAllByRole('link')).toHaveLength(0);
+  expect(within(contatto).getByRole('link')).toBeTruthy();
+  expect(within(contatto).queryByText(/pubblicato/)).toBeNull();
 });
 
 test('il bottone indietro chiama goBack', async () => {

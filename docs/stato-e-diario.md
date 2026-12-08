@@ -716,3 +716,14 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   footer di `LegalScreen`; copia d'archivio in `docs/legal/` aggiornata. Un test Jest nuovo
   verifica che la sezione titolare dichiari nome e città. **Passo 4 ancora aperto**: manca
   l'indirizzo email, `EMAIL_CONTATTO` resta `da-definire` e il test con la `@` resta un todo.
+
+- **2026-12-08** — ciclo `v1-legal-prodotto`, passo 4 chiuso: l'utente ha creato una casella
+  ProtonMail dedicata. `EMAIL_CONTATTO` vale ora `cineposto@protonmail.com` in `legal.js` (cinque
+  interpolazioni: privacy, diritti, minori, note legali, rimozione sale) e nelle copie d'archivio
+  `docs/legal/privacy-policy.md` e `docs/legal/note-legali.md`; aggiornati il README di
+  `docs/legal/` e `docs/app/overview.md`, dove il contatto non è più un segnaposto. Il `test.todo`
+  del passo 4 è diventato un test reale (indirizzo conforme, non `da-definire`), più un test che
+  pretende lo stesso indirizzo nelle copie d'archivio. Gate app verde: 66 test Jest passati,
+  export web, Playwright 13/13 con 1 skip, `expo-doctor` 20/20. Resta da confermare da parte
+  dell'utente che non esistano account o Partita IVA da citare: i testi oggi dichiarano "progetto
+  personale e non commerciale", "nessun account utente" e "nessuna vendita di dati".

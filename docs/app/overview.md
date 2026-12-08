@@ -179,9 +179,9 @@ SplashScreen
 - **LegalScreen** (privacy, termini, note): una sola schermata per le tre pagine legali, scelta
   dal parametro `section` della rotta (`privacy` è il ripiego). Titolo, versione e data in vigore
   arrivano da `constants/legal.js`; le sezioni sono rese come titoli e paragrafi. In fondo il
-  blocco contatto: si apre `mailto:` solo quando `EMAIL_CONTATTO` è un indirizzo vero, altrimenti
-  resta testo con la nota che sarà pubblicato appena disponibile (oggi è ancora il segnaposto
-  `da-definire`). Il bottone indietro riporta alla schermata precedente. La copia d'archivio
+  blocco contatto: mostra `EMAIL_CONTATTO` e apre `mailto:` quando è un indirizzo vero, altrimenti
+  resta testo con la nota che sarà pubblicato appena disponibile. Oggi il contatto è
+  `cineposto@protonmail.com`. Il bottone indietro riporta alla schermata precedente. La copia d'archivio
   degli stessi testi vive in `docs/legal/`.
 
 ## Componenti chiave

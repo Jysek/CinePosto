@@ -68,8 +68,9 @@ test('la privacy policy identifica il titolare con nome e città', () => {
   expect(sezioneTitolare.paragraphs[0]).toContain(TITOLARE_CITTA);
 });
 
-test("il contatto e un'email oppure il segnaposto dichiarato", () => {
-  expect(EMAIL_CONTATTO === 'da-definire' || EMAIL_CONTATTO.includes('@')).toBe(true);
+test('il contatto e un indirizzo email vero, non il segnaposto', () => {
+  expect(EMAIL_CONTATTO).not.toBe('da-definire');
+  expect(EMAIL_CONTATTO).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
 });
 
 // La copia d'archivio in docs/legal/ deve dichiarare la stessa versione che
@@ -93,8 +94,19 @@ test("la copia d'archivio dichiara la stessa versione dell'app", () => {
   expect(termini).toContain(TERMS_VERSION);
 });
 
-// Il passo 4 del piano e' aperto: finche' l'utente non fornisce l'indirizzo
-// reale, il test vero che pretende la '@' resta disattivato di proposito.
-test.todo(
-  "sostituire EMAIL_CONTATTO con l'indirizzo reale e verificare la @ (passo 4 del piano)"
-);
+// La copia d'archivio deve riportare lo stesso contatto mostrato dall'app: se
+// cambia l'indirizzo si aggiornano i due documenti nello stesso commit.
+test("la copia d'archivio riporta il contatto pubblicato dall'app", () => {
+  const radiceRepo = path.resolve(__dirname, '../../../..');
+  const privacy = fs.readFileSync(
+    path.join(radiceRepo, 'docs/legal/privacy-policy.md'),
+    'utf8'
+  );
+  const note = fs.readFileSync(
+    path.join(radiceRepo, 'docs/legal/note-legali.md'),
+    'utf8'
+  );
+
+  expect(privacy).toContain(EMAIL_CONTATTO);
+  expect(note).toContain(EMAIL_CONTATTO);
+});

@@ -15,6 +15,5 @@ qui il documento corrispondente, altrimenti le due versioni divergono.
 | [`termini.md`](termini.md) | Termini d'uso, 6 sezioni | 1.0 |
 | [`note-legali.md`](note-legali.md) | Note legali, 4 sezioni | 1.0 |
 
-Tutti i documenti sono in vigore dall'8 dicembre 2026. Il segnaposto `da-definire` per il
-contatto è provvisorio: va sostituito con l'indirizzo reale sia in `legal.js` sia qui, nello stesso
-commit.
+Tutti i documenti sono in vigore dall'8 dicembre 2026. Il contatto pubblico è
+`cineposto@protonmail.com`: se cambia, si aggiorna sia in `legal.js` sia qui, nello stesso commit.

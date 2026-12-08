@@ -6,7 +6,7 @@
 
 Il titolare del trattamento dei dati personali è Andrea Cestelli (Sansepolcro, AR), persona fisica, che gestisce CinePosto come progetto personale e non commerciale.
 
-Per qualsiasi domanda sui dati, per esercitare i diritti descritti più avanti o per chiedere chiarimenti su questo testo si scrive a da-definire.
+Per qualsiasi domanda sui dati, per esercitare i diritti descritti più avanti o per chiedere chiarimenti su questo testo si scrive a cineposto@protonmail.com.
 
 CinePosto non ha account utente, non richiede registrazione e non chiede dati anagrafici: il servizio si usa in forma anonima.
 
@@ -60,7 +60,7 @@ Preferiti: restano sul tuo dispositivo finché non li rimuovi tu, dall'app o can
 
 Puoi chiedere in ogni momento l'accesso ai tuoi dati personali, la rettifica se sono inesatti, la cancellazione, la limitazione del trattamento, l'opposizione al trattamento e la portabilità dei dati che hai fornito.
 
-Per esercitarli scrivi a da-definire: il titolare risponde entro un mese, salvo proroga motivata.
+Per esercitarli scrivi a cineposto@protonmail.com: il titolare risponde entro un mese, salvo proroga motivata.
 
 Se ritieni che il trattamento violi la normativa, puoi proporre reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it), oppure rivolgerti all'autorità di controllo del tuo Paese di residenza.
 
@@ -76,7 +76,7 @@ Non ci sono tracker pubblicitari, non ci sono inserzioni e nessun dato viene ven
 
 Il servizio non è rivolto a minori di 14 anni e non raccoglie consapevolmente dati che li riguardino.
 
-Se un genitore o un tutore ritiene che un minore abbia comunque trasmesso dati personali, può scrivere a da-definire: la richiesta viene gestita e i dati eventualmente presenti vengono cancellati.
+Se un genitore o un tutore ritiene che un minore abbia comunque trasmesso dati personali, può scrivere a cineposto@protonmail.com: la richiesta viene gestita e i dati eventualmente presenti vengono cancellati.
 
 ## Versione ed entrata in vigore
 
