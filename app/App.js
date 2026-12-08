@@ -12,6 +12,7 @@ import FilmsTab from './src/screens/FilmsTab';
 import SearchTab from './src/screens/SearchTab';
 import LocationTab from './src/screens/LocationTab';
 import MovieDetailScreen from './src/screens/MovieDetailScreen';
+import LegalScreen from './src/screens/LegalScreen';
 import Colors from './src/constants/colors';
 
 const Stack = createNativeStackNavigator();
@@ -30,6 +31,7 @@ function FilmsStack() {
     <Stack.Navigator screenOptions={stackScreenOptions}>
       <Stack.Screen name="FilmsHome" component={FilmsTab} />
       <Stack.Screen name="MovieDetail" component={MovieDetailScreen} />
+      <Stack.Screen name="Legal" component={LegalScreen} />
     </Stack.Navigator>
   );
 }

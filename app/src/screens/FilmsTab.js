@@ -19,6 +19,7 @@ import DateBar from '../components/DateBar';
 import MovieGrid from '../components/MovieGrid';
 import StaleDataBanner from '../components/StaleDataBanner';
 import CinemaFilterSheet from '../components/CinemaFilterSheet';
+import AppFooter from '../components/AppFooter';
 import Colors from '../constants/colors';
 import { getToday } from '../utils/dates';
 import { getCinemas, getDatasetInfo, getShowings } from '../api/api';
@@ -263,6 +264,10 @@ export default function FilmsTab({ navigation }) {
             </>
           )}
         </View>
+
+        {/* Footer sempre presente, anche senza risultati: è fuori dal ramo
+            condizionale della griglia, così i testi legali restano raggiungibili. */}
+        <AppFooter onOpenLegal={(section) => navigation.navigate('Legal', { section })} />
       </ScrollView>
 
       {/* Filtro cinema: bottom sheet con ricerca e lista scorrevole */}
