@@ -727,3 +727,10 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   export web, Playwright 13/13 con 1 skip, `expo-doctor` 20/20. Resta da confermare da parte
   dell'utente che non esistano account o Partita IVA da citare: i testi oggi dichiarano "progetto
   personale e non commerciale", "nessun account utente" e "nessuna vendita di dati".
+
+- **2026-12-08** — ciclo `v1-legal-prodotto`: conferma finale dell'utente. CinePosto è un progetto
+  personale e non commerciale, quindi non ci sono ricavi né una Partita IVA da citare nei testi.
+  L'assenza di account è verificata anche nel codice: `backend/` non ha modelli utente né endpoint
+  di registrazione, login o autenticazione. Le affermazioni della privacy policy ("progetto
+  personale e non commerciale", "nessun account utente", "nessuna vendita di dati") restano
+  valide; il ciclo si chiude con il contatto pubblico `cineposto@protonmail.com`.
