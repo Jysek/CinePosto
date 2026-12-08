@@ -734,3 +734,9 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   di registrazione, login o autenticazione. Le affermazioni della privacy policy ("progetto
   personale e non commerciale", "nessun account utente", "nessuna vendita di dati") restano
   valide; il ciclo si chiude con il contatto pubblico `cineposto@protonmail.com`.
+
+- **2026-12-08** — ciclo `v1-legal-prodotto`, esecuzione richiesta a ciclo già chiuso: nessun passo
+  con `Stato: TODO` nel piano, quindi nessun file di codice toccato. Gate app rieseguito per
+  conferma: 66 test Jest verdi, export web verde, Playwright 13 passati e 1 skip (mobile e
+  desktop), `expo-doctor` 20/20. Il contatto reale `cineposto@protonmail.com` resta quello fornito
+  dall'utente; nessun indirizzo inventato.
