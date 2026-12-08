@@ -73,6 +73,47 @@ Per ogni ciclo, in quest'ordine:
 
 Il dettaglio dei prompt è in `docs/briefs/PROMPTS.md`.
 
+## Regole di blocco
+
+**Un bug reale ferma la fila.** Non si passa al task successivo né allo sprint successivo finché
+il bug non è chiuso con una prova. Vale per tutti i cicli, senza eccezioni "recupero dopo".
+
+| Livello | Cosa rompe | Cosa blocca |
+|---|---|---|
+| **P0** | dati, privacy, sicurezza, pubblicazione (endpoint che risponde 500, dato personale esposto, testo legale falso, spettacoli persi) | il commit, il task, lo sprint e il lancio |
+| **P1** | una funzione dichiarata (una sala non si vede, un filtro ignora un parametro, un test verde copre un ramo mai eseguito) | il passaggio al task e allo sprint successivo |
+| **P2** | cosmesi, debito, incoerenza di documentazione senza effetto sull'utente | niente, ma va in `docs/problemi-aperti.md` con prova |
+
+Come si chiude un blocco:
+
+1. la prova si scrive prima del fix (`file:riga`, comando, esito);
+2. si scrive il test di regressione, lo si vede **rosso** senza il fix;
+3. si corregge, il test diventa verde, il gate torna verde;
+4. si aggiorna il piano (`Stato: DONE`) e il diario nello stesso turno.
+
+Un P1 non si declassa a P2 per far passare lo sprint. Un test indebolito per far passare una
+modifica è un P1. Un ciclo che finisce con un P0/P1 aperto **non è finito**, anche se i test sono
+verdi.
+
+Esempio reale: il ciclo `v1-legal-prodotto` si è chiuso con un referto `BLOCK` e tre P1 (privacy
+che dichiarava funzioni inesistenti, retention sbagliata, fornitori non elencati). In base a
+questa regola il ciclo resta aperto e lo sprint 2 non parte finché quei tre non sono chiusi.
+
+## Qualità strutturale
+
+La release è pubblicabile solo se il prodotto resta **scalabile, manutenibile e affidabile**
+(contratto: `product.md` §5.1). In pratica, per ogni sprint:
+
+- nessuna entità che cresce (sale, film, piattaforme) scritta come lista nel codice: sta in un
+  file dati o in un registro;
+- nessun endpoint o query senza limite, nessuna regola duplicata in due punti;
+- ogni I/O con timeout, ogni job rieseguibile, ogni fonte rotta degradata in un conteggio;
+- ogni componente nuovo o modificato ha il suo test: tabella completa in `AGENTS.md`
+  §Test obbligatorio per componente.
+
+Queste non sono linee guida: sono criteri di accettazione. Un passo che aggiunge un componente
+senza test è rosso, anche se il gate passa.
+
 ## Board
 
 Lo stato vero sta in ogni `plan.md`, campo `Stato:`. Questa tabella è solo la vista d'insieme:
@@ -121,5 +162,7 @@ se diverge, vince il piano.
 ## Definizione di "sprint finito"
 
 Uno sprint è finito quando: il piano del ciclo ha i passi `DONE` o `N/A` con motivo, il gate è
-verde, il referto di review non ha P0/P1 aperti, la CI è verde su `main`, e `docs/` racconta lo
-stato di oggi. Non è finito quando "il codice c'è".
+verde, il referto di review non ha P0/P1 aperti e non è `BLOCK`, ogni componente nuovo o
+modificato ha il suo test automatico, la CI è verde su `main`, e `docs/` racconta lo stato di
+oggi. Non è finito quando "il codice c'è", e non è finito se resta un bug reale aperto: in quel
+caso lo sprint successivo **non parte**.

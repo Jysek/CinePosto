@@ -18,6 +18,14 @@
    i test di componente; il limite si dichiara nel diario.
 6. **Primo blocco**: passo 1 (baseline). Non si progetta senza numeri di partenza.
 
+## Regole di blocco
+
+Un bug reale ferma il ciclo. Un passo si chiude `DONE` solo con gate verde e nessun P0/P1 aperto;
+un bug trovato durante il lavoro si corregge **prima** di passare al passo successivo, con un test
+di regressione che senza il fix fallisce. Ogni componente nuovo o modificato ha il suo test
+automatico: senza test il passo è rosso. Regole complete e tabella per area: `AGENTS.md`
+§Regola di blocco e §Test obbligatorio per componente.
+
 ## Passi
 
 - 0. Committare brief e piano | files: `docs/briefs/v1-qualita-lancio/plan-brief.md`, `docs/briefs/v1-qualita-lancio/plan.md` | done: `git log -1 --name-only` elenca i due file | Stato: DONE
@@ -30,7 +38,7 @@
 - 7. Navigazione e shell: tab bar, header, footer legale, focus visibile su web, font e icone caricati una volta | files: `app/App.js`, `app/src/components/AppFooter.js` | done: tab bar con etichette leggibili, focus visibile da tastiera e un solo caricamento di font all'avvio | Stato: TODO
 - 8. Accessibilità AA: label su ogni controllo, ruoli, ordine di lettura, contrasti, target tattili | files: `app/src/screens/`, `app/src/components/`, `app/e2e/a11y.spec.js` | done: axe zero violazioni gravi sulle tre schermate e `grep -c accessibilityLabel` cresce di almeno 20 | Stato: TODO
 - 9. Prestazioni: immagini ridimensionate nel proxy o nel client, lista virtualizzata dove serve | files: `app/src/components/PosterImage.js`, `app/src/components/MovieGrid.js` | done: LCP misurato < 2,5 s su 4G simulato, nessuna immagine > 150 KB nella griglia | Stato: TODO
-- 10. Test aggiornati al nuovo comportamento, senza abbassare asserzioni | files: `app/src/**/__tests__/`, `app/e2e/smoke.spec.js` | done: `npm test` e `playwright test` verdi, numero di test dichiarato nel diario | Stato: TODO
+- 10. Test aggiornati al nuovo comportamento e debito di test colmato (schermate, componenti e client API elencati in `AGENTS.md`), senza abbassare asserzioni | files: `app/src/**/__tests__/`, `app/e2e/smoke.spec.js` | done: ogni file di `app/src/screens/` e `app/src/components/` ha il suo test, `npm test` e `playwright test` verdi, numero di test dichiarato nel diario | Stato: TODO
 - 11. Documenti allineati: `docs/app/overview.md`, `docs/app/design.md`, `docs/index.md`, numeri in `README.md` e nell'help del `Makefile` | files: `docs/app/overview.md`, `docs/app/design.md`, `docs/index.md`, `README.md`, `Makefile` | done: i numeri dei test nei documenti coincidono con l'output reale di `npm test`, `make test`, `make test-scraper` | Stato: TODO
 - 12. `docs/problemi-aperti.md`: cancellare le voci risolte, aggiungere quelle nuove trovate con prova | files: `docs/problemi-aperti.md` | done: nessuna voce descrive un problema già risolto | Stato: TODO
 - 13. Checklist di lancio eseguita punto per punto, con esito scritto | files: `docs/reviews/qualita-lancio-2026-12-08.md` (nuovo) | done: gli 8 punti del `product.md` §6 hanno un esito verificabile | Stato: TODO

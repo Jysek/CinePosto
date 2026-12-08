@@ -71,6 +71,27 @@ monetizzare i dati di chi lo usa.
 - **Nessun orario inventato.** Se una fonte non pubblica, quella sala resta vuota e lo dice.
 - **Accessibilità AA** e leggibilità prima della decorazione.
 
+### 5.1 Qualità strutturale
+
+Il prodotto deve reggere il passaggio da 26 sale a 400, da un manutentore a zero, e da un giorno
+di dati a un anno. Tre proprietà, con un modo per verificarle:
+
+**Scalabile.** Il lavoro cresce con i dati, non con il catalogo. Nessuna entità che cresce
+(cinema, film, piattaforme) scritta come lista nel codice; ogni query ha un filtro e un limite;
+aggiungere una sala non richiede di toccare l'orchestrazione.
+
+**Manutenibile.** Una regola vive in un posto solo. Un file, un compito (400 righe tipiche, 800
+il tetto). I contratti si aggiornano nello stesso commit di chi li cambia. Nessun errore
+inghiottito.
+
+**Affidabile.** Ogni I/O ha un timeout, ogni job è rieseguibile senza effetti doppi, una fonte
+rotta degrada in un conteggio visibile invece di fermare tutto, e lo stato incerto si mostra
+incerto.
+
+**Ogni componente ha un test automatico.** Un file nuovo senza test non entra: la tabella
+componente → test → gate è in `AGENTS.md` §Test obbligatorio. Un bug corretto porta con sé il
+test che lo avrebbe intercettato. Dettaglio operativo in `AGENTS.md` §Regola di blocco.
+
 ## 6. Definizione di "fatto" per la v1.0
 
 La v1.0 è pubblicabile solo quando tutte queste condizioni sono vere, verificabili con un

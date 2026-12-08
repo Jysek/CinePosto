@@ -740,3 +740,16 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   conferma: 66 test Jest verdi, export web verde, Playwright 13 passati e 1 skip (mobile e
   desktop), `expo-doctor` 20/20. Il contatto reale `cineposto@protonmail.com` resta quello fornito
   dall'utente; nessun indirizzo inventato.
+
+- **2026-12-08** — regole di blocco e test obbligatorio. `AGENTS.md` ha tre sezioni nuove:
+  §Regola di blocco (P0/P1/P2, un bug reale ferma task e sprint, chiusura solo con test di
+  regressione rosso prima e verde dopo, nessun declassamento per far passare lo sprint),
+  §Test obbligatorio per componente (tabella componente → test → gate per scraper, backend, app e
+  job notturno, più il debito noto: schermate senza test tranne `LegalScreen`, tre componenti su
+  nove, `api.js`, service coperti solo dai router) e §Qualità strutturale (scalabile,
+  manutenibile, affidabile, con criteri verificabili). `docs/product.md` §5.1 fissa le tre
+  proprietà come vincolo di prodotto; `docs/release-v1.md` ha §Regole di blocco e §Qualità
+  strutturale, e la definizione di "sprint finito" ora richiede zero P0/P1 e i test dei componenti.
+  La stessa regola è ripetuta in testa ai nove `plan.md`, e `PROMPTS.md` ha §Regole comuni a ogni
+  prompt. Il ciclo `v1-qualita-lancio` passo 10 chiude il debito di test. Nessuna riga di codice
+  toccata: gate `N/A`.

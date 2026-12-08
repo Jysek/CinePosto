@@ -13,6 +13,22 @@
 
 Regola: **un ciclo per sessione**. Non accodare due `EXEC` nella stessa sessione.
 
+## Regole comuni a ogni prompt
+
+Valgono anche se il blocco che incolli non le ripete: sono in `AGENTS.md`, che la sessione legge
+all'avvio.
+
+1. **Blocco sui bug.** Un bug P0 o P1 trovato durante il lavoro si corregge prima di passare al
+   passo o al ciclo successivo. Il test di regressione si scrive prima del fix e si vede rosso.
+   Un ciclo che finisce con un P0/P1 aperto non è finito, anche se i gate sono verdi.
+2. **Test obbligatorio.** Nessun componente nuovo o modificato senza il test che lo copre.
+   La tabella componente → test è in `AGENTS.md` §Test obbligatorio per componente.
+3. **Niente test indeboliti.** Un'asserzione abbassata per far passare una modifica è un P1.
+4. **Qualità strutturale.** Niente liste di entità nel codice, niente query senza limite, niente
+   regola duplicata, ogni I/O con timeout, ogni job rieseguibile (`product.md` §5.1).
+5. **Una prova per ogni "fatto".** Se il piano chiede un numero, una dimensione o un conteggio,
+   va misurato e scritto, non stimato.
+
 ## Ordine
 
 | # | Ciclo | Sprint | Predecessore obbligatorio |
@@ -242,7 +258,8 @@ Siamo alla fine della release v1.0. Leggi docs/release-v1.md e verifica la "Cond
 punto per punto, con una prova per ogni punto (comando, curl, grep, conteggio).
 Scrivi l'esito in docs/reviews/release-v1-<data>.md: per ogni punto PUBBLICATO / RIMANDATO con
 motivo.
-Non dichiarare pubblicato un punto che non ha una prova.
+Non dichiarare pubblicato un punto che non ha una prova, e non dichiarare pubblicata la release
+se esiste anche un solo bug P0/P1 aperto o un componente senza test automatico.
 Se un punto è RIMANDATO, scrivi cosa manca e quale ciclo lo chiude.
 Poi aggiorna docs/stato-e-diario.md con la riga della release.
 ```

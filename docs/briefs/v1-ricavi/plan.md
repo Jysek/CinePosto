@@ -17,6 +17,14 @@
    sceglie l'utente: il codice lo legge da una costante.
 6. **Primo blocco**: passo 1.
 
+## Regole di blocco
+
+Un bug reale ferma il ciclo. Un passo si chiude `DONE` solo con gate verde e nessun P0/P1 aperto;
+un bug trovato durante il lavoro si corregge **prima** di passare al passo successivo, con un test
+di regressione che senza il fix fallisce. Ogni componente nuovo o modificato ha il suo test
+automatico: senza test il passo è rosso. Regole complete e tabella per area: `AGENTS.md`
+§Regola di blocco e §Test obbligatorio per componente.
+
 ## Passi
 
 - 0. Committare brief e piano | files: `docs/briefs/v1-ricavi/plan-brief.md`, `docs/briefs/v1-ricavi/plan.md` | done: `git log -1 --name-only` elenca i due file | Stato: DONE

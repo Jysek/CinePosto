@@ -116,9 +116,103 @@ Una modifica non è finita finché:
    `validate_output.py` e i documenti;
 6. **`docs/` è aggiornato**: un lettore che apre solo `docs/index.md` capisce cosa fa oggi il
    progetto, e in coda a `docs/stato-e-diario.md` c'è la riga di questa sessione;
-7. nessun segreto, nessun `.env`, nessun `.db`, nessuna cache finisce nel commit.
+7. nessun segreto, nessun `.env`, nessun `.db`, nessuna cache finisce nel commit;
+8. **ogni componente nuovo o modificato ha un test automatico** che ne copre il comportamento
+   osservabile, e quel test diventa rosso se il comportamento si rompe (vedi §Test obbligatorio);
+9. **ogni bug corretto ha un test di regressione** che lo avrebbe intercettato: il test si scrive
+   prima del fix, si vede rosso, poi verde (`AGENTS.md` §Regola di blocco);
+10. **nessun bug P0 o P1 resta aperto** al momento del commit o del passaggio di sprint.
 
 Un lavoro con i documenti disallineati **non è finito**, anche se test e CI sono verdi.
+
+## Regola di blocco
+
+Un bug reale ferma la fila. Non si "passa oltre e si torna dopo".
+
+| Livello | Definizione | Effetto |
+|---|---|---|
+| **P0** | rompe dati, privacy, sicurezza o pubblicazione (perdita di spettacoli, dato personale esposto, endpoint che risponde 500, testo legale falso) | blocca il commit, il task, lo sprint e il lancio |
+| **P1** | rompe una funzione dichiarata (una sala non si vede, il filtro ignora un parametro, un test verde copre un ramo mai eseguito) | blocca il passaggio al task e allo sprint successivo |
+| **P2** | difetto cosmetico, debito, incoerenza di documentazione senza effetto sull'utente | non blocca, ma entra in `docs/problemi-aperti.md` con `file:riga` e prova |
+
+Regole operative:
+
+1. Chi trova un bug lo scrive con la prova (comando, esito, `file:riga`) **prima** di correggerlo.
+2. Un P0/P1 si chiude solo con: fix, test di regressione che senza il fix fallisce, gate verde.
+3. Un P1 non si declassa a P2 per far passare lo sprint. Si declassa solo se si dimostra che la
+   funzione non era dichiarata: e allora si corregge anche il documento che la dichiarava.
+4. Il passaggio a sprint o ciclo successivo richiede: gate verde, zero P0/P1 aperti, referto di
+   review senza `BLOCK`.
+5. Un test che si indebolisce per far passare una modifica è un P1, non una scorciatoia.
+
+## Test obbligatorio per componente
+
+**Regola**: nessun file nuovo in `backend/app/`, `scraper/scraper/` o `app/src/` entra senza il
+test che lo copre. Un componente presentazionale può essere coperto dal test della schermata che
+lo usa, se quel test asserisce il suo effetto osservabile (testo, stato, chiamata).
+
+| Componente | Dove vive | Test obbligatorio | Gate |
+|---|---|---|---|
+| Connettore di una sala o piattaforma | `scraper/scraper/connectors/*.py` | `scraper/tests/test_<nome>.py` + fixture in `scraper/tests/fixtures/` | `make test-scraper` |
+| Normalizzazione, dedup, alias, titoli | `scraper/scraper/normalizer.py`, `title_aliases.py` | `test_normalizer.py`, `test_title_aliases.py`, `test_display_title.py` | `make test-scraper` |
+| Metadati Wikidata, delta, descrizioni | `scraper/scraper/metadata.py`, `delta.py` | `test_metadata.py`, `test_merge_wikidata.py`, `test_delta.py` | `make test-scraper` |
+| Modelli e contratto JSON | `scraper/scraper/models.py` | `test_models.py`, `validate_output.py` | `make test-scraper` |
+| Registro, runner, HTTP, rate limit | `registry.py`, `main.py`, `http.py` | `test_registry*.py`, `test_main_exit.py`, `test_http.py`, `test_rate_limit.py` | `make test-scraper` |
+| Canarino e sorveglianza fonti | `canary.py` | `test_canary.py`, `test_source_canary.py`, `test_healthcheck.py` | `make test-scraper` |
+| Modelli del database | `backend/app/models/*.py` | `test_seed_*.py`, `test_repositories*.py` | `make test` |
+| Repository (query) | `backend/app/repositories/*.py` | `test_repositories*.py` | `make test` |
+| Service (regole di dominio) | `backend/app/services/*.py` | test del router che lo usa, o test dedicato del service | `make test` |
+| Router (HTTP) | `backend/app/routers/*.py` | `test_routers*.py` | `make test` |
+| Schemi e DTO | `backend/app/schemas/*.py` | coperti dai test dei router; ogni campo nuovo ha un'asserzione | `make test` |
+| Migrazione idempotente | `backend/app/maintenance/*.py` | `test_maintenance_*.py`, eseguita due volte di fila | `make test` |
+| Seed dai JSON | `backend/app/seed_from_json.py` | `test_seed_*.py` | `make test` |
+| Job notturno | `deploy/fly_entrypoint.py` | `deploy/tests/test_fly_entrypoint.py` | `make deploy-test` |
+| Schermata | `app/src/screens/*.js` | `app/src/screens/__tests__/<Nome>.test.js` | `cd app; npm test` |
+| Componente UI | `app/src/components/*.js` | `app/src/components/__tests__/<Nome>.test.js` | `cd app; npm test` |
+| Utility, costanti, client API | `app/src/utils/`, `app/src/constants/`, `app/src/api/` | `__tests__/` accanto al file | `cd app; npm test` |
+| Flusso utente completo | più schermate | `app/e2e/*.spec.js` | `npx playwright test` |
+
+Il test deve descrivere il comportamento, non il nome della funzione: `test_returns_empty_list_when_no_showings`,
+non `test1`. Un test che passa con qualunque implementazione (asserzione tautologica, `toBeTruthy`
+su un valore costante) non conta come copertura.
+
+**Debito noto al `2026-12-08`** (non si aumenta, si chiude): `app/src/screens/` ha test solo per
+`LegalScreen`; `app/src/components/` solo per `CinemaBadge`, `CinemaFilterSheet` e `mapHtml`;
+`app/src/api/api.js` non ha test; i service del backend sono coperti solo dai test dei router.
+Regola transitoria: **ogni modifica a un file di questo elenco porta con sé il test del
+comportamento toccato**, e il ciclo `v1-qualita-lancio` chiude il resto. Un file nuovo senza test
+è sempre rosso, senza eccezioni.
+
+## Qualità strutturale: scalabile, manutenibile, affidabile
+
+Sono requisiti, non aspirazioni. Ogni punto ha un modo per verificarlo.
+
+**Scalabile** — il lavoro cresce con i dati, non con il catalogo:
+
+- nessuna entità che cresce (cinema, film, sale, piattaforme) scritta come lista nel codice: sta
+  in un file dati o in un registro;
+- ogni query ha un filtro e un limite: nessun endpoint restituisce il catalogo intero senza tetto;
+- il tempo di una run dipende da quante fonti si decidono di visitare, non da quante ne esistono;
+- aggiungere una sala non richiede di toccare il codice di orchestrazione.
+
+**Manutenibile** — una regola, un posto:
+
+- un file, un compito; oltre 400 righe si spezza, 800 è il tetto invalicabile;
+- nessuna regola duplicata (una finestra temporale, una soglia, un formato di data vivono in un
+  posto solo e gli altri lo importano);
+- i contratti (JSON, API) sono scritti una volta e aggiornati nello stesso commit di chi li cambia;
+- nessun `catch` vuoto, nessun errore inghiottito: si logga con il contesto o si propaga.
+
+**Affidabile** — degrada, non esplode:
+
+- ogni I/O ha un timeout, ogni job è rieseguibile senza effetti doppi (idempotenza);
+- una fonte rotta produce un conteggio e un errore visibile, non un'eccezione che ferma tutto;
+- uno stato incerto si mostra incerto (dati vecchi, sala muta, servizio non raggiungibile);
+- il fallimento è rumoroso per chi mantiene (`[job]`, log con contesto) e silenzioso per chi usa
+  (messaggio comprensibile, nessuno stack trace a schermo).
+
+Quando una di queste proprietà non è rispettata, non è "debito": è un difetto, e si tratta come
+tale nella §Regola di blocco.
 
 ## Scraper: vincoli non negoziabili
 
