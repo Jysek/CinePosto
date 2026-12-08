@@ -80,7 +80,7 @@ se diverge, vince il piano.
 
 | Ciclo | Sprint | Dipende da | Stato |
 |---|---|---|---|
-| `v1-legal-prodotto` | 1 | - | TODO |
+| `v1-legal-prodotto` | 1 | - | In corso: resta il passo 4, in attesa dell'email di contatto |
 | `v1-registro-sale` | 1 | - | TODO |
 | `v1-scraper-nazionale` | 2 | registro | TODO |
 | `v1-backend-nazionale` | 3 | scraper | TODO |

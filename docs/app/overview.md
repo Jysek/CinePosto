@@ -1,6 +1,6 @@
 # App — React Native + Expo
 
-> Verificato su `main` (`ee55515`) il `2026-12-08`: 26 sale, di cui 23 con logo e 3 a
+> Verificato su `main` (`b2d41bd`) il `2026-12-08`: 26 sale, di cui 23 con logo e 3 a
 > iniziali; filtro cinema a bottom sheet, hero al 38% (tetto 420 px), marker della mappa
 > da 36 px con `object-fit: cover`; pagine legali (privacy, termini, note) raggiungibili
 > dal footer della home; 64 test app (Jest + React Native Testing Library, più 1 todo
