@@ -23,6 +23,10 @@ Una o due righe: cosa dovrebbe succedere e cosa succede invece.
 Finding P2 del referto `docs/reviews/v1-legal-prodotto-2026-12-08.md`, non corretti nel ciclo
 che ha chiuso P0 e P1. Ognuno ha la sua prova; il referto ha il dettaglio completo.
 
+Due P2 del referto sono stati chiusi di passata dal fix stesso, senza voce: il test tautologico
+«PRIVACY_VERSION» (riscritto dal passo 12) e il criterio dello screenshot nel passo 7 del piano
+(riscritto sul comportamento reale). Restano aperti i nove sotto.
+
 - **User agent dichiarato nei log** — `app/src/constants/legal.js:44`,
   `docs/legal/privacy-policy.md:15`: il backend non registra lo user agent. Fix: toglierlo dal
   testo o aggiungere il campo al log applicativo.
@@ -51,6 +55,29 @@ che ha chiuso P0 e P1. Ognuno ha la sua prova; il referto ha il dettaglio comple
   `docs/legal/termini.md:7`: «cinema dell'Umbria», mentre `docs/product.md:141` dichiara il
   prodotto nazionale. Fix: riscrivere la sezione sul perimetro nazionale o dire che la copertura
   parte dall'Umbria.
+
+### P2 della review di chiusura del referto legale (2026-12-08)
+
+Finding P2 emersi dalle due review finali dei commit di correzione (correttezza/sicurezza e
+coerenza col contratto). Non bloccano; il dettaglio è nei referti di sessione.
+
+- **Il test di allineamento non legge il corpo dei documenti** —
+  `app/src/constants/__tests__/legal.test.js:105` controlla solo le prime cinque righe di ogni
+  copia; `docs/legal/privacy-policy.md:75` ripete data e versione nel corpo e può divergere senza
+  far fallire nulla. Fix: asserire il paragrafo «in vigore dal … versione …» delle copie.
+- **Le frasi vietate sono controllate solo in `legal.js`** —
+  `app/src/constants/__tests__/legal.test.js:118`: le regex su geolocalizzazione, posizione,
+  preferiti e «30 giorni» non girano sui tre file `docs/legal/*.md`, quindi una frase falsa
+  reintrodotta solo nella copia resta verde. Fix: applicare le stesse regex alle copie.
+- **Conteggio test stantio in `docs/app/overview.md`** — righe 6 e 342 dicono «64 test (+1 todo)»,
+  ma l'ultimo gate è 71 (`docs/stato-e-diario.md:765`) e il `test.todo` non esiste più
+  (`docs/app/overview.md:349`). Fix: 71 e rimuovere la frase sul todo.
+- **Conteggio test stantio in `AGENTS.md`** — riga 32 dice «Test app (32)», l'ultimo gate è 71
+  (`docs/stato-e-diario.md:765`). Fix: allineare il numero.
+- **Intestazioni di verifica ferme** — `docs/problemi-aperti.md:3` (`8c2971b`),
+  `docs/briefs/v1-legal-prodotto/plan-brief.md:3` e `plan.md:3` (`d82b111`),
+  `docs/release-v1.md:3` (`d82b111`) sono state modificate nei commit del ciclo ma dichiarano il
+  commit precedente. Fix: aggiornare il commit di verifica.
 
 ### La tab bar di React Navigation usa la prop pointerEvents deprecata su web
 **Dove**: `node_modules/@react-navigation/bottom-tabs/src/views/BottomTabBar.tsx:385` e

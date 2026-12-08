@@ -764,3 +764,9 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   legge tutte e tre le copie; nuovo `AppFooter.test.js` (tre link e contatto). I nove P2 del
   referto sono in `problemi-aperti.md`, non corretti. Gate app verde: 71 test Jest, export web,
   Playwright 13 passati + 1 skip, `expo-doctor` 20/20. `release-v1.md` dice il ciclo chiuso.
+
+- **2026-12-08** — registrati in `problemi-aperti.md` i cinque P2 emersi dalle review finali del
+  ciclo legale (test delle copie che non legge il corpo, frasi vietate controllate solo in
+  `legal.js`, conteggi test stantii in `app/overview.md` e `AGENTS.md`, intestazioni di verifica
+  ferme al commit precedente) e annotati i due P2 chiusi di passata dal fix. Nessun file di codice
+  toccato: gate `N/A`.
