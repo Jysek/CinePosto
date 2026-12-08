@@ -13,7 +13,8 @@ Nessuna registrazione utente.
 | Se sei… | Leggi in quest'ordine |
 |---|---|
 | L'agente che deve fare una modifica | `stato-e-diario.md` (dove siamo) → `problemi-aperti.md` (cosa è rotto) → il capitolo dell'area che tocchi |
-| Nuovo nel progetto | `panoramica.md` → `development-windows.md` (oppure `development.md`) |
+| Nuovo nel progetto | `product.md` (cosa deve diventare) → `panoramica.md` → `development-windows.md` (oppure `development.md`) |
+| Devi pianificare o riprendere un lavoro | `release-v1.md` (sprint e ordine) → `briefs/PROMPTS.md` (prompt pronti) |
 | Devi lavorare sullo scraper | `scraper/architecture.md` → `scraper/copertura.md` → `scraper/connettori/README.md` |
 | Devi lavorare sul backend | `backend/architecture.md` → `backend/schema-mapping.md` → `backend/api.md` |
 | Devi lavorare sull'app | `app/overview.md` |
@@ -26,6 +27,8 @@ Nessuna registrazione utente.
 | `stato-e-diario.md` | Dove siamo oggi e la storia delle sessioni | si aggiorna a ogni sessione |
 | `problemi-aperti.md` | Cosa non funziona oggi, con la prova | si accorcia quando si risolve |
 | `panoramica.md` | Il sistema da cima a fondo: flusso dei dati, componenti, decisioni | completo |
+| `product.md` | Contratto di prodotto: promessa, perimetro, sostenibilità, definizione di "fatto" | si aggiorna a ogni decisione |
+| `release-v1.md` | La release v1.0: sprint, dipendenze, ordine di esecuzione, cosa resta fuori | si aggiorna a ogni sprint |
 | `development.md` | Setup nativo (venv + npm), test, lint, variabili d'ambiente | completo |
 | `development-windows.md` | Setup su Windows con Docker, app sul telefono, firewall | completo |
 | `deploy.md` | Produzione su Fly.io: macchina, volume, segreti, scraping, backup, costi | completo |
@@ -38,6 +41,11 @@ Nessuna registrazione utente.
 | `backend/api.md` | Contratto API completo | completo |
 | `app/overview.md` | Stack, schermate, client API, avvio | completo |
 | `briefs/<slug>/plan-brief.md` + `plan.md` | Contratto e piano di un ciclo di lavoro (decisioni chiuse, passi, lane) | si aggiorna durante il ciclo |
+| `briefs/PROMPTS.md` | I prompt pronti da incollare per eseguire e rivedere ogni ciclo, nell'ordine | si aggiorna a ogni ciclo |
+| `legal/*.md` | Copia d'archivio delle pagine legali pubblicate, con la stessa versione dell'app | si aggiorna a ogni modifica legale |
+
+I cicli chiusi prima della release v1.0 (2026-12-08) stanno in `briefs/_archivio/`: restano
+leggibili come storia, non si aggiornano e non sono più l'ingresso per un lavoro nuovo.
 | `reviews/<slug>-<data>.md` | Referto di una review: verdetto, oggetto, gate, finding P0-P2 con `file:riga` | un file per review, non si aggiorna |
 | `iss/*`, `presentazione-14-luglio.*`, `esposizione-discorsi.*` | Materiale d'esame del 14 luglio 2026 | archivio, non si aggiorna |
 

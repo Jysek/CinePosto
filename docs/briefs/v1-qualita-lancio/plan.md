@@ -1,0 +1,88 @@
+# Piano - Qualità, design e lancio
+
+> Verificato su main (`d82b111`) il `2026-12-08`. Classe L, stile full.
+> Contratto e decisioni: [plan-brief.md](plan-brief.md). Origine: richiesta utente del `2026-12-08`.
+
+## How to resume
+
+1. **Entry point**: `/exec docs/briefs/v1-qualita-lancio/plan.md auto`. Le lane toccano schermate
+   diverse; `app/src/constants/colors.js` e `app/App.js` hanno un solo proprietario.
+2. **Stato**: `grep '| Stato: TODO' docs/briefs/v1-qualita-lancio/plan.md`.
+3. **Gate**: `cd app; npm test`, `npx expo export --platform web`, `npx playwright test`,
+   `npx expo-doctor`, `make check-console`. Backend e scraper non si toccano: `make test` e
+   `make test-scraper` sono `N/A` (dichiararlo nel diario).
+4. **Trappole**: Lighthouse su `file://` non vale, serve un server statico (`npx serve dist` o
+   `scripts/check-app-web.sh`). axe su una SPA va lanciato **dopo** il render dei dati: con
+   fixture deterministiche di Playwright, non con la rete di produzione.
+5. **Limiti**: nessun telefono fisico. Accessibilità e target tattili si verificano su web e con
+   i test di componente; il limite si dichiara nel diario.
+6. **Primo blocco**: passo 1 (baseline). Non si progetta senza numeri di partenza.
+
+## Passi
+
+- 0. Committare brief e piano | files: `docs/briefs/v1-qualita-lancio/plan-brief.md`, `docs/briefs/v1-qualita-lancio/plan.md` | done: `git log -1 --name-only` elenca i due file | Stato: DONE
+- 1. Baseline misurata: Lighthouse mobile e desktop, axe sulle tre schermate, conteggio label e testID, peso bundle | files: `docs/reviews/qualita-lancio-baseline-2026-12-08.md` (nuovo) | done: il file contiene i quattro numeri e la data, prima di qualsiasi modifica | Stato: TODO
+- 2. Direzione visiva scritta: palette con rapporti di contrasto calcolati, scala tipografica, spazi, raggi, movimento, regole di stato | files: `docs/app/design.md` (nuovo), `app/src/constants/colors.js` | done: ogni colore ha il suo rapporto di contrasto e il valore AA accanto | Stato: TODO
+- 3. Componenti di stato condivisi: `Skeleton`, `EmptyState`, `ErrorState`, `OfflineNotice` | files: `app/src/components/Skeleton.js`, `app/src/components/EmptyState.js`, `app/src/components/ErrorState.js`, `app/src/components/OfflineNotice.js`, `app/src/components/__tests__/states.test.js` | done: quattro test, uno per componente, verificano testo e azione | Stato: TODO
+- 4. Home: hero, barra date, griglia, chip città con la nuova direzione visiva e i quattro stati | files: `app/src/screens/FilmsTab.js`, `app/src/components/SwipeableHero.js`, `app/src/components/MovieGrid.js`, `app/src/components/DateBar.js` | done: Hero ≤ 420 px, griglia leggibile a 390×844, test aggiornati verdi | Stato: TODO
+- 5. Dettaglio film: gerarchia (titolo, metadati, sale, orari), bottone acquisto, condivisione e calendario evidenti | files: `app/src/screens/MovieDetailScreen.js` | done: screenshot a 390×844 con le tre azioni sopra la piega | Stato: TODO
+- 6. Mappa ed elenco sale: badge, clustering, scheda sala, filtro preferiti, con la nuova direzione | files: `app/src/screens/LocationTab.js`, `app/src/components/mapHtml.js`, `app/src/components/CinemaBadge.js`, `app/src/components/CinemaFilterSheet.js` | done: marker ≥ 36 px, 400 marker simulati senza blocco, test del generato verdi | Stato: TODO
+- 7. Navigazione e shell: tab bar, header, footer legale, focus visibile su web, font e icone caricati una volta | files: `app/App.js`, `app/src/components/AppFooter.js` | done: tab bar con etichette leggibili, focus visibile da tastiera e un solo caricamento di font all'avvio | Stato: TODO
+- 8. Accessibilità AA: label su ogni controllo, ruoli, ordine di lettura, contrasti, target tattili | files: `app/src/screens/`, `app/src/components/`, `app/e2e/a11y.spec.js` | done: axe zero violazioni gravi sulle tre schermate e `grep -c accessibilityLabel` cresce di almeno 20 | Stato: TODO
+- 9. Prestazioni: immagini ridimensionate nel proxy o nel client, lista virtualizzata dove serve | files: `app/src/components/PosterImage.js`, `app/src/components/MovieGrid.js` | done: LCP misurato < 2,5 s su 4G simulato, nessuna immagine > 150 KB nella griglia | Stato: TODO
+- 10. Test aggiornati al nuovo comportamento, senza abbassare asserzioni | files: `app/src/**/__tests__/`, `app/e2e/smoke.spec.js` | done: `npm test` e `playwright test` verdi, numero di test dichiarato nel diario | Stato: TODO
+- 11. Documenti allineati: `docs/app/overview.md`, `docs/app/design.md`, `docs/index.md`, numeri in `README.md` e nell'help del `Makefile` | files: `docs/app/overview.md`, `docs/app/design.md`, `docs/index.md`, `README.md`, `Makefile` | done: i numeri dei test nei documenti coincidono con l'output reale di `npm test`, `make test`, `make test-scraper` | Stato: TODO
+- 12. `docs/problemi-aperti.md`: cancellare le voci risolte, aggiungere quelle nuove trovate con prova | files: `docs/problemi-aperti.md` | done: nessuna voce descrive un problema già risolto | Stato: TODO
+- 13. Checklist di lancio eseguita punto per punto, con esito scritto | files: `docs/reviews/qualita-lancio-2026-12-08.md` (nuovo) | done: gli 8 punti del `product.md` §6 hanno un esito verificabile | Stato: TODO
+- 14. Diario e gate finale | files: `docs/stato-e-diario.md` | done: tutti i gate verdi, diario aggiornato con i numeri misurati | Stato: TODO
+
+## Criteri di giudizio
+
+- **Design**: una schermata è `fatto` quando è descritta in `docs/app/design.md` e la
+  implementazione non inventa colori o spazi fuori dalla scala.
+- **Accessibilità**: `fatto` con axe a zero violazioni gravi **dopo** il render dei dati. Un test
+  su pagina vuota non conta.
+- **Prestazioni**: `fatto` con un numero misurato e la configurazione dichiarata. "Sembra
+  veloce" non è un criterio.
+- **Documenti**: `fatto` quando i conteggi coincidono con l'output dei comandi, non quando
+  "sono stati aggiornati".
+
+## Lanes
+
+- **lane-fondamenta** — passi 2, 3, 7.
+  File: `docs/app/design.md`, `app/src/constants/colors.js`, `app/App.js`,
+  `app/src/components/Skeleton.js`, `app/src/components/EmptyState.js`,
+  `app/src/components/ErrorState.js`, `app/src/components/OfflineNotice.js`,
+  `app/src/components/AppFooter.js`, `app/src/components/__tests__/states.test.js`.
+- **lane-home** — passi 4, 9.
+  File: `app/src/screens/FilmsTab.js`, `app/src/components/SwipeableHero.js`,
+  `app/src/components/MovieGrid.js`, `app/src/components/DateBar.js`,
+  `app/src/components/PosterImage.js`.
+- **lane-dettaglio** — passo 5.
+  File: `app/src/screens/MovieDetailScreen.js`.
+- **lane-mappa** — passo 6.
+  File: `app/src/screens/LocationTab.js`, `app/src/components/mapHtml.js`,
+  `app/src/components/CinemaBadge.js`, `app/src/components/CinemaFilterSheet.js`.
+- **lane-qualita** — passi 1, 8, 10.
+  File: `docs/reviews/qualita-lancio-baseline-2026-12-08.md`, `app/e2e/a11y.spec.js`,
+  `app/e2e/smoke.spec.js`, `app/src/**/__tests__/`.
+- **lane-docs** — passi 11, 12, 13.
+  File: `docs/app/overview.md`, `docs/index.md`, `README.md`, `Makefile`,
+  `docs/problemi-aperti.md`, `docs/reviews/qualita-lancio-2026-12-08.md`.
+- **shared** — `app/src/constants/colors.js` e `app/App.js` (lane-fondamenta): le altre lane
+  usano i token, non li modificano. `app/e2e/smoke.spec.js` (lane-qualita). Nessuna lane tocca
+  i test di un'altra.
+
+## Prompt equivalente
+
+```text
+Esegui docs/briefs/v1-qualita-lancio/plan.md. Leggi il brief: le decisioni sono chiuse.
+Carica le skill `design-taste-frontend` e `impeccable` per la direzione visiva e il controllo,
+e `performance-optimizer` per il passo 9. Usale per il metodo, non per aggiungere decorazione.
+Prima di toccare l'interfaccia misura la baseline (passo 1) e scrivila in un referto.
+Non abbassare mai un'asserzione per far passare un test: si corregge l'implementazione.
+Contrasti: calcola i rapporti, non stimarli. Prestazioni: misura, non "sembra veloce".
+Gate: cd app && npm test, expo export, playwright, expo-doctor, make check-console.
+Backend e scraper sono N/A: dichiaralo nel diario.
+Aggiorna i numeri dei test in README.md, Makefile e docs/ e committa a blocchi atomici.
+```

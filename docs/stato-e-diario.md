@@ -35,6 +35,13 @@ due sale sono coperte dal ripiego CineMap, ripiego accettato, vedi `problemi-ape
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
 
+**Nuova partenza (2026-12-08)**: il progetto smette di essere "l'Umbria" e diventa un prodotto
+nazionale pubblicabile. Il contratto è `product.md`, la release è `release-v1.md` (sei sprint da
+due settimane), i cicli eseguibili sono in `docs/briefs/v1-*`. I 17 cicli precedenti sono
+archiviati in `docs/briefs/_archivio/`. La copertura dell'Umbria resta il banco di prova, non
+più il perimetro. I conteggi dei test in questa sezione vanno riallineati nel ciclo
+`v1-qualita-lancio`.
+
 ## Diario
 
 Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, decisioni, note.`
@@ -673,3 +680,16 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   film, 556 showings, 4 film e 60 showings archiviati, 0 conflitti. `/dataset` 1.145 spettacoli,
   `latest_scraped_at=2026-12-05T17:27:34Z`, `is_stale=false`; a zero Astra San Giustino, Ed Lewis
   e Sant'Angelo. `/health` 200.
+
+- **2026-12-08** — nuova partenza del progetto: da aggregatore dell'Umbria a prodotto nazionale
+  pubblicabile. Scritti `docs/product.md` (promessa, perimetro, sostenibilità a costo zero,
+  definizione di "fatto" con 8 gate) e `docs/release-v1.md` (6 sprint da 2 settimane, dipendenze,
+  ordine, azioni che spettano all'utente). Nove cicli nuovi in `docs/briefs/v1-*` (legale,
+  registro sale, scraper nazionale, backend nazionale, app nazionale, distribuzione web,
+  qualità/lancio, ricavi, store) con brief, piano a passi e `Stato:`; i 17 cicli precedenti sono
+  spostati in `docs/briefs/_archivio/` senza cancellarli. `docs/briefs/PROMPTS.md` contiene i
+  prompt pronti per `/exec` e per la review di ogni ciclo. Decisioni dell'utente: nazionale,
+  affiliazione + donazioni senza pubblicità, web prima degli store, budget zero, titolare persona
+  fisica, analisi cookieless, proxy delle locandine, preferiti cinema + condivisione + calendario,
+  geolocalizzazione solo sul dispositivo. Nessun file di codice toccato: gate `N/A`, il lavoro è
+  documentale.
