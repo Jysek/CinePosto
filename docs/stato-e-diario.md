@@ -753,3 +753,14 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   La stessa regola è ripetuta in testa ai nove `plan.md`, e `PROMPTS.md` ha §Regole comuni a ogni
   prompt. Il ciclo `v1-qualita-lancio` passo 10 chiude il debito di test. Nessuna riga di codice
   toccata: gate `N/A`.
+
+- **2026-12-08** — ciclo `v1-legal-prodotto`, chiusura dei P0/P1 del referto. Il referto
+  `docs/reviews/v1-legal-prodotto-2026-12-08.md` (verdetto `BLOCK`) aveva un P0 e cinque P1:
+  privacy che descriveva geolocalizzazione e preferiti inesistenti, retention «30 giorni» senza
+  meccanismo (Fly.io ne conserva 7), fornitori esterni non elencati (`unpkg.com`, host delle
+  locandine), footer senza test e test di allineamento debole. Corretti con test di regressione
+  rosso prima del fix: `legal.js` e le tre copie non citano più posizione/preferiti, dichiarano la
+  retention reale e nominano CDN e host delle locandine; `legal.test.js` deriva la data dall'ISO e
+  legge tutte e tre le copie; nuovo `AppFooter.test.js` (tre link e contatto). I nove P2 del
+  referto sono in `problemi-aperti.md`, non corretti. Gate app verde: 71 test Jest, export web,
+  Playwright 13 passati + 1 skip, `expo-doctor` 20/20. `release-v1.md` dice il ciclo chiuso.

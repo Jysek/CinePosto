@@ -177,7 +177,8 @@ non `test1`. Un test che passa con qualunque implementazione (asserzione tautolo
 su un valore costante) non conta come copertura.
 
 **Debito noto al `2026-12-08`** (non si aumenta, si chiude): `app/src/screens/` ha test solo per
-`LegalScreen`; `app/src/components/` solo per `CinemaBadge`, `CinemaFilterSheet` e `mapHtml`;
+`LegalScreen`; `app/src/components/` solo per `CinemaBadge`, `CinemaFilterSheet`, `mapHtml` e
+`AppFooter`;
 `app/src/api/api.js` non ha test; i service del backend sono coperti solo dai test dei router.
 Regola transitoria: **ogni modifica a un file di questo elenco porta con sé il test del
 comportamento toccato**, e il ciclo `v1-qualita-lancio` chiude il resto. Un file nuovo senza test

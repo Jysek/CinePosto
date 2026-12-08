@@ -95,9 +95,11 @@ Un P1 non si declassa a P2 per far passare lo sprint. Un test indebolito per far
 modifica è un P1. Un ciclo che finisce con un P0/P1 aperto **non è finito**, anche se i test sono
 verdi.
 
-Esempio reale: il ciclo `v1-legal-prodotto` si è chiuso con un referto `BLOCK` e tre P1 (privacy
-che dichiarava funzioni inesistenti, retention sbagliata, fornitori non elencati). In base a
-questa regola il ciclo resta aperto e lo sprint 2 non parte finché quei tre non sono chiusi.
+Esempio reale: il referto del `2026-12-08` su `v1-legal-prodotto` ha trovato un P0 (la privacy
+descriveva una geolocalizzazione inesistente) e cinque P1 (retention sbagliata, fornitori esterni
+non elencati, preferiti non raggiungibili, footer senza test, test di allineamento debole). Il ciclo
+è rimasto aperto finché i sei finding non sono stati chiusi con test di regressione; solo allora il
+piano è passato a `DONE`.
 
 ## Qualità strutturale
 
@@ -121,7 +123,7 @@ se diverge, vince il piano.
 
 | Ciclo | Sprint | Dipende da | Stato |
 |---|---|---|---|
-| `v1-legal-prodotto` | 1 | - | In corso: resta il passo 4, in attesa dell'email di contatto |
+| `v1-legal-prodotto` | 1 | - | DONE: referto `2026-12-08` chiuso (P0 e P1), P2 tracciati |
 | `v1-registro-sale` | 1 | - | TODO |
 | `v1-scraper-nazionale` | 2 | registro | TODO |
 | `v1-backend-nazionale` | 3 | scraper | TODO |

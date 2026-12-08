@@ -18,6 +18,40 @@ Una o due righe: cosa dovrebbe succedere e cosa succede invece.
 
 ## Voci aperte
 
+### P2 del referto legale del 2026-12-08
+
+Finding P2 del referto `docs/reviews/v1-legal-prodotto-2026-12-08.md`, non corretti nel ciclo
+che ha chiuso P0 e P1. Ognuno ha la sua prova; il referto ha il dettaglio completo.
+
+- **User agent dichiarato nei log** — `app/src/constants/legal.js:44`,
+  `docs/legal/privacy-policy.md:15`: il backend non registra lo user agent. Fix: toglierlo dal
+  testo o aggiungere il campo al log applicativo.
+- **"Blocco tecnico dell'accesso" senza meccanismo** — `app/src/constants/legal.js:155`,
+  `docs/legal/termini.md:35`: nessun rate limit o blocco in `backend/app`. Fix: riformulare come
+  facoltà generica o implementare il limite.
+- **Città del titolare con parentesi annidate** — `app/src/constants/legal.js:24` (resa a
+  `LegalScreen.js:165`): l'app mostra «Sansepolcro (AR))», la copia «Sansepolcro, AR». Fix:
+  `TITOLARE_CITTA = 'Sansepolcro, AR'`.
+- **Crediti senza gli autori del `LICENSE`** — `app/src/constants/legal.js:200`: nomina solo
+  Andrea Cestelli, `LICENSE:3-4` ne nomina quattro (Team RepCode). Fix: riportare la riga di
+  copyright del `LICENSE`.
+- **Footer legale solo dalla Home** — `app/src/components/AppFooter.js:3`, montato in
+  `app/src/screens/FilmsTab.js:270`; la rotta `Legal` esiste solo in `FilmsStack` (`app/App.js:34`).
+  Fix: footer e rotta anche negli altri stack, o commento e `docs/app/overview.md` corretti.
+- **`formatLegalDate` accetta giorni inesistenti** — `app/src/screens/LegalScreen.js:80`:
+  `formatLegalDate('2026-02-31')` restituisce «31 febbraio 2026». Fix: validare il giorno contro
+  i giorni del mese, con test.
+- **Validazione email duplicata e divergente** — `app/src/screens/LegalScreen.js:88` e
+  `app/src/components/AppFooter.js:11`: due regole diverse, e il ramo «indirizzo non disponibile»
+  è codice morto con `EMAIL_CONTATTO` valorizzato. Fix: un'unica `isValidEmail`.
+- **Analisi cookieless non nei testi legali** — `docs/product.md:110` la rende obiettivo della
+  v1, `app/src/constants/legal.js` non la cita: va aggiunta a destinatari e trasferimenti quando
+  sarà attiva, con un test che la leghi al fornitore scelto.
+- **Perimetro «Umbria» nei termini** — `app/src/constants/legal.js:126`,
+  `docs/legal/termini.md:7`: «cinema dell'Umbria», mentre `docs/product.md:141` dichiara il
+  prodotto nazionale. Fix: riscrivere la sezione sul perimetro nazionale o dire che la copertura
+  parte dall'Umbria.
+
 ### La tab bar di React Navigation usa la prop pointerEvents deprecata su web
 **Dove**: `node_modules/@react-navigation/bottom-tabs/src/views/BottomTabBar.tsx:385` e
 `BottomTabView.tsx:326` · **Prova**: avvio del dev server (`npx expo start --web`) + console del
