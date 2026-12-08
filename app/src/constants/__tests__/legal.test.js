@@ -14,6 +14,21 @@ import {
   TITOLARE_CITTA,
   EMAIL_CONTATTO,
 } from '../legal';
+import { formatLegalDate } from '../../screens/LegalScreen';
+
+// La copia d'archivio vive nella radice del repository: da qui quattro livelli
+// sopra (__tests__ -> constants -> src -> app -> radice).
+const RADICE_REPO = path.resolve(__dirname, '../../../..');
+
+const leggiDocumento = (nome) =>
+  fs.readFileSync(path.join(RADICE_REPO, 'docs/legal', nome), 'utf8');
+
+// Tutto il testo visibile di un documento, per cercare frasi che non devono
+// esistere (funzioni assenti, retention inventata).
+const testoUnito = (sezioni) =>
+  sezioni
+    .flatMap((sezione) => [sezione.title, ...sezione.paragraphs])
+    .join(' ');
 
 // I dieci punti minimi del brief GDPR, nell'ordine in cui la privacy policy li
 // racconta: il test li fissa in sequenza per accorgersi di un punto sparito.
@@ -73,25 +88,64 @@ test('il contatto e un indirizzo email vero, non il segnaposto', () => {
   expect(EMAIL_CONTATTO).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
 });
 
-// La copia d'archivio in docs/legal/ deve dichiarare la stessa versione che
-// mostra l'app: se cambia un testo si aggiornano entrambi nello stesso commit.
-test("la copia d'archivio dichiara la stessa versione dell'app", () => {
-  // Il file sta in app/src/constants/__tests__: quattro livelli sopra c'e' la
-  // radice del repository, dove vivono docs/legal/.
-  const radiceRepo = path.resolve(__dirname, '../../../..');
-  const privacy = fs.readFileSync(
-    path.join(radiceRepo, 'docs/legal/privacy-policy.md'),
-    'utf8'
-  );
-  const termini = fs.readFileSync(
-    path.join(radiceRepo, 'docs/legal/termini.md'),
-    'utf8'
-  );
+// La copia d'archivio in docs/legal/ deve dichiarare la stessa versione e la
+// stessa data che mostra l'app. La data attesa si deriva dall'ISO, non si
+// scrive a mano: un cambio di LEGAL_LAST_UPDATED senza le copie fa fallire.
+test("le tre copie d'archivio dichiarano versione e data dell'app", () => {
+  const dataAttesa = formatLegalDate(LEGAL_LAST_UPDATED);
+  const documenti = [
+    ['privacy-policy.md', PRIVACY_VERSION],
+    ['termini.md', TERMS_VERSION],
+    ['note-legali.md', PRIVACY_VERSION],
+  ];
 
-  expect(privacy).toContain('PRIVACY_VERSION');
-  expect(privacy).toContain(PRIVACY_VERSION);
-  expect(termini).toContain('TERMS_VERSION');
-  expect(termini).toContain(TERMS_VERSION);
+  for (const [nome, versione] of documenti) {
+    // L'intestazione (prime righe) è la parte che lega la copia alla fonte:
+    // il corpo può citare la versione solo in alcuni documenti.
+    const intestazione = leggiDocumento(nome).split(/\r?\n/).slice(0, 5).join('\n');
+    const versioneAttesa = versione.replace('.', '\\.');
+
+    expect(intestazione).toContain(dataAttesa);
+    expect(intestazione).toMatch(
+      new RegExp(`(?:^|[^\\d.])${versioneAttesa}(?:[^\\d.]|$)`)
+    );
+  }
+});
+
+// Regressione del referto 2026-12-08: l'app non ha geolocalizzazione né
+// preferiti raggiungibili, quindi i testi non possono dichiararli.
+test('i testi non descrivono funzioni che l app non ha', () => {
+  const testo = [
+    testoUnito(PRIVACY_SECTIONS),
+    testoUnito(TERMS_SECTIONS),
+    testoUnito(LEGAL_NOTES_SECTIONS),
+  ].join(' ');
+
+  expect(testo).not.toMatch(/geolocalizz/i);
+  // `\b` esclude "opposizione", che è un diritto e resta nel testo.
+  expect(testo).not.toMatch(/\bposizione\b/i);
+  expect(testo).not.toMatch(/preferit/i);
+});
+
+// Regressione del referto 2026-12-08: la retention dichiarata deve essere
+// quella reale del fornitore (Fly.io, 7 giorni), non un meccanismo nostro.
+test('la retention dei log è quella del fornitore, non 30 giorni', () => {
+  const privacy = testoUnito(PRIVACY_SECTIONS);
+
+  expect(privacy).not.toMatch(/30 giorni/i);
+  expect(privacy).toMatch(/7 giorni/i);
+});
+
+// Regressione del referto 2026-12-08: ogni host raggiunto dal dispositivo è
+// nominato tra i destinatari (API, CDN della mappa, riquadri, locandine).
+test('i destinatari nominano il CDN della mappa e gli host delle locandine', () => {
+  const privacy = testoUnito(PRIVACY_SECTIONS);
+
+  expect(privacy).toContain('Fly.io');
+  expect(privacy).toContain('unpkg.com');
+  expect(privacy).toContain('image.tmdb.org');
+  expect(privacy).toContain('storage.googleapis.com');
+  expect(privacy).toContain('OpenFreeMap');
 });
 
 // La copia d'archivio deve riportare lo stesso contatto mostrato dall'app: se

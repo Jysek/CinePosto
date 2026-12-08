@@ -28,7 +28,7 @@ Le immagini non vengono ridistribuite come materiale autonomo: restano linkate a
 
 ## Uso consentito
 
-Puoi consultare CinePosto per uso personale e non commerciale, condividerne i link e usare la funzione dei preferiti.
+Puoi consultare CinePosto per uso personale e non commerciale e condividerne i link.
 
 Non è consentito estrarre in modo automatizzato i dati del sito (scraping, crawling massivo, download sistematico), né rivendere, ripubblicare o usare commercialmente i dati raccolti, né interferire con il funzionamento del servizio o tentare di aggirarne i limiti.
 

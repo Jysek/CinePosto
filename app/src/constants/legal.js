@@ -42,8 +42,6 @@ export const PRIVACY_SECTIONS = [
     title: `Quali dati trattiamo`,
     paragraphs: [
       `Log tecnici del server: quando il browser o l'app chiamano l'API vengono registrati automaticamente indirizzo IP, user agent, data e ora della richiesta e l'indirizzo richiesto. Servono a far funzionare il servizio e a riconoscere gli abusi.`,
-      `Preferiti: i film e i cinema che scegli di seguire sono salvati in AsyncStorage, cioè nella memoria locale del tuo dispositivo. Non vengono inviati al server e non sono visibili a nessun altro.`,
-      `Posizione: se concedi il permesso, la posizione serve solo a scegliere la città e il cinema più vicini. Il calcolo avviene sul dispositivo e le coordinate non arrivano mai al server: al server arriva solo la città scelta, che è un dato non identificativo.`,
       `Dati di programmazione: titoli, orari, sale, locandine e sinossi sono informazioni pubbliche raccolte dai siti dei cinema. Non riguardano te come persona.`,
     ],
   },
@@ -52,8 +50,6 @@ export const PRIVACY_SECTIONS = [
     title: `Basi giuridiche`,
     paragraphs: [
       `Log tecnici e sicurezza: la base giuridica è l'interesse legittimo del titolare a mantenere il servizio funzionante e a difenderlo da abusi e attacchi (art. 6, par. 1, lett. f del GDPR).`,
-      `Posizione: la base giuridica è il tuo consenso, che dai al momento della richiesta di permesso del sistema operativo e che puoi revocare dalle impostazioni del dispositivo in qualsiasi momento, senza perdere l'accesso alle altre funzioni.`,
-      `Preferiti: non serve un consenso, perché salvare i preferiti è una funzionalità che richiedi tu e i dati restano sul tuo dispositivo, sotto il tuo controllo.`,
     ],
   },
   {
@@ -63,7 +59,8 @@ export const PRIVACY_SECTIONS = [
       `CinePosto non vende, non cede e non condivide dati personali con terzi per finalità commerciali. I servizi coinvolti oggi sono soltanto questi.`,
       `Fly.io: ospita il backend e lo scraper, quindi tratta i log tecnici delle richieste come fornitore di hosting.`,
       `GitHub: ospita il repository del codice e la pipeline di integrazione continua. Il codice e la documentazione sono pubblici; i log delle esecuzioni non contengono dati degli utenti.`,
-      `OpenFreeMap, MapLibre e OpenStreetMap: forniscono la mappa dei cinema. Quando apri la mappa, il browser richiede direttamente a OpenFreeMap i riquadri della mappa, quindi il fornitore vede il tuo indirizzo IP come qualunque server web che visiti.`,
+      `OpenFreeMap, MapLibre e OpenStreetMap: forniscono la mappa dei cinema. Quando apri la mappa, il browser richiede direttamente a OpenFreeMap i riquadri della mappa, quindi il fornitore vede il tuo indirizzo IP come qualunque server web che visiti. Il codice della mappa (MapLibre GL JS) viene scaricato dal CDN unpkg.com, che riceve anch'esso il tuo indirizzo IP.`,
+      `Locandine: le immagini dei film sono caricate direttamente dal dispositivo dagli indirizzi originali pubblicati dalle sale e dai cataloghi (per esempio image.tmdb.org, storage.googleapis.com e i siti delle singole sale). Quegli host ricevono la richiesta dell'immagine, quindi il tuo indirizzo IP, e applicano le proprie informative.`,
       `Link esterni: se tocchi il collegamento a Google Maps o al sito di una sala, esci da CinePosto e si applicano le informative di quei siti. Il passaggio avviene solo per tua scelta.`,
     ],
   },
@@ -71,7 +68,7 @@ export const PRIVACY_SECTIONS = [
     id: 'trasferimenti',
     title: `Trasferimenti fuori dall'Unione europea`,
     paragraphs: [
-      `I fornitori elencati sopra (Fly.io, GitHub, OpenFreeMap) sono società internazionali e possono trattare dati anche al di fuori dell'Unione europea, per esempio negli Stati Uniti.`,
+      `I fornitori elencati sopra (Fly.io, GitHub, OpenFreeMap, unpkg.com e gli host delle locandine) sono società internazionali e possono trattare dati anche al di fuori dell'Unione europea, per esempio negli Stati Uniti.`,
       `In questi casi il trasferimento avviene sulla base delle garanzie offerte dai fornitori stessi, come le clausole contrattuali standard approvate dalla Commissione europea o clausole equivalenti previste dai loro termini di servizio.`,
       `Nessun dato personale raccolto da CinePosto viene venduto, affittato o ceduto a terzi, dentro o fuori dall'Unione europea.`,
     ],
@@ -80,9 +77,8 @@ export const PRIVACY_SECTIONS = [
     id: 'conservazione',
     title: `Per quanto tempo conserviamo i dati`,
     paragraphs: [
-      `Log tecnici del server: 30 giorni, poi vengono cancellati automaticamente. Non esiste un archivio storico delle richieste.`,
+      `Log tecnici del server: non più di 7 giorni, secondo la retention della piattaforma di hosting (Fly.io), che li cancella automaticamente. Non esiste un archivio storico delle richieste.`,
       `Dati di programmazione: non hanno una scadenza di cancellazione, perché sono informazioni pubbliche sugli orari dei cinema e non riguardano persone.`,
-      `Preferiti: restano sul tuo dispositivo finché non li rimuovi tu, dall'app o cancellando i dati dell'app. Il server non ne conserva copia.`,
     ],
   },
   {
@@ -92,7 +88,7 @@ export const PRIVACY_SECTIONS = [
       `Puoi chiedere in ogni momento l'accesso ai tuoi dati personali, la rettifica se sono inesatti, la cancellazione, la limitazione del trattamento, l'opposizione al trattamento e la portabilità dei dati che hai fornito.`,
       `Per esercitarli scrivi a ${EMAIL_CONTATTO}: il titolare risponde entro un mese, salvo proroga motivata.`,
       `Se ritieni che il trattamento violi la normativa, puoi proporre reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it), oppure rivolgerti all'autorità di controllo del tuo Paese di residenza.`,
-      `Poiché i dati personali trattati sono pochissimi, nella pratica la richiesta più frequente riguarda i log tecnici, che vengono comunque cancellati dopo 30 giorni.`,
+      `Poiché i dati personali trattati sono pochissimi, nella pratica la richiesta più frequente riguarda i log tecnici, che la piattaforma di hosting conserva per non più di 7 giorni.`,
     ],
   },
   {
@@ -154,7 +150,7 @@ export const TERMS_SECTIONS = [
     id: 'uso-consentito',
     title: `Uso consentito`,
     paragraphs: [
-      `Puoi consultare CinePosto per uso personale e non commerciale, condividerne i link e usare la funzione dei preferiti.`,
+      `Puoi consultare CinePosto per uso personale e non commerciale e condividerne i link.`,
       `Non è consentito estrarre in modo automatizzato i dati del sito (scraping, crawling massivo, download sistematico), né rivendere, ripubblicare o usare commercialmente i dati raccolti, né interferire con il funzionamento del servizio o tentare di aggirarne i limiti.`,
       `Un uso che danneggi il servizio o le fonti può comportare il blocco tecnico dell'accesso.`,
     ],
