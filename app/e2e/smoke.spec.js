@@ -273,3 +273,55 @@ test('Mappa: marker da 36 px se MapLibre e partito', async ({ page }, testInfo) 
 
   expect(errori).toEqual([]);
 });
+
+test('Footer legale: dalla home si raggiungono privacy, termini e note e si torna indietro', async ({
+  page,
+}) => {
+  // Tre andate e ritorno, ognuna con l'attesa della home: il budget di default
+  // (30 s) non basta su una macchina lenta, lo si allarga in modo esplicito.
+  test.setTimeout(ATTESA_RENDER * 2);
+
+  await attendiHome(page);
+
+  // Le tre pagine nell'ordine del footer: link, titolo atteso e sezione che
+  // dimostra che il documento e' stato davvero renderizzato.
+  const pagine = [
+    {
+      link: 'footer-link-privacy',
+      titolo: 'Privacy policy',
+      sezione: 'legal-section-titolare',
+    },
+    {
+      link: 'footer-link-termini',
+      titolo: "Termini d'uso",
+      sezione: 'legal-section-marchi',
+    },
+    {
+      link: 'footer-link-note',
+      titolo: 'Note legali',
+      sezione: 'legal-section-rimozione',
+    },
+  ];
+
+  for (const pagina of pagine) {
+    // Il footer vive in fondo allo ScrollView della home: senza scorrimento il
+    // link esiste nel DOM ma non e' cliccabile.
+    await page.getByTestId('app-footer').scrollIntoViewIfNeeded();
+    await page.getByTestId(pagina.link).click();
+
+    await expect(page.getByTestId('legal-title')).toHaveText(pagina.titolo);
+    await expect(page.getByTestId(pagina.sezione)).toBeVisible();
+
+    // Sulla privacy si controlla anche la testata (versione in vigore) e il
+    // blocco contatto: sono gli unici dati che devono sempre comparire.
+    if (pagina.link === 'footer-link-privacy') {
+      await expect(page.getByTestId('legal-version')).toBeVisible();
+      await expect(page.getByTestId('legal-contact')).toBeVisible();
+    }
+
+    await page.getByLabel('Torna indietro').click();
+    await attendiHome(page);
+  }
+
+  expect(errori).toEqual([]);
+});
