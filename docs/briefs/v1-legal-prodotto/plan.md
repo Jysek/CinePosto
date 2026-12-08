@@ -31,8 +31,8 @@
 - 7. Aggiungere il footer alle pagine web e ai puntini informativi dove serve, senza rompere il layout mobile | files: `app/src/components/AppFooter.js` | done: export web e screenshot Playwright con il footer visibile a 390×844 e 1280×800 | Stato: DONE
 - 8. Test Jest: le tre sezioni non sono vuote, il contatto è un'email, la versione è dichiarata | files: `app/src/screens/__tests__/LegalScreen.test.js`, `app/src/constants/__tests__/legal.test.js` | done: `cd app; npm test` verde con almeno 4 test nuovi | Stato: DONE
 - 9. Smoke Playwright: dalla home si raggiungono privacy e termini e si torna indietro | files: `app/e2e/smoke.spec.js` | done: `npx playwright test --grep "legale"` verde | Stato: DONE
-- 10. Aggiornare l'indice della documentazione e il diario | files: `docs/index.md`, `docs/stato-e-diario.md` | done: `grep -c "product.md\|legal/" docs/index.md` ≥ 2 e il diario ha la riga del `2026-12-08` | Stato: TODO
-- 11. Verifica manuale della checklist GDPR del brief, punto per punto, con esito scritto nel diario | files: `docs/stato-e-diario.md` | done: i dieci punti della privacy policy sono tutti presenti in `legal.js` | Stato: TODO
+- 10. Aggiornare l'indice della documentazione e il diario | files: `docs/index.md`, `docs/stato-e-diario.md` | done: `grep -c "product.md\|legal/" docs/index.md` ≥ 2 e il diario ha la riga del `2026-12-08` | Stato: DONE
+- 11. Verifica manuale della checklist GDPR del brief, punto per punto, con esito scritto nel diario | files: `docs/stato-e-diario.md` | done: i dieci punti della privacy policy sono tutti presenti in `legal.js` | Stato: DONE
 
 ## Criteri di giudizio
 

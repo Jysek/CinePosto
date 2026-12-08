@@ -693,3 +693,19 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   fisica, analisi cookieless, proxy delle locandine, preferiti cinema + condivisione + calendario,
   geolocalizzazione solo sul dispositivo. Nessun file di codice toccato: gate `N/A`, il lavoro è
   documentale.
+
+- **2026-12-08** — ciclo `v1-legal-prodotto`: scritte privacy policy, termini d'uso e note legali
+  come dati in `app/src/constants/legal.js` (10 sezioni privacy, 6 termini, 4 note; versione 1.0,
+  in vigore dall'8 dicembre 2026, titolare Andrea Cestelli) e la copia d'archivio in `docs/legal/`
+  con la stessa versione, tenuta allineata da un test. Creata `LegalScreen` (documento scelto da
+  `route.params.section`) e `AppFooter`, agganciato allo stack Films: dalla home si raggiungono le
+  tre pagine in due tap, su web e mobile. 13 test Jest nuovi (64 totali, 1 todo), smoke Playwright
+  "legale" verde a 390×844 e 1280×800 (14 test, 13 eseguiti + 1 skip), export web verde,
+  `expo-doctor` 20/20. Checklist GDPR del brief verificata punto per punto in `legal.js`: titolare
+  e contatto, categorie di dati (log tecnici, preferiti locali, posizione trattata sul
+  dispositivo), basi giuridiche (interesse legittimo, consenso, richiesta dell'utente), destinatari
+  reali di oggi (Fly.io, GitHub, OpenFreeMap/MapLibre/OpenStreetMap, link esterni), trasferimenti
+  extra UE, conservazione (log 30 giorni), diritti e reclamo al Garante, nessuna profilazione,
+  minori, versione e data. **Passo 4 aperto**: `EMAIL_CONTATTO` è ancora `da-definire` e il test
+  che pretende la `@` resta un todo, in attesa dell'indirizzo reale dall'utente; il ciclo non si
+  dichiara chiuso finché non arriva.

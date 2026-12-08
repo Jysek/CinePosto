@@ -39,7 +39,7 @@ Nessuna registrazione utente.
 | `backend/architecture.md` | Layering, modelli, endpoint | completo |
 | `backend/schema-mapping.md` | Come ogni campo JSON diventa colonna (autorevole per il seed) | completo |
 | `backend/api.md` | Contratto API completo | completo |
-| `app/overview.md` | Stack, schermate, client API, avvio | completo |
+| `app/overview.md` | Stack, schermate (incluse le pagine legali), client API, avvio | completo |
 | `briefs/<slug>/plan-brief.md` + `plan.md` | Contratto e piano di un ciclo di lavoro (decisioni chiuse, passi, lane) | si aggiorna durante il ciclo |
 | `briefs/PROMPTS.md` | I prompt pronti da incollare per eseguire e rivedere ogni ciclo, nell'ordine | si aggiorna a ogni ciclo |
 | `legal/*.md` | Copia d'archivio delle pagine legali pubblicate, con la stessa versione dell'app | si aggiorna a ogni modifica legale |

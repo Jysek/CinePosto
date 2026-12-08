@@ -1,10 +1,11 @@
 # App — React Native + Expo
 
-> Verificato su `main` (`87161ff`) il `2026-12-05`: 26 sale, di cui 23 con logo e 3 a
+> Verificato su `main` (`ee55515`) il `2026-12-08`: 26 sale, di cui 23 con logo e 3 a
 > iniziali; filtro cinema a bottom sheet, hero al 38% (tetto 420 px), marker della mappa
-> da 36 px con `object-fit: cover`; 51 test app (Jest + React Native Testing Library) e
-> 12 smoke Playwright (11 eseguiti + 1 skip previsto). La storia del file sta in
-> `docs/stato-e-diario.md`.
+> da 36 px con `object-fit: cover`; pagine legali (privacy, termini, note) raggiungibili
+> dal footer della home; 64 test app (Jest + React Native Testing Library, più 1 todo
+> sull'email di contatto) e 14 smoke Playwright (13 eseguiti + 1 skip previsto). La storia
+> del file sta in `docs/stato-e-diario.md`.
 
 App mobile/web di CinePosto: mostra i film in programmazione nei cinema dell'Umbria,
 con orari per data e cinema, ricerca, dettaglio film e mappa. Consuma il backend
@@ -57,7 +58,8 @@ app/
     ├── constants/
     │   ├── config.js      ← API_BASE (configurabile via env)
     │   ├── colors.js      ← palette tema scuro
-    │   └── cinemas.js     ← registro `CINEMA_PRESENTATION`/`CINEMA_LOGOS`: colore, logo, iniziali
+    │   ├── cinemas.js     ← registro `CINEMA_PRESENTATION`/`CINEMA_LOGOS`: colore, logo, iniziali
+    │   └── legal.js       ← testi legali come dati: privacy, termini, note, versione e contatto
     ├── utils/
     │   ├── dates.js       ← date in ora locale (YYYY-MM-DD), prossimi 7 giorni, data+ora locale
     │   └── mapsUrl.js     ← URL di Google Maps di un cinema (place URL o fallback a coordinate)
@@ -70,12 +72,14 @@ app/
     │   ├── SplashScreen.js    ← animazione logo all'avvio
     │   ├── CinemaMap.js       ← mappa nativa (WebView)
     │   ├── CinemaMap.web.js   ← mappa web (iframe) — Metro sceglie in automatico
-    │   └── mapHtml.js         ← HTML della mappa condiviso dalle due mappe
+    │   ├── mapHtml.js         ← HTML della mappa condiviso dalle due mappe
+    │   └── AppFooter.js       ← footer con i link alle pagine legali
     └── screens/
         ├── FilmsTab.js        ← Home "Films"
         ├── SearchTab.js       ← "Cerca"
         ├── LocationTab.js     ← "Località" (mappa)
-        └── MovieDetailScreen.js ← dettaglio film
+        ├── MovieDetailScreen.js ← dettaglio film
+        └── LegalScreen.js     ← privacy, termini e note legali
 ```
 
 ---
@@ -93,7 +97,7 @@ All'avvio parte lo `SplashScreen` animato; a fine animazione si passa alla
 SplashScreen
   └─ NavigationContainer
        └─ Bottom Tabs
-            ├─ Films   → Stack(FilmsHome, MovieDetail)
+            ├─ Films   → Stack(FilmsHome, MovieDetail, Legal)
             ├─ Cerca   → Stack(SearchHome, MovieDetail)
             └─ Località → LocationTab
 ```
@@ -172,6 +176,13 @@ SplashScreen
   confronta con `SYNOPSIS_COLLAPSED_HEIGHT` (righe × line height, tolleranza
   sub-pixel per il web). Niente soglia in caratteri: a schermo largo 700 caratteri
   stanno in 3 righe, a schermo stretto no — conta il layout, non la lunghezza.
+- **LegalScreen** (privacy, termini, note): una sola schermata per le tre pagine legali, scelta
+  dal parametro `section` della rotta (`privacy` è il ripiego). Titolo, versione e data in vigore
+  arrivano da `constants/legal.js`; le sezioni sono rese come titoli e paragrafi. In fondo il
+  blocco contatto: si apre `mailto:` solo quando `EMAIL_CONTATTO` è un indirizzo vero, altrimenti
+  resta testo con la nota che sarà pubblicato appena disponibile (oggi è ancora il segnaposto
+  `da-definire`). Il bottone indietro riporta alla schermata precedente. La copia d'archivio
+  degli stessi testi vive in `docs/legal/`.
 
 ## Componenti chiave
 
@@ -190,6 +201,10 @@ SplashScreen
   web), campo di ricerca su nome e città senza accenti, riga fissa «Tutti i cinema» e le 26
   sale in ordine alfabetico con badge, città e `(nessun orario)` per le sale mute. La
   selezione chiude il pannello e il filtro agisce sui dati già scaricati, senza reload.
+- **AppFooter**: footer in fondo allo scroll della home, uguale su web e mobile. Porta privacy,
+  termini e note legali (`onOpenLegal` passa la chiave della sezione) e mostra il contatto, come
+  link `mailto:` solo se è un indirizzo reale. Tre link con area di tocco da 44 px e andata a
+  capo invece di overflow su schermi stretti.
 
 ## Loghi delle sale
 
@@ -324,15 +339,16 @@ Due comandi coprono i regressi dell'app.
 
 ```bash
 cd app
-npm test                          # Jest + React Native Testing Library: 51 test
+npm test                          # Jest + React Native Testing Library: 64 test (+1 todo)
 npx expo export --platform web    # export necessario prima degli E2E
-npx playwright test               # smoke sull'export web: 12 test (6 per project; 1 skip totale)
+npx playwright test               # smoke sull'export web: 14 test (7 per project; 1 skip totale)
 ```
 
 `npm test` esegue i test di componente (griglia, ricerca senza accenti, `CinemaBadge`,
-`CinemaFilterSheet`, HTML della mappa, registro dei loghi). `npx playwright test` apre
-l'export statico a 390×844 (project `mobile`) e 1280×800 (project `desktop`); dei 12 test
-complessivi 11 girano e 1 è saltato, il controllo della piega nel project `desktop`
+`CinemaFilterSheet`, HTML della mappa, registro dei loghi) più i contenuti legali e la schermata
+legale; c'è anche un `test.todo` che si attiva quando il contatto smette di essere il segnaposto.
+`npx playwright test` apre l'export statico a 390×844 (project `mobile`) e 1280×800 (project
+`desktop`); dei 14 test complessivi 13 girano e 1 è saltato, il controllo della piega nel project `desktop`
 (la piega interessa solo il telefono). Le fixture
 committate (`app/e2e/fixtures/api.json`) intercettano `/api/v1/**`, quindi **il backend
 non serve** per gli E2E; il primo avvio richiede `npx playwright install chromium`.
