@@ -18,8 +18,8 @@ tutti i cicli successivi usano come riferimento.
 | L1 | Titolare del trattamento: **persona fisica**, Andrea Cestelli | round 2, domanda 6 |
 | L2 | Nessun account, nessun dato personale raccolto, nessun cookie | `product.md` §5 |
 | L3 | Analisi cookieless, quindi **nessun banner di consenso** | `product.md` §5, decisione P6 |
-| L4 | Preferiti salvati in `AsyncStorage` sul dispositivo: funzionalità richiesta dall'utente, esente da consenso | `product.md` §3 |
-| L5 | Geolocalizzazione solo per scegliere la città, coordinate **mai** inviate al server | decisione P9 |
+| L4 | Preferiti salvati in `AsyncStorage` sul dispositivo: funzionalità richiesta dall'utente, esente da consenso. Non è ancora esposta da nessuna schermata: i testi legali la citano solo da quando esiste (C2) | `product.md` §3 |
+| L5 | Geolocalizzazione solo per scegliere la città, coordinate **mai** inviate al server. Predisposta per `v1-app-nazionale`, non implementata oggi: i testi legali non la citano (C1) | decisione P9 |
 | L6 | I testi legali vivono in `app/src/constants/legal.js`; `docs/legal/` conserva la copia d'archivio con la stessa versione | questo brief |
 | L7 | Contatto pubblico: **email gratuita** (nessun dominio, nessun costo) | decisione P4, P12 |
 
@@ -35,13 +35,15 @@ Fuori: qualsiasi modifica a scraper e backend, il dominio, l'analisi, i contenut
 ## Cosa deve contenere la privacy policy (minimo GDPR)
 
 1. Titolare del trattamento e contatto.
-2. Categorie di dati: log tecnici del server (IP, user agent, data e ora), preferiti locali,
-   posizione opzionale trattata sul dispositivo.
-3. Basi giuridiche: interesse legittimo per sicurezza e log; consenso per la posizione;
-   nessun consenso per i preferiti (richiesta dell'utente).
-4. Destinatari e responsabili: hosting, repository, analisi cookieless, mappe di terze parti.
+2. Categorie di dati: log tecnici del server (IP, user agent, data e ora). Preferiti e posizione
+   compaiono solo quando la funzione esiste nell'app: oggi non esiste (referto `2026-12-08`, C1/C2).
+3. Basi giuridiche: interesse legittimo per sicurezza e log. Consenso per la posizione e nessun
+   consenso per i preferiti quando quelle funzioni saranno esposte.
+4. Destinatari e responsabili: hosting, repository, mappe, CDN della mappa e host delle locandine
+   caricati direttamente dal dispositivo.
 5. Trasferimenti extra UE: dichiarare se esistono e con quale garanzia.
-6. Conservazione: log 30 giorni, dati di programmazione senza scadenza perché pubblici.
+6. Conservazione: log entro la retention reale del fornitore (Fly.io, 7 giorni), dati di
+   programmazione senza scadenza perché pubblici.
 7. Diritti: accesso, rettifica, cancellazione, opposizione, reclamo al Garante.
 8. Nessuna profilazione, nessuna decisione automatizzata, nessuna vendita di dati.
 9. Minori: servizio non rivolto a minori di 14 anni, nessun dato raccolto.
@@ -61,6 +63,17 @@ Fuori: qualsiasi modifica a scraper e backend, il dominio, l'analisi, i contenut
 - Procedura di rimozione per una sala: come chiedere la cancellazione e in quanto tempo.
 - Crediti: autori originali, licenza MIT del codice, `NOTICE` per i dati.
 - Elenco delle librerie di terze parti rilevanti (mappe).
+
+## Decisioni della fase di correzione (referto `2026-12-08`)
+
+| # | Decisione | Conseguenza se cambia |
+|---|---|---|
+| C1 | La geolocalizzazione non si implementa qui: si tolgono i due paragrafi dal testo. La funzione arriva con `v1-app-nazionale`, che riapre privacy e copia d'archivio | con un fix diverso servirebbe `expo-location`, un permesso e un test della funzione |
+| C2 | I preferiti non si espongono qui: si toglie la promessa da privacy e termini. I preferiti cinema sono nel piano `v1-app-nazionale` | esporli ora significa una schermata nuova, test e una revisione del contratto d'uso |
+| C3 | Retention log: si dichiara quella reale della piattaforma (Fly.io, 7 giorni), non un meccanismo applicativo che non esiste | se si aggiungesse un access log applicativo, il testo andrebbe riscritto |
+| C4 | Destinatari: si nominano `unpkg.com` (CDN di MapLibre) e gli host delle locandine caricati dal dispositivo. Il proxy delle locandine resta obiettivo di `v1-backend-nazionale` | con il proxy attivo quegli host spariscono dal testo |
+| C5 | I P2 del referto non si correggono in questo ciclo: si registrano in `docs/problemi-aperti.md` con prova | correggerli qui allarga il perimetro oltre i P0/P1 richiesti |
+| C6 | Versione e data restano 1.0 e 8 dicembre 2026: il testo non è ancora pubblicato, quindi non serve un bump | dopo la pubblicazione ogni modifica sostanziale richiede un bump |
 
 ## Dipendenze
 
