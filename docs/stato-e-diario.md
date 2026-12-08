@@ -709,3 +709,10 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   minori, versione e data. **Passo 4 aperto**: `EMAIL_CONTATTO` è ancora `da-definire` e il test
   che pretende la `@` resta un todo, in attesa dell'indirizzo reale dall'utente; il ciclo non si
   dichiara chiuso finché non arriva.
+
+- **2026-12-08** — ciclo `v1-legal-prodotto`, città del titolare: l'utente ha indicato
+  Sansepolcro (AR). `legal.js` espone `TITOLARE_CITTA = 'Sansepolcro (AR)'`, usata nella prima
+  sezione della privacy policy ("Andrea Cestelli (Sansepolcro, AR)"), nelle note legali e nel
+  footer di `LegalScreen`; copia d'archivio in `docs/legal/` aggiornata. Un test Jest nuovo
+  verifica che la sezione titolare dichiari nome e città. **Passo 4 ancora aperto**: manca
+  l'indirizzo email, `EMAIL_CONTATTO` resta `da-definire` e il test con la `@` resta un todo.

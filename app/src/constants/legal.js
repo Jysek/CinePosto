@@ -17,8 +17,10 @@ export const TERMS_VERSION = '1.0';
 // Data di entrata in vigore, in formato ISO per ordinarla e mostrarla.
 export const LEGAL_LAST_UPDATED = '2026-12-08';
 
-// Titolare del trattamento: persona fisica, non una società.
+// Titolare del trattamento: persona fisica, non una società. La città è quella
+// dichiarata dall'utente e serve a identificare la persona senza ambiguità.
 export const TITOLARE = 'Andrea Cestelli';
+export const TITOLARE_CITTA = 'Sansepolcro (AR)';
 
 // Segnaposto: l'utente non ha ancora comunicato l'indirizzo definitivo.
 export const EMAIL_CONTATTO = 'da-definire';
@@ -28,7 +30,7 @@ export const PRIVACY_SECTIONS = [
     id: 'titolare',
     title: `Titolare del trattamento e contatti`,
     paragraphs: [
-      `Il titolare del trattamento dei dati personali è ${TITOLARE}, persona fisica, che gestisce CinePosto come progetto personale e non commerciale.`,
+      `Il titolare del trattamento dei dati personali è ${TITOLARE} (${TITOLARE_CITTA}), persona fisica, che gestisce CinePosto come progetto personale e non commerciale.`,
       `Per qualsiasi domanda sui dati, per esercitare i diritti descritti più avanti o per chiedere chiarimenti su questo testo si scrive a ${EMAIL_CONTATTO}.`,
       `CinePosto non ha account utente, non richiede registrazione e non chiede dati anagrafici: il servizio si usa in forma anonima.`,
     ],
@@ -180,7 +182,7 @@ export const LEGAL_NOTES_SECTIONS = [
     id: 'titolare-e-contatto',
     title: `Titolare e contatto`,
     paragraphs: [
-      `CinePosto è un progetto personale di ${TITOLARE}, non una società e non un servizio commerciale.`,
+      `CinePosto è un progetto personale di ${TITOLARE} (${TITOLARE_CITTA}), non una società e non un servizio commerciale.`,
       `Per segnalazioni, richieste sui dati o comunicazioni sulle sale si scrive a ${EMAIL_CONTATTO}.`,
     ],
   },

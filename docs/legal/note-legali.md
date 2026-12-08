@@ -4,7 +4,7 @@
 
 ## Titolare e contatto
 
-CinePosto è un progetto personale di Andrea Cestelli, non una società e non un servizio commerciale.
+CinePosto è un progetto personale di Andrea Cestelli (Sansepolcro, AR), non una società e non un servizio commerciale.
 
 Per segnalazioni, richieste sui dati o comunicazioni sulle sale si scrive a da-definire.
 

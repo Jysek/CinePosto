@@ -4,7 +4,7 @@
 
 ## Titolare del trattamento e contatti
 
-Il titolare del trattamento dei dati personali è Andrea Cestelli, persona fisica, che gestisce CinePosto come progetto personale e non commerciale.
+Il titolare del trattamento dei dati personali è Andrea Cestelli (Sansepolcro, AR), persona fisica, che gestisce CinePosto come progetto personale e non commerciale.
 
 Per qualsiasi domanda sui dati, per esercitare i diritti descritti più avanti o per chiedere chiarimenti su questo testo si scrive a da-definire.
 

@@ -11,6 +11,7 @@ import {
   TERMS_VERSION,
   LEGAL_LAST_UPDATED,
   TITOLARE,
+  TITOLARE_CITTA,
   EMAIL_CONTATTO,
 } from '../legal';
 
@@ -58,6 +59,13 @@ test('versione e data sono dichiarate nel formato atteso', () => {
   expect(TERMS_VERSION).toMatch(/^\d+\.\d+$/);
   expect(LEGAL_LAST_UPDATED).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   expect(TITOLARE.trim().length).toBeGreaterThan(0);
+});
+
+test('la privacy policy identifica il titolare con nome e città', () => {
+  const sezioneTitolare = PRIVACY_SECTIONS.find((sezione) => sezione.id === 'titolare');
+
+  expect(sezioneTitolare.paragraphs[0]).toContain(TITOLARE);
+  expect(sezioneTitolare.paragraphs[0]).toContain(TITOLARE_CITTA);
 });
 
 test("il contatto e un'email oppure il segnaposto dichiarato", () => {

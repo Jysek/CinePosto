@@ -20,6 +20,7 @@ import {
   TERMS_VERSION,
   LEGAL_LAST_UPDATED,
   TITOLARE,
+  TITOLARE_CITTA,
   EMAIL_CONTATTO,
 } from '../constants/legal';
 
@@ -161,7 +162,7 @@ export default function LegalScreen({ route, navigation }) {
         </View>
 
         <Text style={styles.titolare} testID="legal-titolare">
-          {`Titolare del trattamento: ${TITOLARE}`}
+          {`Titolare del trattamento: ${TITOLARE} (${TITOLARE_CITTA})`}
         </Text>
       </ScrollView>
     </View>
