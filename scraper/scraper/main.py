@@ -7,6 +7,7 @@ from dataclasses import replace
 from datetime import datetime
 import json
 import logging
+import shutil
 import sys
 import time
 from typing import NamedTuple
@@ -114,6 +115,7 @@ class ScrapeSummary(NamedTuple):
     active_films: int
     fresh_sources: int
     budget_exhausted: bool = False
+    partial: bool = False
 
 
 def _deadline_reached(deadline: float | None) -> bool:
@@ -133,9 +135,29 @@ def _close_browser() -> None:
         logger.warning("Browser cleanup failed: %s", exc)
 
 
+def _write_partial_outputs(output: dict, active_films: list[Film], week_dates: list[str]) -> None:
+    """Scrive i quattro JSON di una run filtrata in RUN_DIR/partial, svuotata prima.
+
+    I nomi dei file restano quelli finali: cambia solo la cartella, così il
+    contratto JSON è identico. Lo svuotamento evita che un file di una run
+    precedente sopravviva come se appartenesse a questa.
+    """
+    partial_dir = RUN_DIR / "partial"
+    shutil.rmtree(partial_dir, ignore_errors=True)
+    partial_dir.mkdir(parents=True, exist_ok=True)
+    _write_atomic(partial_dir / MOVIES_JSON.name, output)
+    _write_atomic(partial_dir / FILMS_JSON.name, films_to_json(active_films))
+    _write_atomic(
+        partial_dir / SHOWINGS_JSON.name,
+        showings_to_json(active_films, week_dates[0], week_dates[-1]),
+    )
+    _write_atomic(partial_dir / CINEMAS_JSON.name, cinemas_to_json(CINEMA_LOCATIONS))
+
+
 def run_scraper(
     connectors: list | None = None,
     budget_seconds: float | None = None,
+    partial: bool = False,
 ) -> ScrapeSummary:
     """Orchestrazione di una run completa: connettori → dedup → delta → Wikidata → JSON.
 
@@ -153,6 +175,13 @@ def run_scraper(
     `budget_exhausted=True`, che `run_exit_code` traduce in exit 0: il budget è
     una scelta operativa, non un errore. Il job di produzione usa `--once`
     senza budget.
+
+    `partial=True` è una run filtrata (regione o catena): i quattro JSON
+    finiscono in RUN_DIR/partial/ (cartella svuotata a ogni run), senza snapshot
+    né errors.json, e lo stato resta `complete=False, reason="partial"` così una
+    run completa dello stesso giorno può riprendere i checkpoint delle sale già
+    fatte. Il riepilogo ha `partial=True`, che `run_exit_code` traduce in exit 1:
+    il job di produzione non deve seedare dati parziali.
 
     Ritorna il riepilogo (film attivi, fonti fresche) che `run_exit_code` traduce
     nel codice di uscita del processo. Una run con cache/delta ma nessuna fonte
@@ -277,11 +306,17 @@ def run_scraper(
             first_attempt_errors[slug] = error
 
     if failed_connectors:
-        if _deadline_reached(deadline):
+        if deadline is None:
+            retry_delay = RETRY_DELAY
+        else:
+            # Con un budget, l'attesa non può sforare il tetto della run:
+            # si aspetta al massimo il residuo, zero se è già scaduto.
+            retry_delay = min(RETRY_DELAY, max(0.0, deadline - time.monotonic()))
+        if retry_delay <= 0:
             return finish_budget()
 
-        logger.info("Retrying %d failed cinemas in %d seconds ...", len(failed_connectors), RETRY_DELAY)
-        time.sleep(RETRY_DELAY)
+        logger.info("Retrying %d failed cinemas in %.1f seconds ...", len(failed_connectors), retry_delay)
+        time.sleep(retry_delay)
         for connector in failed_connectors:
             if _deadline_reached(deadline):
                 return finish_budget()
@@ -340,31 +375,39 @@ def run_scraper(
             film.poster = film.source_poster
 
     output = output_to_json(merged_films, all_errors, CITY)
-
-    # movies.json — stato interno: include history per il delta
-    _write_atomic(MOVIES_JSON, output)
-
-    # DB-ready: tabella films (id, title, poster, genres, director, duration, first_seen, last_seen)
     active_films = [f for f in merged_films if f.status == "in_programmazione"]
-    _write_atomic(FILMS_JSON, films_to_json(active_films))
 
-    # DB-ready: tabella showings (film_id FK, cinema_slug FK, date, times, screen, language)
-    _write_atomic(SHOWINGS_JSON, showings_to_json(active_films, week_dates[0], week_dates[-1]))
+    if partial:
+        # Run filtrata: i JSON restano separati dai finali e niente snapshot/errors.
+        _write_partial_outputs(output, active_films, week_dates)
+        # Non è una run completa: una run intera dello stesso giorno può
+        # riprendere i checkpoint delle sale già fatte.
+        save_state(reason="partial")
+    else:
+        # movies.json — stato interno: include history per il delta
+        _write_atomic(MOVIES_JSON, output)
 
-    # cinemas.json — tabella cinemas (slug, name, lat, lon, website)
-    _write_atomic(CINEMAS_JSON, cinemas_to_json(CINEMA_LOCATIONS))
+        # DB-ready: tabella films (id, title, poster, genres, director, duration, first_seen, last_seen)
+        _write_atomic(FILMS_JSON, films_to_json(active_films))
 
-    save_snapshot(today)
-    write_errors(all_errors, today)
-    # Solo ora la run è completa: una nuova invocazione dello stesso giorno non
-    # deve riprendere i checkpoint, ma rifare tutto da capo come sempre.
-    save_state(complete=True)
+        # DB-ready: tabella showings (film_id FK, cinema_slug FK, date, times, screen, language)
+        _write_atomic(SHOWINGS_JSON, showings_to_json(active_films, week_dates[0], week_dates[-1]))
+
+        # cinemas.json — tabella cinemas (slug, name, lat, lon, website)
+        _write_atomic(CINEMAS_JSON, cinemas_to_json(CINEMA_LOCATIONS))
+
+        save_snapshot(today)
+        write_errors(all_errors, today)
+        # Solo ora la run è completa: una nuova invocazione dello stesso giorno non
+        # deve riprendere i checkpoint, ma rifare tutto da capo come sempre.
+        save_state(complete=True)
     _close_browser()
 
     active = len(active_films)
     removed = sum(1 for f in merged_films if f.status == "rimosso")
     logger.info(
-        "=== Scraper complete: %d active, %d removed, %d errors, %d fresh sources ===",
+        "=== Scraper %s: %d active, %d removed, %d errors, %d fresh sources ===",
+        "partial" if partial else "complete",
         active,
         removed,
         len(all_errors),
@@ -372,7 +415,7 @@ def run_scraper(
     )
     if fresh_sources == 0:
         logger.warning("Nessuna fonte ha prodotto film freschi: la run non è utilizzabile e il seed non partirà")
-    return ScrapeSummary(active_films=active, fresh_sources=fresh_sources)
+    return ScrapeSummary(active_films=active, fresh_sources=fresh_sources, partial=partial)
 
 
 def run_exit_code(summary: ScrapeSummary) -> int:
@@ -386,10 +429,14 @@ def run_exit_code(summary: ScrapeSummary) -> int:
     altre sale e la sentinella sui conteggi per sala tengono la run in piedi.
 
     La run fermata dal budget è un caso a parte: è un'interruzione voluta, non
-    un fallimento, e deve uscire 0 (i JSON finali non sono stati toccati).
+    un fallimento, e deve uscire 0 (i JSON finali non sono stati toccati). Una
+    run filtrata (`partial`) invece esce sempre 1, anche se produce film: non è
+    una run completa e il job di produzione non deve seedare i JSON parziali.
     """
     if summary.budget_exhausted:
         return 0
+    if summary.partial:
+        return 1
     if summary.active_films == 0 or summary.fresh_sources == 0:
         return 1
     return 0
@@ -575,6 +622,10 @@ def main(argv: list[str] | None = None) -> int:
     così il job di produzione vede il fallimento invece di un exit 0 sempre verde.
     `--list` elenca le sale selezionate senza fare rete (i costruttori dei
     connettori sono leggeri) e ritorna 0.
+
+    Una selezione vuota (filtri che non trovano sale) esce 1 prima di avviare la
+    run: nessun file di output o di stato viene creato. Una run filtrata per
+    regione o catena è `partial`: i JSON vanno in RUN_DIR/partial e l'exit è 1.
     """
     parser = argparse.ArgumentParser(description="CinePosto Scraper — Perugia cinema scraper")
     parser.add_argument("--once", action="store_true", help="Run once and exit (no scheduling)")
@@ -605,7 +656,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.once or not args.schedule:
         connectors = connectors_for(region=args.only_region, chain=args.only_chain)
-        return run_exit_code(run_scraper(connectors, budget_seconds=args.budget_seconds))
+        if not connectors:
+            logger.error("Nessuna sala selezionata dai filtri: run non avviata")
+            return 1
+        partial = bool(args.only_region or args.only_chain)
+        return run_exit_code(run_scraper(connectors, budget_seconds=args.budget_seconds, partial=partial))
     schedule()
     return 0
 

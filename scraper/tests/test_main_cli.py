@@ -45,19 +45,43 @@ def test_main_passes_region_and_chain_filters_to_the_registry(monkeypatch):
     def fake_connectors_for(region=None, chain=None):
         captured["region"] = region
         captured["chain"] = chain
-        return []
+        return [object()]
+
+    def fake_run_scraper(connectors, budget_seconds=None, partial=False):
+        captured["partial"] = partial
+        return ScrapeSummary(active_films=1, fresh_sources=1, partial=partial)
 
     monkeypatch.setattr(main_module, "connectors_for", fake_connectors_for)
-    monkeypatch.setattr(
-        main_module,
-        "run_scraper",
-        lambda connectors, budget_seconds=None: ScrapeSummary(active_films=1, fresh_sources=1),
-    )
+    monkeypatch.setattr(main_module, "run_scraper", fake_run_scraper)
 
     exit_code = main_module.main(["--once", "--only-region", "Umbria", "--only-chain", "UCI"])
 
-    assert exit_code == 0
-    assert captured == {"region": "Umbria", "chain": "UCI"}
+    # Una run filtrata è partial: produce i JSON in .run/partial e non è mai
+    # una run completa, quindi esce 1 anche se ha raccolto film.
+    assert exit_code == 1
+    assert captured == {"region": "Umbria", "chain": "UCI", "partial": True}
+
+
+def test_main_exits_one_and_creates_nothing_when_the_selection_is_empty(monkeypatch, tmp_path):
+    # D4: nessuna sala selezionata -> exit 1 prima di run_scraper, quindi
+    # nessun JSON di output e nessuno stato di run.
+    monkeypatch.setattr(main_module, "RUN_DIR", tmp_path / ".run")
+    monkeypatch.setattr(main_module, "MOVIES_JSON", tmp_path / "movies.json")
+    monkeypatch.setattr(main_module, "FILMS_JSON", tmp_path / "films.json")
+    monkeypatch.setattr(main_module, "SHOWINGS_JSON", tmp_path / "showings.json")
+    monkeypatch.setattr(main_module, "CINEMAS_JSON", tmp_path / "cinemas.json")
+    monkeypatch.setattr(main_module, "connectors_for", lambda region=None, chain=None: [])
+
+    def fail_if_called(*args, **kwargs):
+        raise AssertionError("run_scraper non deve partire con una selezione vuota")
+
+    monkeypatch.setattr(main_module, "run_scraper", fail_if_called)
+
+    exit_code = main_module.main(["--once", "--only-chain", "Catena Inesistente"])
+
+    assert exit_code == 1
+    assert not (tmp_path / ".run").exists()
+    assert list(tmp_path.rglob("*.json")) == []
 
 
 @pytest.mark.parametrize("value", ["0", "-1", "-0.5"])
