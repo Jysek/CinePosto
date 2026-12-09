@@ -793,3 +793,9 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   1.000+ rinviato a un ciclo con geocoding. Gate: ruff, 612 test, coverage 87,90%, `--check`
   verde; Docker spento, equivalenti locali (CI resta il gate ufficiale). P2 del referto
   tracciati, non corretti. Review `reviewer` PASS e `reviewer-contract` NO BLOCK: zero P0/P1.
+
+- **2026-12-09** — allineate le dipendenze Expo SDK 58 richieste da `expo-doctor` dopo il
+  primo push: `expo` 58.1.2, `expo-status-bar` 58.0.6, `react-native` 0.88.2,
+  `react-native-screens` 4.31.0. Il job `App (Expo web)` era rosso sul solo controllo
+  versioni; test Jest (71), export web e `expo-doctor` 20/20 verdi da `npm ci` pulito.
+  Commit `chore(app)` dedicato; CI ufficiale da verificare sul push.

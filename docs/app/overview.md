@@ -20,7 +20,7 @@ Stato: **integrata e funzionante su web e smartphone**, agganciata al backend
 
 | Cosa | Versione / scelta |
 |---|---|
-| React Native | 0.88.1 |
+| React Native | 0.88.2 |
 | Expo | SDK 58 |
 | React | 19.3.0 |
 | Navigazione | **React Navigation 7** (bottom-tabs + native-stack) — entry classico `App.js`, *non* Expo Router |
