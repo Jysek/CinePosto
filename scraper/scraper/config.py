@@ -379,7 +379,13 @@ UCI_BASE_URL = "https://ucicinemas.it"
 UCI_CINEMA_URL = f"{UCI_BASE_URL}/cinema/perugia/"
 # Undocumented Cloud Run backend — reverse-engineered from XHR traffic. May change on redeployment.
 UCI_API_BASE = "https://myuci---uci-backend-production-nfluwp7wga-oc.a.run.app"
-UCI_PROGRAMMING_URL = f"{UCI_API_BASE}/api/theatres/uci-cinemas-perugia/programming/{{date}}"
+# Il teatro è parametrizzato sullo slug dell'API: Perugia è il default e le altre sale
+# UCI usano lo stesso endpoint cambiando il segnaposto `{theatre}`. `UCI_PROGRAMMING_URL`
+# resta la stringa storica (con `{date}` ancora placeholder) perché `source_canary.py`,
+# `canary.py` e `healthcheck.py` la importano e la formattano così com'è.
+UCI_THEATRE_API_SLUG = "uci-cinemas-perugia"
+UCI_PROGRAMMING_URL_TEMPLATE = f"{UCI_API_BASE}/api/theatres/{{theatre}}/programming/{{date}}"
+UCI_PROGRAMMING_URL = UCI_PROGRAMMING_URL_TEMPLATE.format(theatre=UCI_THEATRE_API_SLUG, date="{date}")
 
 POSTMOD_CINEMA_NAME = "PostModernissimo"
 POSTMOD_CINEMA_SLUG = "postmodernissimo"
