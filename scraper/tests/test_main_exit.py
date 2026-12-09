@@ -14,32 +14,6 @@ import pytest
 import scraper.main as main_module
 from scraper.models import Film, ScrapeResult, Showing
 
-CONNECTOR_CLASSES = (
-    "PostModernissimoConnector",
-    "TheSpaceConnector",
-    "UCIConnector",
-    "CinemaZenithConnector",
-    "NuovoCinemaCastelloConnector",
-    "CinemaTeatroConcordiaConnector",
-    "CinemaMetropolisConnector",
-    "CinemaEsperiaConnector",
-    "CinemaNidoDellAquilaConnector",
-    "CineGattiConnector",
-    "ClariciConnector",
-    "CinemaAstraGubbioConnector",
-    "NuovoCinemaCaporaliConnector",
-    "CinemaSalaFrauConnector",
-    "CinemaSalaPegasusConnector",
-    "CinemaMonicelliConnector",
-    "CinemaDonBoscoConnector",
-    "MultisalaCorsoConnector",
-    "PoliteamaLucioliConnector",
-    "NuovoCinemaCarpineConnector",
-    "CinemaAstraSanGiustinoConnector",
-    "CinemaEdLewisConnector",
-    "CinemaRidottoAssisiConnector",
-)
-
 
 def _film(title: str, status: str = "in_programmazione") -> Film:
     return Film(
@@ -50,8 +24,17 @@ def _film(title: str, status: str = "in_programmazione") -> Film:
     )
 
 
+def _fake_registry(count: int, connector_class):
+    """26 istanze finte al posto del registro, per i test che passano da `main()`."""
+
+    def _connectors_for(region=None, chain=None):
+        return [connector_class() for _ in range(count)]
+
+    return _connectors_for
+
+
 @pytest.fixture
-def stubbed_run(monkeypatch):
+def stubbed_run(monkeypatch, tmp_path):
     """Sostituisce connettori e scritture: la run non tocca né la rete né il disco."""
 
     def _install(scraped: list[Film], merged: list[Film]) -> None:
@@ -63,8 +46,8 @@ def stubbed_run(monkeypatch):
             def scrape(self, today, dates=None):
                 return ScrapeResult(films=list(scraped), errors=[])
 
-        for name in CONNECTOR_CLASSES:
-            monkeypatch.setattr(main_module, name, FakeConnector)
+        monkeypatch.setattr(main_module, "connectors_for", _fake_registry(26, FakeConnector))
+        monkeypatch.setattr(main_module, "RUN_DIR", tmp_path / ".run")
         monkeypatch.setattr(main_module, "today_local", lambda: date(2026, 11, 29))
         monkeypatch.setattr(main_module, "get_week_dates", lambda: ["2026-11-29"] * 7)
         monkeypatch.setattr(main_module, "load_previous_movies", lambda: [])
@@ -130,7 +113,7 @@ def test_main_exits_with_failure_when_only_cache_fills_the_run(stubbed_run):
     assert main_module.main(["--once"]) == 1
 
 
-def test_main_fails_when_all_connectors_raise_and_only_the_cache_fills_the_run(monkeypatch):
+def test_main_fails_when_all_connectors_raise_and_only_the_cache_fills_the_run(monkeypatch, tmp_path):
     class FailingConnector:
         def __init__(self, *args, **kwargs):
             self.cinema_name = "Sala Test"
@@ -139,8 +122,8 @@ def test_main_fails_when_all_connectors_raise_and_only_the_cache_fills_the_run(m
         def scrape(self, today, dates=None):
             raise RuntimeError("rete giù")
 
-    for name in CONNECTOR_CLASSES:
-        monkeypatch.setattr(main_module, name, FailingConnector)
+    monkeypatch.setattr(main_module, "connectors_for", _fake_registry(26, FailingConnector))
+    monkeypatch.setattr(main_module, "RUN_DIR", tmp_path / ".run")
     monkeypatch.setattr(main_module, "today_local", lambda: date(2026, 11, 29))
     monkeypatch.setattr(main_module, "get_week_dates", lambda: ["2026-11-29"] * 7)
     monkeypatch.setattr(main_module, "load_previous_movies", lambda: [])

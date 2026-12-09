@@ -16,6 +16,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = Path(os.getenv("SCRAPER_OUTPUT_DIR", BASE_DIR / "output")).expanduser().resolve()
 HISTORY_DIR = OUTPUT_DIR / "history"
 CACHE_DIR = OUTPUT_DIR / "cache"
+# Stato e checkpoint di una run in corso: sono runtime, non un contratto. Si creano
+# solo quando serve (mai all'import) e stanno sotto output/.run, già ignorata da git.
+RUN_DIR = OUTPUT_DIR / ".run"
 MOVIES_JSON = OUTPUT_DIR / "movies.json"
 ERRORS_JSON = OUTPUT_DIR / "errors.json"
 CINEMAS_JSON = OUTPUT_DIR / "cinemas.json"
