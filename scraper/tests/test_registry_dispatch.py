@@ -16,6 +16,7 @@ from scraper.registry import (
     merge_locations,
     registry_locations,
 )
+from scraper.tools.registry_data import PLATFORM_COVERED
 
 # L'ordine storico di main.py: una regressione qui cambia l'ordine delle
 # richieste e dei log di ogni run, quindi si scrive per esteso.
@@ -46,29 +47,41 @@ EXPECTED_SLUGS = [
     "politeama-lucioli",
     "cinema-ridotto-assisi",
     "cinema-don-bosco",
+    "cinema-moretto-brescia",
+    "multisala-oz-brescia",
+    "notorious-cinemas-cagliari-cagliari",
+    "notorious-cinemas-rovigo-rovigo",
 ]
 
 
-def test_covered_cinemas_returns_only_the_twenty_six_covered_sales():
+def test_covered_cinemas_returns_only_the_thirty_covered_sales():
     covered = covered_cinemas()
 
-    assert len(covered) == 26
+    assert len(covered) == 30
     assert all(entry["status"] == "covered" for entry in covered)
     assert {entry["slug"] for entry in covered} == set(CINEMA_LOCATIONS)
 
 
-def test_connectors_for_returns_the_twenty_six_connectors_in_historical_order():
+def test_connectors_for_returns_the_thirty_connectors_in_historical_order():
     connectors = connectors_for()
 
-    assert len(connectors) == 26
+    assert len(connectors) == 30
     assert [connector.cinema_slug for connector in connectors] == EXPECTED_SLUGS
 
 
 def test_connectors_for_filters_region_case_insensitive_and_strips_spaces():
     assert len(connectors_for(region="Umbria")) == 26
     assert len(connectors_for(region="  uMbRiA  ")) == 26
-    assert connectors_for(region="Lombardia") == []
     assert connectors_for(region="Regione Inesistente") == []
+
+
+def test_connectors_for_covers_the_platform_sales_by_region():
+    assert [c.cinema_slug for c in connectors_for(region="Lombardia")] == [
+        "cinema-moretto-brescia",
+        "multisala-oz-brescia",
+    ]
+    assert [c.cinema_slug for c in connectors_for(region="Veneto")] == ["notorious-cinemas-rovigo-rovigo"]
+    assert [c.cinema_slug for c in connectors_for(region="Sardegna")] == ["notorious-cinemas-cagliari-cagliari"]
 
 
 def test_connectors_for_filters_chain_by_containment():
@@ -167,12 +180,25 @@ def test_merge_locations_does_not_mutate_the_inputs():
     assert registry_data["sala-a"]["name"] == "Sala A registro"
 
 
-def test_registry_locations_reads_the_twenty_six_covered_sales():
+def test_registry_locations_reads_the_thirty_covered_sales():
     locations = registry_locations()
 
-    assert len(locations) == 26
+    assert len(locations) == 30
     assert set(locations) == set(CINEMA_LOCATIONS)
     assert locations["uci-perugia"]["name"] == "UCI Cinemas Perugia"
+
+
+def test_platform_connectors_use_the_name_slug_and_website_of_the_registry():
+    entries = {entry["slug"]: entry for entry in covered_cinemas()}
+    platform_connectors = [connector for connector in connectors_for() if connector.cinema_slug in PLATFORM_COVERED]
+
+    assert len(platform_connectors) == 4
+    for connector in platform_connectors:
+        entry = entries[connector.cinema_slug]
+        assert connector.cinema_name == entry["name"]
+        assert connector.cinema_slug == entry["slug"]
+        # La pagina della sala è quella anagrafica del registro, non una copia.
+        assert connector._url == entry["website"]
 
 
 def test_registry_locations_keeps_only_covered_sales_and_filled_fields(tmp_path):
@@ -251,9 +277,19 @@ def test_load_cinemas_returns_a_copy_that_does_not_corrupt_the_cache():
     assert second[0]["slug"] == original_slug
 
 
-def test_cinema_locations_keeps_the_twenty_six_manual_values():
-    assert len(CINEMA_LOCATIONS) == 26
-    assert CINEMA_LOCATIONS == MANUAL_CINEMA_LOCATIONS
+def test_cinema_locations_keeps_the_twenty_six_manual_values_and_appends_the_platform_sales():
+    assert len(CINEMA_LOCATIONS) == 30
+    # Le 26 storiche restano identiche e nel loro ordine; le 4 di piattaforma
+    # vengono dal registro e sono in coda.
+    assert list(CINEMA_LOCATIONS)[: len(MANUAL_CINEMA_LOCATIONS)] == list(MANUAL_CINEMA_LOCATIONS)
+    for slug, info in MANUAL_CINEMA_LOCATIONS.items():
+        assert CINEMA_LOCATIONS[slug] == info
+    assert list(CINEMA_LOCATIONS)[len(MANUAL_CINEMA_LOCATIONS) :] == [
+        "cinema-moretto-brescia",
+        "multisala-oz-brescia",
+        "notorious-cinemas-cagliari-cagliari",
+        "notorious-cinemas-rovigo-rovigo",
+    ]
     assert CINEMA_LOCATIONS["cinema-sala-frau"]["name"] == "Cinema Sala Frau"
     assert CINEMA_LOCATIONS["cinema-sala-frau"]["address"] == "Vicolo San Filippo 19, 06049 Spoleto PG"
     assert CINEMA_LOCATIONS["cinema-sala-frau"]["lat"] == pytest.approx(42.7347318)

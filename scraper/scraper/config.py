@@ -540,6 +540,23 @@ ED_LEWIS_EVENTI_URL = "https://comune.montone.pg.it/eventi"
 ED_LEWIS_MAX_PAGES = 5
 ED_LEWIS_MAX_EVENTS = 30
 
+# --- Sale di piattaforma verificate dal censimento del 2026-12-09 ------------
+# Pagine del tema Creaweb/Webtic: una GET per sala copre la settimana pubblicata.
+# Lo slug è quello del registro; la fonte anagrafica resta OSM/MiC (la promozione
+# a "covered" vive in `tools/registry_data.PLATFORM_COVERED`).
+REGNODELCINEMA_MORETTO_NAME = "Cinema Moretto"
+REGNODELCINEMA_MORETTO_SLUG = "cinema-moretto-brescia"
+REGNODELCINEMA_MORETTO_URL = "https://www.ilregnodelcinema.com/moretto/"
+REGNODELCINEMA_OZ_NAME = "Multisala Oz"
+REGNODELCINEMA_OZ_SLUG = "multisala-oz-brescia"
+REGNODELCINEMA_OZ_URL = "https://www.ilregnodelcinema.com/multisalaoz/"
+NOTORIOUS_CAGLIARI_NAME = "Notorious Cinemas Cagliari"
+NOTORIOUS_CAGLIARI_SLUG = "notorious-cinemas-cagliari-cagliari"
+NOTORIOUS_CAGLIARI_URL = "https://www.notoriouscinemas.it/cagliari/index.php"
+NOTORIOUS_ROVIGO_NAME = "Notorious Cinemas - Rovigo"
+NOTORIOUS_ROVIGO_SLUG = "notorious-cinemas-rovigo-rovigo"
+NOTORIOUS_ROVIGO_URL = "https://www.notoriouscinemas.it/rovigo/index.php"
+
 REQUEST_TIMEOUT = 30
 
 DEFAULT_USER_AGENT = (
@@ -604,6 +621,11 @@ SOURCE_CADENCE: dict[str, str] = {
     "cinema-teatro-astra-san-giustino": "occasionale",
     "cinema-ed-lewis": "occasionale",
     "cinema-ridotto-assisi": "occasionale",
+    # Piattaforme: le pagine Creaweb pubblicano la settimana intera.
+    "cinema-moretto-brescia": "settimanale",
+    "multisala-oz-brescia": "settimanale",
+    "notorious-cinemas-cagliari-cagliari": "settimanale",
+    "notorious-cinemas-rovigo-rovigo": "settimanale",
 }
 
 WIKIDATA_ENDPOINT = "https://query.wikidata.org/sparql"

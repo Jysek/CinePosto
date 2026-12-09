@@ -1,6 +1,6 @@
 """Canarino offline delle fonti: record per sala, marcatori e calcolo del silenzio.
 
-Seconda parte dello sprint «fiducia dati»: una voce per ciascuna delle 26 sale di
+Seconda parte dello sprint «fiducia dati»: una voce per ciascuna delle 30 sale di
 `CINEMA_LOCATIONS`, con l'URL della fonte che il connettore legge davvero, un
 marcatore strutturale da cercare nella pagina e, dove il repository ha una
 fixture, il numero di film che il parser della sala produce su quella fixture.
@@ -81,6 +81,12 @@ from scraper.config import (
     NIDO_NAME,
     NIDO_SLUG,
     NIDO_URL,
+    NOTORIOUS_CAGLIARI_NAME,
+    NOTORIOUS_CAGLIARI_SLUG,
+    NOTORIOUS_CAGLIARI_URL,
+    NOTORIOUS_ROVIGO_NAME,
+    NOTORIOUS_ROVIGO_SLUG,
+    NOTORIOUS_ROVIGO_URL,
     NUOVO_CASTELLO_NAME,
     NUOVO_CASTELLO_SLUG,
     NUOVO_CASTELLO_URL,
@@ -90,6 +96,12 @@ from scraper.config import (
     POSTMOD_CINEMA_NAME,
     POSTMOD_CINEMA_SLUG,
     POSTMOD_CINEMA_URL,
+    REGNODELCINEMA_MORETTO_NAME,
+    REGNODELCINEMA_MORETTO_SLUG,
+    REGNODELCINEMA_MORETTO_URL,
+    REGNODELCINEMA_OZ_NAME,
+    REGNODELCINEMA_OZ_SLUG,
+    REGNODELCINEMA_OZ_URL,
     RIDOTTO_NAME,
     RIDOTTO_SLUG,
     RIDOTTO_URL,
@@ -405,6 +417,46 @@ CANARY_SOURCES: tuple[SourceCanary, ...] = (
         # Marcatore e conteggio in ridotto_assisi_programmazione.html.
         fixture="ridotto_assisi_programmazione.html",
         expected_films=3,
+    ),
+    SourceCanary(
+        slug=REGNODELCINEMA_MORETTO_SLUG,
+        label=REGNODELCINEMA_MORETTO_NAME,
+        url=REGNODELCINEMA_MORETTO_URL,
+        marker="filmContainer",
+        cadence=SOURCE_CADENCE[REGNODELCINEMA_MORETTO_SLUG],
+        # Marcatore e conteggio in census/regnodelcinema_moretto_2026-12-09.html.
+        fixture="census/regnodelcinema_moretto_2026-12-09.html",
+        expected_films=23,
+    ),
+    SourceCanary(
+        slug=REGNODELCINEMA_OZ_SLUG,
+        label=REGNODELCINEMA_OZ_NAME,
+        url=REGNODELCINEMA_OZ_URL,
+        marker="filmContainer",
+        cadence=SOURCE_CADENCE[REGNODELCINEMA_OZ_SLUG],
+        # Marcatore e conteggio in census/regnodelcinema_oz_2026-12-09.html.
+        fixture="census/regnodelcinema_oz_2026-12-09.html",
+        expected_films=32,
+    ),
+    SourceCanary(
+        slug=NOTORIOUS_CAGLIARI_SLUG,
+        label=NOTORIOUS_CAGLIARI_NAME,
+        url=NOTORIOUS_CAGLIARI_URL,
+        marker="filmContainer",
+        cadence=SOURCE_CADENCE[NOTORIOUS_CAGLIARI_SLUG],
+        # Marcatore e conteggio in census/notorious_cagliari_2026-12-09.html.
+        fixture="census/notorious_cagliari_2026-12-09.html",
+        expected_films=19,
+    ),
+    SourceCanary(
+        slug=NOTORIOUS_ROVIGO_SLUG,
+        label=NOTORIOUS_ROVIGO_NAME,
+        url=NOTORIOUS_ROVIGO_URL,
+        marker="filmContainer",
+        cadence=SOURCE_CADENCE[NOTORIOUS_ROVIGO_SLUG],
+        # Marcatore e conteggio in census/notorious_rovigo_2026-12-09.html.
+        fixture="census/notorious_rovigo_2026-12-09.html",
+        expected_films=18,
     ),
 )
 

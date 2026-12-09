@@ -8,16 +8,26 @@ import scraper.main as main_module
 from scraper.main import ScrapeSummary
 
 
-def test_list_prints_the_twenty_six_covered_cinemas_without_running_the_scraper(capsys):
+def test_list_prints_the_thirty_covered_cinemas_without_running_the_scraper(capsys):
     # --list non deve toccare la rete né lo stato della run: i costruttori dei
     # connettori bastano a sapere quali sale sono coperte.
     exit_code = main_module.main(["--list"])
 
     lines = capsys.readouterr().out.strip().splitlines()
     assert exit_code == 0
-    assert len(lines) == 26
+    assert len(lines) == 30
     assert any(line.startswith("postmodernissimo") for line in lines)
     assert any("The Space Cinema Corciano" in line for line in lines)
+    assert any(line.startswith("cinema-moretto-brescia") for line in lines)
+
+
+def test_list_respects_the_region_filter(capsys):
+    exit_code = main_module.main(["--list", "--only-region", "Lombardia"])
+
+    lines = capsys.readouterr().out.strip().splitlines()
+    assert exit_code == 0
+    assert len(lines) == 2
+    assert {line.split()[0] for line in lines} == {"cinema-moretto-brescia", "multisala-oz-brescia"}
 
 
 def test_list_respects_the_chain_filter(capsys):

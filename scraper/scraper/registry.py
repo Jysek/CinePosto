@@ -146,6 +146,18 @@ def _connector_factories() -> dict[str, _ConnectorSpec]:
         CLARICI_SUPERCINEMA_SLUG,
         MELIES_NAME,
         MELIES_SLUG,
+        NOTORIOUS_CAGLIARI_NAME,
+        NOTORIOUS_CAGLIARI_SLUG,
+        NOTORIOUS_CAGLIARI_URL,
+        NOTORIOUS_ROVIGO_NAME,
+        NOTORIOUS_ROVIGO_SLUG,
+        NOTORIOUS_ROVIGO_URL,
+        REGNODELCINEMA_MORETTO_NAME,
+        REGNODELCINEMA_MORETTO_SLUG,
+        REGNODELCINEMA_MORETTO_URL,
+        REGNODELCINEMA_OZ_NAME,
+        REGNODELCINEMA_OZ_SLUG,
+        REGNODELCINEMA_OZ_URL,
         SANTANGELO_NAME,
         SANTANGELO_SLUG,
         THE_SPACE_CINEMA_ID,
@@ -177,6 +189,8 @@ def _connector_factories() -> dict[str, _ConnectorSpec]:
     from scraper.connectors.cinema_zenith import CinemaZenithConnector
     from scraper.connectors.clarici import ClariciConnector
     from scraper.connectors.nuovo_cinema_castello import NuovoCinemaCastelloConnector
+    from scraper.connectors.platform_notorious import NotoriousCinemasConnector
+    from scraper.connectors.platform_regnodelcinema import RegnoDelCinemaConnector
     from scraper.connectors.postmodernissimo import PostModernissimoConnector
     from scraper.connectors.thespace import TheSpaceConnector
     from scraper.connectors.uci import UCIConnector
@@ -244,6 +258,40 @@ def _connector_factories() -> dict[str, _ConnectorSpec]:
         "politeama-lucioli": _ConnectorSpec(PoliteamaLucioliConnector),
         "cinema-ridotto-assisi": _ConnectorSpec(CinemaRidottoAssisiConnector),
         "cinema-don-bosco": _ConnectorSpec(CinemaDonBoscoConnector),
+        # Sale di piattaforma verificate dal censimento del 2026-12-09: il
+        # connettore condiviso riceve nome, slug e pagina della sala.
+        "cinema-moretto-brescia": _ConnectorSpec(
+            partial(
+                RegnoDelCinemaConnector,
+                REGNODELCINEMA_MORETTO_NAME,
+                REGNODELCINEMA_MORETTO_SLUG,
+                REGNODELCINEMA_MORETTO_URL,
+            )
+        ),
+        "multisala-oz-brescia": _ConnectorSpec(
+            partial(
+                RegnoDelCinemaConnector,
+                REGNODELCINEMA_OZ_NAME,
+                REGNODELCINEMA_OZ_SLUG,
+                REGNODELCINEMA_OZ_URL,
+            )
+        ),
+        "notorious-cinemas-cagliari-cagliari": _ConnectorSpec(
+            partial(
+                NotoriousCinemasConnector,
+                NOTORIOUS_CAGLIARI_NAME,
+                NOTORIOUS_CAGLIARI_SLUG,
+                NOTORIOUS_CAGLIARI_URL,
+            )
+        ),
+        "notorious-cinemas-rovigo-rovigo": _ConnectorSpec(
+            partial(
+                NotoriousCinemasConnector,
+                NOTORIOUS_ROVIGO_NAME,
+                NOTORIOUS_ROVIGO_SLUG,
+                NOTORIOUS_ROVIGO_URL,
+            )
+        ),
     }
 
 

@@ -1,6 +1,6 @@
 """Comportamento del canarino offline delle fonti.
 
-Copre le 26 voci di `CANARY_SOURCES` e il calcolo del silenzio sugli snapshot
+Copre le 30 voci di `CANARY_SOURCES` e il calcolo del silenzio sugli snapshot
 `movies_*.json`. Nessuna rete: ogni conteggio riesegue il parser/estruttore del
 connettore sulla fixture committata, con la stessa finestra del test del
 connettore. PostModernissimo e UCI restano a solo marcatore (decisione 16).
@@ -39,6 +39,7 @@ from scraper.connectors.cinema_ridotto_assisi import CinemaRidottoAssisiConnecto
 from scraper.connectors.cinema_sala_frau import _collect_film_urls, _extract_film
 from scraper.connectors.cinema_sala_pegasus import parse_programming as parse_pegasus
 from scraper.connectors.clarici import parse_clarici_movies
+from scraper.connectors.creaweb import parse_schedule
 from scraper.connectors.schema_org import extract_screening_events, filter_films_to_dates
 from scraper.connectors.thespace import TheSpaceConnector
 from scraper.source_canary import CANARY_SOURCES, SourceCanary, silence_days
@@ -65,6 +66,7 @@ RIDOTTO_DATES = ["2026-12-02", "2026-12-06", "2027-01-03"]
 THE_SPACE_CORCIANO_DATES = ["2026-11-29", "2026-11-30"]
 THE_SPACE_TERNI_DATE = "2026-09-19"
 DON_BOSCO_DATE = "2026-12-02"
+CREAWEB_TODAY = "2026-12-09"
 
 
 def _read(fixtures: Path, name: str) -> str:
@@ -186,6 +188,20 @@ def _count_don_bosco(fixtures: Path, entry: SourceCanary) -> int:
     return len(cinemap.events_to_films(events, entry.label, entry.slug, [DON_BOSCO_DATE]))
 
 
+def _count_creaweb(fixtures: Path, entry: SourceCanary) -> int:
+    """Finestra del connettore: oggi + 7 giorni (dates=None)."""
+    return len(
+        parse_schedule(
+            _read(fixtures, _fixture(entry)),
+            cinema_name=entry.label,
+            cinema_slug=entry.slug,
+            page_url=entry.url,
+            today=CREAWEB_TODAY,
+            dates=None,
+        )
+    )
+
+
 PARSERS: dict[str, Callable[[Path, SourceCanary], int]] = {
     "the-space-corciano": _count_the_space_corciano,
     "the-space-terni": _count_the_space_terni,
@@ -219,6 +235,10 @@ PARSERS: dict[str, Callable[[Path, SourceCanary], int]] = {
     "cinema-ridotto-assisi": lambda fixtures, entry: len(
         filter_films_to_dates(CinemaRidottoAssisiConnector()._extract(_read(fixtures, _fixture(entry))), RIDOTTO_DATES)
     ),
+    "cinema-moretto-brescia": _count_creaweb,
+    "multisala-oz-brescia": _count_creaweb,
+    "notorious-cinemas-cagliari-cagliari": _count_creaweb,
+    "notorious-cinemas-rovigo-rovigo": _count_creaweb,
 }
 
 
@@ -295,8 +315,8 @@ def test_skips_a_malformed_snapshot_without_raising(tmp_path, caplog):
 def test_declares_one_entry_for_every_cinema_location():
     slugs = [entry.slug for entry in CANARY_SOURCES]
 
-    assert len(slugs) == 26
-    assert len(set(slugs)) == 26
+    assert len(slugs) == 30
+    assert len(set(slugs)) == 30
     assert set(slugs) == set(CINEMA_LOCATIONS)
 
 
@@ -333,6 +353,6 @@ def test_postmodernissimo_and_uci_stay_marker_only():
         assert entry.expected_films is None
         assert entry.marker.strip()
 
-    # Decisione 16: 24 sale con conteggio, 2 coperte solo dalla struttura.
-    assert sum(1 for entry in CANARY_SOURCES if entry.fixture is not None) == 24
-    assert sum(1 for entry in CANARY_SOURCES if entry.expected_films is not None) == 24
+    # Decisione 16: 28 sale con conteggio, 2 coperte solo dalla struttura.
+    assert sum(1 for entry in CANARY_SOURCES if entry.fixture is not None) == 28
+    assert sum(1 for entry in CANARY_SOURCES if entry.expected_films is not None) == 28

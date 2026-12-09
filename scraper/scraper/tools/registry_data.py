@@ -44,9 +44,30 @@ ENTRY_OVERRIDES = {
         "note": "attività cinematografica cessata (verifica 2026-12-01); la presenza in OSM non prova che sia attivo",
     },
 }
+# Sale coperte da un connettore di piattaforma, verificate dal censimento del
+# 2026-12-09: il registro le promuove a "covered" senza toccare la fonte
+# anagrafica (OSM/MiC), che resta quella del dato.
+PLATFORM_COVERED: dict[str, dict] = {
+    "cinema-moretto-brescia": {
+        "connector": "RegnoDelCinemaConnector",
+        "verified_at": "2026-12-09",
+    },
+    "multisala-oz-brescia": {
+        "connector": "RegnoDelCinemaConnector",
+        "verified_at": "2026-12-09",
+    },
+    "notorious-cinemas-cagliari-cagliari": {
+        "connector": "NotoriousCinemasConnector",
+        "verified_at": "2026-12-09",
+    },
+    "notorious-cinemas-rovigo-rovigo": {
+        "connector": "NotoriousCinemasConnector",
+        "verified_at": "2026-12-09",
+    },
+}
 REQUIRED_FIELDS = ("slug", "name", "city", "province", "region", "lat", "lon", "status", "source")
 MIN_REGISTRY_SIZE = 800
-COVERED_COUNT = 26
+COVERED_COUNT = len(MANUAL_CINEMA_LOCATIONS) + len(PLATFORM_COVERED)
 MAX_DISTANCE_SAME_NAME_M = 150
 MAX_DISTANCE_MANUAL_OSM_M = 250
 MAX_INFERENCE_CITY_M = 3000
