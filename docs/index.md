@@ -34,7 +34,7 @@ Nessuna registrazione utente.
 | `deploy.md` | Produzione su Fly.io: macchina, volume, segreti, scraping, backup, costi | completo |
 | `scraper/architecture.md` | Connettori, normalizzazione, Wikidata, delta, deploy systemd | completo |
 | `scraper/copertura.md` | Registro nazionale delle sale: fonti, tabella per regione (totale, coperte, in attesa, escluse, stagionali), le 26 sale coperte e il dettaglio Umbria | si rigenera con il registro |
-| `scraper/data/cinemas_master.json` | Dato versionato del registro nazionale: slug, comune, provincia, coordinate, stato e fonte | generato da `scraper/tools/ingest_cinemas.py` |
+| `scraper/data/cinemas_master.json` | Dato versionato del registro nazionale: slug, comune, provincia, coordinate, stato e fonte | generato da `scraper/scraper/tools/ingest_cinemas.py` |
 | `scraper/connettori/README.md` | Come si scrive un connettore e quali esistono | completo |
 | `scraper/connettori/*.md` | Schede di implementazione per connettore: le sei storiche (PostModernissimo, Zenith, Castello, Concordia, Metropolis, The Space Terni) e le diciannove sale dell'ondata 2-4 (schema.org, Clarici, HTML, CineMap) | si aggiorna a ogni sala |
 | `backend/architecture.md` | Layering, modelli, endpoint | completo |
@@ -44,11 +44,11 @@ Nessuna registrazione utente.
 | `briefs/<slug>/plan-brief.md` + `plan.md` | Contratto e piano di un ciclo di lavoro (decisioni chiuse, passi, lane) | si aggiorna durante il ciclo |
 | `briefs/PROMPTS.md` | I prompt pronti da incollare per eseguire e rivedere ogni ciclo, nell'ordine | si aggiorna a ogni ciclo |
 | `legal/*.md` | Copia d'archivio delle pagine legali pubblicate, con la stessa versione dell'app | si aggiorna a ogni modifica legale |
+| `reviews/<slug>-<data>.md` | Referto di una review: verdetto, oggetto, gate, finding P0-P2 con `file:riga` | un file per review, non si aggiorna |
+| `iss/*`, `presentazione-14-luglio.*`, `esposizione-discorsi.*` | Materiale d'esame del 14 luglio 2026 | archivio, non si aggiorna |
 
 I cicli chiusi prima della release v1.0 (2026-12-08) stanno in `briefs/_archivio/`: restano
 leggibili come storia, non si aggiornano e non sono più l'ingresso per un lavoro nuovo.
-| `reviews/<slug>-<data>.md` | Referto di una review: verdetto, oggetto, gate, finding P0-P2 con `file:riga` | un file per review, non si aggiorna |
-| `iss/*`, `presentazione-14-luglio.*`, `esposizione-discorsi.*` | Materiale d'esame del 14 luglio 2026 | archivio, non si aggiorna |
 
 ## Archivio: materiale d'esame (14 luglio 2026)
 
@@ -61,6 +61,9 @@ storico e **non si aggiornano**: `iss/analisi-requisiti.md`, `iss/sprint-plan.md
 
 1. **Ingresso unico**: si arriva da questo indice.
 2. **Intestazione di verifica** in ogni documento vivo: `> Verificato su <commit> (<data>).`
+   Il commit è quello dello stato di codice/dati che il documento descrive; se il documento
+   viene aggiornato dopo, il riferimento resta l'ultima verifica dei contenuti, non il commit
+   del documento stesso.
 3. **Diagrammi in Mermaid**, così restano testo modificabile.
 4. **Prosa** in italiano, frasi dirette, niente riempitivi. Si spiega il *perché* dove conta.
 5. **Niente cronologia dentro i capitoli**: la storia sta solo in `stato-e-diario.md`.

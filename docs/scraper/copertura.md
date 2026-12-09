@@ -86,10 +86,13 @@ regione con le voci, quindi una modifica a mano che li lascia disallineati fa fa
 Le colonne `Escluse` e `Stagionali` sono incluse nel totale: una sala chiusa non si cancella,
 si dichiara.
 
-La rimozione dei match senza prova di città ha portato il registro da 1.141 a 849 sale:
-337 righe MiC avevano un OSM senza `addr:city`, 55 un OSM con città diversa, il resto non ha
-un'ancora geografica entro le soglie (3 km per il comune, 15 km per la provincia). La soglia
-di accettazione è 800 sale (decisione del `2026-12-09`); l'obiettivo 1.000+ richiede una fonte
+La rimozione dei match senza prova di città ha portato il registro da 1.141 a 849 sale.
+Dei 416 match MiC persi: 337 avevano un OSM senza `addr:city`, 55 un OSM con città diversa,
+2 sono match nella stessa città persi dal nuovo `name_score` e 22 sono voci che la vecchia
+fusione contava come MiC ma che il nuovo registro non associa più (restano OSM-only o cambiano
+slug). Tolte le 2 righe incoerenti, l'aumento di `unmatched_mic` è 414 (275 → 689); gli
+elementi OSM senza un'ancora entro 3 km/15 km restano nel percorso deferred. La soglia di
+accettazione è 800 sale (decisione del `2026-12-09`); l'obiettivo 1.000+ richiede una fonte
 di geocoding dei comuni, in un ciclo successivo.
 
 ## Le 26 sale coperte

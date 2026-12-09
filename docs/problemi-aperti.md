@@ -79,6 +79,32 @@ coerenza col contratto). Non bloccano; il dettaglio è nei referti di sessione.
   `docs/release-v1.md:3` (`d82b111`) sono state modificate nei commit del ciclo ma dichiarano il
   commit precedente. Fix: aggiornare il commit di verifica.
 
+### P2 del referto registro sale (2026-12-08-2)
+
+Finding P2 del referto `docs/reviews/v1-registro-sale-2026-12-08-2.md`, non corretti nel ciclo
+che ha chiuso P0 e P1 (`2026-12-09`). Di passata sono stati chiusi il path dell'indice e la
+riga fuori tabella; l'ottavo finding (intestazioni di verifica) è chiuso dalla convenzione
+dichiarata in `docs/index.md` §Convenzioni. Restano:
+
+- **`--check` va in traceback su stato o slug mancante** — `scraper/scraper/tools/registry_merge.py:612`
+  (`_counts`) e `:523` (`_validate_manual`): una voce con `status` fuori da `STATUSES` o `slug`
+  assente solleva `KeyError` prima di stampare l'errore. Fix: rendere i due punti difensivi.
+- **MiC assente saltato in silenzio con `--source all`** — `scraper/scraper/tools/ingest_cinemas.py:113`:
+  se manca `MIC_CSV`, il registro viene scritto degradato senza `check_registry`. Fix:
+  richiedere il file per `all`/`mic` e validare prima di scrivere.
+- **`source` ancora opzionale nel brief originale** — `docs/briefs/v1-registro-sale/plan-brief.md:40`:
+  `REQUIRED_FIELDS` lo impone. Fix: spostarlo tra i campi obbligatori.
+- **Mojibake residuo** — `scraper/scraper/tools/ingest_cinemas.py:3,16`,
+  `docs/stato-e-diario.md:774,783`, `docs/scraper/copertura.md:558-622`: «?» al posto di «è»/«—»
+  e sequenze `├`/`┬` nell'appendice Umbria. Fix: ripristinare l'UTF-8.
+- **Test dedup senza eccezione stagionale** — `scraper/tests/test_registry.py:191`: vieta coppie
+  omonime sotto 150 m anche quando una è `seasonal`, mentre `_deduplicate` e `_validate_dedup`
+  le ammettono. Fix: applicare la stessa eccezione nel test.
+- **`clean_city` non canonicalizza** — `scraper/scraper/tools/registry_data.py:304`: città come
+  `Faena`, `S.agata Bolognese`, `Bolzano - Bozen` non risolvono. Fix: alias o lookup dal registro
+  comuni. Il nuovo check città/regione le salta quando non risolvono, quindi non produce falsi
+  positivi.
+
 ### La tab bar di React Navigation usa la prop pointerEvents deprecata su web
 **Dove**: `node_modules/@react-navigation/bottom-tabs/src/views/BottomTabBar.tsx:385` e
 `BottomTabView.tsx:326` · **Prova**: avvio del dev server (`npx expo start --web`) + console del

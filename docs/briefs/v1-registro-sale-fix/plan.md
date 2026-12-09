@@ -60,11 +60,13 @@ piano successivo. Niente connettori, backend, app, scraping live.
 
 **F9 — Soglia del registro**: il fix P0/P1 scarta i match MiC→OSM senza prova di città.
 Il registro onesto passa da 1.141 a **849 sale** su 20 regioni (26 coperte, 796 in attesa,
-8 escluse, 19 stagionali): 337 righe MiC avevano un OSM senza `addr:city`, 55 un OSM con
-città diversa, il resto è nel percorso deferred senza un'ancora vicina. Su decisione
-dell'utente del `2026-12-09`, `MIN_REGISTRY_SIZE` scende a 800 e l'obiettivo 1.000+ resta per
-un ciclo con una fonte di geocoding dei comuni. La condizione di uscita della release v1.0
-(300 sale su 15 regioni) resta rispettata.
+8 escluse, 19 stagionali). Dei 416 match MiC persi, 337 avevano un OSM senza `addr:city`,
+55 un OSM con città diversa, 2 sono match nella stessa città persi dal nuovo `name_score` e
+22 sono voci che la vecchia fusione contava come MiC ma che il nuovo registro non associa più
+(restano OSM-only o cambiano slug). Tolte le 2 righe incoerenti, l'aumento di `unmatched_mic`
+è 414 (275 → 689). Su decisione dell'utente del `2026-12-09`, `MIN_REGISTRY_SIZE` scende a 800
+e l'obiettivo 1.000+ resta per un ciclo con una fonte di geocoding dei comuni. La condizione
+di uscita della release v1.0 (300 sale su 15 regioni) resta rispettata.
 
 **Criteri di successo aggiornati**: registro ≥ 800 sale verificate su 20 regioni; per il
 resto restano validi i criteri sopra.
@@ -82,7 +84,14 @@ equivalenti locali del CI: `ruff check` e `ruff format --check` su `scraper/` e 
 - 3. Rigenerare il registro dalla cache | files: `scraper/data/cinemas_master.json` | done: `--source all` exit 0, `--check` exit 0, zero match cross-city, Umbria in attesa 0 ed escluse 2, `raw_elements=1465` | Stato: DONE
 - 4. Aggiungere i test di regressione controllati | files: `scraper/tests/test_registry.py` | done: `make test-scraper` verde; il test dell'omonimo in altra città fallisce sul codice pre-fix | Stato: DONE
 - 5. Allineare la documentazione ai numeri nuovi | files: `docs/scraper/copertura.md`, `docs/scraper/architecture.md`, `docs/release-v1.md`, `docs/stato-e-diario.md` | done: tabelle uguali a `meta`, 1.465/1.373 nel testo, board `v1-registro-sale` DONE, riga di diario | Stato: DONE
-- 6. Gate finale e review | files: nessuno | done: lint, test scraper, coverage CI e `--check` verdi; review senza P0/P1 | Stato: TODO
+- 6. Gate finale e review | files: nessuno | done: lint, test scraper, coverage CI e `--check` verdi; review senza P0/P1 | Stato: DONE
+
+## Review
+
+- `reviewer` (correttezza e dati): **PASS**, zero P0/P1; un P2 nuovo (mojibake nell'appendice
+  Umbria di `copertura.md`) registrato in `problemi-aperti.md`.
+- `reviewer-contract`: **NO BLOCK**, zero P0/P1; chiusi i P2 di processo (registro dei P2,
+  convenzione delle intestazioni, board/passo 6, aritmetica F9).
 
 ## Lanes
 

@@ -792,4 +792,4 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   restano fuori come impone il referto. `MIN_REGISTRY_SIZE` a 800 su decisione del 2026-12-09;
   1.000+ rinviato a un ciclo con geocoding. Gate: ruff, 612 test, coverage 87,90%, `--check`
   verde; Docker spento, equivalenti locali (CI resta il gate ufficiale). P2 del referto
-  tracciati, non corretti.
+  tracciati, non corretti. Review `reviewer` PASS e `reviewer-contract` NO BLOCK: zero P0/P1.
