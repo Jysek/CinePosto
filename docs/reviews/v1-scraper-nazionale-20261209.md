@@ -1,0 +1,54 @@
+# Review — v1-scraper-nazionale
+
+- **Verdetto**: BLOCK
+- **Oggetto**: `docs/briefs/v1-scraper-nazionale/plan.md` + i path del ciclo (55 file, `bb0d03e..2e2d1f2`); task a path espliciti, nessun diff.
+- **Gate**: verde — 689 test scraper, `ruff check`/`format --check`, `make check-console`; Docker spento, fallback locale documentato in `AGENTS.md`.
+- **Base**: `main` @ `2e2d1f2` (2026-12-09).
+
+```text
+$ python -m pytest tests/ -q
+........................................................................ [ 94%]
+.........................................                                [100%]
+exit=0   # junit: tests=689, failures=0, errors=0, skipped=0
+$ python -m ruff check scraper/ tests/
+All checks passed!
+$ python -m ruff format --check scraper/ tests/
+109 files already formatted
+$ make check-console
+Messaggi di console ASCII: OK
+$ docker version
+failed to connect to the docker API ... dockerDesktopLinuxEngine
+```
+
+## Verifiche richieste
+
+- **Test e rete**: nessun test tocca la rete. I connettori usano `responses`/fixture, `--list` costruisce solo oggetti; l'autouse `conftest.py:10` spegne il pacing, non le richieste.
+- **Tetto e DB**: il budget non scrive i quattro JSON finali e lascia `state.json` con `complete=false` (`main.py:188-196`). Il danno arriva da un altro percorso: la run filtrata scrive JSON parziali ed esce 0 (P0).
+- **Fonte rotta**: un'eccezione di un connettore non ferma le altre (`main.py:261-277`, `306-319`). Un connettore che rispetta il contratto e ritorna `errors` senza eccezione non usa la cache (P2).
+- **Rate limit**: il limiter per host esiste ed è testato con orologio finto (`test_rate_limit.py`), ma The Space lo bypassa nel venue lookup (P1).
+- **Fixture**: nessun dato personale nelle nuove fixture; l'email trovata è già `[email rimosso]`, P.IVA/REA sono dati societari pubblici. La guardia credenziali non scansiona `census/` (P2).
+- **Robots**: i connettori nuovi usano una GET per sala, senza login né aggiramenti; le schede documentano robots 200-soft-404 / 404. La prova robots non è salvata dallo strumento (P2).
+
+## Findings
+
+- P0 | scraper/scraper/main.py:342-355 | Una selezione parziale (`--only-region`/`--only-chain`, o registro illeggibile che torna `[]` a `registry.py:52-54`) scrive comunque i quattro JSON finali e, con almeno una fonte fresca, esce 0. Il seed archivia tutti i film assenti da `films.json` senza guardia ratio (`backend/app/seed_from_json.py:388`, `backend/app/repositories/film_repo.py:360-375`): una run `--only-region Umbria` + `make seed` toglie dall'app le 4 sale nuove e ogni sala fuori regione. Prova: run isolata con 1 sala su 2, exit 0, `movies.json` con il solo film selezionato. Contraddice `plan-brief.md:54` (run regionale supportata) e `plan-brief.md:67` (seed solo dopo run completa). | fix: scrivere i JSON finali solo se la selezione copre tutte le sale coperte; per le run filtrate scrivere in `output/.run/partial/`, e selezione vuota = exit 1 prima di toccare `output/` | done: test con 2 sale su 30 che asserisce i tre JSON byte-identici a prima; test con selezione vuota che non crea i file
+- P1 | scraper/scraper/connectors/thespace.py:178 | `_resolve_cinema_id` fa `session.get(THE_SPACE_CINEMAS_URL)` fuori da `retry_request`/`RATE_LIMITER`: una GET non spaziata per ogni sala The Space sullo stesso host (2 per run), contro la promessa 1 req/s per host (`docs/scraper/architecture.md:579-580`, passo 6 del piano). | fix: `retry_request("get", THE_SPACE_CINEMAS_URL, session, label="THESPACE")` (o `RATE_LIMITER.wait`) | done: test che intercetta `RATE_LIMITER.wait` e verifica che `/showings/cinemas` sia fra gli URL spaziati
+- P1 | scraper/scraper/main.py:283-284 | Il budget non è un tetto: con `--budget-seconds 30` e un connettore fallito il codice fa `time.sleep(RETRY_DELAY)` (300s, `config.py:582`) prima di ricontrollare la deadline, e un connettore in corso non viene interrotto. L'help lo chiama «Tetto di tempo della run» (`main.py:594`). | fix: `sleep(min(RETRY_DELAY, max(0, deadline - monotonic())))` e salta il retry se il residuo è <= 0 | done: test con orologio finto, budget 10s e connettore che solleva: il tempo avanzato non supera 10s
+- P1 | scraper/scraper/tools/platform_census.py:193-247 | `fetch_sample` è il percorso live del censimento (nuovo) e nessun test lo chiama: pacing 1 req/s, UA del progetto e «403 non ritentato» restano non verificati, benché la session sia iniettabile per testarli. | fix: test offline con session/`responses` su 3 campioni (200, 403, errore di rete) | done: il test fallisce se `fetch_sample` ritenta il 403 o perde lo UA
+- P2 | scraper/scraper/main.py:391 | `budget_exhausted` esce 0, ma il seed di produzione decide solo sull'exit code (`deploy/fly_entrypoint.py:72-84`): se `SCRAPER_CMD` un giorno riceve `--budget-seconds`, il seed parte sui JSON di ieri. Oggi è latente (`fly_entrypoint.py:34`, `Makefile:96` usano `--once` senza budget). | fix: seed solo con `RUN_DIR/state.json` `complete=true`, o exit != 0 per il budget | done: test con `complete=false` e scrape exit 0: `SEED_CMD` non eseguito
+- P2 | scraper/scraper/main.py:606-609 | `--schedule` accetta `--only-region`/`--only-chain`/`--budget-seconds` e li ignora: `schedule()` chiama `run_scraper()` senza argomenti, quindi un dev che crede di limitare la run scrape tutte le 30 fonti in loop. | fix: `parser.error` se `--schedule` è combinato con filtri/budget, oppure passare i filtri | done: test che `main(["--schedule","--only-region","Lombardia"])` esce 2
+- P2 | scraper/scraper/main.py:70-73 | `_save_cache` scrive con `open`+`json.dump`, non atomico: un crash a metà lascia il file troncato, `_load_cache` lo scarta e la sala perde la rete di sicurezza proprio quando serve. | fix: `_write_atomic(CACHE_DIR / f"{slug}.json", data)` | done: test che simula `json.dump` che solleva e verifica il file precedente intatto
+- P2 | scraper/scraper/run_state.py:212-214 | Due run sovrapposte (manuale + job 09:00) cancellano `results/` e sovrascrivono `state.json`/JSON senza lock; la ripresa da checkpoint rende il danno nuovo. | fix: lockfile `O_EXCL` in `prepare_run`; se esiste, uscire 2 | done: test con due run sovrapposte: la seconda non cancella i checkpoint della prima
+- P2 | scraper/scraper/main.py:260 | Un connettore che rispetta `BaseConnector` (`errors` + zero film, senza eccezione) viene registrato `fresh=False, failed=False`: niente retry, niente cache, mentre `main.py:143-144` e `architecture.md:584` promettono la cache. Il piano però vuole la sala «muta e visibile» (`plan.md:52-53`). | fix: decidere il contratto; se vale «muta», correggere i docstring, se vale la cache trattare `errors+[]` come fallito | done: test con `errors+[]` e cache su disco distingue i due esiti
+- P2 | scraper/scraper/tools/platform_census.py:288 | Il contatore `platforms[].signals` non include `html_schedule`, che è il criterio con cui `_platform_status` dichiara «candidata»: nel report committato `ilregnodelcinema.com` e `notoriouscinemas.it` sono `candidata` con `signals: {}` (`platform_census.json:1429`, `:1450`) — il JSON non prova la decisione. | fix: aggiungere `html_schedule` alla tupla dei signal contati e rigenerare il report | done: quelle piattaforme hanno `signals.html_schedule >= 1`
+- P2 | scraper/tests/test_fixtures_no_secrets.py:27 | La guardia credenziali enumera solo i file in `fixtures/` (`iterdir`, non ricorsivo): le 5 fixture nuove in `fixtures/census/` non vengono mai scansionate, proprio quelle scaricate da pagine live. | fix: `rglob("*")` filtrato su `is_file()` | done: il parametrize include i file di `census/`
+- P2 | AGENTS.md:31, README.md:23, Makefile:75 | «684 test scraper» (e «825 lato server» in README) contro i 689 raccolti il 2026-12-09 (junit: 689/0/0) e il diario che dice 689 (`stato-e-diario.md:816`); `architecture.md:7` dice 612. | fix: riallineare i conteggi alla run corrente | done: i file citano lo stesso numero
+- P2 | docs/scraper/architecture.md:7, docs/scraper/connettori/README.md:3 | Intestazioni stantie: architecture dice «612 test» e ha una frase monca («...il Cinema al Ridotto di Assisi.»), il README connettori dice verificato 2026-12-01 e «ultima entrata Ridotto» mentre il corpo elenca le schede del 2026-12-09. | fix: aggiornare le due intestazioni al commit del ciclo e togliere il frammento | done: le intestazioni citano il commit corrente e l'ultima voce del documento
+- P2 | docs/index.md:36, docs/scraper/copertura.md:284, README.md:60 | Dicono «le 26 sale coperte» / «canarino 26/26» / «26 sale coperte», mentre registro e canarino sono a 30 (`registry.py:78-80`, `source_canary.py` 30 voci); anche `plan.md:33` chiude il passo 1 con «stampa 26». | fix: 30 dove è il totale di oggi; nel piano, nota che il 26 è lo stato al passo 9 | done: i tre doc non citano più 26 come totale corrente
+- P2 | Makefile:75 | La riga inizia con `| test-scraper:`: make la legge come target `|` più `test-scraper`, e il filtro di `help` (`Makefile:42`, `^[a-zA-Z_-]+:`) non mostra più `test-scraper`. `make -n test-scraper` funziona, `make help` no. | fix: togliere il `| ` | done: `make help` elenca `test-scraper`
+- P2 | docs/scraper/architecture.md:579 | «Ogni richiesta passa da http.retry_request» è falso: `thespace.py:178` (venue lookup), `metadata.py:133/237/284` (Wikidata, con pacing proprio 5s) e `browser.py:82` (CloakBrowser) stanno fuori. | fix: elencare le eccezioni o dichiarare il perimetro (siti dei cinema) | done: l'elenco corrisponde a `grep "session.get|requests.get" scraper/scraper/`
+- P2 | docs/scraper/piattaforme.md:114 | Dice che `output/census/` contiene «HTML grezzi e robots.txt della passata», ma `platform_census.py` scrive solo `<slug>.html`: la prova robots non è riproducibile dallo strumento. | fix: togliere «e robots.txt» | done: la riga elenca solo gli HTML
+- P2 | docs/briefs/v1-scraper-nazionale/plan-brief.md:55 | Dice che `--budget-seconds` «scrive i risultati parziali», ma `main.py:150-152`/`188-196` non scrive i quattro JSON finali (solo `output/.run/`); `plan.md:54` dice «una run parziale non è un successo / il seed non parte» ma il budget esce 0 (`main.py:391`). | fix: allineare il testo: il budget scrive solo lo stato in `.run/` ed esce 0; il seed non è esposto | done: brief, piano e codice dicono la stessa cosa
+- P2 | scraper/scraper/config.py:547-558 | Le 4 sale di piattaforma hanno nome/slug/URL come costanti per sala, benché il registro porti `name`/`website` e `connectors_for` abbia già l'entry (`registry.py:314-329`): aggiungere la prossima sala Creaweb richiede codice + dati, con la deriva già vista (4 `website` 404 nel censimento). | fix: passare `entry["name"]`/`entry["website"]` alla factory | done: `config.py` non contiene URL di sala Creaweb
+
+Applica: `/ship applica i P0/P1 di docs/reviews/v1-scraper-nazionale-20261209.md`
