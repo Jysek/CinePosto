@@ -7,6 +7,8 @@ import os
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from scraper.registry import merge_locations, registry_locations
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 # SCRAPER_OUTPUT_DIR sposta l'output fuori dall'albero del codice: serve su Fly (volume
 # montato in /data) e in qualunque container dove il package sta in site-packages.
@@ -24,7 +26,7 @@ CINEMAS_JSON = OUTPUT_DIR / "cinemas.json"
 # alle pagine ufficiali il 2026-12-03 per le 7 schede riviste; servono per aprire il
 # luogo salvato (nome, foto, recensioni) invece del pin di coordinate. Le URL sono
 # senza i parametri di sessione (hl/entry/g_ep), che scadono e non vanno salvati.
-CINEMA_LOCATIONS: dict[str, dict] = {
+MANUAL_CINEMA_LOCATIONS: dict[str, dict] = {
     "postmodernissimo": {
         "name": "PostModernissimo",
         # Verificato dal sito ufficiale postmodernissimo.com (2026-07-02)
@@ -320,6 +322,13 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "maps_place_url": "https://www.google.com/maps/place/Teatro+Metastasio+di+Assisi/@43.071598,12.6123285,17z/data=!3m1!4b1!4m6!3m5!1s0x132e9d37b823c211:0x63c4f15dbea1377!8m2!3d43.071598!4d12.6123285!16s%2Fg%2F11b5wmp7ds",
     },
 }
+
+# Le 26 sale storiche restano il fallback manuale: i valori verificati a mano
+# (indirizzi, coordinate, URL Maps) vincono sempre campo per campo. Il registro
+# nazionale riempie solo i campi che qui mancano e, quando conterrà altre sale
+# coperte, le aggiungerà in coda senza toccare il dizionario storico.
+CINEMA_LOCATIONS = merge_locations(MANUAL_CINEMA_LOCATIONS, registry_locations())
+
 SCRAPER_LOG = BASE_DIR / "scraper.log"
 WIKIDATA_CACHE = BASE_DIR / ".wikidata_cache.json"
 

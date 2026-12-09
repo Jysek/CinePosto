@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from scraper.config import CINEMA_LOCATIONS
+from scraper.config import MANUAL_CINEMA_LOCATIONS
 from scraper.tools.registry_data import (
     ACCESS_DATE,
     AMBIGUOUS_MARGIN,
@@ -521,7 +521,7 @@ def _validate_duplicates(entries: list[dict], errors: list[str]) -> None:
 
 def _validate_manual(entries: list[dict], errors: list[str]) -> None:
     by_slug = {entry["slug"]: entry for entry in entries}
-    for slug, info in CINEMA_LOCATIONS.items():
+    for slug, info in MANUAL_CINEMA_LOCATIONS.items():
         entry = by_slug.get(slug)
         if entry is None:
             errors.append(f"manca la sala manuale: {slug}")

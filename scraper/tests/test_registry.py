@@ -9,7 +9,7 @@ import sys
 
 import pytest
 
-from scraper.config import CINEMA_LOCATIONS
+from scraper.config import MANUAL_CINEMA_LOCATIONS
 from scraper.tools import ingest_cinemas as ingest
 from scraper.tools.registry_data import MATCH_SCORE_UNIQUE_MIN, _chain_from_name
 
@@ -187,9 +187,9 @@ def test_mic_and_osm_rows_are_all_accounted_for():
     assert osm_in_registry <= stats["osm_consumed"] + stats["osm_only"]
 
 
-@pytest.mark.parametrize("slug", sorted(CINEMA_LOCATIONS))
+@pytest.mark.parametrize("slug", sorted(MANUAL_CINEMA_LOCATIONS))
 def test_manual_cinemas_keep_slug_name_city_and_coordinates(slug):
-    info = CINEMA_LOCATIONS[slug]
+    info = MANUAL_CINEMA_LOCATIONS[slug]
     entry = BY_SLUG.get(slug)
     assert entry is not None, f"manca la sala manuale {slug}"
     assert entry["name"] == info["name"]

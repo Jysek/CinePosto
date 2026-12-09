@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import unicodedata
 
-from scraper.config import BASE_DIR, CINEMA_LOCATIONS
+from scraper.config import BASE_DIR, MANUAL_CINEMA_LOCATIONS
 
 DATA_DIR = BASE_DIR / "data"
 RAW_DIR = DATA_DIR / "raw"
@@ -444,7 +444,7 @@ def city_regions(comuni: dict, city: str) -> set[str]:
 def load_manual() -> list[dict]:
     """Le 26 sale già coperte: slug e coordinate restano quelli di config.py."""
     records = []
-    for slug, info in CINEMA_LOCATIONS.items():
+    for slug, info in MANUAL_CINEMA_LOCATIONS.items():
         city = info["city"]
         province = PROVINCE_BY_CITY.get(normalize_text(city), "")
         records.append(
