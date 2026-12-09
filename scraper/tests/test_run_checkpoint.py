@@ -218,3 +218,100 @@ def test_new_run_ignores_the_previous_days_checkpoints(isolated_run, monkeypatch
     assert state["complete"] is True
     assert state["completed"] == ["sala-a", "sala-b"]
     assert state["pending"] == []
+
+
+def test_filtered_chain_run_keeps_final_json_and_writes_partial_outputs(isolated_run, monkeypatch):
+    """P0: una run per catena non deve sovrascrivere il palinsesto completo.
+
+    Scenario: la catena ha due sale su trenta. `main()` esce 1, i quattro JSON
+    finali restano byte-identici a prima e i quattro parziali finiscono in
+    RUN_DIR/partial, con lo stato `partial` che lascia riprendere le sale fatte.
+    """
+    sala_a = FakeConnector("thespace-perugia", "The Space Cinema Perugia", films=[_film("Zeta")])
+    sala_b = FakeConnector("thespace-mestre", "The Space Cinema Mestre", films=[_film("Alfa")])
+    chiamate: list[tuple[str | None, str | None]] = []
+
+    def connectors_for(region=None, chain=None):
+        chiamate.append((region, chain))
+        return [sala_a, sala_b]
+
+    monkeypatch.setattr(main_module, "connectors_for", connectors_for)
+    finali = [
+        main_module.MOVIES_JSON,
+        main_module.FILMS_JSON,
+        main_module.SHOWINGS_JSON,
+        main_module.CINEMAS_JSON,
+    ]
+    sentinelle = {path.name: f'{{"sentinella": "{path.name}"}}'.encode() for path in finali}
+    for path in finali:
+        path.write_bytes(sentinelle[path.name])
+
+    exit_code = main_module.main(["--once", "--only-chain", "The Space Cinema"])
+
+    assert exit_code == 1
+    assert chiamate == [(None, "The Space Cinema")]
+    assert {path.name: path.read_bytes() for path in finali} == sentinelle
+    partial_dir = main_module.RUN_DIR / "partial"
+    assert partial_dir.is_dir()
+    for nome in sentinelle:
+        assert (partial_dir / nome).is_file()
+    parziale = json.loads((partial_dir / "movies.json").read_text(encoding="utf-8"))
+    assert sorted(film["title"] for film in parziale["films"]) == ["Alfa", "Zeta"]
+    state = _read_state()
+    assert state["complete"] is False
+    assert state["reason"] == "partial"
+    assert state["completed"] == ["thespace-perugia", "thespace-mestre"]
+
+
+def test_empty_selection_exits_one_without_creating_any_file(isolated_run, monkeypatch):
+    """Selezione vuota: nessuna run, nessun JSON finale e nessuno stato da riprendere."""
+    monkeypatch.setattr(main_module, "connectors_for", lambda region=None, chain=None: [])
+
+    exit_code = main_module.main(["--once", "--only-region", "Marte"])
+
+    assert exit_code == 1
+    assert not main_module.RUN_DIR.exists()
+    for path in (
+        main_module.MOVIES_JSON,
+        main_module.FILMS_JSON,
+        main_module.SHOWINGS_JSON,
+        main_module.CINEMAS_JSON,
+    ):
+        assert not path.exists()
+
+
+class ConnectorRotto(FakeConnector):
+    """Connettore che fallisce sempre: serve a misurare l'attesa del retry."""
+
+    def scrape(self, today, dates=None):
+        self.calls += 1
+        raise RuntimeError("CDN irraggiungibile")
+
+
+def test_budget_caps_retry_wait_and_calls_scrape_once(isolated_run, monkeypatch):
+    """P1: il retry non può sforare il budget con lo sleep fisso di RETRY_DELAY.
+
+    Con tetto di 10 secondi e la sala già fallita, l'orologio finto deve avanzare
+    al massimo del residuo (10s), non di RETRY_DELAY (300s): allo scadere la run
+    chiude come `budget_exhausted` senza ritentare la sala.
+    """
+    rotta = ConnectorRotto("sala-rotta", "Sala Rotta")
+    monkeypatch.setattr(main_module, "connectors_for", lambda region=None, chain=None: [rotta])
+    # Nessuna cache reale per la sala: il fallback non deve nascondere il retry.
+    monkeypatch.setattr(main_module, "_load_cache", lambda slug: None)
+    adesso = [0.0]
+    sospensioni: list[float] = []
+
+    def orologio_avanzato(secondi: float) -> None:
+        sospensioni.append(secondi)
+        adesso[0] += secondi
+
+    monkeypatch.setattr(main_module.time, "monotonic", lambda: adesso[0])
+    monkeypatch.setattr(main_module.time, "sleep", orologio_avanzato)
+
+    summary = main_module.run_scraper(budget_seconds=10.0)
+
+    assert summary.budget_exhausted is True
+    assert rotta.calls == 1
+    assert adesso[0] <= 10.0
+    assert sospensioni == [10.0]
