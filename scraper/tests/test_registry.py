@@ -11,7 +11,7 @@ import pytest
 
 from scraper.config import CINEMA_LOCATIONS
 from scraper.tools import ingest_cinemas as ingest
-from scraper.tools.registry_data import MATCH_SCORE_UNIQUE_MIN
+from scraper.tools.registry_data import MATCH_SCORE_UNIQUE_MIN, _chain_from_name
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 MASTER = BASE_DIR / "data" / "cinemas_master.json"
@@ -146,6 +146,18 @@ def test_covered_count_is_exactly_twenty_six():
     covered = [entry for entry in CINEMAS if entry["status"] == "covered"]
     assert len(covered) == ingest.COVERED_COUNT
     assert {entry["source"] for entry in covered} == {"manual"}
+
+
+def test_chain_detection_matches_whole_words_only():
+    assert _chain_from_name("UCI Cinemas Perugia") == "UCI Cinemas"
+    assert _chain_from_name("The Space Cinema Terni") == "The Space Cinema"
+    assert _chain_from_name("Cityplex Politeama Lucioli") is None
+
+
+def test_lucioli_cinema_is_not_marked_as_uci_chain():
+    lucioli = BY_SLUG["politeama-lucioli"]
+    assert lucioli.get("chain") is None
+    assert BY_SLUG["uci-perugia"].get("chain") == "UCI Cinemas"
 
 
 def test_counts_and_by_region_match_the_metadata():

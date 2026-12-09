@@ -467,8 +467,17 @@ def load_manual() -> list[dict]:
 
 
 def _chain_from_name(name: str) -> str | None:
-    normalized = normalize_text(name)
+    """Catena dichiarata dal nome, solo su parole intere.
+
+    Il confronto per sottostringa marcava «Cityplex Politeama Lucioli» come UCI
+    (l-UCI-oli) e avrebbe mandato la sala al connettore sbagliato nei filtri per
+    catena: qui il nome è già normalizzato in token e la keyword deve combaciare
+    con una sequenza intera di token.
+    """
+    tokens = normalize_text(name).split()
     for keyword, chain in CHAIN_KEYWORDS.items():
-        if keyword in normalized:
+        keyword_tokens = keyword.split()
+        width = len(keyword_tokens)
+        if any(tokens[index : index + width] == keyword_tokens for index in range(len(tokens) - width + 1)):
             return chain
     return None
