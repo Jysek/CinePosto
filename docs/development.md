@@ -1,7 +1,9 @@
 # Guida allo sviluppo
 
-> Verificato su `8c2971b` (`2026-12-05`): canarino live (`make canary`) e conteggi allineati
-> (114 backend, 555 scraper, 32 test app).
+> Verificato su `1254f1f` (`2026-12-09`): registro a 30 coperte e conteggi allineati
+> (133 backend, 684 scraper, 71 test app).
+> Precedente: `8c2971b` (`2026-12-05`): canarino live e conteggi allineati (114 backend, 555
+> scraper, 32 test app).
 > Precedente: `a7878fc` (`2026-12-05`): conteggi allineati (114 backend, 471 scraper di
 > cui 1 `xfail`, 32 test app).
 > Precedente: `8d8323a` (`2026-12-02`): conteggi allineati (114 backend, 471 scraper di
@@ -218,7 +220,7 @@ EXPO_PUBLIC_API_BASE="http://<IP-LAN>:8000/api/v1" npx expo start
 - **Web**: apri `http://localhost:8081` (o premi `w`).
 - **Telefono**: Expo Go → scansiona il QR (telefono e backend sulla stessa Wi-Fi).
 - **Build web statica**: `npx expo export --platform web` → `dist/`.
-- **Test dei componenti**: `npm test` (Jest + React Native Testing Library) — 32 test su
+- **Test dei componenti**: `npm test` (Jest + React Native Testing Library) - 71 test su
   griglia, ricerca, `CinemaBadge`, `CinemaFilterSheet` e HTML della mappa.
 - **Smoke E2E**: `npx expo export --platform web` e poi `npx playwright test` — 12 test
   sull'export web (project `mobile` 390×844 e `desktop` 1280×800). La prima volta serve

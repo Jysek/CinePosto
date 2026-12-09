@@ -799,3 +799,22 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   `react-native-screens` 4.31.0. Il job `App (Expo web)` era rosso sul solo controllo
   versioni; test Jest (71), export web e `expo-doctor` 20/20 verdi da `npm ci` pulito.
   Commit `chore(app)` dedicato; CI ufficiale da verificare sul push.
+
+- **2026-12-09** — ciclo `v1-scraper-nazionale` (passi 1-14). Nuovo
+  `scraper/scraper/registry.py`: legge `cinemas_master.json`, espone `covered_cinemas()` e
+  `connectors_for(region|chain)`, e tiene l'unica tabella slug → factory; `main.py` non ha più
+  la lista dei 26 connettori. `CINEMA_LOCATIONS` deriva dal registro con
+  `MANUAL_CINEMA_LOCATIONS` come fallback (26 valori identici). CLI `--list`, `--only-region`,
+  `--only-chain`, `--budget-seconds`; ogni sala scrive un checkpoint in `output/.run/` e una run
+  interrotta riprende dalle mancanti (`run_state.py`); una run fermata dal budget esce 0 senza
+  toccare i quattro JSON finali. Rate limit condiviso di 1 req/s per host (`HostRateLimiter`),
+  The Space e UCI parametrizzati per sala. Censimento una tantum di 50 home a 1 req/s con UA del
+  progetto: 0 `403`, 4 `404` registrati, 5 piattaforme candidate; due connettori Creaweb/Webtic
+  nuovi (Regno del Cinema e Notorious) con fixture e test. Registro a **30 coperte** (26 manuali
+  + 4 di piattaforma: Moretto, Oz, Cagliari, Rovigo), canarino offline a 30 voci (28 con
+  conteggio), `--check` verde. `make canary` non eseguito (live, non autorizzato) e nessuna run
+  completa `make scrape`. Gate: ruff check/format, 689 test scraper, `ingest_cinemas --check`;
+  equivalenti locali di `make lint`/`make test-scraper` perché Docker non è disponibile nella
+  sessione. Aggiornati `docs/scraper/architecture.md`, `copertura.md`, `piattaforme.md`, le
+  schede dei due connettori, `docs/index.md`, i conteggi di `AGENTS.md`/README/development e
+  `docs/problemi-aperti.md` (tre P2 nuovi).

@@ -69,11 +69,6 @@ coerenza col contratto). Non bloccano; il dettaglio è nei referti di sessione.
   `app/src/constants/__tests__/legal.test.js:118`: le regex su geolocalizzazione, posizione,
   preferiti e «30 giorni» non girano sui tre file `docs/legal/*.md`, quindi una frase falsa
   reintrodotta solo nella copia resta verde. Fix: applicare le stesse regex alle copie.
-- **Conteggio test stantio in `docs/app/overview.md`** — righe 6 e 342 dicono «64 test (+1 todo)»,
-  ma l'ultimo gate è 71 (`docs/stato-e-diario.md:765`) e il `test.todo` non esiste più
-  (`docs/app/overview.md:349`). Fix: 71 e rimuovere la frase sul todo.
-- **Conteggio test stantio in `AGENTS.md`** — riga 32 dice «Test app (32)», l'ultimo gate è 71
-  (`docs/stato-e-diario.md:765`). Fix: allineare il numero.
 - **Intestazioni di verifica ferme** — `docs/problemi-aperti.md:3` (`8c2971b`),
   `docs/briefs/v1-legal-prodotto/plan-brief.md:3` e `plan.md:3` (`d82b111`),
   `docs/release-v1.md:3` (`d82b111`) sono state modificate nei commit del ciclo ma dichiarano il
@@ -175,3 +170,27 @@ Il parser legge il markup reale delle date (`h3` + `.views-field-nothing` + `dc:
 ### Ed Lewis: la fonte comunale è paginata ma il tetto lascia fuori gli eventi oltre la quinta pagina
 **Dove**: `scraper/scraper/connectors/cinema_ed_lewis.py:172` (`collect_ed_lewis_events`) · **Prova**: sonde del `2026-12-05` → `GET https://comune.montone.pg.it/eventi` 200 con `total="207"` e `load-url="https://comune.montone.pg.it/menu/2619123/carica"`; `GET …/carica?page=2` 200 JSON `{"data": [6 eventi]}`, `meta.last_page=35`, 0 eventi in comune con la pagina 1 · **Data**: `2026-12-05`
 Il parametro `page` è rispettato: il connettore legge fino a `ED_LEWIS_MAX_PAGES=5` pagine / `ED_LEWIS_MAX_EVENTS=30` eventi, deduplica per `id` e tiene la pagina 1 se una successiva fallisce. Resta il limite reale: la fonte è un elenco di **eventi comunali** (non una programmazione cinematografica) con 207 eventi in 35 pagine, quindi un evento della sala oltre la quinta pagina resta fuori e gli eventi misti richiedono filtro. Se la sala pubblica con regolarità su un canale dedicato, valutare una fonte più diretta.
+
+### P2 del ciclo scraper nazionale (2026-12-09)
+
+- **Quattro `website` del registro rispondono 404** — `scraper/data/cinemas_master.json`:
+  `cinema-teatro-nuovo-varese` (`https://www.filmstudio90.it/cinema-teatro-nuovo-varese/`),
+  `arena-4-palme-bari` (`https://www.multicinemagalleria.it/arena-4-palme-2/`),
+  `cinema-centrale-viareggio` (`http://www.viareggiocinema.com/cinema-centrale/`) e
+  `giometti-cinema-pesaro-pesaro` (`https://www.ucicinemas.it/uci_pesaro/index.php/`).
+  **Prova**: `scraper/data/platform_census.json` → i quattro campioni hanno `"status": 404`;
+  tabella in `docs/scraper/piattaforme.md` §Falsi positivi. **Data**: `2026-12-09`. Le prime tre
+  sono `pending` e non bloccano la run; la quarta è una sala `pending` con un dominio che non la
+  serve più. Fix: rivalutare gli URL al prossimo giro di registro.
+- **`main.py` è a 615 righe, sopra la soglia di 400** — `scraper/scraper/main.py` contiene ancora
+  dedup, fusione per Wikidata, delta e scrittura output; il blocco stato/checkpoint è già stato
+  estratto in `run_state.py`. **Prova**: `(Get-Content scraper/scraper/main.py).Count` = 615;
+  `AGENTS.md` §Qualità strutturale («oltre 400 righe si spezza»). **Data**: `2026-12-09`. Fix:
+  estrarre in un modulo `dedup.py`/`merge.py` con i test già esistenti, senza cambiare il
+  comportamento.
+- **`NOTICE` parla ancora di sole sale dell'Umbria** — `NOTICE:27-29` dice «siti pubblici delle
+  singole sale dell'Umbria», mentre il registro copre 30 sale in Umbria, Lombardia, Sardegna e
+  Veneto. **Prova**: `scraper/data/cinemas_master.json` → `meta.counts.covered=30` e
+  `meta.platform_covered` con le 4 sale fuori Umbria. **Data**: `2026-12-09`. Il file è protetto
+  da `AGENTS.md` («si modifica solo su richiesta esplicita»): la modifica va chiesta all'utente,
+  non fatta in autonomia. Fix: estendere la frase alle sale del registro nazionale.

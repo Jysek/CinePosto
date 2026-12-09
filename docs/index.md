@@ -15,7 +15,7 @@ Nessuna registrazione utente.
 | L'agente che deve fare una modifica | `stato-e-diario.md` (dove siamo) → `problemi-aperti.md` (cosa è rotto) → il capitolo dell'area che tocchi |
 | Nuovo nel progetto | `product.md` (cosa deve diventare) → `panoramica.md` → `development-windows.md` (oppure `development.md`) |
 | Devi pianificare o riprendere un lavoro | `release-v1.md` (sprint e ordine) → `briefs/PROMPTS.md` (prompt pronti) |
-| Devi lavorare sullo scraper | `scraper/architecture.md` → `scraper/copertura.md` → `scraper/connettori/README.md` |
+| Devi lavorare sullo scraper | `scraper/architecture.md` → `scraper/copertura.md` → `scraper/piattaforme.md` → `scraper/connettori/README.md` |
 | Devi lavorare sul backend | `backend/architecture.md` → `backend/schema-mapping.md` → `backend/api.md` |
 | Devi lavorare sull'app | `app/overview.md` |
 | Devi mettere in produzione | `deploy.md` |

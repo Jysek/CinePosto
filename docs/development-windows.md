@@ -102,8 +102,8 @@ Con `make` (scorciatoia) o con il comando `docker compose` equivalente: sono la 
 | Log del backend | `make logs` | `docker compose logs -f backend` |
 | Stato container | `make ps` | `docker compose ps` |
 | Test backend (133) | `make test` | `docker compose run --rm backend python -m pytest tests/ -q` |
-| Test scraper (506) | `make test-scraper` | `docker compose run --rm scraper python -m pytest tests/ -q` |
-| Test entrypoint job (7) | `make deploy-test` | `docker compose run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q` |
+| Test scraper (684) | `make test-scraper` | `docker compose run --rm scraper python -m pytest tests/ -q` |
+| Test entrypoint job (8) | `make deploy-test` | `docker compose run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q` |
 | Lint (ruff check + format) | `make lint` | `ruff check` e `ruff format --check` su backend, scraper e deploy (6 comandi, vedi il target `lint` nel `Makefile`) |
 | Messaggi di console ASCII | `make check-console` | controlla che `Makefile`, `dev.cmd` e `scripts/*.sh` stampino solo ASCII (vedi §9) |
 | Seed del DB | `make seed` | `docker compose run --rm backend python -m app.seed_from_json` |

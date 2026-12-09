@@ -3,8 +3,8 @@
 > Verificato su `main` (`b2d41bd`) il `2026-12-08`: 26 sale, di cui 23 con logo e 3 a
 > iniziali; filtro cinema a bottom sheet, hero al 38% (tetto 420 px), marker della mappa
 > da 36 px con `object-fit: cover`; pagine legali (privacy, termini, note) raggiungibili
-> dal footer della home; 64 test app (Jest + React Native Testing Library, più 1 todo
-> sull'email di contatto) e 14 smoke Playwright (13 eseguiti + 1 skip previsto). La storia
+> dal footer della home; 71 test app (Jest + React Native Testing Library) e 14 smoke
+> Playwright (13 eseguiti + 1 skip previsto). La storia
 > del file sta in `docs/stato-e-diario.md`.
 
 App mobile/web di CinePosto: mostra i film in programmazione nei cinema dell'Umbria,
@@ -339,14 +339,14 @@ Due comandi coprono i regressi dell'app.
 
 ```bash
 cd app
-npm test                          # Jest + React Native Testing Library: 64 test (+1 todo)
+npm test                          # Jest + React Native Testing Library: 71 test
 npx expo export --platform web    # export necessario prima degli E2E
 npx playwright test               # smoke sull'export web: 14 test (7 per project; 1 skip totale)
 ```
 
 `npm test` esegue i test di componente (griglia, ricerca senza accenti, `CinemaBadge`,
 `CinemaFilterSheet`, HTML della mappa, registro dei loghi) più i contenuti legali e la schermata
-legale; c'è anche un `test.todo` che si attiva quando il contatto smette di essere il segnaposto.
+legale.
 `npx playwright test` apre l'export statico a 390×844 (project `mobile`) e 1280×800 (project
 `desktop`); dei 14 test complessivi 13 girano e 1 è saltato, il controllo della piega nel project `desktop`
 (la piega interessa solo il telefono). Le fixture
