@@ -11,6 +11,8 @@ scraper/output/cache/
 scraper/output/history/
 # Stato delle run interrotte (checkpoint per sala): runtime, non storia del repo.
 scraper/output/.run/
+# HTML grezzi del censimento piattaforme: staging locale, si committa il report e le fixture scelte.
+scraper/output/census/
 scraper/scraper.log
 
 # Cloudflare worker

@@ -1,0 +1,5988 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "access_date": "2026-12-09",
+    "generated_at": "2026-12-09T20:09:20.493284+01:00",
+    "user_agent": "CinePosto/1.0 (+https://github.com/Jysek/CinePosto; 55837328+Jysek@users.noreply.github.com)",
+    "request_interval_seconds": 1.0,
+    "sample_size": 50,
+    "requests": 50,
+    "strategy": "campione deterministico pesato sui domini: una sala per dominio condiviso, poi fino a tre sale per i domini con piu' cinema; social e aggregatori noti esclusi"
+  },
+  "samples": [
+    {
+      "slug": "the-space-cinema-bologna",
+      "name": "The Space Cinema",
+      "region": "Emilia-Romagna",
+      "domain": "thespacecinema.it",
+      "url": "https://www.thespacecinema.it/al-cinema/bologna",
+      "status": 200,
+      "final_url": "https://www.thespacecinema.it/cinema/bologna/al-cinema",
+      "bytes": 167693,
+      "sha256": "859eeba4f885096f02418f22494a385b73474227cfe2376db223ea5e6de5c05c",
+      "fixture": "the-space-cinema-bologna.html",
+      "error": null,
+      "signals": {
+        "title": "The Space Bologna | Film e Orari | Al Cinema",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": true,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": [
+          "google.com"
+        ]
+      }
+    },
+    {
+      "slug": "ciak-roma",
+      "name": "Ciak",
+      "region": "Lazio",
+      "domain": "ucicinemas.it",
+      "url": "https://www.ucicinemas.it/cinema/lazio/roma/uci-cinemas-porta-di-roma-roma/",
+      "status": 200,
+      "final_url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
+      "bytes": 210220,
+      "sha256": "30965b0fb4022500e54ed55a3a6f98f3018c5f205681486d18c2a7dbd5f627a6",
+      "fixture": "ciak-roma.html",
+      "error": null,
+      "signals": {
+        "title": "UCI Cinemas | UCI Cinemas Porta di Roma | Roma",
+        "generator": null,
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": true,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "webtic.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "arena-puccini-bologna",
+      "name": "Arena Puccini",
+      "region": "Emilia-Romagna",
+      "domain": "cinetecadibologna.it",
+      "url": "https://cinetecadibologna.it/luogo/arena-puccini/",
+      "status": 200,
+      "final_url": "https://cinetecadibologna.it/luogo/arena-puccini/",
+      "bytes": 136690,
+      "sha256": "6f608486abf92211735000af6d42e1358a7e29d6505c8d49d12b0e464b3bcd43",
+      "fixture": "arena-puccini-bologna.html",
+      "error": null,
+      "signals": {
+        "title": "Arena Puccini all’Ippodromo – Cineteca di Bologna",
+        "generator": null,
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": [
+          "googletagmanager.com"
+        ]
+      }
+    },
+    {
+      "slug": "cinema-multiplex-giometti-jesi",
+      "name": "Cinema Multiplex Giometti",
+      "region": "Marche",
+      "domain": "giomettirealestatecinema.it",
+      "url": "https://www.giomettirealestatecinema.it/cinema/multiplex-jesi/programmazione",
+      "status": 200,
+      "final_url": "https://www.giomettirealestatecinema.it/cinema/multiplex-jesi/programmazione",
+      "bytes": 113499,
+      "sha256": "de3e3ae76fb98ca24a9a12497eb228e3b9b730626705e304992ac1e8a1542553",
+      "fixture": "cinema-multiplex-giometti-jesi.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema Multiplex Jesi - Jesi | Programmazione settimanale",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": true,
+        "ticketing": [],
+        "iframe_hosts": [
+          "google.com",
+          "googletagmanager.com"
+        ]
+      }
+    },
+    {
+      "slug": "cinema-moretto-brescia",
+      "name": "Cinema Moretto",
+      "region": "Lombardia",
+      "domain": "ilregnodelcinema.com",
+      "url": "https://www.ilregnodelcinema.com/moretto/",
+      "status": 200,
+      "final_url": "https://www.ilregnodelcinema.com/moretto/",
+      "bytes": 65018,
+      "sha256": "beeab3dce0d1019947722e2c6402d7f935fc38af86aa0b1ac93223ef2d77c330",
+      "fixture": "cinema-moretto-brescia.html",
+      "error": null,
+      "signals": {
+        "title": "Il Regno del Cinema",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": true,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "notorious-cinemas-cagliari-cagliari",
+      "name": "Notorious Cinemas Cagliari",
+      "region": "Sardegna",
+      "domain": "notoriouscinemas.it",
+      "url": "https://www.notoriouscinemas.it/cagliari/index.php",
+      "status": 200,
+      "final_url": "https://www.notoriouscinemas.it/cagliari/index.php",
+      "bytes": 65052,
+      "sha256": "2ba22220b1c11243546e239c75a23ca55439f39312f6aadf6af3542b28fb03e8",
+      "fixture": "notorious-cinemas-cagliari-cagliari.html",
+      "error": null,
+      "signals": {
+        "title": "Notorious Cinemas",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": true,
+        "ticketing": [
+          "webtic.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "cinelandia-arosio",
+      "name": "Cinelandia",
+      "region": "Lombardia",
+      "domain": "cinelandia.it",
+      "url": "https://www.cinelandia.it/",
+      "status": 200,
+      "final_url": "https://www.cinelandia.it/",
+      "bytes": 136973,
+      "sha256": "93ced87e438a6d559d9239f4452cb56671f85bd40002ba34f88f410b2a61d6a4",
+      "fixture": "cinelandia-arosio.html",
+      "error": null,
+      "signals": {
+        "title": "Esperienza di intrattenimento unico a Cinelandia",
+        "generator": "WordPress 7.1.5",
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "cinema-europa-bologna",
+      "name": "Cinema Europa",
+      "region": "Emilia-Romagna",
+      "domain": "circuitocinemabologna.it",
+      "url": "https://www.circuitocinemabologna.it/sale/",
+      "status": 200,
+      "final_url": "https://www.circuitocinemabologna.it/sale/",
+      "bytes": 480471,
+      "sha256": "df9523237b2a34250aeaabc801c844e9b5910941831455a74fe6f080f0103575",
+      "fixture": "cinema-europa-bologna.html",
+      "error": null,
+      "signals": {
+        "title": "Sale - Circuito Cinema Bologna",
+        "generator": "WordPress 7.2",
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [
+          "18tickets.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "ciakcity-guardiagrele",
+      "name": "CiakCity",
+      "region": "Abruzzo",
+      "domain": "ciakcity.it",
+      "url": "https://www.ciakcity.it/",
+      "status": 200,
+      "final_url": "https://www.ciakcity.it/",
+      "bytes": 84316,
+      "sha256": "a8166238be572e4a29c8a7c094c484ce61cd978be6b2272a9a30bfce207a2bd0",
+      "fixture": "ciakcity-guardiagrele.html",
+      "error": null,
+      "signals": {
+        "title": "CiakCity",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": true,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "webtic.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "cinema-melies",
+      "name": "Nuovo Cinema Méliès",
+      "region": "Umbria",
+      "domain": "cinegatti.it",
+      "url": "https://www.cinegatti.it/sale/cinema-melies/",
+      "status": 200,
+      "final_url": "https://www.cinegatti.it/sale/cinema-melies/",
+      "bytes": 234360,
+      "sha256": "30df4bf2c0ce50b8405eb659ea315f1725e2965c5c81cfeae5835456f68cd0b4",
+      "fixture": "cinema-melies.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema Méliès | Cinegatti Cinema Perugia",
+        "generator": null,
+        "json_ld": true,
+        "screening_event": true,
+        "movie_schema": true,
+        "microdata": true,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": [
+          "google.com"
+        ]
+      }
+    },
+    {
+      "slug": "mariani-ravenna",
+      "name": "Mariani",
+      "region": "Emilia-Romagna",
+      "domain": "cinemaincentro.com",
+      "url": "https://www.cinemaincentro.com/Cinema-Mariani-Ravenna",
+      "status": 200,
+      "final_url": "https://www.cinemaincentro.com/Cinema-Mariani-Ravenna",
+      "bytes": 52436,
+      "sha256": "873d320564efbca26e1e9b3e2ea455f19547061143f7575e3f2da8dc5f9086ef",
+      "fixture": "mariani-ravenna.html",
+      "error": null,
+      "signals": {
+        "title": "Cinemaincentro - Cinema Mariani Ravenna",
+        "generator": null,
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "webtic.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "blue-torino-torino",
+      "name": "Blue Torino",
+      "region": "Piemonte",
+      "domain": "circuitograntorino.com",
+      "url": "https://www.circuitograntorino.com/",
+      "status": 200,
+      "final_url": "https://www.circuitograntorino.com/",
+      "bytes": 109861,
+      "sha256": "39b19663e79bf74380809df61ee107d16f1e9db58af4cc31c3a02380f714324d",
+      "fixture": "blue-torino-torino.html",
+      "error": null,
+      "signals": {
+        "title": "Circuito Gran Torino - Dove il cinema è ancora un rito.",
+        "generator": "Site Kit by Google 1.193.0",
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "atlantic-roma",
+      "name": "Atlantic",
+      "region": "Lazio",
+      "domain": "ferrerocinemas.it",
+      "url": "https://www.ferrerocinemas.it/index.php?id_menu=37",
+      "status": 200,
+      "final_url": "https://www.ferrerocinemas.it/generic/landing.php",
+      "bytes": 36042,
+      "sha256": "6028419c4eb264a59d47b71188a8e62efe6508aea85b70b67a2f464bca0003fc",
+      "fixture": "atlantic-roma.html",
+      "error": null,
+      "signals": {
+        "title": "Massimo Ferrero Cinemas",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "webtic.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "cinema-multiplex-arca-spoltore",
+      "name": "Cinema Multiplex Arca",
+      "region": "Abruzzo",
+      "domain": "multicinema.it",
+      "url": "https://multicinema.it/Programmazione?cinema=arca",
+      "status": 200,
+      "final_url": "https://multicinema.it/Programmazione?cinema=arca",
+      "bytes": 98278,
+      "sha256": "8fa3548fe351552da340dc0c4600efb3b0bf1945d303703290f4c9d8b74645e4",
+      "fixture": "cinema-multiplex-arca-spoltore.html",
+      "error": null,
+      "signals": {
+        "title": "Programmazione ARCA MULTIPLEX Pescara",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "18tickets.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "cinema-araldo-novara",
+      "name": "Cinema Araldo",
+      "region": "Piemonte",
+      "domain": "novaracinema.it",
+      "url": "https://www.novaracinema.it/cinema/araldo",
+      "status": 200,
+      "final_url": "https://www.novaracinema.it/cinema/araldo",
+      "bytes": 62089,
+      "sha256": "3b1de5108cf12368b535bc39066cbc7eb83d63d893bd487123a3a7a782e8668e",
+      "fixture": "cinema-araldo-novara.html",
+      "error": null,
+      "signals": {
+        "title": "Araldo | Novara Cinema",
+        "generator": "Drupal 7 (https://www.drupal.org)",
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "webtic.it"
+        ],
+        "iframe_hosts": [
+          "google.com"
+        ]
+      }
+    },
+    {
+      "slug": "cineteatro-circus-pescara",
+      "name": "Cineteatro Circus",
+      "region": "Abruzzo",
+      "domain": "pescaracityplex.it",
+      "url": "https://www.pescaracityplex.it/",
+      "status": 200,
+      "final_url": "https://pescaracityplex.it/",
+      "bytes": 139667,
+      "sha256": "b6c893adb8da694f4acc1ff429ef963b436bd089d3ab5a6ea2d2825186193909",
+      "fixture": "cineteatro-circus-pescara.html",
+      "error": null,
+      "signals": {
+        "title": "Pescara Cityplex",
+        "generator": "WordPress 6.8.13",
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "anteo-citylife-milano",
+      "name": "Anteo CityLife",
+      "region": "Lombardia",
+      "domain": "spaziocinema.info",
+      "url": "https://www.spaziocinema.info/",
+      "status": 200,
+      "final_url": "https://www.spaziocinema.info/",
+      "bytes": 92790,
+      "sha256": "a7fd6d6e865e2647bfc064d7bf0f4b73d89aeb04a189319b0c9913de9a55e34e",
+      "fixture": "anteo-citylife-milano.html",
+      "error": null,
+      "signals": {
+        "title": "Spazio Cinema Milano | Eventi e Titoli in Programmazione | Anteo",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "18tickets.it"
+        ],
+        "iframe_hosts": [
+          "googletagmanager.com"
+        ]
+      }
+    },
+    {
+      "slug": "ariston-palermo",
+      "name": "Ariston",
+      "region": "Sicilia",
+      "domain": "arlecchinoariston.it",
+      "url": "http://www.arlecchinoariston.it/",
+      "status": 200,
+      "final_url": "http://www.terzomillennio.info/",
+      "bytes": 52769,
+      "sha256": "b57df378c27d1c5fc287fc6fecc39f712b3c266d9fa6dc4a973d929b6c43a72d",
+      "fixture": "ariston-palermo.html",
+      "error": null,
+      "signals": {
+        "title": "Terzo millennio | Home",
+        "generator": "2018.1.1.386",
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "18tickets.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "cinema-astra-follonica",
+      "name": "Cinema Astra",
+      "region": "Toscana",
+      "domain": "cinemaastrafollonica.it",
+      "url": "https://www.cinemaastrafollonica.it",
+      "status": 200,
+      "final_url": "https://www.cinemaastrafollonica.it/",
+      "bytes": 58102,
+      "sha256": "d338c7093046449657a710ce80d76aea8e7e122dd04824af5fff88d966eef25c",
+      "fixture": "cinema-astra-follonica.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema Astra Follonica",
+        "generator": "WordPress 7.1.5",
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "multisala-politeama-clarici",
+      "name": "Multisala Politeama",
+      "region": "Umbria",
+      "domain": "cinemaclarici.it",
+      "url": "https://www.cinemaclarici.it",
+      "status": 200,
+      "final_url": "https://www.cinemaclarici.it/",
+      "bytes": 2645,
+      "sha256": "2abab281b83941a3f8ee61ed09a83c671bf49e3d051389e68620fced975aa7ae",
+      "fixture": "multisala-politeama-clarici.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema Clarici | Foligno",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "cinema-diamante-verona",
+      "name": "Cinema Diamante",
+      "region": "Veneto",
+      "domain": "cinemafiume.it",
+      "url": "https://cinemafiume.it/cinema/cinema-diamante/",
+      "status": 200,
+      "final_url": "https://cinemafiume.it/cinema/cinema-diamante/",
+      "bytes": 192808,
+      "sha256": "0a75113e19f3d783a73676469d77029743a1e40d29bda93a71745dbd43c4380b",
+      "fixture": "cinema-diamante-verona.html",
+      "error": null,
+      "signals": {
+        "title": "DIAMANTE - Cinema Fiume",
+        "generator": "WordPress 7.2",
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "multisala-corso-latina",
+      "name": "Multisala Corso",
+      "region": "Lazio",
+      "domain": "cinemalatina.it",
+      "url": "https://www.cinemalatina.it/multisala-corso.html",
+      "status": 200,
+      "final_url": "https://www.cinemalatina.it/multisala-corso.html",
+      "bytes": 38244,
+      "sha256": "2d4266e5d38eefbdab8ae797f51a6d0696da9654a0d7b5878bfe338c2a8980c8",
+      "fixture": "multisala-corso-latina.html",
+      "error": null,
+      "signals": {
+        "title": "Multisala Corso - Cinema Latina",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "arena-cinema-palma-trevignano-romano",
+      "name": "Arena Cinema Palma",
+      "region": "Lazio",
+      "domain": "cinemapalma.com",
+      "url": "https://www.cinemapalma.com/",
+      "status": 200,
+      "final_url": "https://www.cinemapalma.com/",
+      "bytes": 56659,
+      "sha256": "6a71d23405cd157b1ed872b9e5812cd91190aac9a57e1dbc0c0c03d90a297ca7",
+      "fixture": "arena-cinema-palma-trevignano-romano.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema Palma - Il cinema di Trevignano Romano",
+        "generator": null,
+        "json_ld": true,
+        "screening_event": true,
+        "movie_schema": true,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "webtic.it",
+          "mymovies.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "arena-verdi-san-vincenzo",
+      "name": "Arena Verdi",
+      "region": "Toscana",
+      "domain": "cinemateatroverdi.altervista.org",
+      "url": "http://www.cinemateatroverdi.altervista.org/",
+      "status": 200,
+      "final_url": "http://www.cinemateatroverdi.altervista.org/",
+      "bytes": 56714,
+      "sha256": "e55852454a63135c0738515e31335a901810ed0e4d3b05bdc70cebc75d1fb76d",
+      "fixture": "arena-verdi-san-vincenzo.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema Teatro Verdi",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": [
+          "facebook.com",
+          "googletagmanager.com"
+        ]
+      }
+    },
+    {
+      "slug": "moderno-cecina",
+      "name": "Moderno",
+      "region": "Toscana",
+      "domain": "cinematirrenocecina.biz",
+      "url": "https://cinematirrenocecina.biz/",
+      "status": 200,
+      "final_url": "https://cinematirrenocecina.biz/",
+      "bytes": 716165,
+      "sha256": "fe161640b8c3f4a8927f2ff98b612e572c2d265b24b0125d80fcc46e7d229d44",
+      "fixture": "moderno-cecina.html",
+      "error": null,
+      "signals": {
+        "title": "cinema cecina | cinema cecina- multisala",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "webtic.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "arcobaleno-filmcenter-milano",
+      "name": "Arcobaleno Filmcenter",
+      "region": "Lombardia",
+      "domain": "cinenauta.it",
+      "url": "http://cinenauta.it/arcobaleno/",
+      "status": 200,
+      "final_url": "https://cinenauta.it/",
+      "bytes": 86125,
+      "sha256": "8881141aeda7ccab71a4c54b932a3bd6ce9f15bc1e8456d882f700ff47fe5b71",
+      "fixture": "arcobaleno-filmcenter-milano.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema Ducale e Cinema Arcobaleno a Milano | CINENAUTA",
+        "generator": null,
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [
+          "webtic.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "auditorium-san-luigi-garbagnate-milanese",
+      "name": "Auditorium San Luigi",
+      "region": "Lombardia",
+      "domain": "cineteatrogarbagnate.it",
+      "url": "https://www.cineteatrogarbagnate.it/",
+      "status": 200,
+      "final_url": "https://www.cineteatrogarbagnate.it/",
+      "bytes": 26944,
+      "sha256": "f6d81365259c11cb68c94331cfae80fb27de80342a42997ee582312eb475b3e4",
+      "fixture": "auditorium-san-luigi-garbagnate-milanese.html",
+      "error": null,
+      "signals": {
+        "title": "Home",
+        "generator": "Joomla! - Open Source Content Management",
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "webtic.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "cineteca-milano-arlecchino-milano",
+      "name": "Cineteca Milano Arlecchino",
+      "region": "Lombardia",
+      "domain": "cinetecamilano.it",
+      "url": "https://www.cinetecamilano.it/",
+      "status": 200,
+      "final_url": "https://www.cinetecamilano.it/",
+      "bytes": 630322,
+      "sha256": "44da5b55734d54cffa4228ff20d128b58a61394ba344f005ab7dd13e115b2302",
+      "fixture": "cineteca-milano-arlecchino-milano.html",
+      "error": null,
+      "signals": {
+        "title": "Cineteca Milano: Conservazione e Cultura Cinematografica dal 1947",
+        "generator": "WordPress 7.1.5",
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [
+          "18tickets.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "4-fontane-roma",
+      "name": "4 Fontane",
+      "region": "Lazio",
+      "domain": "circuitocinema.com",
+      "url": "https://www.circuitocinema.com/cinema/quattro-fontane",
+      "status": 200,
+      "final_url": "https://www.circuitocinema.com/cinema/quattro-fontane/",
+      "bytes": 53717,
+      "sha256": "7887daac4918caf6bc1d886d9567d4d558c025b03a1bf45a1a6c1de6ac22cb47",
+      "fixture": "4-fontane-roma.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema 4 Fontane | Roma",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": true,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "18tickets.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "circuito-sul-mare-genova",
+      "name": "Circuito sul mare",
+      "region": "Liguria",
+      "domain": "circuitocinemagenova.com",
+      "url": "https://circuitocinemagenova.com/circuito-sul-mare/",
+      "status": 200,
+      "final_url": "https://circuitocinemagenova.com/circuito-sul-mare/",
+      "bytes": 118562,
+      "sha256": "f1243405a9ef7fdaac96ded179a23f6ebc361f48acf52c5213d8f1e49aacf39b",
+      "fixture": "circuito-sul-mare-genova.html",
+      "error": null,
+      "signals": {
+        "title": "Circuito Sul Mare – Circuito Cinema Genova",
+        "generator": "WordPress 7.1.5",
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [
+          "18tickets.it"
+        ],
+        "iframe_hosts": [
+          "maps.google.com"
+        ]
+      }
+    },
+    {
+      "slug": "metropolitan-palermo",
+      "name": "Metropolitan",
+      "region": "Sicilia",
+      "domain": "cityplexpalermo.it",
+      "url": "https://cityplexpalermo.it/",
+      "status": 200,
+      "final_url": "https://cityplexpalermo.it/",
+      "bytes": 29043,
+      "sha256": "a6a56a8af31b823feee14b89fd9b0fc6f20351fd4c9368e4b3b1866259da08ef",
+      "fixture": "metropolitan-palermo.html",
+      "error": null,
+      "signals": {
+        "title": "Cityplex Palermo – Metropolitan & Tiffany",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "18tickets.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "cinema-teatro-nuovo-varese",
+      "name": "Cinema Teatro Nuovo",
+      "region": "Lombardia",
+      "domain": "filmstudio90.it",
+      "url": "https://www.filmstudio90.it/cinema-teatro-nuovo-varese/",
+      "status": 404,
+      "final_url": "https://www.filmstudio90.it/cinema-teatro-nuovo-varese/",
+      "bytes": 76960,
+      "sha256": "827d46c746494fd613a12340278d2e021f3c8d9ca51c3b4b912fd68185afbe67",
+      "fixture": null,
+      "error": null
+    },
+    {
+      "slug": "cinema-astra-lucca",
+      "name": "Cinema Astra",
+      "region": "Toscana",
+      "domain": "luccacinema.it",
+      "url": "https://www.luccacinema.it/cinema-astra/",
+      "status": 200,
+      "final_url": "https://www.luccacinema.it/cinema-astra/",
+      "bytes": 40109,
+      "sha256": "0465609529441863b26f45d0362dc81725293e05013c5972b7317d2aa6c81558",
+      "fixture": "cinema-astra-lucca.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema Astra - Lucca Cinema",
+        "generator": "Site Kit by Google 1.192.0",
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "movie-planet-borgo-vercelli",
+      "name": "Movie Planet",
+      "region": "Piemonte",
+      "domain": "movieplanetgroup.it",
+      "url": "https://www.movieplanetgroup.it/mp_vercelli/index.php",
+      "status": 200,
+      "final_url": "https://www.movieplanetgroup.it/borgo-vercelli",
+      "bytes": 81539,
+      "sha256": "4b05789367f30746777f9f646770ebf585f1628e39c19d81c1998d6391fe357a",
+      "fixture": "movie-planet-borgo-vercelli.html",
+      "error": null,
+      "signals": {
+        "title": "Movie Planet Cinemas",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "webtic.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "arena-4-palme-bari",
+      "name": "Arena 4 Palme",
+      "region": "Puglia",
+      "domain": "multicinemagalleria.it",
+      "url": "https://www.multicinemagalleria.it/arena-4-palme-2/",
+      "status": 404,
+      "final_url": "https://www.multicinemagalleria.it/arena-4-palme-2/",
+      "bytes": 78321,
+      "sha256": "2c734887983fcd3cb71cd77cc54c0e35f0ceb30612605446162c6be14466bdc2",
+      "fixture": null,
+      "error": null
+    },
+    {
+      "slug": "cinema-europa-roma",
+      "name": "Cinema Europa",
+      "region": "Lazio",
+      "domain": "mycityplex.it",
+      "url": "https://www.mycityplex.it/europa/index.php",
+      "status": 200,
+      "final_url": "https://www.mycityplex.it/europa/index.php",
+      "bytes": 36364,
+      "sha256": "dee8ba3d297ca10341470c0fed7532aabb0d69b3a8a5781b6cb8c5afd2126efe",
+      "fixture": "cinema-europa-roma.html",
+      "error": null,
+      "signals": {
+        "title": "My Cityplex",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "alessandro-vii-siena",
+      "name": "Alessandro Vii",
+      "region": "Toscana",
+      "domain": "sienacinema.it",
+      "url": "https://www.sienacinema.it/cinema-alessandro-vii/",
+      "status": 200,
+      "final_url": "https://www.sienacinema.it/cinema-alessandro-vii/",
+      "bytes": 39784,
+      "sha256": "c1037d437c5112dcea01cc29e40bd485d22ebdeb67a3d26ea910abe6d71e298c",
+      "fixture": "alessandro-vii-siena.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema Alessandro VII - Siena Cinema",
+        "generator": "WordPress 4.0.38",
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": true,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": [
+          "maps.google.com"
+        ]
+      }
+    },
+    {
+      "slug": "centrale-viareggio",
+      "name": "Centrale",
+      "region": "Toscana",
+      "domain": "viareggiocinema.com",
+      "url": "http://www.viareggiocinema.com/cinema-centrale/",
+      "status": 404,
+      "final_url": "http://www.viareggiocinema.com/cinema-centrale/",
+      "bytes": 5161,
+      "sha256": "b1b72fcb5d7a83a00e5d8fd0f73d54a4f5b292f632f43dac385071ad6d1ba63a",
+      "fixture": null,
+      "error": null
+    },
+    {
+      "slug": "centrale-udine",
+      "name": "Centrale",
+      "region": "Friuli-Venezia Giulia",
+      "domain": "visionario.movie",
+      "url": "https://visionario.movie/",
+      "status": 200,
+      "final_url": "https://visionario.movie/",
+      "bytes": 84772,
+      "sha256": "529294be45755614bb04bd111a0d47af1bfa73ff273467d701a07f5cfa079e70",
+      "fixture": "centrale-udine.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema Visionario - Film Spettacoli Concerti Mostre a Udine",
+        "generator": null,
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "the-space-cinema-cerro-maggiore",
+      "name": "The Space Cinema",
+      "region": "Lombardia",
+      "domain": "thespacecinema.it",
+      "url": "https://www.thespacecinema.it/i-nostri-cinema/cerro-maggiore/al-cinema",
+      "status": 200,
+      "final_url": "https://www.thespacecinema.it/cinema/cerro-maggiore/al-cinema",
+      "bytes": 144055,
+      "sha256": "316fe5b3fdbe904b2bf5c74803dba635cfd1eb7516784ae290a36c846cd807d3",
+      "fixture": "the-space-cinema-cerro-maggiore.html",
+      "error": null,
+      "signals": {
+        "title": "The Space Cerro Maggiore | Film e Orari | Al Cinema",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": true,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": [
+          "google.com"
+        ]
+      }
+    },
+    {
+      "slug": "the-space-cinema-grosseto",
+      "name": "The Space Cinema",
+      "region": "Toscana",
+      "domain": "thespacecinema.it",
+      "url": "https://www.thespacecinema.it/i-nostri-cinema/grosseto/al-cinema",
+      "status": 200,
+      "final_url": "https://www.thespacecinema.it/cinema/grosseto/al-cinema",
+      "bytes": 144005,
+      "sha256": "4dd46f680d37bafd2841d349354e0b37c3b42af02c00eb09d4b3327581cf6c89",
+      "fixture": "the-space-cinema-grosseto.html",
+      "error": null,
+      "signals": {
+        "title": "The Space Grosseto | Film e Orari| Al Cinema",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": true,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": [
+          "google.com"
+        ]
+      }
+    },
+    {
+      "slug": "giometti-cinema-pesaro-pesaro",
+      "name": "Giometti Cinema Pesaro",
+      "region": "Marche",
+      "domain": "ucicinemas.it",
+      "url": "https://www.ucicinemas.it/uci_pesaro/index.php/",
+      "status": 404,
+      "final_url": "https://ucicinemas.it/uci_pesaro/index.php/",
+      "bytes": 50389,
+      "sha256": "641497be6154ceb11bc7d14516f56c65262a5fc057d9df37380194f97e23821c",
+      "fixture": null,
+      "error": null
+    },
+    {
+      "slug": "uci-cinemas-bolzano-bozen",
+      "name": "UCI Cinemas",
+      "region": "Trentino-Alto Adige",
+      "domain": "ucicinemas.it",
+      "url": "https://ucicinemas.it/cinema/uci-cinemas-bolzano",
+      "status": 200,
+      "final_url": "https://ucicinemas.it/cinema/uci-cinemas-bolzano",
+      "bytes": 154872,
+      "sha256": "28cd67f3b956588055c079f95eb9b4b3b27ff40b6d8be57278e86ad1cecd9e87",
+      "fixture": "uci-cinemas-bolzano-bozen.html",
+      "error": null,
+      "signals": {
+        "title": "UCI Cinemas | UCI Cinemas Bolzano",
+        "generator": null,
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": true,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [
+          "webtic.it"
+        ],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "bookshop-cineteca-di-bologna-bologna",
+      "name": "Bookshop Cineteca di Bologna",
+      "region": "Emilia-Romagna",
+      "domain": "cinetecadibologna.it",
+      "url": "https://cinetecadibologna.it/luogo/bookshop-della-cineteca-di-bologna/",
+      "status": 200,
+      "final_url": "https://cinetecadibologna.it/luogo/bookshop-della-cineteca-di-bologna/",
+      "bytes": 93955,
+      "sha256": "8a4e83523c2050dd2f24ee63115f04a0f9cb0441d39b4688bc2f3e8203cfef91",
+      "fixture": "bookshop-cineteca-di-bologna-bologna.html",
+      "error": null,
+      "signals": {
+        "title": "Bookshop della Cineteca di Bologna – Cineteca di Bologna",
+        "generator": null,
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": [
+          "googletagmanager.com"
+        ]
+      }
+    },
+    {
+      "slug": "cinema-modernissimo-bologna",
+      "name": "Cinema Modernissimo",
+      "region": "Emilia-Romagna",
+      "domain": "cinetecadibologna.it",
+      "url": "https://cinetecadibologna.it/luogo/cinema-modernissimo/",
+      "status": 200,
+      "final_url": "https://cinetecadibologna.it/luogo/cinema-modernissimo/",
+      "bytes": 256597,
+      "sha256": "bab34f410676fdcbb77c0bc0d232a0a7eb1baeb0aef14fd9ed28405dcc09f486",
+      "fixture": "cinema-modernissimo-bologna.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema Modernissimo – Cineteca di Bologna",
+        "generator": null,
+        "json_ld": true,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": true,
+        "html_schedule": false,
+        "ticketing": [
+          "18tickets.it"
+        ],
+        "iframe_hosts": [
+          "googletagmanager.com"
+        ]
+      }
+    },
+    {
+      "slug": "giometti-cinema-porto-santelpidio",
+      "name": "Giometti Cinema",
+      "region": "Marche",
+      "domain": "giomettirealestatecinema.it",
+      "url": "https://www.giomettirealestatecinema.it/",
+      "status": 200,
+      "final_url": "https://www.giomettirealestatecinema.it/",
+      "bytes": 10672,
+      "sha256": "8464bfa6ad0f90a55fbe90dd5e7890392e63da372c2ab7d7f1d76cf69e9bab78",
+      "fixture": "giometti-cinema-porto-santelpidio.html",
+      "error": null,
+      "signals": {
+        "title": "Giometti Real Estate & Cinema",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": [
+          "googletagmanager.com"
+        ]
+      }
+    },
+    {
+      "slug": "multiplex-giometti-ancona-ancona",
+      "name": "Multiplex Giometti Ancona",
+      "region": "Marche",
+      "domain": "giomettirealestatecinema.it",
+      "url": "https://www.giomettirealestatecinema.it/cinema/multiplex-ancona/programmazione",
+      "status": 200,
+      "final_url": "https://www.giomettirealestatecinema.it/cinema/multiplex-ancona/programmazione",
+      "bytes": 170406,
+      "sha256": "0fd44f20af0c6f14cd6683a753ce6185da578076765f7b3b361a7fa16172f57e",
+      "fixture": "multiplex-giometti-ancona-ancona.html",
+      "error": null,
+      "signals": {
+        "title": "Cinema Multiplex Giometti Ancona - Ancona | Programmazione settimanale",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": true,
+        "ticketing": [],
+        "iframe_hosts": [
+          "google.com",
+          "googletagmanager.com"
+        ]
+      }
+    },
+    {
+      "slug": "cinema-teatro-delfino-milano",
+      "name": "Cinema Teatro Delfino",
+      "region": "Lombardia",
+      "domain": "ilregnodelcinema.com",
+      "url": "https://www.ilregnodelcinema.com/eliseo/infocinema.php",
+      "status": 200,
+      "final_url": "https://www.ilregnodelcinema.com/generic/landing.php",
+      "bytes": 25995,
+      "sha256": "01f5d3d4ccd98fad85ef0515235c6b188763f467d5236ca2a9cc79fee658828b",
+      "fixture": "cinema-teatro-delfino-milano.html",
+      "error": null,
+      "signals": {
+        "title": "Il Regno del Cinema",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": false,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "multisala-oz-brescia",
+      "name": "Multisala Oz",
+      "region": "Lombardia",
+      "domain": "ilregnodelcinema.com",
+      "url": "https://www.ilregnodelcinema.com/multisalaoz/",
+      "status": 200,
+      "final_url": "https://www.ilregnodelcinema.com/multisalaoz/",
+      "bytes": 103054,
+      "sha256": "b051a51ffdb9a3ba725e441fb620a13e273a5b1df306d638722955088aad06c6",
+      "fixture": "multisala-oz-brescia.html",
+      "error": null,
+      "signals": {
+        "title": "Il Regno del Cinema",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": true,
+        "ticketing": [],
+        "iframe_hosts": []
+      }
+    },
+    {
+      "slug": "notorious-cinemas-rovigo-rovigo",
+      "name": "Notorious Cinemas - Rovigo",
+      "region": "Veneto",
+      "domain": "notoriouscinemas.it",
+      "url": "https://www.notoriouscinemas.it/rovigo/index.php",
+      "status": 200,
+      "final_url": "https://www.notoriouscinemas.it/rovigo/index.php",
+      "bytes": 63490,
+      "sha256": "6bb4fdf7e8438f4c6e841eba4321c0658a8c9e36f76fceaec0766baad64a40b3",
+      "fixture": "notorious-cinemas-rovigo-rovigo.html",
+      "error": null,
+      "signals": {
+        "title": "Notorious Cinemas",
+        "generator": null,
+        "json_ld": false,
+        "screening_event": false,
+        "movie_schema": false,
+        "microdata": false,
+        "wordpress": false,
+        "html_schedule": true,
+        "ticketing": [
+          "webtic.it"
+        ],
+        "iframe_hosts": []
+      }
+    }
+  ],
+  "platforms": [
+    {
+      "domain": "thespacecinema.it",
+      "registry_cinemas": 16,
+      "status": "candidata",
+      "sampled": [
+        "the-space-cinema-bologna",
+        "the-space-cinema-cerro-maggiore",
+        "the-space-cinema-grosseto"
+      ],
+      "http_ok": 3,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "movie_schema": 3
+      },
+      "ticketing": [],
+      "cinema_slugs": [
+        "the-space-cinema-bologna",
+        "the-space-cinema-cerro-maggiore",
+        "the-space-cinema-grosseto",
+        "the-space-cinema-montesilvano",
+        "the-space-cinema-napoli-napoli",
+        "the-space-cinema-odeon-milano",
+        "the-space-cinema-parma",
+        "the-space-cinema-quartucciu",
+        "the-space-cinema-roma",
+        "the-space-cinema-salerno-salerno",
+        "the-space-cinema-surbo",
+        "the-space-cinema-trieste",
+        "the-space-cinemas-lugagnano-di-sona",
+        "the-space-corciano",
+        "the-space-roma-moderno-roma",
+        "the-space-terni"
+      ]
+    },
+    {
+      "domain": "ucicinemas.it",
+      "registry_cinemas": 16,
+      "status": "candidata",
+      "sampled": [
+        "ciak-roma",
+        "giometti-cinema-pesaro-pesaro",
+        "uci-cinemas-bolzano-bozen"
+      ],
+      "http_ok": 2,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "movie_schema": 2,
+        "json_ld": 2
+      },
+      "ticketing": [
+        "webtic.it"
+      ],
+      "cinema_slugs": [
+        "ciak-roma",
+        "giometti-cinema-pesaro-pesaro",
+        "uci-cinemas-bolzano-bozen",
+        "uci-cinemas-certosa-milano",
+        "uci-cinemas-fiumara-genova",
+        "uci-cinemas-gloria-milano",
+        "uci-cinemas-megalo-chieti",
+        "uci-cinemas-orio-azzano-san-paolo",
+        "uci-cinemas-palermo-palermo",
+        "uci-cinemas-pioltello-pioltello",
+        "uci-cinemas-seven-gioia-del-colle-gioia-del-colle",
+        "uci-cinemas-showville-bari",
+        "uci-luxe-campi-bisenzio",
+        "uci-luxe-roma",
+        "uci-perugia",
+        "uci-torino"
+      ]
+    },
+    {
+      "domain": "cinetecadibologna.it",
+      "registry_cinemas": 5,
+      "status": "pending",
+      "sampled": [
+        "arena-puccini-bologna",
+        "bookshop-cineteca-di-bologna-bologna",
+        "cinema-modernissimo-bologna"
+      ],
+      "http_ok": 3,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "json_ld": 3,
+        "wordpress": 3
+      },
+      "ticketing": [
+        "18tickets.it"
+      ],
+      "cinema_slugs": [
+        "arena-puccini-bologna",
+        "bookshop-cineteca-di-bologna-bologna",
+        "cinema-modernissimo-bologna",
+        "lumiere-bologna",
+        "sala-cervi-bologna"
+      ]
+    },
+    {
+      "domain": "giomettirealestatecinema.it",
+      "registry_cinemas": 5,
+      "status": "candidata",
+      "sampled": [
+        "cinema-multiplex-giometti-jesi",
+        "giometti-cinema-porto-santelpidio",
+        "multiplex-giometti-ancona-ancona"
+      ],
+      "http_ok": 3,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-multiplex-giometti-jesi",
+        "giometti-cinema-porto-santelpidio",
+        "multiplex-giometti-ancona-ancona",
+        "multiplex-giometti-tolentino",
+        "multiplex-omnia-center-prato"
+      ]
+    },
+    {
+      "domain": "ilregnodelcinema.com",
+      "registry_cinemas": 5,
+      "status": "candidata",
+      "sampled": [
+        "cinema-moretto-brescia",
+        "cinema-teatro-delfino-milano",
+        "multisala-oz-brescia"
+      ],
+      "http_ok": 3,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-moretto-brescia",
+        "cinema-teatro-delfino-milano",
+        "multisala-oz-brescia",
+        "multisala-portanova-crema",
+        "sociale-brescia"
+      ]
+    },
+    {
+      "domain": "notoriouscinemas.it",
+      "registry_cinemas": 5,
+      "status": "candidata",
+      "sampled": [
+        "notorious-cinemas-cagliari-cagliari",
+        "notorious-cinemas-rovigo-rovigo"
+      ],
+      "http_ok": 2,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [
+        "webtic.it"
+      ],
+      "cinema_slugs": [
+        "notorious-cinemas-cagliari-cagliari",
+        "notorious-cinemas-rovigo-rovigo",
+        "notorius-cinemas-fiume-veneto",
+        "notorius-cinemas-gloria-milano",
+        "notorius-cinemas-sesto-san-giovanni"
+      ]
+    },
+    {
+      "domain": "cinelandia.it",
+      "registry_cinemas": 4,
+      "status": "sotto-soglia",
+      "sampled": [
+        "cinelandia-arosio"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "json_ld": 1,
+        "wordpress": 1
+      },
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinelandia-arosio",
+        "cinelandia-casale-monferrato",
+        "cinelandia-park-gallarate",
+        "multisala-fiamma-cuneo"
+      ]
+    },
+    {
+      "domain": "circuitocinemabologna.it",
+      "registry_cinemas": 4,
+      "status": "sotto-soglia",
+      "sampled": [
+        "cinema-europa-bologna"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "json_ld": 1,
+        "wordpress": 1
+      },
+      "ticketing": [
+        "18tickets.it"
+      ],
+      "cinema_slugs": [
+        "cinema-europa-bologna",
+        "odeon-bologna",
+        "rialto-studio-bologna",
+        "roma-dessai-bologna"
+      ]
+    },
+    {
+      "domain": "ciakcity.it",
+      "registry_cinemas": 3,
+      "status": "sotto-soglia",
+      "sampled": [
+        "ciakcity-guardiagrele"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "movie_schema": 1
+      },
+      "ticketing": [
+        "webtic.it"
+      ],
+      "cinema_slugs": [
+        "ciakcity-guardiagrele",
+        "ciakcity-lanciano-lanciano",
+        "ciakcity-rocca-san-giovanni"
+      ]
+    },
+    {
+      "domain": "cinegatti.it",
+      "registry_cinemas": 3,
+      "status": "sotto-soglia",
+      "sampled": [
+        "cinema-melies"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "screening_event": 1,
+        "movie_schema": 1,
+        "json_ld": 1,
+        "microdata": 1,
+        "wordpress": 1
+      },
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-melies",
+        "nuovo-cinema-carpine",
+        "sant-angelo-cinematografo"
+      ]
+    },
+    {
+      "domain": "cinemaincentro.com",
+      "registry_cinemas": 3,
+      "status": "sotto-soglia",
+      "sampled": [
+        "mariani-ravenna"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "json_ld": 1
+      },
+      "ticketing": [
+        "webtic.it"
+      ],
+      "cinema_slugs": [
+        "mariani-ravenna",
+        "sala-bcc-citta-e-cultura-imola",
+        "sarti-faenza"
+      ]
+    },
+    {
+      "domain": "circuitograntorino.com",
+      "registry_cinemas": 3,
+      "status": "sotto-soglia",
+      "sampled": [
+        "blue-torino-torino"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "json_ld": 1,
+        "wordpress": 1
+      },
+      "ticketing": [],
+      "cinema_slugs": [
+        "blue-torino-torino",
+        "classico-torino",
+        "greenwich-village-torino"
+      ]
+    },
+    {
+      "domain": "facebook.com",
+      "registry_cinemas": 3,
+      "status": "aggregatore/social",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-colombo-valentano",
+        "ferrari-sapri",
+        "tiziano-roma"
+      ]
+    },
+    {
+      "domain": "ferrerocinemas.it",
+      "registry_cinemas": 3,
+      "status": "sotto-soglia",
+      "sampled": [
+        "atlantic-roma"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [
+        "webtic.it"
+      ],
+      "cinema_slugs": [
+        "atlantic-roma",
+        "cinema-adriano-roma",
+        "royal-roma"
+      ]
+    },
+    {
+      "domain": "multicinema.it",
+      "registry_cinemas": 3,
+      "status": "sotto-soglia",
+      "sampled": [
+        "cinema-multiplex-arca-spoltore"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [
+        "18tickets.it"
+      ],
+      "cinema_slugs": [
+        "cinema-multiplex-arca-spoltore",
+        "multiplex-astra-avezzano",
+        "multiplex-universo-silvi"
+      ]
+    },
+    {
+      "domain": "novaracinema.it",
+      "registry_cinemas": 3,
+      "status": "sotto-soglia",
+      "sampled": [
+        "cinema-araldo-novara"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [
+        "webtic.it"
+      ],
+      "cinema_slugs": [
+        "cinema-araldo-novara",
+        "faraggiana-novara",
+        "vip-novara"
+      ]
+    },
+    {
+      "domain": "pescaracityplex.it",
+      "registry_cinemas": 3,
+      "status": "sotto-soglia",
+      "sampled": [
+        "cineteatro-circus-pescara"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "wordpress": 1
+      },
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-circus-pescara",
+        "cineteatro-massimo-pescara",
+        "cineteatro-s-andrea-pescara"
+      ]
+    },
+    {
+      "domain": "spaziocinema.info",
+      "registry_cinemas": 3,
+      "status": "sotto-soglia",
+      "sampled": [
+        "anteo-citylife-milano"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [
+        "18tickets.it"
+      ],
+      "cinema_slugs": [
+        "anteo-citylife-milano",
+        "anteo-palazzo-del-cinema-milano",
+        "anteo-spaziocinema-treviglio"
+      ]
+    },
+    {
+      "domain": "arlecchinoariston.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "ariston-palermo"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [
+        "18tickets.it"
+      ],
+      "cinema_slugs": [
+        "ariston-palermo",
+        "multisala-arclecchino-palermo"
+      ]
+    },
+    {
+      "domain": "cinemaastrafollonica.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "cinema-astra-follonica"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "wordpress": 1
+      },
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-astra-follonica",
+        "cinema-estivo-le-ferriere-follonica"
+      ]
+    },
+    {
+      "domain": "cinemaclarici.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "multisala-politeama-clarici"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-politeama-clarici",
+        "multisala-supercinema-clarici"
+      ]
+    },
+    {
+      "domain": "cinemafiume.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "cinema-diamante-verona"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "json_ld": 1,
+        "wordpress": 1
+      },
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-diamante-verona",
+        "fiume-verona"
+      ]
+    },
+    {
+      "domain": "cinemalatina.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "multisala-corso-latina"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-corso-latina",
+        "multisala-supercinema-2-0-latina"
+      ]
+    },
+    {
+      "domain": "cinemapalma.com",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "arena-cinema-palma-trevignano-romano"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "screening_event": 1,
+        "movie_schema": 1,
+        "json_ld": 1
+      },
+      "ticketing": [
+        "mymovies.it",
+        "webtic.it"
+      ],
+      "cinema_slugs": [
+        "arena-cinema-palma-trevignano-romano",
+        "palma-trevignano-romano"
+      ]
+    },
+    {
+      "domain": "cinemateatroverdi.altervista.org",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "arena-verdi-san-vincenzo"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "arena-verdi-san-vincenzo",
+        "cinema-verdi-san-vincenzo"
+      ]
+    },
+    {
+      "domain": "cinematirrenocecina.biz",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "moderno-cecina"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [
+        "webtic.it"
+      ],
+      "cinema_slugs": [
+        "moderno-cecina",
+        "tirreno-cecina"
+      ]
+    },
+    {
+      "domain": "cinenauta.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "arcobaleno-filmcenter-milano"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "json_ld": 1,
+        "wordpress": 1
+      },
+      "ticketing": [
+        "webtic.it"
+      ],
+      "cinema_slugs": [
+        "arcobaleno-filmcenter-milano",
+        "cinema-ducale-milano"
+      ]
+    },
+    {
+      "domain": "cineteatrogarbagnate.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "auditorium-san-luigi-garbagnate-milanese"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [
+        "webtic.it"
+      ],
+      "cinema_slugs": [
+        "auditorium-san-luigi-garbagnate-milanese",
+        "cinema-teatro-italia-garbagnate-milanese"
+      ]
+    },
+    {
+      "domain": "cinetecamilano.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "cineteca-milano-arlecchino-milano"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "wordpress": 1
+      },
+      "ticketing": [
+        "18tickets.it"
+      ],
+      "cinema_slugs": [
+        "cineteca-milano-arlecchino-milano",
+        "cineteca-milano-meet-milano"
+      ]
+    },
+    {
+      "domain": "circuitocinema.com",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "4-fontane-roma"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "movie_schema": 1
+      },
+      "ticketing": [
+        "18tickets.it"
+      ],
+      "cinema_slugs": [
+        "4-fontane-roma",
+        "metropolitan-napoli"
+      ]
+    },
+    {
+      "domain": "circuitocinemagenova.com",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "circuito-sul-mare-genova"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "wordpress": 1
+      },
+      "ticketing": [
+        "18tickets.it"
+      ],
+      "cinema_slugs": [
+        "circuito-sul-mare-genova",
+        "odeon-genova"
+      ]
+    },
+    {
+      "domain": "cityplexpalermo.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "metropolitan-palermo"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [
+        "18tickets.it"
+      ],
+      "cinema_slugs": [
+        "metropolitan-palermo",
+        "tiffany-palermo"
+      ]
+    },
+    {
+      "domain": "filmstudio90.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "cinema-teatro-nuovo-varese"
+      ],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-nuovo-varese",
+        "sala-filmstudio-90-varese"
+      ]
+    },
+    {
+      "domain": "luccacinema.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "cinema-astra-lucca"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "json_ld": 1,
+        "wordpress": 1
+      },
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-astra-lucca",
+        "moderno-lucca"
+      ]
+    },
+    {
+      "domain": "movieplanetgroup.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "movie-planet-borgo-vercelli"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [
+        "webtic.it"
+      ],
+      "cinema_slugs": [
+        "movie-planet-borgo-vercelli",
+        "movie-planet-vercelli"
+      ]
+    },
+    {
+      "domain": "multicinemagalleria.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "arena-4-palme-bari"
+      ],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "arena-4-palme-bari",
+        "galleria-multicinema-bari"
+      ]
+    },
+    {
+      "domain": "mycityplex.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "cinema-europa-roma"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-europa-roma",
+        "savoy-roma"
+      ]
+    },
+    {
+      "domain": "mymovies.it",
+      "registry_cinemas": 2,
+      "status": "aggregatore/social",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-italia-castellina-in-chianti",
+        "multisala-rossini-venezia"
+      ]
+    },
+    {
+      "domain": "sienacinema.it",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "alessandro-vii-siena"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "microdata": 1,
+        "wordpress": 1
+      },
+      "ticketing": [],
+      "cinema_slugs": [
+        "alessandro-vii-siena",
+        "odeon-siena"
+      ]
+    },
+    {
+      "domain": "staseraalcinema.it",
+      "registry_cinemas": 2,
+      "status": "aggregatore/social",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "lux-pistoia",
+        "supercinema-lami-santa-croce-sullarno"
+      ]
+    },
+    {
+      "domain": "viareggiocinema.com",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "centrale-viareggio"
+      ],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "centrale-viareggio",
+        "multisala-goldoni-viareggio"
+      ]
+    },
+    {
+      "domain": "visionario.movie",
+      "registry_cinemas": 2,
+      "status": "sotto-soglia",
+      "sampled": [
+        "centrale-udine"
+      ],
+      "http_ok": 1,
+      "blocked": 0,
+      "error": null,
+      "signals": {
+        "json_ld": 1,
+        "wordpress": 1
+      },
+      "ticketing": [],
+      "cinema_slugs": [
+        "centrale-udine",
+        "visionario-udine"
+      ]
+    },
+    {
+      "domain": "16noniassisi.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-ridotto-assisi"
+      ]
+    },
+    {
+      "domain": "2giardini.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "due-giardini-torino"
+      ]
+    },
+    {
+      "domain": "alpoliteama.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "al-politeama-multisala-palermo"
+      ]
+    },
+    {
+      "domain": "ambracinema.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "ambra-multiplex-velletri"
+      ]
+    },
+    {
+      "domain": "anchecinema.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "anchecinema-teatro-polifunzionale-bari"
+      ]
+    },
+    {
+      "domain": "ancona.movieland.18tickets.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-goldoni-movieland-ancona"
+      ]
+    },
+    {
+      "domain": "angelos.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "mexico-milano"
+      ]
+    },
+    {
+      "domain": "antonianobologna.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "antoniano-bologna"
+      ]
+    },
+    {
+      "domain": "apollocinepark.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "apollo-cinepark-ferrara"
+      ]
+    },
+    {
+      "domain": "apollosalerno.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-apollo-salerno"
+      ]
+    },
+    {
+      "domain": "araceli.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-araceli-vicenza"
+      ]
+    },
+    {
+      "domain": "arcadiacinema.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multiplex-arcadia-melzo"
+      ]
+    },
+    {
+      "domain": "aristongaeta.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-ariston-gaeta"
+      ]
+    },
+    {
+      "domain": "aristonsanremo.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-comunale-ventimiglia"
+      ]
+    },
+    {
+      "domain": "aristontrieste.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "ariston-dei-fabbri-trieste"
+      ]
+    },
+    {
+      "domain": "arlecchino.popupcinema.18tickets.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "arlecchino-bologna"
+      ]
+    },
+    {
+      "domain": "armida.eu",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "armida-sorrento"
+      ]
+    },
+    {
+      "domain": "astrazioni.net",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-astra-san-giustino"
+      ]
+    },
+    {
+      "domain": "aureliaanticamultisala.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-aurelia-antica-grosseto"
+      ]
+    },
+    {
+      "domain": "auroramultisalapalermo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-aurora-palermo"
+      ]
+    },
+    {
+      "domain": "azzurrocinema.altervista.org",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-azzurro-ancona"
+      ]
+    },
+    {
+      "domain": "azzurroscipioni.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "azzurro-scipioni-roma"
+      ]
+    },
+    {
+      "domain": "bellinicinemateatro.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "bellini-montagnana"
+      ]
+    },
+    {
+      "domain": "buccominobistrot.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-buccomino-spinazzola"
+      ]
+    },
+    {
+      "domain": "capitolmultisala.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "chaplin-bologna"
+      ]
+    },
+    {
+      "domain": "casablancamulticine.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "casablanca-multicinema-san-giorgio-ionico"
+      ]
+    },
+    {
+      "domain": "casacinemanapoli.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "casacinema-napoli"
+      ]
+    },
+    {
+      "domain": "casadelcinema.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "casa-del-cinema-roma"
+      ]
+    },
+    {
+      "domain": "castello.marte.18tickets.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-castello-castiglione-della-pescaia"
+      ]
+    },
+    {
+      "domain": "cattedraledisarzana.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-italia-sarzana"
+      ]
+    },
+    {
+      "domain": "centrosupercinema.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "centro-supercinema-santarcangelo-santarcangelo-di-romagna"
+      ]
+    },
+    {
+      "domain": "cinecentrum.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinecentrum-cittadella-cittadella"
+      ]
+    },
+    {
+      "domain": "cinecittafirenze.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-cinecitta-firenze"
+      ]
+    },
+    {
+      "domain": "cineclubilraggioverde.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "arena-borghesi-faenza"
+      ]
+    },
+    {
+      "domain": "cineconcordia.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-concordia"
+      ]
+    },
+    {
+      "domain": "cinedetour.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineclub-detour-roma"
+      ]
+    },
+    {
+      "domain": "cinedream.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinedream-faenza"
+      ]
+    },
+    {
+      "domain": "cineforum.marte.18tickets.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-nel-chiostro-grosseto"
+      ]
+    },
+    {
+      "domain": "cineland.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineland-roma"
+      ]
+    },
+    {
+      "domain": "cinema-aurora.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "aurora-ponte-caffaro"
+      ]
+    },
+    {
+      "domain": "cinema-splendor.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "splendor-chieri"
+      ]
+    },
+    {
+      "domain": "cinema.parrocchiamattarello.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-parrocchiale-di-mattarello-mattarello"
+      ]
+    },
+    {
+      "domain": "cinema27.wixsite.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "sala-degli-artisti-fermo"
+      ]
+    },
+    {
+      "domain": "cinemaadriano.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "adriano-firenze"
+      ]
+    },
+    {
+      "domain": "cinemaalfellini.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-alfellini-grottaferrata"
+      ]
+    },
+    {
+      "domain": "cinemaaquila.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "nuovo-cinema-aquila-roma"
+      ]
+    },
+    {
+      "domain": "cinemaastoria.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-astoria-forli"
+      ]
+    },
+    {
+      "domain": "cinemaastra.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-astra-gubbio"
+      ]
+    },
+    {
+      "domain": "cinemaaugusteo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-augusteo-salerno"
+      ]
+    },
+    {
+      "domain": "cinemaaurorasavigliano.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-aurora-savigliano"
+      ]
+    },
+    {
+      "domain": "cinemabarberini.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-barberini-roma"
+      ]
+    },
+    {
+      "domain": "cinemabeltrade.net",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "beltrade-milano"
+      ]
+    },
+    {
+      "domain": "cinemaborgonuovo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-borgonuovo-rivoli"
+      ]
+    },
+    {
+      "domain": "cinemabroadway.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "broadway-roma"
+      ]
+    },
+    {
+      "domain": "cinemacampana.org",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "campana-marano-vicentino"
+      ]
+    },
+    {
+      "domain": "cinemacastellani.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-castellani-azzate"
+      ]
+    },
+    {
+      "domain": "cinemacastello.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-castello-firenze"
+      ]
+    },
+    {
+      "domain": "cinemacentrale.wordpress.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-centrale-arthouse-torino"
+      ]
+    },
+    {
+      "domain": "cinemacorsopc.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "corso-multisala-piacenza"
+      ]
+    },
+    {
+      "domain": "cinemacristallo.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cristallo-oderzo"
+      ]
+    },
+    {
+      "domain": "cinemadelleprovincie.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "sala-delle-provincie-dessai-roma"
+      ]
+    },
+    {
+      "domain": "cinemadifrancesca.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "di-francesca-cefalu"
+      ]
+    },
+    {
+      "domain": "cinemadonzucchini.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-don-zucchini-cento"
+      ]
+    },
+    {
+      "domain": "cinemadro.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-dro-dro"
+      ]
+    },
+    {
+      "domain": "cinemaeden.org",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-eden-quattro-castella"
+      ]
+    },
+    {
+      "domain": "cinemaedencarpi.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "eden-carpi"
+      ]
+    },
+    {
+      "domain": "cinemaesedra.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-esedra-bari"
+      ]
+    },
+    {
+      "domain": "cinemaesperiabastia.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-esperia"
+      ]
+    },
+    {
+      "domain": "cinemaeuropa.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-europa-faenza"
+      ]
+    },
+    {
+      "domain": "cinemafamiglia.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-famiglia-noventa-vicentina"
+      ]
+    },
+    {
+      "domain": "cinemafarinelli.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "farinelli-este"
+      ]
+    },
+    {
+      "domain": "cinemafilangieri.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-filangieri-napoli"
+      ]
+    },
+    {
+      "domain": "cinemafilo.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-filo-cremona"
+      ]
+    },
+    {
+      "domain": "cinemafossolo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "fossolo-bologna"
+      ]
+    },
+    {
+      "domain": "cinemagabbiano.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-gabbiano-senigallia"
+      ]
+    },
+    {
+      "domain": "cinemagaudium.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "gaudium-palermo"
+      ]
+    },
+    {
+      "domain": "cinemagenzano.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-cyntianum-genzano-di-roma"
+      ]
+    },
+    {
+      "domain": "cinemailportico.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-il-portico-firenze"
+      ]
+    },
+    {
+      "domain": "cinemaimperobra.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-impero-bra"
+      ]
+    },
+    {
+      "domain": "cinemaitaliamacerata.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-italia-macerata"
+      ]
+    },
+    {
+      "domain": "cinemalacompagnia.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "la-compagnia-ex-modernissimo-firenze"
+      ]
+    },
+    {
+      "domain": "cinemalanteri.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "lanteri-pisa"
+      ]
+    },
+    {
+      "domain": "cinemaluxpadova.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "lux-padova"
+      ]
+    },
+    {
+      "domain": "cinemamadison.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "mignon-roma"
+      ]
+    },
+    {
+      "domain": "cinemamarconi.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "marconi-piove-di-sacco"
+      ]
+    },
+    {
+      "domain": "cinemamargherita.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-margherita-cupra-marittima"
+      ]
+    },
+    {
+      "domain": "cinemamassimotorino.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-massimo-torino"
+      ]
+    },
+    {
+      "domain": "cinemametropolis.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-metropolis"
+      ]
+    },
+    {
+      "domain": "cinemamignon.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-mignon-arena-estiva-mignon-mantova"
+      ]
+    },
+    {
+      "domain": "cinemamilleluci.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-millleluci-castellana-grotte"
+      ]
+    },
+    {
+      "domain": "cinemamontebelluna.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "italia-eden-montebelluna"
+      ]
+    },
+    {
+      "domain": "cinemamultimedia.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-rosso-di-san-secondo-capo-dorlando"
+      ]
+    },
+    {
+      "domain": "cinemanarni.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-monicelli"
+      ]
+    },
+    {
+      "domain": "cinemanidodellaquila.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-nido-dell-aquila"
+      ]
+    },
+    {
+      "domain": "cinemanuovopendola.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "nuovo-pendola-siena"
+      ]
+    },
+    {
+      "domain": "cinemaodissea.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-odissea-cagliari"
+      ]
+    },
+    {
+      "domain": "cinemaolimpia.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "olimpia-reggio-emilia"
+      ]
+    },
+    {
+      "domain": "cinemapalladium.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-palladium-lecco"
+      ]
+    },
+    {
+      "domain": "cinemapaolillo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-paolillo-barletta"
+      ]
+    },
+    {
+      "domain": "cinemapasubio.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "nuovo-cinema-pasubio-schio"
+      ]
+    },
+    {
+      "domain": "cinemapedagna.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-pedagna-imola"
+      ]
+    },
+    {
+      "domain": "cinemaperlabologna.org",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-perla-bologna"
+      ]
+    },
+    {
+      "domain": "cinemapiccolo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "il-piccolo-santo-spirito"
+      ]
+    },
+    {
+      "domain": "cinemapioxi.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-pioxi-bagnolo-mella"
+      ]
+    },
+    {
+      "domain": "cinemapoliteamaterni.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "politeama-lucioli"
+      ]
+    },
+    {
+      "domain": "cinemarconipalermo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "marconi-palermo"
+      ]
+    },
+    {
+      "domain": "cinemarex.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-rex-padova"
+      ]
+    },
+    {
+      "domain": "cinemaroccaraso.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "roma-roccaraso"
+      ]
+    },
+    {
+      "domain": "cinemaromapistoia.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-roma-d-essai-pistoia"
+      ]
+    },
+    {
+      "domain": "cinemarondinella.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "rondinella-sesto-san-giovanni"
+      ]
+    },
+    {
+      "domain": "cinemars.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinemars-andria"
+      ]
+    },
+    {
+      "domain": "cinemasabrina.191.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "sabrina-bardonecchia"
+      ]
+    },
+    {
+      "domain": "cinemasaffi.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-saffi-dessai-multisala-forli"
+      ]
+    },
+    {
+      "domain": "cinemasalafrau.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-sala-frau"
+      ]
+    },
+    {
+      "domain": "cinemasalapegasus.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-sala-pegasus"
+      ]
+    },
+    {
+      "domain": "cinemasalaratti.wordpress.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "sala-ratti-legnano"
+      ]
+    },
+    {
+      "domain": "cinemasancarlo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "san-carlo-asola"
+      ]
+    },
+    {
+      "domain": "cinemasaronno.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-silvio-pellico-saronno"
+      ]
+    },
+    {
+      "domain": "cinemasenio.blogspot.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-senio-casola-valsenio"
+      ]
+    },
+    {
+      "domain": "cinemasereno.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-sereno-brescia"
+      ]
+    },
+    {
+      "domain": "cinemasplendorboaro.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "splendor-boaro-ivrea"
+      ]
+    },
+    {
+      "domain": "cinemastella.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-stella-grosseto"
+      ]
+    },
+    {
+      "domain": "cinemateatroarese.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-arese-arese"
+      ]
+    },
+    {
+      "domain": "cinemateatrobellinzona.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "bellinzona-bologna"
+      ]
+    },
+    {
+      "domain": "cinemateatrogalleria.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-galleria-legnano"
+      ]
+    },
+    {
+      "domain": "cinemateatrogalliera.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-galliera-bologna"
+      ]
+    },
+    {
+      "domain": "cinemateatrogolden.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-golden-palermo"
+      ]
+    },
+    {
+      "domain": "cinemateatroitalia.altervista.org",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-italia-san-pietro-in-casale"
+      ]
+    },
+    {
+      "domain": "cinemateatronuovo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-nuovo-abbiate-guazzone"
+      ]
+    },
+    {
+      "domain": "cinemateatroroncadelle.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-aurora-roncadelle"
+      ]
+    },
+    {
+      "domain": "cinemateatrovalpantena.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "teatro-valpantena-grezzana"
+      ]
+    },
+    {
+      "domain": "cinemativoli.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "tivoli-bologna"
+      ]
+    },
+    {
+      "domain": "cinematorreannunziata.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-politeama-torre-annunziata"
+      ]
+    },
+    {
+      "domain": "cinematroisi.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "sala-troisi-roma"
+      ]
+    },
+    {
+      "domain": "cinematyndaris.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "tyndaris-patti"
+      ]
+    },
+    {
+      "domain": "cinemavittoriaaversa.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-vittoria-aversa"
+      ]
+    },
+    {
+      "domain": "cinemazenith.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-zenith"
+      ]
+    },
+    {
+      "domain": "cinemino.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinemino-cento"
+      ]
+    },
+    {
+      "domain": "cinepark.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinepark-cinema-multisala-cento"
+      ]
+    },
+    {
+      "domain": "cineplexarcobaleno.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineplex-arcobaleno-colonnella"
+      ]
+    },
+    {
+      "domain": "cineplexx.bz.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineplexx-bolzano-bozen"
+      ]
+    },
+    {
+      "domain": "cineteatro-orianna-fallaci.business.site",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-oriana-fallaci-ozieri"
+      ]
+    },
+    {
+      "domain": "cineteatroantidoto.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cine-teatro-antidoto-gela"
+      ]
+    },
+    {
+      "domain": "cineteatrocalusco.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-san-fedele-calusco-dadda"
+      ]
+    },
+    {
+      "domain": "cineteatrocolosseum.wixsite.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-colosseum-palermo"
+      ]
+    },
+    {
+      "domain": "cineteatrodonbosco.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-don-bosco-potenza"
+      ]
+    },
+    {
+      "domain": "cineteatroitalia.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "italia-castel-di-sangro"
+      ]
+    },
+    {
+      "domain": "cineteatrolentate.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-santangelo-lentate-sul-seveso"
+      ]
+    },
+    {
+      "domain": "cineteatrosandemetrio.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "san-demetrio-salerno"
+      ]
+    },
+    {
+      "domain": "cineteatrovictoria.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-victoria-chiavenna"
+      ]
+    },
+    {
+      "domain": "cinetempio.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-giordo-tempio-pausania"
+      ]
+    },
+    {
+      "domain": "cinetusciavillage.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-corso"
+      ]
+    },
+    {
+      "domain": "cineview.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-cinecity-mantova-mantova"
+      ]
+    },
+    {
+      "domain": "cineworld.info",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-g-modena-trento"
+      ]
+    },
+    {
+      "domain": "circolocinematograficoagora.blogspot.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "circolo-cinematografico-agora-pontedera"
+      ]
+    },
+    {
+      "domain": "circuitocinema.mo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "sala-truffaut-modena"
+      ]
+    },
+    {
+      "domain": "cittadelcinemavasto.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "citta-del-cinema-vasto-vasto"
+      ]
+    },
+    {
+      "domain": "clevillage.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "clev-village-chiusi"
+      ]
+    },
+    {
+      "domain": "columbiamultisala.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "columbia-multisala-francavilla-in-sinni"
+      ]
+    },
+    {
+      "domain": "comingsoon.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-comunale-gerardo-guerrieri-matera"
+      ]
+    },
+    {
+      "domain": "comune.venezia.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "dante-venezia"
+      ]
+    },
+    {
+      "domain": "ctduse.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-duse-agrate-brianza"
+      ]
+    },
+    {
+      "domain": "dbdessai.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "db-dessai-cineteatro-lecce"
+      ]
+    },
+    {
+      "domain": "decima-musa.eu",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "solvay-rosignano-solvay"
+      ]
+    },
+    {
+      "domain": "diocesivallodellalucania.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-la-provvidenza-vallo-della-lucania"
+      ]
+    },
+    {
+      "domain": "driveinimola.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "drive-in-imola-imola"
+      ]
+    },
+    {
+      "domain": "educareallavitabuona.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-don-bosco"
+      ]
+    },
+    {
+      "domain": "enricopizzuti.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-turroni-oderzo"
+      ]
+    },
+    {
+      "domain": "eplanetcinemas.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "eplanet-king-palermo"
+      ]
+    },
+    {
+      "domain": "excelsior-lissone.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-excelsior-lissone"
+      ]
+    },
+    {
+      "domain": "fabriano.movieland.18tickets.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "movieland-fabriano-fabriano"
+      ]
+    },
+    {
+      "domain": "ferrerocinemas.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineplex-pontedera"
+      ]
+    },
+    {
+      "domain": "ferrinicult.wordpress.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-contardo-ferrini-caraglio"
+      ]
+    },
+    {
+      "domain": "filmclub.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "filmclub-capitol-bolzano-bozen"
+      ]
+    },
+    {
+      "domain": "filmtreff-kaltern.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "filmtreff-kaltern-caldaro-sulla-strada-del-vino"
+      ]
+    },
+    {
+      "domain": "fratellimarxcinema.wordpress.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "fratelli-marx-torino"
+      ]
+    },
+    {
+      "domain": "fronteracinemas.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-virgilio-bracciano"
+      ]
+    },
+    {
+      "domain": "gaveli.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-gaveli-benevento"
+      ]
+    },
+    {
+      "domain": "giuntiodeon.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "giunti-odeon-firenze"
+      ]
+    },
+    {
+      "domain": "greenwichdessai.org",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-greenwich-dessai-cagliari"
+      ]
+    },
+    {
+      "domain": "grotta.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "grotta-sesto-fiorentino"
+      ]
+    },
+    {
+      "domain": "happy.stellafilm.stellafilm.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "happy-maxicinema-afragola"
+      ]
+    },
+    {
+      "domain": "idealcityplex.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "ideal-cityplex-torino"
+      ]
+    },
+    {
+      "domain": "igioland.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "igioland-multisala-corfinio"
+      ]
+    },
+    {
+      "domain": "ilcinemino.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "il-cinemino-milano"
+      ]
+    },
+    {
+      "domain": "jolly.popupcinema.18tickets.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "pop-up-cinema-jolly-4k-bologna"
+      ]
+    },
+    {
+      "domain": "kinemax.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "kinemax-monfalcone-monfalcone"
+      ]
+    },
+    {
+      "domain": "lab80.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "lo-schermo-bianco-bergamo"
+      ]
+    },
+    {
+      "domain": "legiraffe.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-multisala-le-giraffe-paderno-dugnano"
+      ]
+    },
+    {
+      "domain": "lumierepisa.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "lumiere-pisa"
+      ]
+    },
+    {
+      "domain": "luxcineteatro.wixsite.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-lux-palermo"
+      ]
+    },
+    {
+      "domain": "maranovicentino.starplex.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "starplex-marano-vicentino-marano-vicentino"
+      ]
+    },
+    {
+      "domain": "masetticinema.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "masetti-fano"
+      ]
+    },
+    {
+      "domain": "medica.popupcinema.18tickets.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "pop-up-cinema-medica-4k-bologna"
+      ]
+    },
+    {
+      "domain": "medicinema-italia.org",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "medicinema-niguarda-milano"
+      ]
+    },
+    {
+      "domain": "meratecinema.brianzaest.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cineteatro-manzoni-merate"
+      ]
+    },
+    {
+      "domain": "metropolisarea.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-metropolis-castelletto-sopra-ticino"
+      ]
+    },
+    {
+      "domain": "metropoliscinemas.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "metropolis-cinema-multisala-bassano-del-grappa"
+      ]
+    },
+    {
+      "domain": "metropolitanpiombino.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "metropolitan-piombino"
+      ]
+    },
+    {
+      "domain": "moderno.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "moderno-sarzana"
+      ]
+    },
+    {
+      "domain": "montonein.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-ed-lewis"
+      ]
+    },
+    {
+      "domain": "movieplex.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "movieplex-laquila"
+      ]
+    },
+    {
+      "domain": "multiastra.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "astra-padova"
+      ]
+    },
+    {
+      "domain": "multicinemaranieri.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multicinema-ranieri-tito"
+      ]
+    },
+    {
+      "domain": "multilanghe.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-delle-langhe-dogliani"
+      ]
+    },
+    {
+      "domain": "multiplexdellestelle.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multiplex-delle-stelle-campolungo"
+      ]
+    },
+    {
+      "domain": "multisalaabbondanza.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-abbondanza-gambettola"
+      ]
+    },
+    {
+      "domain": "multisalacentrale.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "centrale-milano"
+      ]
+    },
+    {
+      "domain": "multisaladiana.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-diana-savona"
+      ]
+    },
+    {
+      "domain": "multisalaelectric.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-electric-gavirate"
+      ]
+    },
+    {
+      "domain": "multisalagemini.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisalagemini-capriolo"
+      ]
+    },
+    {
+      "domain": "multisalagreenwichroma.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "greenwich-roma"
+      ]
+    },
+    {
+      "domain": "multisalaimpero.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-impero-varese-varese"
+      ]
+    },
+    {
+      "domain": "multisalairis.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-iris-messina"
+      ]
+    },
+    {
+      "domain": "multisalaisolaverde.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-multisala-isola-verde-pisa"
+      ]
+    },
+    {
+      "domain": "multisalajolly.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "jolly-roma"
+      ]
+    },
+    {
+      "domain": "multisalalafenice.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-la-fenice-pagani"
+      ]
+    },
+    {
+      "domain": "multisalamassimo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-massimo-lecce"
+      ]
+    },
+    {
+      "domain": "multisalamoderno.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-moderno-rieti"
+      ]
+    },
+    {
+      "domain": "multisalaodeon.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-odeon-pisa"
+      ]
+    },
+    {
+      "domain": "multisalaoxer.18tickets.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-oxer-latina"
+      ]
+    },
+    {
+      "domain": "multisalapetrarca.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-petrarca-multisala-settimo-torinese"
+      ]
+    },
+    {
+      "domain": "multisalaplinius.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "plinius-multisala-milano"
+      ]
+    },
+    {
+      "domain": "multisalareposi.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-reposi-torino"
+      ]
+    },
+    {
+      "domain": "multisalarivoli.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-rivoli-verona"
+      ]
+    },
+    {
+      "domain": "multisalasaronnese.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "multisala-saronnese-saronno"
+      ]
+    },
+    {
+      "domain": "multisalasofia.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-sofia-pozzuoli"
+      ]
+    },
+    {
+      "domain": "multisalaverdi.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "verdi-vittorio-veneto"
+      ]
+    },
+    {
+      "domain": "multisale-ariston.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "ariston-colleferro"
+      ]
+    },
+    {
+      "domain": "noisecinemino.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "noise-il-cinemino-milano"
+      ]
+    },
+    {
+      "domain": "nosadella.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-nuovo-nosadella-bologna"
+      ]
+    },
+    {
+      "domain": "nuovocinemacaporali.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-caporali"
+      ]
+    },
+    {
+      "domain": "nuovocinemacastello.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "nuovo-cinema-castello"
+      ]
+    },
+    {
+      "domain": "nuovoeden.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-nuovo-eden-brescia"
+      ]
+    },
+    {
+      "domain": "odeon6.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "odeon-ascoli-piceno"
+      ]
+    },
+    {
+      "domain": "odeonline.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-odeon-vicenza"
+      ]
+    },
+    {
+      "domain": "oratoriocollebeato.org",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-san-filippo-neri-collebeato"
+      ]
+    },
+    {
+      "domain": "orbetellocinema.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "supercinema-orbetello"
+      ]
+    },
+    {
+      "domain": "orfeomultisala.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "orfeo-multisala-milano"
+      ]
+    },
+    {
+      "domain": "orionecineteatro.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-orione-bologna"
+      ]
+    },
+    {
+      "domain": "pacifico.corfinio.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-pacifico-sulmona"
+      ]
+    },
+    {
+      "domain": "padovanet.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "sala-comunale-fronte-del-porto-padova"
+      ]
+    },
+    {
+      "domain": "pescaraporno.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "laltro-cinema-pescara"
+      ]
+    },
+    {
+      "domain": "piccolocinemaparadiso.wordpress.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "piccolo-cinema-paradiso-brescia"
+      ]
+    },
+    {
+      "domain": "piccologarzia.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "piccolo-osservatorio-garzia-terlizzi"
+      ]
+    },
+    {
+      "domain": "politeama-adria.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-politeama-adria"
+      ]
+    },
+    {
+      "domain": "politeama.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "politeama-cityplex-grottaferrata"
+      ]
+    },
+    {
+      "domain": "politeamafano.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-politeama-fano"
+      ]
+    },
+    {
+      "domain": "politeamaivrea.wordpress.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "politeama-ivrea"
+      ]
+    },
+    {
+      "domain": "portoastra.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-multisala-portoastra-padova"
+      ]
+    },
+    {
+      "domain": "postmodernissimo.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "postmodernissimo"
+      ]
+    },
+    {
+      "domain": "progettolumiere.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "palestrina-milano"
+      ]
+    },
+    {
+      "domain": "rougeetnoirpalermo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "rouge-et-noir-palermo"
+      ]
+    },
+    {
+      "domain": "sangiuseppeonline.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-san-giuseppe-brugherio"
+      ]
+    },
+    {
+      "domain": "smeraldocinema.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "smeraldo-teramo"
+      ]
+    },
+    {
+      "domain": "solarispesaro.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "premiato-cinema-multisala-solaris-pesaro-pesaro"
+      ]
+    },
+    {
+      "domain": "spazioalfieri.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-spazio-alfieri-firenze"
+      ]
+    },
+    {
+      "domain": "spaziogloria.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "spazio-gloria-como"
+      ]
+    },
+    {
+      "domain": "srcinema.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "fraiteve-sestriere"
+      ]
+    },
+    {
+      "domain": "stardustvillage.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "stardust-village-roma"
+      ]
+    },
+    {
+      "domain": "stensen.org",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-stensen-firenze"
+      ]
+    },
+    {
+      "domain": "teatrocinemaitalia.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "italia-pontassieve"
+      ]
+    },
+    {
+      "domain": "teatrodellearti.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-delle-arti-gallarate"
+      ]
+    },
+    {
+      "domain": "teatrorfeo.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-orfeo-taranto"
+      ]
+    },
+    {
+      "domain": "teatrosanrocco.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "teatro-san-rocco-seregno"
+      ]
+    },
+    {
+      "domain": "teatroverdi.eu",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-teatro-verdi-martina-franca"
+      ]
+    },
+    {
+      "domain": "teoremacinema.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-galleria-ancona"
+      ]
+    },
+    {
+      "domain": "thescreen.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "the-screen-cinemas-como"
+      ]
+    },
+    {
+      "domain": "ticket.cinebot.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "sala-martinovich-bassano-del-grappa"
+      ]
+    },
+    {
+      "domain": "ticketing.fondazioneprada.org",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-godard-milano"
+      ]
+    },
+    {
+      "domain": "torrevillage.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "torrevillage-multiplex-torrecuso"
+      ]
+    },
+    {
+      "domain": "ucinemittu.it",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "u-cinemittu-longone-sabino"
+      ]
+    },
+    {
+      "domain": "valesalmin.wixsite.com",
+      "registry_cinemas": 1,
+      "status": "sotto-soglia",
+      "sampled": [],
+      "http_ok": 0,
+      "blocked": 0,
+      "error": null,
+      "signals": {},
+      "ticketing": [],
+      "cinema_slugs": [
+        "cinema-marconi-conselve"
+      ]
+    }
+  ]
+}
