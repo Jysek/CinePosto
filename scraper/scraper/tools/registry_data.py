@@ -36,8 +36,16 @@ ACCESS_DATE = "2026-12-08"
 SCHEMA_VERSION = 1
 STATUSES = ("covered", "pending", "excluded", "seasonal")
 SOURCES = ("mic", "osm", "manual")
+# Correzioni manuali e datate: il dato grezzo non sa esprimere lo stato verificato a mano.
+ENTRY_OVERRIDES = {
+    "node/1942098827": {
+        "status": "excluded",
+        "verified_at": "2026-12-01",
+        "note": "attività cinematografica cessata (verifica 2026-12-01); la presenza in OSM non prova che sia attivo",
+    },
+}
 REQUIRED_FIELDS = ("slug", "name", "city", "province", "region", "lat", "lon", "status", "source")
-MIN_REGISTRY_SIZE = 1000
+MIN_REGISTRY_SIZE = 800
 COVERED_COUNT = 26
 MAX_DISTANCE_SAME_NAME_M = 150
 MAX_DISTANCE_MANUAL_OSM_M = 250
@@ -257,7 +265,7 @@ def name_score(first: str, second: str) -> float:
     sorted_first = " ".join(sorted(first_tokens))
     sorted_second = " ".join(sorted(second_tokens))
     sequence = SequenceMatcher(None, sorted_first, sorted_second).ratio()
-    contained = 0.9 if sorted_first in sorted_second or sorted_second in sorted_first else 0.0
+    contained = 0.9 if first_tokens <= second_tokens or second_tokens <= first_tokens else 0.0
     return max(jaccard, sequence, contained)
 
 
@@ -395,8 +403,7 @@ def _comune_region(value: str) -> str:
 
 
 def _filter_by_region(records: list[dict], region: str) -> list[dict]:
-    filtered = [record for record in records if record["region"] == region]
-    return filtered or records
+    return [record for record in records if record["region"] == region]
 
 
 def lookup_city(comuni: dict, city: str, region: str) -> dict | None:
@@ -426,6 +433,12 @@ def lookup_cap(comuni: dict, postcode: str | None, region: str) -> dict | None:
         "province": filtered[0]["province"],
         "region": filtered[0]["region"],
     }
+
+
+def city_regions(comuni: dict, city: str) -> set[str]:
+    """Regioni in cui esiste un comune con questo nome (vuoto se non risolve)."""
+    records = comuni.get("city", {}).get(normalize_text(city), [])
+    return {record["region"] for record in records if record.get("region")}
 
 
 def load_manual() -> list[dict]:

@@ -86,19 +86,30 @@ def load_osm_region(path: Path, region: str) -> list[dict]:
 
 
 def load_osm_cache() -> tuple[list[dict], dict]:
-    """Legge tutte le cache regionali presenti; segnala quelle mancanti."""
+    """Legge tutte le cache regionali presenti; segnala quelle mancanti.
+
+    `by_region` conta gli elementi grezzi (F3), `records_by_region` i record
+    normalizzati: il file viene riletto, sono venti cache piccole.
+    """
     records: list[dict] = []
     by_region: dict[str, int] = {}
+    records_by_region: dict[str, int] = {}
     missing: list[str] = []
     for region in REGIONS:
         path = RAW_DIR / f"osm-{region['slug']}.json"
         if not path.exists():
             missing.append(region["name"])
             continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        by_region[region["name"]] = len(payload.get("elements", []))
         loaded = load_osm_region(path, region["name"])
         records.extend(loaded)
-        by_region[region["name"]] = len(loaded)
-    return records, {"by_region": by_region, "missing_regions": missing}
+        records_by_region[region["name"]] = len(loaded)
+    return records, {
+        "by_region": by_region,
+        "records_by_region": records_by_region,
+        "missing_regions": missing,
+    }
 
 
 # ---------------------------------------------------------------------------

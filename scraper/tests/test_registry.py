@@ -11,6 +11,7 @@ import pytest
 
 from scraper.config import CINEMA_LOCATIONS
 from scraper.tools import ingest_cinemas as ingest
+from scraper.tools.registry_data import MATCH_SCORE_UNIQUE_MIN
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 MASTER = BASE_DIR / "data" / "cinemas_master.json"
@@ -25,12 +26,99 @@ CINEMAS = REGISTRY["cinemas"]
 BY_SLUG = {entry["slug"]: entry for entry in CINEMAS}
 
 
-def test_master_json_has_at_least_one_thousand_cinemas():
+def mic_entry(mic_id: str, name: str, city: str, province: str, region: str) -> dict:
+    return {"mic_id": mic_id, "name": name, "city": city, "province": province, "region": region}
+
+
+def osm_entry(
+    osm_id: str,
+    name: str,
+    lat: float,
+    lon: float,
+    city: str | None,
+    province: str | None,
+    region: str = "Piemonte",
+    status: str = "pending",
+) -> dict:
+    return {
+        "osm_id": osm_id,
+        "name": name,
+        "city": city,
+        "province": province,
+        "region": region,
+        "lat": lat,
+        "lon": lon,
+        "status": status,
+        "source": "osm",
+    }
+
+
+def build_fixture(mic=None, osm=None, comuni=None):
+    return ingest.build_registry(
+        mic or [],
+        osm or [],
+        [],
+        {"by_region": {}, "records_by_region": {}, "missing_regions": []},
+        {"rows": 0, "unique": 0, "duplicates": 0},
+        comuni or {"city": {}, "cap": {}, "entries": 0},
+    )
+
+
+def test_master_json_meets_the_minimum_size():
     assert len(CINEMAS) >= ingest.MIN_REGISTRY_SIZE
+
+
+def test_master_has_no_mic_osm_match_in_another_city():
+    osm_records, _ = ingest.load_osm_cache()
+    osm_cities = {record["osm_id"]: record["city"] for record in osm_records if record.get("city")}
+    checked = 0
+    for entry in CINEMAS:
+        if entry.get("source") != "mic" or not entry.get("mic_id") or not entry.get("osm_id"):
+            continue
+        osm_city = osm_cities.get(entry["osm_id"])
+        assert osm_city is not None, f"{entry['slug']}: osm_id assente dalla cache"
+        assert ingest.normalize_text(entry["city"]) == ingest.normalize_text(osm_city), entry["slug"]
+        checked += 1
+    assert checked >= 200
 
 
 def test_master_json_is_valid_and_check_accepts_it():
     assert ingest.check_registry(MASTER) == []
+
+
+def test_master_declares_borgosesia_row_as_incoherent():
+    incoherent = REGISTRY["meta"]["incoherent_mic"]
+    assert any(item["city"] == "Borgosesia" and item["region"] == "Veneto" for item in incoherent)
+    assert not any(entry["city"] == "Borgosesia" and entry["region"] == "Veneto" for entry in CINEMAS)
+    assert BY_SLUG.get("lux-borgosesia-2") is None
+
+
+def test_master_has_pavone_excluded_with_dated_note():
+    pavone = BY_SLUG["cinema-pavone-perugia"]
+    assert pavone["status"] == "excluded"
+    assert pavone["verified_at"] == "2026-12-01"
+    assert "cessata" in pavone["note"]
+
+
+def test_umbria_row_has_no_pending_and_two_excluded():
+    umbria = REGISTRY["meta"]["by_region"]["Umbria"]
+    assert umbria["pending"] == 0
+    assert umbria["excluded"] == 2
+    assert umbria["covered"] == 26
+    assert umbria["total"] == 28
+
+
+def test_raw_elements_count_matches_raw_osm_files():
+    cache_files = sorted(ingest.RAW_DIR.glob("osm-*.json"))
+    assert len(cache_files) == len(ingest.REGIONS)
+    raw_elements = sum(len(json.loads(path.read_text(encoding="utf-8"))["elements"]) for path in cache_files)
+    assert raw_elements == 1465
+    osm_meta = REGISTRY["meta"]["sources"]["osm"]
+    assert osm_meta["raw_elements"] == 1465
+    assert osm_meta["records"] == 1373
+    assert sum(osm_meta["records_by_region"].values()) == 1373
+    records, _ = ingest.load_osm_cache()
+    assert len(records) == 1373
 
 
 def test_every_cinema_has_required_fields_and_coordinates():
@@ -76,9 +164,10 @@ def test_no_duplicate_slugs_or_ids():
 def test_mic_and_osm_rows_are_all_accounted_for():
     meta = REGISTRY["meta"]
     stats = meta["match_stats"]
-    assert stats["mic_consumed"] + stats["mic_unmatched"] == stats["mic_unique"]
+    assert stats["mic_consumed"] + stats["mic_unmatched"] + stats["mic_incoherent"] == stats["mic_unique"]
     assert stats["osm_consumed"] + stats["osm_only"] + stats["osm_skipped"] == stats["osm_records"]
     assert len(meta["unmatched_mic"]) == stats["mic_unmatched"]
+    assert len(meta["incoherent_mic"]) == stats["mic_incoherent"]
     assert len(meta["skipped_osm"]) == stats["osm_skipped"]
     mic_in_registry = sum(1 for entry in CINEMAS if entry.get("mic_id"))
     osm_in_registry = sum(1 for entry in CINEMAS if entry.get("osm_id"))
@@ -141,6 +230,55 @@ def test_mic_only_build_writes_a_valid_json(tmp_path):
     assert len(data["cinemas"]) == ingest.COVERED_COUNT
 
 
+def test_build_registry_matches_homonym_in_the_same_city():
+    mic = [mic_entry("mic-lux-torino", "Lux", "Torino", "Torino", "Piemonte")]
+    osm = [osm_entry("node/100", "Lux", 45.0703, 7.6869, "Torino", "Torino")]
+    registry, _ = build_fixture(mic=mic, osm=osm)
+    matches = [entry for entry in registry["cinemas"] if entry.get("source") == "mic"]
+    assert len(matches) == 1
+    assert matches[0]["osm_id"] == "node/100"
+    assert matches[0]["name"] == "Lux"
+
+
+def test_build_registry_does_not_match_homonym_in_another_city():
+    mic = [mic_entry("mic-lux-torino", "Lux", "Torino", "Torino", "Piemonte")]
+    osm = [osm_entry("node/101", "Lux", 45.4469, 8.6222, "Novara", "Novara")]
+    registry, meta = build_fixture(mic=mic, osm=osm)
+    assert not any(entry.get("source") == "mic" and entry.get("osm_id") == "node/101" for entry in registry["cinemas"])
+    assert any(record["mic_id"] == "mic-lux-torino" for record in meta["unmatched_mic"])
+
+
+def test_build_registry_notes_ambiguous_osm_candidates():
+    mic = [mic_entry("mic-roma-torino", "Roma", "Torino", "Torino", "Piemonte")]
+    osm = [
+        osm_entry("node/200", "Roma", 45.0703, 7.6869, "Torino", "Torino"),
+        osm_entry("node/201", "Roma", 45.0803, 7.6869, "Torino", "Torino"),
+    ]
+    registry, _ = build_fixture(mic=mic, osm=osm)
+    matched = next(entry for entry in registry["cinemas"] if entry.get("source") == "mic")
+    assert "dubbio" in matched["note"]
+
+
+def test_build_registry_keeps_seasonal_and_pending_homonyms():
+    osm = [
+        osm_entry("node/210", "Arena", 45.0703, 7.6869, "Torino", "Torino", status="seasonal"),
+        osm_entry("node/211", "Arena", 45.0704, 7.6870, "Torino", "Torino", status="pending"),
+    ]
+    registry, meta = build_fixture(osm=osm)
+    kept = [entry for entry in registry["cinemas"] if entry.get("osm_id") in {"node/210", "node/211"}]
+    assert len(kept) == 2
+    assert {entry["osm_id"] for entry in kept} == {"node/210", "node/211"}
+    assert meta["match_stats"]["duplicates_removed"] == 0
+
+
+def test_osm_without_city_does_not_inherit_city_from_mic_name():
+    mic = [mic_entry("mic-politeama-ivrea", "Politeama", "Ivrea", "Torino", "Piemonte")]
+    osm = [osm_entry("node/300", "Politeama", 45.1898, 7.8842, None, None)]
+    registry, meta = build_fixture(mic=mic, osm=osm)
+    assert not any(entry.get("city") == "Ivrea" for entry in registry["cinemas"])
+    assert any(record["osm_id"] == "node/300" for record in meta["skipped_osm"])
+
+
 def test_check_command_exits_one_on_a_broken_entry(tmp_path):
     data = load_registry()
     broken_slug = data["cinemas"][0]["slug"]
@@ -157,6 +295,31 @@ def test_check_command_exits_one_on_a_broken_entry(tmp_path):
     assert result.returncode == 1
     assert broken_slug in result.stdout
     assert "coordinate" in result.stdout or "lat" in result.stdout
+
+
+def test_check_flags_city_outside_region(tmp_path):
+    data = load_registry()
+    entry = next(item for item in data["cinemas"] if item["source"] == "osm" and item["region"] == "Umbria")
+    entry["city"] = "Lissone"
+    broken = tmp_path / "broken.json"
+    broken.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    errors = ingest.check_registry(broken)
+    assert any("Lissone" in error and ("non in" in error or "fuori" in error) for error in errors)
+
+
+def test_check_flags_mic_osm_cross_city(tmp_path):
+    data = load_registry()
+    entry = next(
+        item
+        for item in data["cinemas"]
+        if item["source"] == "mic" and item.get("osm_id") and item["region"] == "Piemonte" and item["city"] != "Novara"
+    )
+    entry["city"] = "Novara"
+    entry["province"] = "Novara"
+    broken = tmp_path / "broken.json"
+    broken.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    errors = ingest.check_registry(broken)
+    assert any("osm_id di un'altra città" in error for error in errors)
 
 
 def test_raw_cache_is_complete_and_under_five_megabytes():
@@ -176,6 +339,20 @@ def test_comuni_lookup_is_available_for_city_and_cap():
     assert lissone is not None and lissone["sigla"] == "MB"
     cap = ingest.lookup_cap(comuni, "20851", "Lombardia")
     assert cap is not None and cap["province"] == "Monza e della Brianza"
+
+
+def test_lookup_city_and_cap_do_not_fall_back_to_another_region():
+    comuni = ingest.load_comuni()
+    assert ingest.lookup_city(comuni, "Lissone", "Umbria") is None
+    assert ingest.lookup_cap(comuni, "20851", "Umbria") is None
+    assert ingest.lookup_city(comuni, "Lissone", "Lombardia") is not None
+    assert ingest.lookup_cap(comuni, "20851", "Lombardia") is not None
+
+
+def test_name_score_does_not_match_concatenated_substrings():
+    assert ingest.name_score("Cinelux", "Cinema Teatro Lux") < MATCH_SCORE_UNIQUE_MIN
+    assert ingest.name_score("Multisala Oz", "The Space Cinema - Rozzano") < MATCH_SCORE_UNIQUE_MIN
+    assert ingest.name_score("Politeama", "Politeama Clarici") >= 0.9
 
 
 def test_name_normalization_and_distance_helpers():

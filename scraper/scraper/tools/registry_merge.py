@@ -12,10 +12,10 @@ from scraper.tools.registry_data import (
     COMUNI_LICENSE,
     COMUNI_URL,
     COVERED_COUNT,
+    ENTRY_OVERRIDES,
     ITALY_BOUNDS,
     MASTER_JSON,
     MATCH_SCORE_MIN,
-    MATCH_SCORE_UNIQUE_MIN,
     MAX_DISTANCE_MANUAL_OSM_M,
     MAX_DISTANCE_SAME_NAME_M,
     MAX_INFERENCE_CITY_M,
@@ -31,7 +31,9 @@ from scraper.tools.registry_data import (
     SCHEMA_VERSION,
     SOURCES,
     STATUSES,
+    city_regions,
     haversine_m,
+    load_comuni,
     lookup_cap,
     lookup_city,
     name_score,
@@ -39,6 +41,7 @@ from scraper.tools.registry_data import (
     normalize_text,
     slugify,
 )
+from scraper.tools.registry_sources import load_osm_cache
 
 
 def _city_key(record: dict) -> str:
@@ -119,28 +122,6 @@ def _pick_mic(source: dict, candidates: list[dict], consumed: set[str]) -> tuple
     if len(scored) > 1 and best_score - scored[1][0] < AMBIGUOUS_MARGIN:
         note = f"match MiC dubbio: {scored[1][1]['name']}"
     return best, note
-
-
-def _nearest_mic(record: dict, mic_records: list[dict], min_score: float = MATCH_SCORE_UNIQUE_MIN) -> dict | None:
-    """Trova la sala MiC con lo stesso nome nella stessa regione.
-
-    Le righe MiC non hanno coordinate, quindi non si può usare la distanza:
-    si accetta solo un match lessicale forte e senza ambiguità.
-    """
-    scored = []
-    for candidate in mic_records:
-        if candidate["region"] != record["region"]:
-            continue
-        score = name_score(record["name"], candidate["name"])
-        if score < min_score:
-            continue
-        scored.append((score, candidate))
-    if not scored:
-        return None
-    scored.sort(key=lambda item: (-item[0], item[1]["mic_id"]))
-    if len(scored) > 1 and scored[0][0] - scored[1][0] < AMBIGUOUS_MARGIN:
-        return None
-    return scored[0][1]
 
 
 def _nearest_anchor(record: dict, entries: list[dict]) -> dict | None:
@@ -313,11 +294,27 @@ def build_registry(
     comuni: dict,
 ) -> tuple[dict, dict]:
     """Fonde MiC, OSM e le 26 sale manuali in un unico registro."""
+    incoherent_mic: list[dict] = []
+    incoherent_ids: set[str] = set()
     for mic in mic_records:
         city_match = lookup_city(comuni, mic["city"], mic["region"])
         if city_match:
             mic["province"] = city_match["province"]
-    mic_city_index = _mic_city_index(mic_records)
+            continue
+        regions = city_regions(comuni, mic["city"])
+        if regions and mic["region"] not in regions:
+            incoherent_mic.append(
+                {
+                    "mic_id": mic["mic_id"],
+                    "name": mic["name"],
+                    "city": mic["city"],
+                    "province": mic.get("province"),
+                    "region": mic["region"],
+                    "reason": f"comune fuori dalla regione dichiarata: {', '.join(sorted(regions))}",
+                }
+            )
+            incoherent_ids.add(mic["mic_id"])
+    mic_city_index = _mic_city_index([mic for mic in mic_records if mic["mic_id"] not in incoherent_ids])
     osm_city_index = _osm_city_index(osm_records)
     consumed_osm: set[str] = set()
     consumed_mic: set[str] = set()
@@ -350,13 +347,10 @@ def build_registry(
         entries.append(_entry_from_manual(manual, osm, mic, note))
 
     for mic in mic_records:
-        if mic["mic_id"] in consumed_mic:
+        if mic["mic_id"] in consumed_mic or mic["mic_id"] in incoherent_ids:
             continue
         candidates = osm_city_index.get((mic["region"], _city_key(mic)), [])
         osm, note = _pick_osm(mic, candidates, consumed_osm, min_score=MATCH_SCORE_MIN)
-        if osm is None:
-            same_region = [candidate for candidate in osm_records if candidate["region"] == mic["region"]]
-            osm, note = _pick_osm(mic, same_region, consumed_osm, min_score=MATCH_SCORE_UNIQUE_MIN)
         if osm is None:
             unmatched_mic.append(mic)
             continue
@@ -385,14 +379,6 @@ def build_registry(
             if city_candidates:
                 province = city_candidates[0]["province"]
                 note = f"provincia dalla città MiC ({city})"
-        if not city or not province:
-            nearest = _nearest_mic(osm, mic_records)
-            if nearest:
-                if not city:
-                    city = nearest["city"]
-                    note = f"comune dedotto dal nome della sala MiC ({nearest['name']})"
-                if not province:
-                    province = nearest["province"]
         if not city or not province:
             deferred_osm.append(osm)
             continue
@@ -428,6 +414,12 @@ def build_registry(
         osm_only += 1
 
     entries, duplicates = _deduplicate(entries)
+    overrides_applied = 0
+    for entry in entries:
+        override = ENTRY_OVERRIDES.get(entry.get("osm_id"))
+        if override:
+            entry.update(override)
+            overrides_applied += 1
     _assign_slugs(entries)
     entries = _sort_entries(entries)
     counts = _counts(entries)
@@ -451,6 +443,7 @@ def build_registry(
                     "missing_regions": osm_meta["missing_regions"],
                     "elements_by_region": osm_meta["by_region"],
                     "raw_elements": sum(osm_meta["by_region"].values()),
+                    "records_by_region": osm_meta.get("records_by_region", {}),
                     "records": len(osm_records),
                 },
                 "manual": {
@@ -470,8 +463,9 @@ def build_registry(
             "by_region": _by_region(entries),
             "match_stats": {
                 "mic_unique": len(mic_records),
-                "mic_consumed": len(mic_records) - len(unmatched_mic),
+                "mic_consumed": len(mic_records) - len(unmatched_mic) - len(incoherent_mic),
                 "mic_unmatched": len(unmatched_mic),
+                "mic_incoherent": len(incoherent_mic),
                 "osm_records": len(osm_records),
                 "osm_consumed": len(consumed_osm),
                 "osm_only": osm_only,
@@ -479,8 +473,10 @@ def build_registry(
                 "duplicates_removed": duplicates,
             },
             "unmatched_mic": unmatched_mic,
+            "incoherent_mic": incoherent_mic,
             "skipped_osm": skipped_osm,
             "duplicates_removed": duplicates,
+            "overrides_applied": overrides_applied,
             "manual_matches_with_note": manual_notes,
         },
         "cinemas": entries,
@@ -560,11 +556,43 @@ def _validate_dedup(entries: list[dict], errors: list[str]) -> None:
                     )
 
 
-def check_registry(path: Path = MASTER_JSON) -> list[str]:
+def _validate_city_region(entries: list[dict], comuni: dict, errors: list[str]) -> None:
+    """Rifiuta le voci il cui comune non appartiene alla regione dichiarata."""
+    for entry in entries:
+        regions = city_regions(comuni, entry["city"])
+        if not regions or entry["region"] in regions:
+            continue
+        errors.append(
+            f"{entry['slug']}: città {entry['city']} è in {', '.join(sorted(regions))}, non in {entry['region']}"
+        )
+
+
+def _validate_mic_osm_city(entries: list[dict], osm_records: list[dict], errors: list[str]) -> None:
+    """Rifiuta i match MiC→OSM in cui l'OSM è di un'altra città."""
+    osm_cities = {record["osm_id"]: record["city"] for record in osm_records if record.get("city")}
+    for entry in entries:
+        if entry.get("source") != "mic" or not entry.get("mic_id") or not entry.get("osm_id"):
+            continue
+        osm_city = osm_cities.get(entry["osm_id"])
+        if osm_city is None:
+            continue
+        if normalize_text(entry["city"]) != normalize_text(osm_city):
+            errors.append(f"{entry['slug']}: osm_id di un'altra città (MiC {entry['city']}, OSM {osm_city})")
+
+
+def check_registry(
+    path: Path = MASTER_JSON,
+    osm_records: list[dict] | None = None,
+    comuni: dict | None = None,
+) -> list[str]:
     """Ritorna la lista degli errori; vuota se il registro è coerente."""
     errors: list[str] = []
     if not path.exists():
         return [f"manca il registro: {path}"]
+    if osm_records is None:
+        osm_records = load_osm_cache()[0]
+    if comuni is None:
+        comuni = load_comuni()
     try:
         registry = json.loads(path.read_text(encoding="utf-8"))
     except ValueError as exc:
@@ -576,6 +604,8 @@ def check_registry(path: Path = MASTER_JSON) -> list[str]:
         errors.append(f"registro troppo piccolo: {len(entries)} sale (minimo {MIN_REGISTRY_SIZE})")
     for index, entry in enumerate(entries):
         _validate_entry(entry, index, errors)
+    _validate_city_region(entries, comuni, errors)
+    _validate_mic_osm_city(entries, osm_records, errors)
     _validate_duplicates(entries, errors)
     _validate_manual(entries, errors)
     _validate_dedup(entries, errors)
@@ -583,7 +613,9 @@ def check_registry(path: Path = MASTER_JSON) -> list[str]:
     meta = registry.get("meta", {})
     stats = meta.get("match_stats", {})
     if stats:
-        if stats.get("mic_consumed", 0) + stats.get("mic_unmatched", 0) != stats.get("mic_unique", 0):
+        if stats.get("mic_consumed", 0) + stats.get("mic_unmatched", 0) + stats.get("mic_incoherent", 0) != stats.get(
+            "mic_unique", 0
+        ):
             errors.append("match_stats MiC incoerenti")
         if stats.get("osm_consumed", 0) + stats.get("osm_only", 0) + stats.get("osm_skipped", 0) != stats.get(
             "osm_records", 0
