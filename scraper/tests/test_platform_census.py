@@ -5,7 +5,10 @@ from __future__ import annotations
 import json
 
 import pytest
+import requests
+import responses
 
+from scraper.config import PROJECT_USER_AGENT
 from scraper.tools import platform_census as census
 
 
@@ -187,6 +190,71 @@ def test_load_registry_rejects_a_file_without_cinemas(tmp_path):
 
     with pytest.raises(ValueError):
         census.load_registry(broken)
+
+
+class FakeClock:
+    """Orologio finto: `sleep` avanza il tempo simulato e registra quanto ha dormito."""
+
+    def __init__(self) -> None:
+        self.now = 0.0
+        self.sleeps: list[float] = []
+
+    def monotonic(self) -> float:
+        return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.sleeps.append(seconds)
+        self.now += seconds
+
+
+@pytest.fixture
+def fake_clock(monkeypatch) -> FakeClock:
+    """Sostituisce l'orologio del censimento: i test non aspettano il pacing vero."""
+    clock = FakeClock()
+    monkeypatch.setattr(census, "time", clock)
+    return clock
+
+
+def _sample(slug: str, domain: str) -> dict:
+    """Sala con il minimo che `fetch_sample` legge: slug, nome, regione, sito."""
+    return {"slug": slug, "name": slug, "region": "Umbria", "website": f"https://www.{domain}/"}
+
+
+@responses.activate
+def test_fetch_sample_records_200_403_and_network_error_without_retrying(tmp_path, fake_clock):
+    verde = _sample("verde", "verde.it")
+    bloccata = _sample("bloccata", "bloccata.it")
+    spenta = _sample("spenta", "spenta.it")
+    html = '<script type="application/ld+json">{"@type":"ScreeningEvent"}</script>'
+    responses.add(responses.GET, verde["website"], body=html, status=200)
+    responses.add(responses.GET, bloccata["website"], status=403)
+    responses.add(responses.GET, spenta["website"], body=requests.ConnectionError("host irraggiungibile"))
+
+    results = census.fetch_sample([verde, bloccata, spenta], tmp_path, session=requests.Session())
+
+    assert [result["status"] for result in results] == [200, 403, None]
+    assert results[2]["error"].startswith("ConnectionError: ")
+    # L'elenco esatto degli URL prova che il 403 non viene ritentato: un retry
+    # comparirebbe come quarta chiamata.
+    requested = [call.request.url for call in responses.calls]
+    assert requested == [verde["website"], bloccata["website"], spenta["website"]]
+    assert all(call.request.headers["User-Agent"] == PROJECT_USER_AGENT for call in responses.calls)
+    assert [path.name for path in tmp_path.iterdir()] == ["verde.html"]
+    assert results[0]["fixture"] == "verde.html"
+    assert results[0]["signals"]["screening_event"] is True
+    assert results[1]["error"] is None
+    assert results[2]["fixture"] is None
+
+
+@responses.activate
+def test_fetch_sample_waits_the_request_interval_between_samples(tmp_path, fake_clock):
+    samples = [_sample(f"cinema-{index}", f"cinema-{index}.it") for index in range(3)]
+    for entry in samples:
+        responses.add(responses.GET, entry["website"], body="<html></html>", status=200)
+
+    census.fetch_sample(samples, tmp_path, session=requests.Session())
+
+    assert fake_clock.sleeps == pytest.approx([census.REQUEST_INTERVAL_SECONDS] * 2)
 
 
 def test_load_saved_samples_uses_html_without_network(tmp_path):
