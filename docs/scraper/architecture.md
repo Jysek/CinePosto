@@ -575,38 +575,50 @@ Flusso principale:
 2. Chiede i connettori al registro (`connectors_for(region, chain)`): `main.py` non
    contiene più la lista delle 26 istanze. `--list` stampa le sale selezionate senza rete;
    `--only-region` e `--only-chain` filtrano; `--budget-seconds` impone il tetto di tempo.
+   Una selezione vuota (filtro senza sale o registro illeggibile) esce 1 prima di avviare la
+   run: nessun file di stato o di output viene creato.
 3. Chiama `connector.scrape(today, week_dates)` per tutti i connettori in sequenza. Ogni
    richiesta passa da `http.retry_request`, che applica il rate limit condiviso di **1
    richiesta al secondo per host** (`HostRateLimiter`).
 4. Dopo ogni sala scrive il risultato e lo stato in `output/.run/` (checkpoint atomico). Una
    run interrotta riparte dalle sale mancanti; un budget scaduto scrive lo stato parziale e
-   **non** tocca i quattro JSON finali.
-5. Per connettori falliti: attende `SCRAPER_RETRY_DELAY` secondi (default 300s) e riprova una volta
+   **non** tocca i quattro JSON finali. Una run filtrata per regione o catena è **parziale**:
+   scrive i quattro JSON in `output/.run/partial/` (cartella svuotata a ogni run), lascia
+   intatti i finali, non aggiorna `history/` né `errors.json` e chiude lo stato con
+   `reason: "partial"`.
+5. Per connettori falliti: attende `SCRAPER_RETRY_DELAY` secondi (default 300s) e riprova una
+   volta. L'attesa non supera mai il budget residuo: a budget esaurito salta il retry e chiude
+   con `budget_exhausted`.
 6. Per connettori falliti al retry: carica cache dal file `output/cache/{slug}.json` come fallback
 7. `_deduplicate_films(all_films)` — match cross-fonte (`match_cross_source`: alias OR fuzzy grezzo OR fuzzy canonico) sui titoli grezzi, raggruppamento transitivo, merge `present_in`
 8. `enrich_film(film)` per ogni film — Wikidata (con try/except per continuare in caso di errore)
 9. `_merge_films_by_wikidata_id(all_films)` — seconda fusione, per identità Wikidata (dopo l'arricchimento: prima `wikidata_id` non esiste ancora)
 10. `merge_films(all_films, previous_data, today)` — delta con run precedente
-11. Scrittura atomica (4 file):
+11. Scrittura atomica (4 file) in `output/` — in `output/.run/partial/` per una run filtrata:
     - `movies.json` — stato interno completo con `history[]` e `present_in[]`
     - `films.json` — tabella `films` DB-ready (solo film `in_programmazione`)
     - `showings.json` — tabella `showings` DB-ready
     - `cinemas.json` — tabella `cinemas` DB-ready
-12. `save_snapshot(today)` — snapshot giornaliero
-13. `write_errors(all_errors, today)` — aggiorna errors.json
+12. `save_snapshot(today)` — snapshot giornaliero (solo run completa)
+13. `write_errors(all_errors, today)` — aggiorna errors.json (solo run completa)
 14. `close_browser()` — cleanup CloakBrowser
 
 **Checkpoint e ripresa.** `output/.run/state.json` dichiara data, `complete`, motivo
-(`budget` o null), sale completate e mancanti; `output/.run/results/<slug>.json` contiene
+(`budget`, `partial` o null), sale completate e mancanti; `output/.run/results/<slug>.json` contiene
 film ed errori definitivi della sala. Una seconda invocazione dello stesso giorno riprende
 solo una run incompleta: se `complete` è `true` riparte da zero. Una sala già fatta non si
 riesegue, una sala fallita ha il suo checkpoint con `failed: true`. La cache di ieri non
 conta come fonte fresca; un checkpoint fresco di oggi sì.
 
-**Ritorno ed exit code.** `run_scraper()` restituisce `ScrapeSummary(active_films, fresh_sources)`.
-`run_exit_code()` traduce il riepilogo nel codice del processo: **1** se non resta nessun film
-attivo **oppure** nessuna fonte ha prodotto film freschi (cache e delta non contano), 0 altrimenti.
-`main()` passa il codice a `sys.exit`; il job di produzione usa l'exit code per decidere se seedare.
+**Ritorno ed exit code.** `run_scraper()` restituisce
+`ScrapeSummary(active_films, fresh_sources, budget_exhausted, partial)`.
+`run_exit_code()` traduce il riepilogo nel codice del processo: **0** per la run fermata dal
+budget, anche se filtrata; **1** per una run filtrata (`partial`), anche se ha prodotto film;
+**1** se non resta
+nessun film attivo **oppure** nessuna fonte ha prodotto film freschi (cache e delta non contano).
+`main()` passa il codice a `sys.exit`; il job di produzione usa l'exit code per decidere se
+seedare. Una run filtrata esce 1 proprio perché il job non deve seedare: i quattro JSON finali
+restano quelli dell'ultima run completa.
 
 ### `_deduplicate_films(films) -> list[Film]`
 

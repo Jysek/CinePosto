@@ -429,9 +429,10 @@ def run_exit_code(summary: ScrapeSummary) -> int:
     altre sale e la sentinella sui conteggi per sala tengono la run in piedi.
 
     La run fermata dal budget è un caso a parte: è un'interruzione voluta, non
-    un fallimento, e deve uscire 0 (i JSON finali non sono stati toccati). Una
-    run filtrata (`partial`) invece esce sempre 1, anche se produce film: non è
-    una run completa e il job di produzione non deve seedare i JSON parziali.
+    un fallimento, e deve uscire 0 (i JSON finali non sono stati toccati); il
+    budget ha la precedenza anche su una run filtrata. Una run filtrata
+    (`partial`) esce 1, anche se produce film: non è una run completa e il job
+    di produzione non deve seedare i JSON parziali.
     """
     if summary.budget_exhausted:
         return 0

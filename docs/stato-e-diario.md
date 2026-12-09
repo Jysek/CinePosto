@@ -818,3 +818,15 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   sessione. Aggiornati `docs/scraper/architecture.md`, `copertura.md`, `piattaforme.md`, le
   schede dei due connettori, `docs/index.md`, i conteggi di `AGENTS.md`/README/development e
   `docs/problemi-aperti.md` (tre P2 nuovi).
+
+- **2026-12-09** — ciclo `fix-scraper-nazionale-20261209`: applicati i quattro finding P0/P1
+  della review `v1-scraper-nazionale` (`docs/reviews/v1-scraper-nazionale-20261209.md`). Le run
+  filtrate (`--only-region`/`--only-chain`) non scrivono più i quattro JSON finali: finiscono in
+  `output/.run/partial/`, lo stato resta `complete=false` con `reason: "partial"` ed escono 1;
+  una selezione vuota esce 1 prima di creare qualsiasi file. Il retry dei connettori falliti non
+  supera più il budget residuo (niente attesa fissa di 300s con `--budget-seconds`). Il venue
+  lookup di The Space passa da `retry_request` (rate limit per host). Aggiunti i test offline di
+  `fetch_sample` (200/403/errore di rete, User-Agent, pacing) e i test P0/budget a orologio finto.
+  I P2 della review restano aperti. Gate: pytest scraper, ruff check/format, `make
+  check-console` verdi; Docker non disponibile, fallback locale documentato in `AGENTS.md`.
+  Aggiornato `docs/scraper/architecture.md`.
