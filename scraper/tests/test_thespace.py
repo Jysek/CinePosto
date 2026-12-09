@@ -81,6 +81,8 @@ def test_cinema_name_and_slug_come_from_instance():
 @responses.activate
 def test_connector_uses_configured_cinema_id_in_films_url():
     responses.add(responses.POST, THE_SPACE_AUTH_URL, json={"result": {}}, status=200)
+    # 403 = blocco permanente: il venue lookup non viene ritentato e vale l'id di config.
+    responses.add(responses.GET, THE_SPACE_CINEMAS_URL, status=403)
     responses.add(responses.GET, thespace_films_url(THE_SPACE_TERNI_ID), json={"result": []}, status=200)
 
     _terni().scrape(TERNI_DATE, dates=[TERNI_DATE])
@@ -120,7 +122,8 @@ def test_resolves_corciano_venue_id_from_the_same_cinemas_endpoint():
 @responses.activate
 def test_falls_back_to_hardcoded_venue_id_when_cinemas_endpoint_fails():
     responses.add(responses.POST, THE_SPACE_AUTH_URL, json={"result": {}}, status=200)
-    # /showings/cinemas non è registrato: la risoluzione fallisce e vale l'id di config.
+    # 403 = blocco permanente: la risoluzione fallisce senza retry e vale l'id di config.
+    responses.add(responses.GET, THE_SPACE_CINEMAS_URL, status=403)
     responses.add(responses.GET, thespace_films_url(THE_SPACE_TERNI_ID), json={"result": []}, status=200)
 
     result = _terni().scrape(TERNI_DATE, dates=[TERNI_DATE])
