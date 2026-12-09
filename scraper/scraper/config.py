@@ -545,6 +545,10 @@ DEFAULT_USER_AGENT = (
 PROJECT_USER_AGENT = "CinePosto/1.0 (+https://github.com/Jysek/CinePosto; 55837328+Jysek@users.noreply.github.com)"
 REQUEST_RETRY = 3
 RETRY_BACKOFF = 2
+# Etica dello scraping: al massimo una richiesta al secondo per host, condivisa
+# tra tutti i connettori che puntano allo stesso dominio (vedi
+# `http.HostRateLimiter`). Le soglie stanno qui, non nei singoli connettori.
+HOST_RATE_LIMIT_SECONDS = 1.0
 
 CLOAKBROWSER_FINGERPRINT_SEED = int(os.environ.get("CLOAKBROWSER_FINGERPRINT_SEED", "42069"))
 CLOAKBROWSER_HEADLESS = os.environ.get("CLOAKBROWSER_HEADLESS", "true").lower() == "true"
