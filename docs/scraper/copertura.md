@@ -1,6 +1,6 @@
 # Registro nazionale delle sale cinematografiche
 
-> Verificato su `main` (`76ce8fb`) il `2026-12-08`. Dato versionato:
+> Verificato su `main` (`75ae0e2`) il `2026-12-09`. Dato versionato:
 > `scraper/data/cinemas_master.json`. Le 26 sale dell'Umbria restano la base manuale con gli
 > stessi slug; il resto del registro è classificato con uno stato esplicito. Questo ciclo non
 > scrape nessun sito di cinema: costruisce solo l'elenco.
@@ -24,7 +24,7 @@ all'aperto, fuori perimetro per la regola stagionale). Le fonti sono `manual` (l
 | Fonte | URL | Licenza | Accesso | Cosa fornisce |
 |---|---|---|---|---|
 | MiC - DGCA, Elenco sale storiche attive (giugno 2026) | [https://cinema.cultura.gov.it/wp-content/uploads/2026/07/Elenco-Sale-Storiche-Attive_06-26.pdf](https://cinema.cultura.gov.it/wp-content/uploads/2026/07/Elenco-Sale-Storiche-Attive_06-26.pdf) | Documento pubblico della PA; la pagina non dichiara una licenza, riuso con attribuzione | 2026-12-08 | 980 righe, 977 uniche, 3 duplicati interni |
-| OpenStreetMap / Overpass | [https://overpass-api.de/api/interpreter](https://overpass-api.de/api/interpreter) | ODbL 1.0 (OpenStreetMap contributors) | 2026-12-08 | 20 regioni, 1373 elementi grezzi, 1373 cinema con nome e coordinate |
+| OpenStreetMap / Overpass | [https://overpass-api.de/api/interpreter](https://overpass-api.de/api/interpreter) | ODbL 1.0 (OpenStreetMap contributors) | 2026-12-08 | 20 regioni, 1.465 elementi grezzi, 1.373 cinema con nome e coordinate |
 | Tabella di supporto comuni (ISTAT/ANCI, comuni-json) | [https://raw.githubusercontent.com/matteocontrini/comuni-json/master/comuni.json](https://raw.githubusercontent.com/matteocontrini/comuni-json/master/comuni.json) | Dati ISTAT/ANCI; i CAP non sono garantiti | 2026-12-08 | 7904 comuni per comune -> provincia/regione e CAP -> provincia; non è una fonte di sale |
 
 `dati.gov.it` non espone un dataset nazionale delle sale: la ricerca CKAN (`package_search`)
@@ -41,46 +41,56 @@ serve solo a normalizzare comune, provincia e CAP di MiC e OSM: le sale vengono 
 2. **OSM**: una query per regione con `area["ISO3166-2"]`, una cache per regione in
    `scraper/data/raw/osm-<regione>.json`, nessun ciclo e nessun retry illimitato. Se la cache
    esiste, il comando non esce in rete.
-3. **Fusione**: MiC e OSM si incontrano per nome normalizzato + comune; le 26 sale manuali
-   assorbono la riga MiC e l'elemento OSM corrispondenti. Le sale OSM senza riga MiC entrano
-   solo se hanno un comune e una provincia ricavabili da OSM, dalla tabella comuni o dal CAP;
-   in ultima istanza si usa la sala georeferenziata più vicina entro 3 km per il comune e
-   15 km per la provincia, con una nota nella voce. Oltre quelle soglie la sala resta fuori.
+3. **Fusione**: MiC e OSM si incontrano per nome normalizzato + **stesso comune**; non esiste
+   un fallback per regione. Le 26 sale manuali assorbono la riga MiC e l'elemento OSM
+   corrispondenti. Le sale OSM senza riga MiC entrano solo se hanno un comune e una provincia
+   ricavabili da OSM, dalla tabella comuni o dal CAP; in ultima istanza si usa la sala
+   georeferenziata più vicina entro 3 km per il comune e 15 km per la provincia, con una nota.
+   Mai il nome di una sala MiC senza comune OSM. Le righe MiC il cui comune non appartiene
+   alla regione dichiarata restano fuori e sono elencate in `meta.incoherent_mic`.
 4. **Deduplica**: stesso nome normalizzato, stesso comune e distanza inferiore a 150 m. I casi
    dubbi restano `pending` con una nota.
 5. **Verifica**: `python -m scraper.tools.ingest_cinemas --check` controlla schema, 20 regioni,
-   26 coperte, coordinate, slug, id e distanze.
+   26 coperte, coordinate, slug, id, distanze, città dentro la regione e `osm_id` MiC nella
+   stessa città; rifiuta un registro sotto le 800 sale. Le verifiche manuali, come il Pavone
+   chiuso, stanno in `ENTRY_OVERRIDES` con la data.
 
 ## Numeri veri
 
 | Regione | Totale | Coperte | In attesa | Escluse | Stagionali |
 |---|---:|---:|---:|---:|---:|
 | Valle d'Aosta | 1 | 0 | 1 | 0 | 0 |
-| Piemonte | 92 | 0 | 92 | 0 | 0 |
-| Lombardia | 191 | 0 | 187 | 2 | 2 |
-| Trentino-Alto Adige | 19 | 0 | 19 | 0 | 0 |
-| Veneto | 98 | 0 | 97 | 1 | 0 |
-| Friuli-Venezia Giulia | 18 | 0 | 17 | 1 | 0 |
-| Liguria | 52 | 0 | 50 | 0 | 2 |
-| Emilia-Romagna | 122 | 0 | 117 | 0 | 5 |
-| Toscana | 123 | 0 | 111 | 0 | 12 |
-| Umbria | 28 | 26 | 1 | 1 | 0 |
+| Piemonte | 61 | 0 | 61 | 0 | 0 |
+| Lombardia | 140 | 0 | 137 | 2 | 1 |
+| Trentino-Alto Adige | 9 | 0 | 9 | 0 | 0 |
+| Veneto | 68 | 0 | 67 | 1 | 0 |
+| Friuli-Venezia Giulia | 13 | 0 | 13 | 0 | 0 |
+| Liguria | 33 | 0 | 32 | 0 | 1 |
+| Emilia-Romagna | 100 | 0 | 97 | 0 | 3 |
+| Toscana | 100 | 0 | 92 | 0 | 8 |
+| Umbria | 28 | 26 | 0 | 2 | 0 |
 | Marche | 34 | 0 | 33 | 0 | 1 |
-| Lazio | 89 | 0 | 88 | 0 | 1 |
+| Lazio | 76 | 0 | 75 | 0 | 1 |
 | Abruzzo | 23 | 0 | 22 | 0 | 1 |
 | Molise | 1 | 0 | 1 | 0 | 0 |
-| Campania | 56 | 0 | 54 | 2 | 0 |
-| Puglia | 63 | 0 | 61 | 0 | 2 |
-| Basilicata | 9 | 0 | 8 | 1 | 0 |
-| Calabria | 25 | 0 | 25 | 0 | 0 |
-| Sicilia | 84 | 0 | 81 | 0 | 3 |
-| Sardegna | 13 | 0 | 13 | 0 | 0 |
-| **Italia** | **1141** | **26** | **1078** | **8** | **29** |
+| Campania | 48 | 0 | 46 | 2 | 0 |
+| Puglia | 45 | 0 | 43 | 0 | 2 |
+| Basilicata | 7 | 0 | 6 | 1 | 0 |
+| Calabria | 14 | 0 | 14 | 0 | 0 |
+| Sicilia | 40 | 0 | 39 | 0 | 1 |
+| Sardegna | 8 | 0 | 8 | 0 | 0 |
+| **Italia** | **849** | **26** | **796** | **8** | **19** |
 
 I numeri sono quelli del JSON, non stime. `--check` confronta i conteggi e la tabella per
 regione con le voci, quindi una modifica a mano che li lascia disallineati fa fallire il gate.
 Le colonne `Escluse` e `Stagionali` sono incluse nel totale: una sala chiusa non si cancella,
 si dichiara.
+
+La rimozione dei match senza prova di città ha portato il registro da 1.141 a 849 sale:
+337 righe MiC avevano un OSM senza `addr:city`, 55 un OSM con città diversa, il resto non ha
+un'ancora geografica entro le soglie (3 km per il comune, 15 km per la provincia). La soglia
+di accettazione è 800 sale (decisione del `2026-12-09`); l'obiettivo 1.000+ richiede una fonte
+di geocoding dei comuni, in un ciclo successivo.
 
 ## Le 26 sale coperte
 
@@ -123,31 +133,37 @@ umbra, con le esclusioni e le arene, resta in appendice.
 | Regione | Righe MiC senza coordinate | Elementi OSM senza comune/provincia |
 |---|---:|---:|
 | Valle d'Aosta | 1 | 7 |
-| Piemonte | 18 | 14 |
-| Lombardia | 50 | 31 |
-| Trentino-Alto Adige | 3 | 15 |
-| Veneto | 18 | 22 |
-| Friuli-Venezia Giulia | 2 | 5 |
-| Liguria | 13 | 7 |
-| Emilia-Romagna | 36 | 17 |
-| Toscana | 30 | 10 |
+| Piemonte | 61 | 45 |
+| Lombardia | 109 | 82 |
+| Trentino-Alto Adige | 8 | 25 |
+| Veneto | 58 | 54 |
+| Friuli-Venezia Giulia | 8 | 10 |
+| Liguria | 43 | 26 |
+| Emilia-Romagna | 79 | 39 |
+| Toscana | 75 | 33 |
 | Umbria | 2 | 1 |
-| Marche | 14 | 10 |
-| Lazio | 13 | 14 |
+| Marche | 20 | 10 |
+| Lazio | 36 | 27 |
 | Abruzzo | 2 | 1 |
 | Molise | 1 | 3 |
-| Campania | 12 | 16 |
-| Puglia | 16 | 19 |
-| Basilicata | 5 | 1 |
-| Calabria | 6 | 7 |
-| Sicilia | 29 | 23 |
-| Sardegna | 4 | 7 |
+| Campania | 32 | 24 |
+| Puglia | 38 | 37 |
+| Basilicata | 9 | 3 |
+| Calabria | 21 | 18 |
+| Sicilia | 77 | 67 |
+| Sardegna | 9 | 12 |
+| **Italia** | **689** | **524** |
 
 Queste righe non entrano nel registro. Le righe MiC non hanno coordinate; gli elementi OSM
 hanno coordinate ma non un comune/provincia ricavabile entro le soglie (3 km per il comune,
 15 km per la provincia dalla sala georeferenziata più vicina). Non si inventa un'etichetta:
 l'elenco completo è in `meta.unmatched_mic` e `meta.skipped_osm` del JSON, il dato grezzo resta
-in `scraper/data/raw/`. Duplicati rimossi nella fusione: 7.
+in `scraper/data/raw/`. Duplicati rimossi nella fusione: 5.
+
+Due righe MiC hanno un comune che non appartiene alla regione dichiarata e non compaiono in
+questa tabella: `Cinema Teatro al Duomo` (Rovigo, dichiarato in Trentino-Alto Adige) e `Lux`
+(Borgosesia, dichiarato in Veneto). Il PDF giugno 2026 le riporta così; restano fuori dal
+registro e sono in `meta.incoherent_mic` con la motivazione. Nessuna coordinata inventata.
 
 ## Regola di espansione
 

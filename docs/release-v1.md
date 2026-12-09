@@ -1,6 +1,7 @@
 # Release v1.0 - CinePosto nazionale
 
-> Scritto l'`2026-12-08` su `main` (`d82b111`). Contratto di prodotto: [product.md](product.md).
+> Scritto l'`2026-12-08` su `main` (`d82b111`); board aggiornata il `2026-12-09` (`75ae0e2`).
+> Contratto di prodotto: [product.md](product.md).
 > Piani eseguibili: `docs/briefs/v1-*/plan.md`. Prompt pronti: `docs/briefs/PROMPTS.md`.
 
 Questa è la release che porta CinePosto da **progetto dell'Umbria** a **prodotto italiano
@@ -124,7 +125,7 @@ se diverge, vince il piano.
 | Ciclo | Sprint | Dipende da | Stato |
 |---|---|---|---|
 | `v1-legal-prodotto` | 1 | - | DONE: referto `2026-12-08` chiuso (P0 e P1), P2 tracciati |
-| `v1-registro-sale` | 1 | - | TODO |
+| `v1-registro-sale` | 1 | - | DONE: referto `2026-12-08-2` chiuso (P0 e P1), P2 tracciati; 849 sale verificate su 20 regioni, soglia 800 |
 | `v1-scraper-nazionale` | 2 | registro | TODO |
 | `v1-backend-nazionale` | 3 | scraper | TODO |
 | `v1-app-nazionale` | 4 | backend | TODO |

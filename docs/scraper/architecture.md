@@ -1,9 +1,9 @@
 # DOCS — Documentazione tecnica CinePosto Scraper
 
-> Verificato su `main` (`76ce8fb`) il `2026-12-08`: registro nazionale delle sale in
-> `data/cinemas_master.json` (MiC + OSM, 20 regioni, 26 coperte); canarino a due livelli
-> (offline sulle fixture, live con marcatore e history); 26 sale coperte, nuova entrata il
-> Cinema al Ridotto di Assisi. Conteggi: 598 test scraper; backend non toccato in questa
+> Verificato su `main` (`75ae0e2`) il `2026-12-09`: registro nazionale delle sale in
+> `data/cinemas_master.json` (MiC + OSM, 20 regioni, 849 sale, 26 coperte); canarino a due
+> livelli (offline sulle fixture, live con marcatore e history); 26 sale coperte, nuova entrata
+> il Cinema al Ridotto di Assisi. Conteggi: 612 test scraper; backend non toccato in questa
 > sessione.
 > Precedente: `09ae080` (2026-11-30): metadati film presi dalle pagine delle sale (CineMap,
 > pagine film schema.org, UCI), trama solo dalle sale, poster della sala prima di Wikidata e
@@ -854,9 +854,11 @@ python -m scraper.tools.ingest_cinemas --check
 `fetch_osm_region()` non chiama Overpass quando il file `data/raw/osm-<regione>.json` è
 presente. `--source all --fetch-missing` è il comando per completare più cache mancanti; le
 scarica una alla volta con attesa esponenziale, senza cicli infiniti. `--check` valida schema,
-20 regioni, 26 coperte, coordinate, slug, `osm_id`, `mic_id` e la regola di deduplica
-(nome normalizzato + comune + distanza < 150 m). La tabella per regione e i numeri veri sono in
-[copertura.md](copertura.md).
+20 regioni, 26 coperte, coordinate, slug, `osm_id`, `mic_id`, la regola di deduplica
+(nome normalizzato + comune + distanza < 150 m), l'appartenenza del comune alla regione e il
+match MiC↔OSM nella stessa città; rifiuta un registro sotto le 800 sale. Le verifiche manuali
+stanno in `ENTRY_OVERRIDES` con la data, le righe MiC fuori regione in `meta.incoherent_mic`.
+La tabella per regione e i numeri veri sono in [copertura.md](copertura.md).
 
 La pipeline giornaliera (`main.py`) **non legge ancora** `cinemas_master.json`: oggi registra i
 26 connettori uno per uno. Il refactor che legge il registro è il ciclo

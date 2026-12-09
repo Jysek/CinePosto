@@ -782,3 +782,14 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   Gate: `ruff check`/`ruff format --check` e `pytest tests/` (598 test) verdi, equivalenti
   locali di `make lint`/`make test-scraper` perch? Docker non ? disponibile nella sessione;
   backend N/A. Aggiornati `copertura.md`, `architecture.md` e `index.md`.
+
+- **2026-12-09** — chiusi i P0/P1 del referto `v1-registro-sale-2026-12-08-2`: match MiC↔OSM
+  solo nello stesso comune, rimosso `_nearest_mic`, Pavone `excluded` con nota datata,
+  `raw_elements` 1.465 grezzi/1.373 record, `name_score` per token, `_filter_by_region` senza
+  fallback, `--check` con città/regione e cross-city. Registro rigenerato: 849 sale verificate
+  su 20 regioni (26 coperte, 796 in attesa, 8 escluse, 19 stagionali); 337 righe MiC con OSM
+  senza `addr:city`, 55 con città diversa e 2 righe MiC fuori regione (Borgosesia e Rovigo)
+  restano fuori come impone il referto. `MIN_REGISTRY_SIZE` a 800 su decisione del 2026-12-09;
+  1.000+ rinviato a un ciclo con geocoding. Gate: ruff, 612 test, coverage 87,90%, `--check`
+  verde; Docker spento, equivalenti locali (CI resta il gate ufficiale). P2 del referto
+  tracciati, non corretti.
