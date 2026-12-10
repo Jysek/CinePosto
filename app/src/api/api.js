@@ -27,7 +27,8 @@ export const searchFilms = async (query) => {
 
 export const getFilmById = async (id) => {
   const res = await fetch(`${API_BASE}/film/${id}`);
-  if (!res.ok) throw new Error('Film non trovato');
+  if (res.status === 404) throw new Error('Film non trovato');
+  if (!res.ok) throw new Error('Errore nel caricamento del film');
   return res.json();
 };
 

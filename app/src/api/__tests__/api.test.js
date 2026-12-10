@@ -136,6 +136,16 @@ test('nessuna richiesta del client contiene coordinate', async () => {
   });
 });
 
+test('un 404 del dettaglio film resta «Film non trovato»', async () => {
+  global.fetch.mockResolvedValueOnce({ ok: false, status: 404 });
+  await expect(getFilmById(999)).rejects.toThrow('Film non trovato');
+});
+
+test('un 500 del dettaglio film diventa un errore di rete, non un 404', async () => {
+  global.fetch.mockResolvedValueOnce({ ok: false, status: 500 });
+  await expect(getFilmById(42)).rejects.toThrow('Errore nel caricamento del film');
+});
+
 describe('preferiti cinema', () => {
   test('aggiunta e rimozione persistono nello storage dedicato', async () => {
     expect(await getFavoriteCinemas()).toEqual([]);

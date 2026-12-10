@@ -1,6 +1,8 @@
 // Schermata dettaglio film: poster, metadati, trama, link al trailer, orari
 // raggruppati per cinema nella data scelta, condivisione e file .ics.
-import React, { useEffect, useState, useMemo } from 'react';
+// Le tre azioni principali (biglietti, condivisione, calendario) stanno sopra
+// la piega: chi apre il dettaglio non deve cercarle scorrendo.
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   View,
   Text,
@@ -8,36 +10,37 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
-  ActivityIndicator,
   StatusBar,
   Linking,
   Platform,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import PosterImage from '../components/PosterImage';
 import CinemaBadge from '../components/CinemaBadge';
+import Skeleton from '../components/Skeleton';
+import EmptyState from '../components/EmptyState';
+import ErrorState from '../components/ErrorState';
+import OfflineNotice from '../components/OfflineNotice';
 import Colors from '../constants/colors';
+import { RADIUS, SPACE, TYPE } from '../constants/theme';
 import { cinemaColor } from '../constants/cinemas';
 import { getToday, getNext7Days, formatShortDate, isToday } from '../utils/dates';
 import { getFilmById } from '../api/api';
 import { useCity } from '../context/CityContext';
 import { hasScope, scopeLabel } from '../utils/cities';
+import { useNetworkStatus } from '../utils/network';
 import { shareFilm } from '../utils/share';
 import { buildIcs, downloadIcsWeb, icsFileName, shareIcsFile } from '../utils/ics';
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
 
-const HEADER_HEIGHT = 300;
+const HEADER_HEIGHT = 240;
 
 // Trama collassata: il bottone «Leggi di più» compare solo se il testo occupa
 // davvero più righe del limite. La soglia in caratteri (120) era fuorviante:
 // a schermo largo 700 caratteri stanno in 3 righe, a schermo stretto 100 no.
 const SYNOPSIS_COLLAPSED_LINES = 3;
-// Line height di styles.overview: costante unica per stile e misura.
 const SYNOPSIS_LINE_HEIGHT = 22;
 const SYNOPSIS_COLLAPSED_HEIGHT = SYNOPSIS_COLLAPSED_LINES * SYNOPSIS_LINE_HEIGHT;
-// Tolleranza per gli arrotondamenti sub-pixel della misura sul web: un testo
-// di esattamente 3 righe (66px) non deve far comparire il bottone.
 const HEIGHT_TOLERANCE_PX = 1;
 
 // blurRadius non funziona su react-native-web: sul web la sfocatura si fa con
@@ -49,58 +52,68 @@ export default function MovieDetailScreen({ route, navigation }) {
   // manda in crash la schermata su `route.params`.
   const { id, date } = route.params ?? {};
   const { scope } = useCity();
+  const offline = useNetworkStatus();
   const [film, setFilm] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
+  const [error, setError] = useState(null);
   const [selectedDate, setSelectedDate] = useState(date || getToday);
   const [synopsisExpanded, setSynopsisExpanded] = useState(false);
-  // La trama sfora le righe di collasso? Lo dice la misura del testo
-  // invisibile (onLayout), non la lunghezza in caratteri.
   const [synopsisOverflows, setSynopsisOverflows] = useState(false);
-  // Orari di questo film, ognuno con il proprio `cinema` (per raggrupparli).
   const [showings, setShowings] = useState([]);
-  // Esito di condivisione e calendario: messaggio comprensibile, mai stack trace.
   const [shareFeedback, setShareFeedback] = useState(null);
   const [calendarFeedback, setCalendarFeedback] = useState(null);
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        // Dettagli del film (titolo, trama, poster, ecc.) e, insieme, i suoi
-        // spettacoli: il dettaglio ora li include già denormalizzati con il
-        // cinema annidato (prima si interrogava la programmazione di ogni
-        // cinema e si teneva solo questo film).
-        const data = await getFilmById(id);
-        setFilm(data);
+  const loadFilm = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    setNotFound(false);
+    try {
+      // Dettagli del film e, insieme, i suoi spettacoli già denormalizzati
+      // con il cinema annidato.
+      const data = await getFilmById(id);
+      setFilm(data);
 
-        // Contesto città (A7): si mostrano le sale della città o regione
-        // scelta, non quelle a 800 km. Senza città si mostra tutto.
-        const inScope = (data.showings || []).filter((s) => {
-          if (!hasScope(scope)) return true;
-          if (scope.city) return s.cinema?.city === scope.city;
-          return s.cinema?.region === scope.region;
-        });
+      // Contesto città (A7): si mostrano le sale della città o regione
+      // scelta, non quelle a 800 km. Senza città si mostra tutto.
+      const inScope = (data.showings || []).filter((s) => {
+        if (!hasScope(scope)) return true;
+        if (scope.city) return s.cinema?.city === scope.city;
+        return s.cinema?.region === scope.region;
+      });
 
-        // Il backend restituisce gli spettacoli da oggi in poi, anche oltre i
-        // 7 giorni: li si riporta alla finestra del selettore date, altrimenti
-        // una data fuori finestra risulterebbe selezionata senza tab attivo.
-        const week = new Set(getNext7Days());
-        const inWeek = inScope.filter((s) => week.has(s.date));
-        setShowings(inWeek);
-        // Molti film sono programmati in un solo giorno: se la data d'ingresso
-        // non ha spettacoli per questo film, salta alla prima data utile.
-        const avail = [...new Set(inWeek.map((s) => s.date))].sort();
-        setSelectedDate((cur) => (avail.length && !avail.includes(cur) ? avail[0] : cur));
-      } catch (e) {
-        console.error(e);
-      } finally {
-        setLoading(false);
+      // Il backend restituisce gli spettacoli da oggi in poi, anche oltre i
+      // 7 giorni: li si riporta alla finestra del selettore date.
+      const week = new Set(getNext7Days());
+      const inWeek = inScope.filter((s) => week.has(s.date));
+      setShowings(inWeek);
+      // Molti film sono programmati in un solo giorno: se la data d'ingresso
+      // non ha spettacoli, salta alla prima data utile.
+      const avail = [...new Set(inWeek.map((s) => s.date))].sort();
+      setSelectedDate((cur) => (avail.length && !avail.includes(cur) ? avail[0] : cur));
+    } catch (e) {
+      // «Film non trovato» è un 404 vero: non è un errore di rete. Tutto il
+      // resto è un errore temporaneo con un pulsante per riprovare.
+      if (e.message === 'Film non trovato') {
+        setFilm(null);
+        setNotFound(true);
+      } else {
+        setFilm(null);
+        setError(e.message);
       }
-    };
-    load();
+    } finally {
+      setLoading(false);
+    }
   }, [id, scope.city, scope.region]);
 
-  // Raggruppa gli spettacoli del giorno selezionato per cinema, ordinati per
-  // nome (i cinema arrivano dall'API, non c'è più un ordine fisso hardcoded).
+  useEffect(() => {
+    // Dipendenze reali: l'id e i campi dello scope. `loadFilm` cambia identità
+    // a ogni render del provider, ma i suoi input no: usarlo come dipendenza
+    // rilancerebbe la richiesta a ogni tick.
+    loadFilm();
+  }, [id, scope.city, scope.region]);
+
+  // Raggruppa gli spettacoli del giorno selezionato per cinema.
   const groupedShowtimes = useMemo(() => {
     const groups = {};
     showings
@@ -113,12 +126,10 @@ export default function MovieDetailScreen({ route, navigation }) {
             name: show.cinema?.name || slug,
             address: show.cinema?.address || null,
             buy_url: show.buy_url,
-            // Forma pubblicata dalla sala, assente quando coincide col canonico.
             displayTitle: null,
             entries: [],
           };
         }
-        // Sottotitolo del gruppo: la prima forma non vuota dei suoi spettacoli.
         if (!groups[slug].displayTitle && show.display_title?.trim()) {
           groups[slug].displayTitle = show.display_title.trim();
         }
@@ -136,43 +147,12 @@ export default function MovieDetailScreen({ route, navigation }) {
     return Object.values(groups).sort((a, b) => a.name.localeCompare(b.name));
   }, [showings, selectedDate]);
 
-  const dates = useMemo(() => getNext7Days(), []);
-
-  // Apertura del film misurata una volta per id. Senza sink (analisi spenta)
-  // l'evento resta sul dispositivo e non esce da nessuna parte.
   useEffect(() => {
     if (!film?.id) return;
     trackEvent(ANALYTICS_EVENTS.FILM_OPEN, { filmId: film.id });
   }, [film?.id]);
 
-  if (loading) {
-    return (
-      <View style={styles.centered}>
-        <ActivityIndicator size="large" color={Colors.primary} />
-      </View>
-    );
-  }
-
-  // Senza questo bottone l'utente resterebbe bloccato: l'header
-  // di navigazione è nascosto, quindi non c'è altro modo di tornare indietro.
-  if (!film) {
-    return (
-      <View style={styles.centered}>
-        <Text style={styles.errorText}>Film non trovato</Text>
-        <TouchableOpacity
-          style={styles.errorBackButton}
-          onPress={() => navigation.goBack()}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="arrow-back" size={18} color={Colors.white} />
-          <Text style={styles.errorBackText}>Torna indietro</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
-
-  const posterUrl = film.poster_url || null;
-  const genres = film.genres?.split(',').map((g) => g.trim()).join(' · ') || '';
+  const dates = useMemo(() => getNext7Days(), []);
 
   // Acquisto: il click si misura prima di uscire dall'app. Senza URL non c'è
   // nessun click da misurare e non si apre nulla.
@@ -197,7 +177,7 @@ export default function MovieDetailScreen({ route, navigation }) {
   // del giorno scelto. Web = download del file; telefono = foglio di
   // condivisione, così il calendario di sistema importa l'evento.
   const handleAddToCalendar = async (group) => {
-    const entry = group.entries[0];
+    const entry = group?.entries?.[0];
     if (!entry) return;
     const cinema = { slug: group.slug, name: group.name, address: group.address };
     try {
@@ -222,12 +202,61 @@ export default function MovieDetailScreen({ route, navigation }) {
     }
   };
 
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <StatusBar barStyle="light-content" />
+        <Skeleton variant="detail" />
+      </View>
+    );
+  }
+
+  if (notFound) {
+    return (
+      <View style={styles.container}>
+        <StatusBar barStyle="light-content" />
+        <EmptyState
+          icon="film-outline"
+          title="Film non trovato"
+          message="Il link potrebbe essere vecchio o il film non è più in programmazione."
+          actionLabel="Torna indietro"
+          onAction={() => navigation.goBack()}
+          testID="movie-not-found"
+        />
+      </View>
+    );
+  }
+
+  if (error) {
+    return (
+      <View style={styles.container}>
+        <StatusBar barStyle="light-content" />
+        <ErrorState
+          title="Errore di connessione"
+          message={error}
+          onRetry={loadFilm}
+          secondaryLabel="Torna indietro"
+          onSecondary={() => navigation.goBack()}
+          testID="movie-error"
+        />
+      </View>
+    );
+  }
+
+  if (!film) return null;
+
+  const posterUrl = film.poster_url || null;
+  const genres = film.genres?.split(',').map((g) => g.trim()).join(' · ') || '';
+  const firstGroup = groupedShowtimes[0] || null;
+  const primaryBuyUrl = firstGroup?.buy_url || null;
+
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Poster as header */}
-        <View style={{ height: HEADER_HEIGHT, overflow: 'hidden' }}>
+        {offline && <OfflineNotice />}
+
+        <View style={styles.headerBackdrop}>
           {posterUrl ? (
             <Image
               source={{ uri: posterUrl }}
@@ -236,26 +265,23 @@ export default function MovieDetailScreen({ route, navigation }) {
               blurRadius={20}
             />
           ) : (
-            <View style={[styles.backdrop, styles.backdropPlaceholder]} />
+            <View style={styles.backdrop} />
           )}
-          <LinearGradient
-            colors={['rgba(0,0,0,0.3)', Colors.background]}
-            style={StyleSheet.absoluteFill}
-          />
+          <View style={styles.backdropScrim} />
           <TouchableOpacity
             style={styles.backButton}
             onPress={() => navigation.goBack()}
+            accessibilityRole="button"
+            accessibilityLabel="Torna indietro"
+            activeOpacity={0.7}
           >
             <Ionicons name="arrow-back" size={24} color={Colors.white} />
           </TouchableOpacity>
         </View>
 
-        {/* Content */}
         <View style={styles.content}>
           <View style={styles.header}>
-            {posterUrl && (
-              <PosterImage uri={posterUrl} style={styles.poster} />
-            )}
+            {posterUrl && <PosterImage uri={posterUrl} style={styles.poster} />}
             <View style={styles.headerInfo}>
               <Text style={styles.title}>{film.title}</Text>
               <View style={styles.metaRow}>
@@ -265,43 +291,80 @@ export default function MovieDetailScreen({ route, navigation }) {
                 {film.runtime_minutes && film.director && (
                   <Text style={styles.metaDot}>•</Text>
                 )}
-                {film.director && (
-                  <Text style={styles.metaText}>{film.director}</Text>
-                )}
+                {film.director && <Text style={styles.metaText}>{film.director}</Text>}
               </View>
               {genres ? <Text style={styles.genres}>{genres}</Text> : null}
-              {film.year && (
-                <Text style={styles.year}>{film.year}</Text>
-              )}
+              {film.year ? <Text style={styles.year}>{film.year}</Text> : null}
             </View>
           </View>
 
-          {/* Condivisione: link web assoluto, foglio di sistema o appunti */}
-          <View style={styles.section}>
+          {/* Le tre azioni sopra la piega: acquisto (o orari), condivisione,
+              calendario. Il calendario usa il primo gruppo della data scelta. */}
+          <View style={styles.actionRow}>
+            <TouchableOpacity
+              testID="detail-primary-action"
+              style={styles.actionPrimary}
+              onPress={() => {
+                if (primaryBuyUrl) openBuyUrl(primaryBuyUrl, firstGroup.slug);
+              }}
+              disabled={!primaryBuyUrl}
+              accessibilityRole="button"
+              accessibilityLabel={primaryBuyUrl ? 'Acquista biglietti' : 'Biglietti non disponibili'}
+              accessibilityState={{ disabled: !primaryBuyUrl }}
+              activeOpacity={0.7}
+            >
+              <Ionicons
+                name="ticket-outline"
+                size={18}
+                color={primaryBuyUrl ? Colors.dark : Colors.gray}
+              />
+              <Text style={primaryBuyUrl ? styles.actionPrimaryText : styles.actionDisabledText}>
+                Biglietti
+              </Text>
+            </TouchableOpacity>
+
             <TouchableOpacity
               testID="share-film"
-              style={styles.shareButton}
+              style={styles.actionSecondary}
               onPress={handleShare}
               accessibilityRole="button"
               accessibilityLabel="Condividi questo film"
               activeOpacity={0.7}
             >
               <Ionicons name="share-social-outline" size={18} color={Colors.white} />
-              <Text style={styles.shareButtonText}>Condividi</Text>
+              <Text style={styles.actionSecondaryText}>Condividi</Text>
             </TouchableOpacity>
-            {shareFeedback && (
-              <Text style={styles.feedback} testID="share-feedback">
-                {shareFeedback}
+
+            <TouchableOpacity
+              testID="detail-calendar-action"
+              style={[styles.actionSecondary, !firstGroup && styles.actionDisabled]}
+              onPress={() => handleAddToCalendar(firstGroup)}
+              disabled={!firstGroup}
+              accessibilityRole="button"
+              accessibilityLabel="Aggiungi al calendario"
+              accessibilityState={{ disabled: !firstGroup }}
+              activeOpacity={0.7}
+            >
+              <Ionicons
+                name="calendar-outline"
+                size={18}
+                color={firstGroup ? Colors.white : Colors.gray}
+              />
+              <Text style={firstGroup ? styles.actionSecondaryText : styles.actionDisabledText}>
+                Calendario
               </Text>
-            )}
+            </TouchableOpacity>
           </View>
 
-          {/* Trama */}
+          {shareFeedback && (
+            <Text style={styles.feedback} testID="share-feedback">
+              {shareFeedback}
+            </Text>
+          )}
+
           {film.synopsis ? (
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>Trama</Text>
-              {/* Misuratore invisibile, senza clamp: con onLayout dice l'altezza
-                  naturale del testo, così il bottone esiste solo quando serve. */}
               <View style={styles.synopsisMeasureBox} pointerEvents="none">
                 <Text
                   style={[styles.overview, styles.synopsisMeasure]}
@@ -325,7 +388,10 @@ export default function MovieDetailScreen({ route, navigation }) {
                 <TouchableOpacity
                   onPress={() => setSynopsisExpanded(!synopsisExpanded)}
                   accessibilityRole="button"
+                  accessibilityLabel={synopsisExpanded ? 'Mostra meno trama' : 'Leggi tutta la trama'}
                   accessibilityState={{ expanded: synopsisExpanded }}
+                  activeOpacity={0.7}
+                  style={styles.inlineAction}
                 >
                   <Text style={styles.readMore}>
                     {synopsisExpanded ? 'Mostra meno' : 'Leggi di più...'}
@@ -335,7 +401,6 @@ export default function MovieDetailScreen({ route, navigation }) {
             </View>
           ) : null}
 
-          {/* Trailer */}
           <View style={styles.section}>
             <TouchableOpacity
               style={styles.trailerButton}
@@ -343,72 +408,70 @@ export default function MovieDetailScreen({ route, navigation }) {
                 const q = encodeURIComponent(`${film.title} trailer`);
                 Linking.openURL(`https://www.youtube.com/results?search_query=${q}`);
               }}
+              accessibilityRole="button"
+              accessibilityLabel="Guarda il trailer su YouTube"
               activeOpacity={0.7}
             >
-              <Ionicons name="logo-youtube" size={20} color="#FF0000" />
+              <Ionicons name="logo-youtube" size={20} color={Colors.primaryText} />
               <Text style={styles.trailerButtonText}>Guarda trailer</Text>
             </TouchableOpacity>
           </View>
 
-          {/* Date selector */}
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Orari per data</Text>
-            {/* Contesto A7/D3: la città o regione si legge sempre accanto agli
-                orari, anche quando la data scelta non ha spettacoli. */}
             {hasScope(scope) && (
               <View style={styles.scopeRow} testID="movie-scope-label">
-                <Ionicons name="location-outline" size={14} color={Colors.primary} />
+                <Ionicons name="location-outline" size={14} color={Colors.primaryText} />
                 <Text style={styles.scopeText}>Orari a {scopeLabel(scope)}</Text>
               </View>
             )}
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.dateScroll}>
-              {dates.map((date) => (
+              {dates.map((day) => (
                 <TouchableOpacity
-                  key={date}
+                  key={day}
                   style={[
                     styles.dateTab,
-                    selectedDate === date && styles.dateTabActive,
-                    isToday(date) && styles.dateTabToday,
+                    selectedDate === day && styles.dateTabActive,
+                    isToday(day) && styles.dateTabToday,
                   ]}
-                  onPress={() => setSelectedDate(date)}
+                  onPress={() => setSelectedDate(day)}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    isToday(day)
+                      ? 'Oggi'
+                      : `Orari di ${formatShortDate(day)}`
+                  }
+                  accessibilityState={{ selected: selectedDate === day }}
+                  activeOpacity={0.7}
                 >
                   <Text
                     style={[
                       styles.dateTabText,
-                      selectedDate === date && styles.dateTabTextActive,
+                      selectedDate === day && styles.dateTabTextActive,
                     ]}
                   >
-                    {isToday(date) ? 'Oggi' : formatShortDate(date)}
+                    {isToday(day) ? 'Oggi' : formatShortDate(day)}
                   </Text>
                 </TouchableOpacity>
               ))}
             </ScrollView>
           </View>
 
-          {/* Showtimes grouped by cinema */}
           {groupedShowtimes.length > 0 ? (
-            <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Orari — {isToday(selectedDate) ? 'Oggi' : formatShortDate(selectedDate)}</Text>
+            <View style={styles.section} testID="movie-showtimes">
+              <Text style={styles.sectionTitle}>
+                Orari — {isToday(selectedDate) ? 'Oggi' : formatShortDate(selectedDate)}
+              </Text>
               {groupedShowtimes.map((group) => (
-                <View
-                  key={group.slug}
-                  style={[
-                    styles.showCard,
-                    { borderLeftColor: cinemaColor(group.slug) },
-                  ]}
-                >
+                <View key={group.slug} style={styles.showCard}>
                   <View style={styles.showHeader}>
-                    {/* Stesso badge della lista Localita' e del filtro: logo se
-                        esiste, altrimenti iniziali nel colore della sala. */}
-                    <CinemaBadge
-                      slug={group.slug}
-                      name={group.name}
-                      size={28}
-                    />
+                    <CinemaBadge slug={group.slug} name={group.name} size={32} />
                     <Text style={styles.cinemaName}>{group.name}</Text>
+                    <View
+                      style={[styles.cinemaDot, { backgroundColor: cinemaColor(group.slug) }]}
+                      accessible={false}
+                    />
                   </View>
-                  {/* Forma della sala: solo se diversa dal titolo canonico in
-                      testa al dettaglio, così non si ripete lo stesso titolo. */}
                   {group.displayTitle && group.displayTitle !== film.title && (
                     <Text style={styles.cinemaDisplayTitle}>{group.displayTitle}</Text>
                   )}
@@ -419,6 +482,8 @@ export default function MovieDetailScreen({ route, navigation }) {
                         testID={`buy-time-${group.slug}-${entry.time}`}
                         style={styles.timeChip}
                         onPress={() => openBuyUrl(entry.buy_url, group.slug)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${entry.time}${entry.screen ? `, sala ${entry.screen}` : ''}${entry.language ? `, ${entry.language}` : ''}`}
                         activeOpacity={0.7}
                       >
                         <Text style={styles.timeText}>{entry.time}</Text>
@@ -437,11 +502,14 @@ export default function MovieDetailScreen({ route, navigation }) {
                     <TouchableOpacity
                       testID={`buy-cinema-${group.slug}`}
                       onPress={() => openBuyUrl(group.buy_url, group.slug)}
+                      accessibilityRole="link"
+                      accessibilityLabel={`Acquista sul sito di ${group.name}`}
+                      activeOpacity={0.7}
+                      style={styles.inlineAction}
                     >
                       <Text style={styles.linkText}>Vai al sito →</Text>
                     </TouchableOpacity>
                   )}
-                  {/* Evento per il primo orario di questa sala nella data scelta */}
                   <TouchableOpacity
                     testID={`calendar-add-${group.slug}`}
                     style={styles.calendarButton}
@@ -450,20 +518,23 @@ export default function MovieDetailScreen({ route, navigation }) {
                     accessibilityLabel={`Aggiungi al calendario ${group.name}`}
                     activeOpacity={0.7}
                   >
-                    <Ionicons name="calendar-outline" size={16} color={Colors.primary} />
+                    <Ionicons name="calendar-outline" size={16} color={Colors.primaryText} />
                     <Text style={styles.calendarButtonText}>Aggiungi al calendario</Text>
                   </TouchableOpacity>
                 </View>
               ))}
             </View>
           ) : (
-            <View style={styles.section}>
-              <Text style={styles.emptyText}>
-                {hasScope(scope)
+            <EmptyState
+              icon="calendar-outline"
+              title="Nessun orario"
+              message={
+                hasScope(scope)
                   ? `Nessuna sala a ${scope.city || scope.region} per questo film, in questa data.`
-                  : `Nessun orario disponibile per ${isToday(selectedDate) ? 'oggi' : formatShortDate(selectedDate)}`}
-              </Text>
-            </View>
+                  : `Nessun orario disponibile per ${isToday(selectedDate) ? 'oggi' : formatShortDate(selectedDate)}`
+              }
+              testID="movie-empty-showtimes"
+            />
           )}
 
           {calendarFeedback && (
@@ -482,128 +553,153 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.background,
   },
-  centered: {
-    flex: 1,
-    backgroundColor: Colors.background,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  errorText: {
-    color: Colors.lightGray,
-    fontSize: 16,
-  },
-  errorBackButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  headerBackdrop: {
+    height: HEADER_HEIGHT,
     backgroundColor: Colors.surface,
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 8,
-    marginTop: 16,
-    gap: 8,
-  },
-  errorBackText: {
-    color: Colors.white,
-    fontSize: 15,
-    fontWeight: '600',
+    overflow: 'hidden',
   },
   backdrop: {
-    width: '100%',
-    height: HEADER_HEIGHT,
-    position: 'absolute',
+    ...StyleSheet.absoluteFillObject,
   },
-  backdropPlaceholder: {
-    backgroundColor: Colors.card,
+  backdropScrim: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(11, 11, 13, 0.55)',
   },
   backButton: {
     position: 'absolute',
-    top: Platform.OS === 'web' ? 16 : 50,
-    left: 16,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    borderRadius: 20,
-    padding: 8,
+    top: Platform.OS === 'web' ? 16 : 48,
+    left: SPACE.lg,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.overlay,
   },
   content: {
-    padding: 16,
-    marginTop: -20,
+    padding: SPACE.lg,
+    marginTop: -SPACE.xl,
   },
   header: {
     flexDirection: 'row',
-    gap: 14,
-    marginBottom: 16,
+    gap: SPACE.md,
+    marginBottom: SPACE.lg,
   },
   poster: {
     width: 100,
     height: 150,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.card,
+    borderRadius: RADIUS.poster,
   },
   headerInfo: {
     flex: 1,
     justifyContent: 'flex-end',
-    paddingBottom: 4,
+    paddingBottom: SPACE.xs,
   },
   title: {
     color: Colors.white,
-    fontSize: 20,
-    fontWeight: 'bold',
-    lineHeight: 24,
-    marginBottom: 4,
+    fontSize: TYPE.title,
+    fontWeight: '800',
+    lineHeight: 30,
+    marginBottom: SPACE.xs,
   },
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    marginBottom: 4,
+    gap: SPACE.xs,
+    marginBottom: SPACE.xs,
     flexWrap: 'wrap',
   },
   metaText: {
     color: Colors.lightGray,
-    fontSize: 13,
+    fontSize: TYPE.label,
   },
   metaDot: {
     color: Colors.gray,
-    fontSize: 13,
+    fontSize: TYPE.label,
   },
   genres: {
     color: Colors.lightGray,
-    fontSize: 12,
-    marginBottom: 4,
+    fontSize: TYPE.caption,
+    marginBottom: SPACE.xs,
   },
   year: {
     color: Colors.gray,
-    fontSize: 12,
+    fontSize: TYPE.caption,
+  },
+  actionRow: {
+    flexDirection: 'row',
+    gap: SPACE.sm,
+    marginBottom: SPACE.lg,
+  },
+  actionPrimary: {
+    flex: 1,
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    backgroundColor: Colors.white,
+    borderRadius: RADIUS.button,
+    paddingHorizontal: SPACE.sm,
+  },
+  actionSecondary: {
+    flex: 1,
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    backgroundColor: Colors.surface,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: RADIUS.button,
+    paddingHorizontal: SPACE.sm,
+  },
+  actionDisabled: {
+    opacity: 0.55,
+  },
+  actionPrimaryText: {
+    color: Colors.dark,
+    fontSize: TYPE.caption,
+    fontWeight: '800',
+  },
+  actionSecondaryText: {
+    color: Colors.white,
+    fontSize: TYPE.caption,
+    fontWeight: '700',
+  },
+  actionDisabledText: {
+    color: Colors.gray,
+    fontSize: TYPE.caption,
+    fontWeight: '700',
   },
   section: {
-    marginBottom: 24,
+    marginBottom: SPACE.xl,
   },
   sectionTitle: {
     color: Colors.white,
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 10,
+    fontSize: TYPE.heading,
+    fontWeight: '700',
+    marginBottom: SPACE.sm,
   },
   scopeRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    marginTop: -4,
-    marginBottom: 10,
+    marginTop: -SPACE.xs,
+    marginBottom: SPACE.sm,
   },
   scopeText: {
-    color: Colors.primary,
-    fontSize: 13,
+    color: Colors.primaryText,
+    fontSize: TYPE.label,
     fontWeight: '600',
   },
   overview: {
     color: Colors.lightGray,
-    fontSize: 14,
+    fontSize: TYPE.body,
     lineHeight: SYNOPSIS_LINE_HEIGHT,
   },
   synopsisMeasureBox: {
-    // Il relative ancora il testo assoluto al proprio contenitore anche sul web,
-    // dove il genitore senza position non è un containing block.
     position: 'relative',
   },
   synopsisMeasure: {
@@ -614,23 +710,27 @@ const styles = StyleSheet.create({
     opacity: 0,
   },
   readMore: {
-    color: Colors.primary,
-    fontSize: 13,
+    color: Colors.primaryText,
+    fontSize: TYPE.label,
     fontWeight: '600',
-    marginTop: 6,
+  },
+  inlineAction: {
+    minHeight: 44,
+    justifyContent: 'center',
   },
   dateScroll: {
-    marginBottom: 8,
+    marginBottom: SPACE.sm,
   },
   dateTab: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 20,
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: SPACE.lg,
+    borderRadius: RADIUS.chip,
     backgroundColor: Colors.surface,
-    marginRight: 8,
+    marginRight: SPACE.sm,
   },
   dateTabActive: {
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.white,
   },
   dateTabToday: {
     borderWidth: 1,
@@ -638,55 +738,61 @@ const styles = StyleSheet.create({
   },
   dateTabText: {
     color: Colors.lightGray,
-    fontSize: 13,
+    fontSize: TYPE.label,
   },
   dateTabTextActive: {
-    color: Colors.white,
-    fontWeight: 'bold',
+    color: Colors.dark,
+    fontWeight: '800',
   },
   showCard: {
     backgroundColor: Colors.surface,
-    borderRadius: 10,
-    borderLeftWidth: 3,
-    padding: 14,
-    marginBottom: 10,
+    borderRadius: RADIUS.card,
+    padding: SPACE.md,
+    marginBottom: SPACE.sm,
   },
   showHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    marginBottom: 12,
+    gap: SPACE.sm,
+    marginBottom: SPACE.md,
   },
   cinemaName: {
     color: Colors.white,
-    fontSize: 15,
-    fontWeight: 'bold',
+    fontSize: TYPE.body,
+    fontWeight: '700',
+    flex: 1,
   },
-  // Sottotitolo del gruppo cinema: la forma pubblicata dalla sala.
+  cinemaDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
   cinemaDisplayTitle: {
     color: Colors.lightGray,
-    fontSize: 13,
+    fontSize: TYPE.label,
     fontStyle: 'italic',
-    marginTop: -6,
-    marginBottom: 10,
+    marginTop: -SPACE.xs,
+    marginBottom: SPACE.sm,
   },
   timesRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
-    marginBottom: 8,
+    gap: SPACE.sm,
+    marginBottom: SPACE.sm,
   },
   timeChip: {
     backgroundColor: Colors.card,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 6,
+    paddingHorizontal: SPACE.md,
+    paddingVertical: SPACE.sm,
+    borderRadius: RADIUS.button,
     minWidth: 80,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   timeText: {
     color: Colors.white,
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: TYPE.body,
+    fontWeight: '700',
     marginBottom: 2,
   },
   timeDetails: {
@@ -695,19 +801,14 @@ const styles = StyleSheet.create({
   },
   timeDetailText: {
     color: Colors.gray,
-    fontSize: 11,
+    fontSize: TYPE.micro,
   },
   linkText: {
-    color: Colors.primary,
-    fontSize: 13,
+    color: Colors.primaryText,
+    fontSize: TYPE.label,
     fontWeight: '600',
-    marginTop: 6,
-  },
-  emptyText: {
-    color: Colors.gray,
-    fontSize: 14,
-    textAlign: 'center',
-    marginTop: 8,
+    marginTop: SPACE.xs,
+    minHeight: 24,
   },
   trailerButton: {
     flexDirection: 'row',
@@ -715,48 +816,37 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: Colors.surface,
     borderWidth: 1,
-    borderColor: '#FF0000',
-    borderRadius: 10,
-    paddingVertical: 14,
-    gap: 8,
+    borderColor: Colors.border,
+    borderRadius: RADIUS.button,
+    paddingVertical: SPACE.md,
+    minHeight: 44,
+    gap: SPACE.sm,
   },
   trailerButtonText: {
     color: Colors.white,
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  shareButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: Colors.surface,
-    borderWidth: 1,
-    borderColor: Colors.card,
-    borderRadius: 10,
-    paddingVertical: 12,
-    gap: 8,
-  },
-  shareButtonText: {
-    color: Colors.white,
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: TYPE.body,
+    fontWeight: '700',
   },
   calendarButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    marginTop: 8,
-    minHeight: 36,
+    justifyContent: 'center',
+    gap: SPACE.sm,
+    marginTop: SPACE.sm,
+    minHeight: 44,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: RADIUS.button,
   },
   calendarButtonText: {
-    color: Colors.primary,
-    fontSize: 13,
+    color: Colors.primaryText,
+    fontSize: TYPE.label,
     fontWeight: '600',
   },
   feedback: {
     color: Colors.lightGray,
-    fontSize: 13,
-    marginTop: 8,
+    fontSize: TYPE.label,
+    marginTop: SPACE.sm,
     textAlign: 'center',
   },
 });

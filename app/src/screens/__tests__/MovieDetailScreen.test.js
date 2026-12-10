@@ -57,6 +57,7 @@ const sink = { track: jest.fn() };
 
 beforeEach(() => {
   sink.track.mockClear();
+  getFilmById.mockClear();
   globalThis.cinepostoAnalytics = sink;
   // Il click di acquisto esce dall'app: nei test l'URL non si apre davvero.
   jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
@@ -156,5 +157,83 @@ describe('MovieDetailScreen', () => {
       cinemaSlug: 'postmodernissimo',
     });
     expect(Linking.openURL).toHaveBeenCalledTimes(2);
+  });
+
+  test('le tre azioni principali sono presenti e sopra la piega', async () => {
+    getFilmById.mockResolvedValue(FILM);
+
+    await render(
+      <MovieDetailScreen
+        route={{ params: { id: 42 } }}
+        navigation={{ goBack: jest.fn() }}
+      />
+    );
+
+    await waitFor(() => expect(screen.getByTestId('share-film')).toBeTruthy());
+
+    expect(screen.getByTestId('detail-primary-action')).toBeTruthy();
+    expect(screen.getByTestId('detail-calendar-action')).toBeTruthy();
+    expect(screen.getByLabelText('Acquista biglietti')).toBeTruthy();
+    expect(screen.getByLabelText('Condividi questo film')).toBeTruthy();
+    expect(screen.getByLabelText('Aggiungi al calendario')).toBeTruthy();
+  });
+
+  test('un 404 mostra «Film non trovato» con la via d’uscita', async () => {
+    getFilmById.mockRejectedValueOnce(new Error('Film non trovato'));
+    const goBack = jest.fn();
+
+    await render(
+      <MovieDetailScreen route={{ params: { id: 999 } }} navigation={{ goBack }} />
+    );
+
+    await waitFor(() => expect(screen.getByTestId('movie-not-found')).toBeTruthy());
+    expect(screen.getByText('Film non trovato')).toBeVisible();
+
+    await fireEvent.press(screen.getByLabelText('Torna indietro'));
+    expect(goBack).toHaveBeenCalled();
+  });
+
+  test('un errore di rete mostra Riprova e richiama il caricamento', async () => {
+    getFilmById
+      .mockRejectedValueOnce(new Error('Errore nel caricamento del film'))
+      .mockResolvedValueOnce(FILM);
+
+    await render(
+      <MovieDetailScreen
+        route={{ params: { id: 42 } }}
+        navigation={{ goBack: jest.fn() }}
+      />
+    );
+
+    await waitFor(() => expect(screen.getByTestId('movie-error')).toBeTruthy());
+    expect(screen.getByText('Errore di connessione')).toBeVisible();
+
+    await fireEvent.press(screen.getByLabelText('Riprova'));
+
+    await waitFor(() => expect(screen.getByTestId('movie-scope-label')).toBeTruthy());
+    expect(getFilmById).toHaveBeenCalledTimes(2);
+  });
+
+  test('offline mostra l’avviso in cima alla schermata', async () => {
+    getFilmById.mockResolvedValue(FILM);
+    const original = globalThis.navigator;
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: { onLine: false },
+    });
+
+    await render(
+      <MovieDetailScreen
+        route={{ params: { id: 42 } }}
+        navigation={{ goBack: jest.fn() }}
+      />
+    );
+
+    await waitFor(() => expect(screen.getByTestId('offline-notice')).toBeTruthy());
+
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: original,
+    });
   });
 });
