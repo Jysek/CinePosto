@@ -33,13 +33,14 @@ async function assetToDataUri(assetModule) {
   }
 }
 
-export default function LocationTab() {
+export default function LocationTab({ route }) {
   const [cinemas, setCinemas] = useState([]);
   const [favorites, setFavorites] = useState([]);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
+  // Sala arrivata da un deep link (/cinema/:slug): si evidenzia nell'elenco.
+  const highlightedSlug = route?.params?.slug || null;
   useEffect(() => {
     (async () => {
       try {
@@ -110,6 +111,12 @@ export default function LocationTab() {
     ? cinemas.filter((cinema) => favorites.includes(cinema.slug))
     : cinemas;
 
+  // Nome della sala del deep link per il cenno in cima all'elenco: senza,
+  // l'utente non saprebbe perché quella riga è evidenziata.
+  const linkedCinema = highlightedSlug
+    ? cinemas.find((cinema) => cinema.slug === highlightedSlug)
+    : null;
+
   // La mappa si aspetta `coords.latitude/longitude`: l'API fornisce lat/lon.
   const mapCinemas = visibleCinemas.map((c) => ({
     ...c,
@@ -150,6 +157,11 @@ export default function LocationTab() {
             </Text>
           </TouchableOpacity>
         </View>
+        {linkedCinema && (
+          <Text style={styles.linkNotice} testID="cinema-link-notice">
+            {`Cinema dal link: ${linkedCinema.name}`}
+          </Text>
+        )}
         {visibleCinemas.length === 0 ? (
           <Text style={styles.emptyText}>
             {onlyFavorites
@@ -166,9 +178,13 @@ export default function LocationTab() {
                 <TouchableOpacity
                   key={cinema.slug}
                   testID={`cinema-row-${cinema.slug}`}
-                  style={styles.cinemaRow}
+                  style={[
+                    styles.cinemaRow,
+                    highlightedSlug === cinema.slug && styles.cinemaRowHighlighted,
+                  ]}
                   onPress={() => openInMaps(cinema)}
                   activeOpacity={0.7}
+                  accessibilityState={{ selected: highlightedSlug === cinema.slug }}
                 >
                   <CinemaBadge
                     slug={cinema.slug}
@@ -299,12 +315,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  linkNotice: {
+    color: Colors.primary,
+    fontSize: 13,
+    fontWeight: '600',
+    marginBottom: 12,
+  },
   cinemaRow: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
     borderBottomColor: Colors.card,
+  },
+  cinemaRowHighlighted: {
+    borderLeftWidth: 3,
+    borderLeftColor: Colors.primary,
+    paddingLeft: 9,
+    backgroundColor: Colors.card,
   },
   cinemaBadge: {
     marginRight: 12,

@@ -37,10 +37,23 @@ let errori = [];
 let richiesteApi = [];
 
 // Restituisce il corpo fixture corrispondente al path dell'API richiesto.
+// Il dettaglio film non sta nella fixture: si compone dagli spettacoli
+// committati (stesso film, cinema annidato), così anche i deep link hanno
+// dati veri e non un film inventato solo per il test.
 function corpoFixture(pathname) {
   if (pathname.endsWith('/cinema')) return fixture.cinemas;
   if (pathname.endsWith('/showings')) return fixture.showings;
   if (pathname.endsWith('/dataset')) return fixture.dataset;
+  const filmMatch = pathname.match(/\/film\/(\d+)$/);
+  if (filmMatch) {
+    const id = Number(filmMatch[1]);
+    const film = fixture.showings.map((s) => s.film).find((f) => f && f.id === id);
+    if (!film) return null;
+    const showings = fixture.showings
+      .filter((s) => s.film && s.film.id === id)
+      .map(({ film: nested, ...rest }) => rest);
+    return { ...film, showings };
+  }
   return null;
 }
 
@@ -342,6 +355,47 @@ test('Mappa: marker da 36 px se MapLibre e partito', async ({ page }, testInfo) 
     });
   }
 
+  expect(errori).toEqual([]);
+});
+
+test('Deep link /film/:id apre il dettaglio del film', async ({ page }) => {
+  await page.goto('/film/2');
+
+  // La fixture compone il dettaglio dagli spettacoli: id 2 = La Citta Sommersa.
+  await expect(page.getByText('La Citta Sommersa', { exact: true }).first()).toBeVisible({
+    timeout: ATTESA_RENDER,
+  });
+  expect(errori).toEqual([]);
+});
+
+test('Un link a un film inesistente mostra un messaggio, non una schermata bianca', async ({
+  page,
+}) => {
+  await page.goto('/film/999999');
+
+  await expect(page.getByText('Film non trovato')).toBeVisible({ timeout: ATTESA_RENDER });
+  await expect(page.getByText('Torna indietro')).toBeVisible();
+  expect(errori).toEqual([]);
+});
+
+test('Deep link /cinema/:slug apre la mappa sulla sala', async ({ page }) => {
+  await page.goto('/cinema/postmodernissimo');
+
+  const riga = page.getByTestId('cinema-row-postmodernissimo');
+  await expect(riga).toBeVisible({ timeout: ATTESA_RENDER });
+  await expect(page.getByTestId('cinema-link-notice')).toHaveText(
+    'Cinema dal link: PostModernissimo'
+  );
+  expect(errori).toEqual([]);
+});
+
+test('Deep link /oggi/:date carica la programmazione di quella data', async ({ page }) => {
+  await page.goto('/oggi/2026-12-07');
+  await scegliCitta(page);
+  await attendiHome(page);
+
+  expect(richiesteApi.some((url) => url.includes('date=2026-12-07'))).toBe(true);
+  expect(richiesteApi.some((url) => url.includes('date=2026-12-10'))).toBe(false);
   expect(errori).toEqual([]);
 });
 

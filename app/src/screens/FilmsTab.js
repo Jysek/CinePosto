@@ -69,7 +69,11 @@ function buildDailyFilms(showings) {
   }));
 }
 
-export default function FilmsTab({ navigation }) {
+// Data da deep link (/oggi/:date): si accetta solo il formato YYYY-MM-DD,
+// altrimenti si torna a oggi invece di mostrare una data impossibile.
+const LINKED_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+export default function FilmsTab({ navigation, route }) {
   const [films, setFilms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -80,7 +84,12 @@ export default function FilmsTab({ navigation }) {
   // true mentre si ricaricano i dati dopo un cambio data (loading resta
   // per il primo caricamento a schermo intero)
   const [updating, setUpdating] = useState(false);
-  const [selectedDate, setSelectedDate] = useState(getToday);
+  const [selectedDate, setSelectedDate] = useState(() => {
+    const linked = route?.params?.date;
+    return typeof linked === 'string' && LINKED_DATE_PATTERN.test(linked)
+      ? linked
+      : getToday();
+  });
   // Contatore dei caricamenti: solo l'ultimo avviato può scrivere lo stato.
   const lastLoadId = useRef(0);
 
