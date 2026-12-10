@@ -2,28 +2,36 @@
 
 Limiti accettati dal brief (B8):
 - la finestra vive nel processo: al riavvio le chiavi ripartono vuote;
-- la chiave è `request.client.host`. Dietro un proxy fidato servirebbe
-  `X-Forwarded-For`, ma quell'header è spoofabile dal client: non lo si
-  trusta di default. Si abilita solo quando il proxy è nostro e sovrascrive
-  l'header (Caddy/Nginx configurato apposta). Senza client la chiave è "unknown".
+- la chiave è l'IP del peer diretto. Dietro un proxy nostro il peer sarebbe il
+  proxy e tutti gli utenti finirebbero nello stesso secchio: per questo
+  `app.state.trusted_proxies` elenca esplicitamente le reti dei proxy fidati
+  (default vuoto = nessuno fidato). Solo se il peer è in elenco si legge
+  `X-Forwarded-For` e si prende da destra il primo hop non fidato, cioè l'IP
+  che il proxy ha visto. Con peer non fidato l'header è spoofabile e viene
+  ignorato. Senza client la chiave è "unknown".
 
-La middleware legge `app.state.rate_limiter` a ogni richiesta: il lifespan la
-ricrea a ogni startup, così i test possono sostituirla con un limiter piccolo
-senza toccare la configurazione globale.
+I budget sono due, entrambi in `app.state`: `rate_limiter` per le API e
+`poster_rate_limiter` per il proxy locandine, così una pagina con molte
+locandine non consuma le richieste delle API. Il lifespan li ricrea a ogni
+startup, così i test possono sostituirli con un limiter piccolo senza toccare
+la configurazione globale.
 """
 
 from collections import deque
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
+import ipaddress
 from math import ceil
 import time
 
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
-# Path esenti dal budget: liveness probe del monitoraggio e proxy locandine
-# (una pagina con 20 poster non deve consumare 20 richieste su 120).
+_IPNetwork = ipaddress.IPv4Network | ipaddress.IPv6Network
+
+# Path esenti da ogni budget: la liveness probe del monitoraggio.
 _EXEMPT_PATHS = ("/health",)
-_EXEMPT_PREFIXES = ("/api/v1/img/",)
+# Prefisso del proxy locandine: budget dedicato, non quello delle API.
+_POSTER_PATH_PREFIX = "/api/v1/img/"
 
 
 class RateLimiter:
@@ -82,26 +90,67 @@ def _is_exempt(request: Request) -> bool:
     """Esente il preflight CORS (altrimenti il browser si blocca) e le sonde."""
     if request.method == "OPTIONS":
         return True
-    path = request.url.path
-    return path in _EXEMPT_PATHS or path.startswith(_EXEMPT_PREFIXES)
+    return request.url.path in _EXEMPT_PATHS
 
 
-def _client_key(request: Request) -> str:
-    """Chiave del limiter: IP del client, "unknown" se assente."""
-    return request.client.host if request.client else "unknown"
+def _is_trusted(host: str, networks: Iterable[_IPNetwork]) -> bool:
+    """True se `host` è un IP dentro una delle reti fidate.
+
+    Un host che non è un indirizzo (es. "testclient", "unknown") non è mai
+    fidato: l'header resta ignorato, senza eccezioni.
+    """
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return any(address in network for network in networks)
+
+
+def _client_key(request: Request, trusted_networks: Iterable[_IPNetwork] = ()) -> str:
+    """Chiave del limiter: IP del client, "unknown" se assente.
+
+    Il peer diretto conta da solo finché non è un proxy fidato: lì
+    `X-Forwarded-For` è scritto da noi e si prende da destra il primo hop non
+    fidato (l'IP che il proxy ha visto). Se sono tutti fidati o l'header manca,
+    resta il peer.
+    """
+    peer = request.client.host if request.client else "unknown"
+    if not _is_trusted(peer, trusted_networks):
+        return peer
+
+    forwarded_for = request.headers.get("x-forwarded-for")
+    if not forwarded_for:
+        return peer
+
+    for raw_hop in reversed(forwarded_for.split(",")):
+        hop = raw_hop.strip()
+        if hop and not _is_trusted(hop, trusted_networks):
+            return hop
+    return peer
+
+
+def _limiter_for(request: Request) -> RateLimiter | None:
+    """Limiter del budget di competenza: dedicato per le locandine, API per il resto."""
+    if request.url.path.startswith(_POSTER_PATH_PREFIX):
+        return getattr(request.app.state, "poster_rate_limiter", None)
+    return getattr(request.app.state, "rate_limiter", None)
 
 
 async def rate_limit_middleware(request: Request, call_next):
-    """Applica il limiter in `app.state.rate_limiter` alla richiesta corrente.
+    """Applica il limiter di competenza alla richiesta corrente.
 
     Sta dentro CORS (gli header CORS arrivano anche sul 429) e fuori da
     GZip/ETag (un rifiuto non deve costare hashing né compressione).
     """
-    limiter: RateLimiter | None = getattr(request.app.state, "rate_limiter", None)
-    if limiter is None or _is_exempt(request):
+    if _is_exempt(request):
         return await call_next(request)
 
-    allowed, retry_after = limiter.check(_client_key(request))
+    limiter = _limiter_for(request)
+    if limiter is None:
+        return await call_next(request)
+
+    trusted_networks = getattr(request.app.state, "trusted_proxies", ())
+    allowed, retry_after = limiter.check(_client_key(request, trusted_networks))
     if allowed:
         return await call_next(request)
 

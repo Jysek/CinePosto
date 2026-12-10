@@ -1,12 +1,15 @@
-"""Test del rate limit per IP: unit del RateLimiter e comportamento HTTP.
+"""Test del rate limit per IP: chiave dietro proxy, RateLimiter e comportamento HTTP.
 
 Nessuno sleep reale: il limiter accetta un clock iniettabile e i test lo
 avanzano a mano. Il fixture `client` entra nel lifespan a ogni test, quindi
-il limiter di default viene ricreato e non c'è accumulo fra test.
+i limiter di default vengono ricreati e non c'è accumulo fra test.
 """
 
+import ipaddress
+from types import SimpleNamespace
+
 from app.main import app
-from app.middleware.ratelimit import RateLimiter
+from app.middleware.ratelimit import RateLimiter, _client_key
 
 
 class FakeClock:
@@ -23,9 +26,68 @@ class FakeClock:
 
 
 def _exhaust(client, limit: int) -> None:
-    """Consuma il budget con richieste che devono passare."""
+    """Consuma il budget API con richieste che devono passare."""
     for _ in range(limit):
         assert client.get("/api/v1/cinema").status_code == 200
+
+
+def _stub_request(peer: str, forwarded_for: str | None = None) -> SimpleNamespace:
+    """Richiesta minima: solo i due attributi letti da `_client_key`."""
+    headers = {} if forwarded_for is None else {"x-forwarded-for": forwarded_for}
+    return SimpleNamespace(client=SimpleNamespace(host=peer), headers=headers)
+
+
+_LOOPBACK = (ipaddress.ip_network("127.0.0.1/32"),)
+_BRIDGE_AND_LOOPBACK = (
+    ipaddress.ip_network("172.16.0.0/12"),
+    ipaddress.ip_network("127.0.0.1/32"),
+)
+
+
+# ============ Unit: chiave del limiter dietro proxy ============
+
+
+def test_trusted_peer_uses_the_forwarded_client_address():
+    request = _stub_request("127.0.0.1", "203.0.113.9")
+
+    assert _client_key(request, _LOOPBACK) == "203.0.113.9"
+
+
+def test_trusted_peer_gives_different_keys_for_different_forwarded_clients():
+    first = _stub_request("127.0.0.1", "203.0.113.9")
+    second = _stub_request("127.0.0.1", "203.0.113.10")
+
+    assert _client_key(first, _LOOPBACK) != _client_key(second, _LOOPBACK)
+
+
+def test_untrusted_peer_ignores_the_forwarded_header():
+    first = _stub_request("198.51.100.7", "203.0.113.9")
+    second = _stub_request("198.51.100.7", "203.0.113.10")
+
+    assert _client_key(first, _LOOPBACK) == "198.51.100.7"
+    assert _client_key(second, _LOOPBACK) == "198.51.100.7"
+
+
+def test_forwarded_chain_walks_back_past_trusted_hops():
+    request = _stub_request("127.0.0.1", "203.0.113.9, 172.18.0.5")
+
+    assert _client_key(request, _BRIDGE_AND_LOOPBACK) == "203.0.113.9"
+
+
+def test_non_ip_peer_is_its_own_key_without_raising():
+    request = _stub_request("testclient", "203.0.113.9")
+
+    assert _client_key(request, _LOOPBACK) == "testclient"
+
+
+def test_trusted_peer_with_all_hops_trusted_keeps_the_peer():
+    request = _stub_request("127.0.0.1", "172.18.0.5")
+
+    assert _client_key(request, _BRIDGE_AND_LOOPBACK) == "127.0.0.1"
+
+
+def test_trusted_peer_without_forwarded_header_keeps_the_peer():
+    assert _client_key(_stub_request("127.0.0.1"), _LOOPBACK) == "127.0.0.1"
 
 
 # ============ Unit: RateLimiter ============
@@ -116,14 +178,30 @@ def test_health_is_exempt_after_the_limit(client):
     assert client.get("/health").status_code == 200
 
 
-def test_image_proxy_is_exempt_after_the_limit(client):
+def test_exhausted_api_budget_does_not_touch_posters(client):
+    # Le locandine hanno un secchio dedicato: esaurire le API non le respinge.
     app.state.rate_limiter = RateLimiter(1, 60, clock=FakeClock())
+    app.state.poster_rate_limiter = RateLimiter(60, 60, clock=FakeClock())
     _exhaust(client, 1)
 
     resp = client.get("/api/v1/img/poster", params={"u": "https://example.org/x.jpg"})
 
     # Allowlist vuota: 403, comunque non 429.
     assert resp.status_code == 403
+
+
+def test_61st_poster_request_in_a_minute_gets_429(client):
+    # Contratto del brief: 60 locandine al minuto per IP, separate dalle API.
+    app.state.poster_rate_limiter = RateLimiter(60, 60, clock=FakeClock())
+    params = {"u": "https://example.org/x.jpg"}
+
+    for _ in range(60):
+        assert client.get("/api/v1/img/poster", params=params).status_code == 403
+
+    rejected = client.get("/api/v1/img/poster", params=params)
+
+    assert rejected.status_code == 429
+    assert rejected.headers["retry-after"] == "60"
 
 
 def test_options_is_exempt_after_the_limit(client):
