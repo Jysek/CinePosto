@@ -20,13 +20,13 @@ cineposto/
 ```
 
 Una pipeline in tre stadi collegati da **contratti espliciti**: file JSON tra scraper e backend,
-API REST tra backend e app. Ogni stadio si testa da solo: **990 test** (728 scraper, 254 backend, 8 entrypoint del job).
+API REST tra backend e app. Ogni stadio si testa da solo: **1.188 test** (728 scraper, 286 backend, 161 app, 13 deploy).
 
 | Componente | Tecnologie | Cosa fa |
 |---|---|---|
 | `scraper/` | Python 3.12, requests, BeautifulSoup, Wikidata SPARQL | un connettore per cinema (pattern Strategy), normalizzazione dei titoli, dedup, arricchimento metadati |
-| `backend/` | FastAPI, SQLAlchemy 2.0, SQLite, Pydantic | architettura a strati (routers → services → repositories → models), 12 endpoint REST, seed idempotente |
-| `app/` | Expo SDK 58, React Native 0.88, React Navigation | home con film di oggi, dettaglio film, ricerca con debounce, mappa delle sale, versione web identica |
+| `backend/` | FastAPI, SQLAlchemy 2.0, SQLite, Pydantic | architettura a strati (routers → services → repositories → models), 12 endpoint REST + 4 rotte web (SEO/PWA), seed idempotente |
+| `app/` | Expo SDK 58, React Native 0.88, React Navigation | home con film di oggi, dettaglio film, ricerca con debounce, mappa delle sale, web installabile come PWA e offline |
 | infra | Docker Compose, GitHub Actions, Caddy | Docker per sviluppo e produzione, CI che testa dentro le immagini, HTTPS gestito da Caddy |
 
 ## Avvio rapido
@@ -40,7 +40,7 @@ git clone https://github.com/Jysek/CinePosto.git && cd CinePosto
 make dev     # accende Docker se serve, avvia backend e app (browser + telefono)
 make scrape  # scarica la programmazione aggiornata dai siti dei cinema
 make seed    # carica i dati nel database
-make test    # 254 test backend dentro il container
+make test    # 286 test backend dentro il container
 make help    # tutti i comandi
 ```
 
@@ -64,6 +64,9 @@ backend, scraper e build web a ogni push.
 - ✅ Ricerca in-app, mappa delle sale, orari per data
 - ✅ Avviso "dati non aggiornati" nell'app (banner sulla home, `GET /api/v1/dataset`)
 - ✅ Docker per sviluppo e produzione, CI, deploy online su Fly.io (`cineposto.fly.dev`)
+- ✅ Web trovabile e installabile (2026-12-10): meta SEO e `sitemap.xml` generati dal DB,
+  anteprime social, PWA con pagina offline e misura cookieless predisposta (spenta finché non si
+  sceglie il fornitore)
 - ✅ **Copertura dell'Umbria chiusa al 100%** (2026-12-01): 26 sale permanenti su 19 comuni,
   tutti i 92 comuni con una verifica scritta (fonte e data) in
   [`docs/scraper/copertura.md`](docs/scraper/copertura.md). Le arene estive restano fuori

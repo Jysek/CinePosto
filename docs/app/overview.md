@@ -1,13 +1,16 @@
 # App — React Native + Expo
 
-> Verificato su `feat/app-nazionale` (`cf55040`) il `2026-12-10`: contesto città esplicito
+> Verificato su `main` (`6b1648a`) il `2026-12-10`: privacy 1.2, misura condizionale spenta,
+> web installabile come PWA con service worker e pagina offline, SEO con head iniettato dal
+> backend. 161 test app (Jest + React Native Testing Library, 21 suite) e 40 smoke Playwright
+> (39 eseguiti + 1 skip previsto).
+> Precedente: `feat/app-nazionale` (`cf55040`) il `2026-12-10`: contesto città esplicito
 > (`CityContext`, storage `@cineposto_city`, città più vicina calcolata sul dispositivo),
 > selettore città per regione, home e mappa filtrate per città/regione, elenco cinema
 > paginato (`X-Total-Count`, tetto 20 pagine), preferiti cinema in
 > `@cineposto_favorite_cinemas`, condivisione con link web assoluto, `.ics` reale, privacy 1.1
 > che dichiara posizione e preferiti locali, deep link `/film/:id`, `/cinema/:slug`,
-> `/oggi/:date`. 149 test app (Jest + React Native Testing Library, 19 suite) e 38 smoke
-> Playwright (37 eseguiti + 1 skip previsto).
+> `/oggi/:date`. 149 test app (19 suite) e 38 smoke Playwright (37 eseguiti + 1 skip previsto).
 > La storia del file sta in `docs/stato-e-diario.md`.
 
 App mobile/web di CinePosto: mostra i film in programmazione dei cinema italiani nel
@@ -76,6 +79,7 @@ app/
     │   ├── nearestCity.js ← città più vicina alle coordinate, in linea d'aria
     │   ├── share.js       ← messaggio e URL web assoluto di un film, condivisione
     │   ├── ics.js         ← file `.ics` di uno spettacolo (puro) e salvataggio per piattaforma
+    │   ├── analytics.js   ← quattro eventi di misura con allowlist e sink inerte senza fornitore
     │   └── timeout.js     ← limite di attesa per un'operazione che può non rispondere
     ├── components/
     │   ├── SwipeableHero.js   ← carosello "hero" della Home
@@ -248,9 +252,11 @@ anche in locale.
   blocco contatto: mostra `EMAIL_CONTATTO` e apre `mailto:` quando è un indirizzo vero, altrimenti
   resta testo con la nota che sarà pubblicato appena disponibile. Oggi il contatto è
   `cineposto@protonmail.com`. Il bottone indietro riporta alla schermata precedente. La privacy,
-  versione 1.1 in vigore dal 10 dicembre 2026, dichiara anche la posizione letta sul dispositivo
-  e mai inviata, la città e i preferiti in memoria locale, e il solo nome di città o regione
-  inviato all'API. La copia d'archivio degli stessi testi vive in `docs/legal/`.
+  versione 1.2 in vigore dal 10 dicembre 2026, dichiara anche la posizione letta sul dispositivo
+  e mai inviata, la città e i preferiti in memoria locale, il solo nome di città o regione
+  inviato all'API e che oggi **non** c'è alcuna misura di analisi attiva, nessun cookie e nessun
+  fornitore; le note legali mostrano la stessa `PRIVACY_VERSION`. La copia d'archivio degli
+  stessi testi vive in `docs/legal/`.
 
 ## Componenti chiave
 
@@ -386,6 +392,36 @@ Expo inserisce nel bundle all'avvio. `localhost` va bene su web e simulatore iOS
 
 ---
 
+## Web installabile, SEO e misura
+
+Il web è un export Expo client-rendered servito da FastAPI sul deploy Fly. Non c'è un prerender:
+i meta si iniettano a runtime.
+
+- **Head iniettato dal backend**: `spa_fallback` (`backend/app/main.py`) serve `/`, `/film/{id}` e
+  `/cinema/{slug}` come HTML con `<title>`, description, canonical, Open Graph, Twitter, JSON-LD,
+  manifest, `theme-color`, tag iOS e registrazione del service worker. Il `<title>` generico
+  dell'export viene sostituito, non duplicato; i file e `/_expo/*` restano identici. La pagina
+  risponde con ETag debole e `Cache-Control: public, max-age=60`.
+- **Limite dichiarato**: il testo dei film non è nel DOM iniziale (lo carica la SPA). Google esegue
+  il JavaScript, ma una copertura SEO piena richiederebbe SSR, che non si fa.
+- **PWA**: manifest (`/manifest.json`), icone 192 e 512, `og.png` 1200×630, pagina
+  `/offline.html` e service worker (`/sw.js`). Il service worker è network-first per l'HTML —
+  `cache: no-cache`, mai HTML in cache — e mostra «Sei offline» con un bottone «Riprova» quando la
+  rete manca; gli asset `/_expo/*` sono cache-first (hash nel nome), il resto è network-first con
+  cache solo non-HTML. `CACHE_VERSION` si cambia quando cambia la strategia.
+- **Misura**: quattro eventi (`film_open`, `buy_click`, `share`, `city_change`) con allowlist
+  `filmId`/`cinemaSlug`/`city`/`region` e nessun identificatore personale. Il sink
+  `globalThis.cinepostoAnalytics` lo installa solo il fornitore: senza `ANALYTICS_SRC` non esiste
+  e gli eventi restano sul dispositivo. Nessun cookie, nessuno storage e nessuna fetch.
+- **Privacy 1.2**: dichiara che oggi non c'è alcuna misura attiva e nessun cookie; il fornitore
+  sarà indicato prima dell'attivazione. Le note legali seguono la stessa versione.
+
+Gli asset PWA vivono in `deploy/web`, non nell'export: le immagini di produzione li copiano
+(`deploy/fly.Dockerfile` in `/app/static`, `deploy/web.Dockerfile` in `/srv`). Dettaglio in
+[deploy.md](../deploy.md).
+
+---
+
 ## Come si avvia (backend + app)
 
 L'app da sola non basta: serve il backend acceso con dati seedati.
@@ -419,6 +455,12 @@ EXPO_PUBLIC_API_BASE="http://<IP-LAN>:8000/api/v1" npx expo start
 npx expo export --platform web    # output in dist/
 ```
 
+I file PWA — manifest, icone, `og.png`, `offline.html`, `sw.js` — **non** nascono dall'export:
+vivono in `deploy/web` e le immagini di produzione li copiano accanto all'export
+(`deploy/fly.Dockerfile`, `deploy/web.Dockerfile`). In locale `scripts/serve-web.mjs` li
+sovrappone all'export per Playwright e `make check-app-web`, così i test vedono gli stessi file
+della produzione.
+
 ### Verifica dell'app web
 
 ```bash
@@ -436,9 +478,9 @@ Due comandi coprono i regressi dell'app.
 
 ```bash
 cd app
-npm test                          # Jest + React Native Testing Library: 149 test, 19 suite
+npm test                          # Jest + React Native Testing Library: 161 test, 21 suite
 npx expo export --platform web    # export necessario prima degli E2E
-npx playwright test               # smoke sull'export web: 38 test (19 per project; 1 skip totale)
+npx playwright test               # smoke sull'export web: 40 test (20 per project; 1 skip totale)
 ```
 
 `npm test` copre contesto città (lettura da storage, permesso negato, città più vicina,
@@ -446,14 +488,16 @@ timeout, scelta manuale durante la posizione), elenco città e ricerca senza acc
 `CityPickerSheet`, `CinemaFilterSheet`, `CinemaBadge`, griglia, HTML della mappa (marker e
 clustering), client API (paginazione, preferiti cinema, nessuna coordinata negli URL),
 condivisione, `.ics` (escape, piegatura, cavallo di mezzanotte), Località con preferiti e
-filtro, dettaglio film con la città del contesto, contenuti e schermata legali.
+filtro, dettaglio film con la città del contesto, contenuti e schermata legali, eventi di misura
+(allowlist e sink inerte).
 `npx playwright test` apre l'export statico a 390×844 (project `mobile`) e 1280×800 (project
-`desktop`); dei 38 test complessivi 37 girano e 1 è saltato, il controllo della piega nel project `desktop`
+`desktop`); dei 40 test complessivi 39 girano e 1 è saltato, il controllo della piega nel project `desktop`
 (la piega interessa solo il telefono). Copre primo avvio con l'invito alla città,
 persistenza al riavvio, filtro cinema nell'ambito, cambio città che azzera il filtro, nessuna coordinata nelle richieste API,
 Località per città e per regione, preferiti con stella/filtro/riavvio, clustering con 80 sale,
-deep link a film/cinema/giorno, link rotto con messaggio, condivisione (Web Share registrata) e
-download di un `.ics` di oggi letto dal disco. Le fixture
+deep link a film/cinema/giorno, link rotto con messaggio, condivisione (Web Share registrata),
+download di un `.ics` di oggi letto dal disco e home ricaricata con rete assente che mostra
+«Sei offline» invece di una pagina bianca. Le fixture
 committate (`app/e2e/fixtures/api.json`) intercettano `/api/v1/**`, quindi **il backend
 non serve** per gli E2E; il primo avvio richiede `npx playwright install chromium`.
 Limite dichiarato: **nessun telefono fisico** — Playwright copre solo il web, quindi il foglio

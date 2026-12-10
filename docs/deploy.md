@@ -1,6 +1,10 @@
 # Deploy
 
-> Verificato su `dede1f2` (`2026-12-05`): deploy dell'immagine
+> Verificato su `main` (`6b1648a`, `2026-12-10`): meta SEO iniettati a runtime, `robots.txt` e
+> `sitemap.xml` generati dal DB, PWA con manifest, service worker e pagina offline, misura
+> condizionale spenta. Gli asset `deploy/web` sono copiati nelle immagini (Fly in `/app/static`,
+> Caddy in `/srv`) e serviti da FastAPI con `WEB_DIST` sul deploy Fly.
+> Precedente: `dede1f2` (`2026-12-05`): deploy dell'immagine
 > `deployment-01M93XKCW99PT76QRSC2DWTM4H` con il ciclo «fiducia dati» (dedup sequel, Wikidata
 > riedizioni/cache v2, Melies D+7, Astra/Ed Lewis/Sant'Angelo, canarino a due livelli). Volume
 > aggiornato con i quattro JSON della run locale validata del `2026-12-05` (caricati senza
@@ -41,7 +45,7 @@ dominio, con SQLite e i JSON dello scraper su un volume persistente.
 flowchart LR
   U[Browser e app] -->|HTTPS| E[Fly.io edge]
   E --> M[Macchina 512 MB - fra]
-  M --> A[uvicorn: web statico, /api/v1, /health]
+  M --> A[uvicorn: SPA + meta iniettati, /api/v1, /health]
   M --> V[(Volume /data: cineposto.db + output JSON)]
   T[Thread alle 09:00 Europe/Rome] --> S[scraper --once + seed]
   S --> V
@@ -52,8 +56,85 @@ flowchart LR
 - **Un solo processo principale**: `uvicorn` (entrypoint `deploy/fly_entrypoint.py`); lo
   scraping gira in un thread di servizio perché il volume è agganciato a una macchina sola.
 - **Web servito da FastAPI** (`WEB_DIST`), non da Caddy: un dominio, nessun CORS.
+- **SEO a runtime, nessun prerender**: FastAPI legge `index.html` e inietta il blocco `<head>`
+  (titolo, description, canonical, Open Graph, Twitter, JSON-LD, manifest e registrazione del
+  service worker) solo nella risposta SPA di `/`, `/film/{id}` e `/cinema/{slug}`. I file e
+  `/_expo/*` escono identici.
+- **`deploy/web` dentro le immagini**: manifest, icone, `og.png`, `offline.html` e `sw.js` non
+  nascono dall'export Expo; `deploy/fly.Dockerfile` li copia in `/app/static` accanto all'export,
+  `deploy/web.Dockerfile` li copia in `/srv` per Caddy.
 - **Dati in `/data`**: `cineposto.db` e `output/*.json`, fuori dall'immagine.
 - La macchina è **sempre accesa** (`auto_stop_machines = "off"`): niente cold start.
+
+## Web: SEO, PWA e misura
+
+Il web è un export Expo client-rendered. Non c'è prerender: una pagina per ogni film e ogni cinema
+richiederebbe una build per dati che cambiano ogni giorno, quindi i meta si costruiscono a runtime
+nel `spa_fallback` di FastAPI.
+
+### Meta a runtime
+
+`backend/app/services/seo_service.py` costruisce il blocco `<head>` per `/`, `/film/{id}` e
+`/cinema/{slug}`: `<title>`, `description`, `canonical`, Open Graph, Twitter, JSON-LD e i tag del
+manifest, del tema, di iOS e la registrazione del service worker. Il `<title>CinePosto</title>`
+generico dell'export viene **sostituito**, non duplicato: due `<title>` farebbero leggere ai
+crawler quello sbagliato. La cache in memoria è per path, con la versione della run, l'identità di
+`index.html` (mtime e dimensione) e la configurazione pubblica; LRU di 256 voci. L'HTML porta ETag
+debole e `Cache-Control: public, max-age=60`, con `304` su `If-None-Match`; l'ETag dell'HTML è
+separato da quello dei JSON.
+
+**Limite dichiarato**: il testo dei film non è nel DOM iniziale, perché la SPA lo carica dopo.
+Google esegue il JavaScript, ma una copertura SEO piena richiederebbe SSR, che non si fa.
+
+### robots.txt e sitemap.xml
+
+`GET /robots.txt` (`text/plain`) e `GET /sitemap.xml` (`application/xml`) sono generati dal DB:
+
+- `robots.txt` consente il sito, esclude `/api/` e annuncia la sitemap;
+- la sitemap contiene la home, ogni cinema del DB (le sale coperte) e ogni film con uno spettacolo
+  oggi, con `lastmod` dalla run importata e senza duplicati.
+
+### PWA
+
+`deploy/web` contiene manifest (`manifest.json`), icone 192 e 512, immagine social `og.png`
+1200×630, pagina `offline.html` e service worker `sw.js`:
+
+- manifest e icone rendono l'app installabile (`display: standalone`, `start_url` `/`);
+- il service worker precarica `/offline.html` e `/manifest.json`, cancella all'attivazione le
+  cache `cineposto-*` vecchie e non intercetta richieste non-GET, cross-origin o `/api/`;
+- l'HTML è **network-first** con `cache: no-cache` e ripiego su `/offline.html`: non viene mai
+  messo in cache; `/_expo/*` è **cache-first** (hash nel nome); gli altri GET same-origin sono
+  network-first con cache solo non-HTML. L'HTML non viene mai servito da una copia vecchia;
+- cambiare `CACHE_VERSION` quando cambia la strategia: l'activate cancella le versioni precedenti.
+
+`deploy/fly.Dockerfile` copia `deploy/web/` in `/app/static`, accanto all'export; il `spa_fallback`
+e le rotte `/manifest.json` e `/sw.js` li trovano in `WEB_DIST`. `deploy/web.Dockerfile` li copia
+in `/srv`, la root di Caddy. `Caddyfile` mette `no-cache` su `/sw.js` e `public, max-age=3600`
+su `/manifest.json`. `scripts/serve-web.mjs` sovrappone `deploy/web` all'export per Playwright e
+`make check-app-web`.
+
+Lo stack Caddy serve l'export così com'è: **non inietta** i meta e non serve `/robots.txt` né
+`/sitemap.xml`, perché il Caddyfile non proxa quelle rotte al backend. L'iniezione SEO e le rotte
+generate vivono nel `spa_fallback` e nel router `seo` di FastAPI, quindi sul deploy Fly.
+
+### Analisi condizionale
+
+`ANALYTICS_SRC` vuota significa analisi spenta: nessuno script iniettato e gli eventi del client
+restano sul dispositivo. Valorizzata (solo `https://`) significa un solo `<script async src=...>`
+nel `<head>`; il sink `globalThis.cinepostoAnalytics` lo installa il fornitore. Il client misura
+quattro eventi (`film_open`, `buy_click`, `share`, `city_change`) con allowlist
+`filmId`/`cinemaSlug`/`city`/`region`, nessun identificatore personale, nessun cookie, nessuno
+storage e nessuna fetch.
+
+Oggi non c'è alcun fornitore scelto e l'analisi è spenta. All'attivazione il fornitore va indicato
+**prima** nella privacy policy, e la variabile si valorizza nello stesso momento.
+
+### Variabili d'ambiente
+
+| Variabile | Default | Effetto |
+|---|---|---|
+| `PUBLIC_BASE_URL` | `https://cineposto.fly.dev` | base di canonical, `og:url`, sitemap, robots e immagine social di ripiego |
+| `ANALYTICS_SRC` | vuota | vuota = analisi spenta; un URL `https://` = un solo tag async |
 
 ## Prerequisiti
 
@@ -131,6 +212,10 @@ make health-sources      # conteggi per sala dal dataset di produzione
 
 ## Dominio personalizzato
 
+**Stato: N/A finché non arrivano donazioni; si attiva con la prima donazione. Non si compra nulla
+adesso.** I comandi restano qui perché il passo è già scritto e costa zero eseguirlo quando la
+condizione economica sarà vera.
+
 ```bash
 fly certs add cineposto.me
 ```
@@ -207,6 +292,8 @@ gira come root perché deve scrivere il volume e far girare lo scraper.
 | Dati vecchi | `fly logs` cerca `[job]`; se la sentinella ha già mandato l'email, `make health-sources` dice quali sale sono mute |
 | Deploy interrotto | `fly deploy --ha=false` di nuovo: il builder riparte dalla cache |
 | Volume mancante | `fly volumes list`; il deploy fallisce se `cineposto_data` non esiste |
+| Meta o anteprima social mancanti | `WEB_DIST` non impostata o export incompleto: `curl -s https://cineposto.fly.dev/ \| grep -E 'og:site_name\|canonical'` deve mostrare i meta della home. Se il web è servito da Caddy, l'iniezione non c'è: quella rotta è solo del deploy Fly |
+| Offline che non parte | `curl -I https://cineposto.fly.dev/sw.js` deve rispondere `200` con `Cache-Control: no-cache`; `offline.html` deve esistere in `WEB_DIST` (`/app/static` su Fly) ed essere nel precache del service worker |
 
 ## Alternativa self-host
 

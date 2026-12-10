@@ -1,8 +1,7 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `8c2971b` (2026-12-05): The Space riverificato dalla produzione (fonte ufficiale
-> `403` Cloudflare, CineMap ripiego accettato). Le voci risolte sono state cancellate; restano
-> aperti il limite della fonte Astra San Giustino e il limite della fonte Ed Lewis.
+> Verificato su `main` (`6b1648a`) il `2026-12-10`: le voci risolte sono state cancellate; restano
+> aperti i limiti delle fonti e i P2 dei cicli.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
 coperto, con la prova che lo dimostra. Quando un problema si risolve, **la voce si cancella**:
@@ -25,7 +24,7 @@ che ha chiuso P0 e P1. Ognuno ha la sua prova; il referto ha il dettaglio comple
 
 Due P2 del referto sono stati chiusi di passata dal fix stesso, senza voce: il test tautologico
 «PRIVACY_VERSION» (riscritto dal passo 12) e il criterio dello screenshot nel passo 7 del piano
-(riscritto sul comportamento reale). Restano aperti i nove sotto.
+(riscritto sul comportamento reale). Restano aperti gli otto sotto.
 
 - **User agent dichiarato nei log** — `app/src/constants/legal.js:44`,
   `docs/legal/privacy-policy.md:15`: il backend non registra lo user agent. Fix: toglierlo dal
@@ -48,9 +47,6 @@ Due P2 del referto sono stati chiusi di passata dal fix stesso, senza voce: il t
 - **Validazione email duplicata e divergente** — `app/src/screens/LegalScreen.js:88` e
   `app/src/components/AppFooter.js:11`: due regole diverse, e il ramo «indirizzo non disponibile»
   è codice morto con `EMAIL_CONTATTO` valorizzato. Fix: un'unica `isValidEmail`.
-- **Analisi cookieless non nei testi legali** — `docs/product.md:110` la rende obiettivo della
-  v1, `app/src/constants/legal.js` non la cita: va aggiunta a destinatari e trasferimenti quando
-  sarà attiva, con un test che la leghi al fornitore scelto.
 - **Perimetro «Umbria» nei termini** — `app/src/constants/legal.js:126`,
   `docs/legal/termini.md:7`: «cinema dell'Umbria», mentre `docs/product.md:141` dichiara il
   prodotto nazionale. Fix: riscrivere la sezione sul perimetro nazionale o dire che la copertura

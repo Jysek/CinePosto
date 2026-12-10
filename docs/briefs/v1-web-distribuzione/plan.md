@@ -1,22 +1,23 @@
 # Piano - Distribuzione web, SEO e misura
 
-> Verificato su main (`d82b111`) il `2026-12-08`. Classe L, stile full.
+> Verificato su main (`6b1648a`) il `2026-12-10`. Classe L, stile full. Ciclo chiuso.
 > Contratto e decisioni: [plan-brief.md](plan-brief.md). Origine: richiesta utente del `2026-12-08`.
 
 ## How to resume
 
-1. **Entry point**: `/exec docs/briefs/v1-web-distribuzione/plan.md auto`. Il passo 0 è chiuso;
-   si parte dal passo 1.
-2. **Stato**: `grep '| Stato: TODO' docs/briefs/v1-web-distribuzione/plan.md`.
-3. **Gate**: `make lint`, `make test` (backend), `cd app; npm test`, `npx expo export --platform web`,
-   `npx playwright test`, `npx expo-doctor`. La sitemap e i meta si provano con `make up` e `curl`.
+1. **Ciclo chiuso**: tutti i passi sono `DONE` o `N/A`; non esiste nessun `Stato: TODO`.
+2. **Registro**: questo piano resta come traccia delle decisioni e dei file toccati, non è più un
+   ingresso operativo. Il prossimo ciclo è `docs/briefs/v1-qualita-lancio/plan.md`.
+3. **Gate del ciclo**: `make lint`, `make test` (286 backend), `make deploy-test` (13),
+   `cd app; npm test` (161), `npx expo export --platform web`, `npx playwright test` (40: 39
+   eseguiti + 1 skip previsto), `npx expo-doctor` (20/20), `make test-scraper` (728).
 4. **Trappole**: il `spa_fallback` di `backend/app/main.py` esiste solo se `WEB_DIST` è impostata;
-   in locale senza export il test deve costruire l'app con `WEB_DIST` temporanea. Gli asset
-   `deploy/web/` vanno copiati nell'immagine: controllare `deploy/fly.Dockerfile` e
-   `deploy/web.Dockerfile`.
-5. **Limiti**: nessun account analytics esterno è necessario per chiudere i passi; l'attivazione
-   è una variabile. Il dominio è un passo `N/A` finché non ci sono donazioni.
-6. **Primo blocco**: passo 1.
+   gli asset `deploy/web/` sono copiati in entrambe le immagini (Fly in `/app/static`, Caddy in
+   `/srv`) e `scripts/serve-web.mjs` li sovrappone all'export per Playwright.
+5. **Limiti**: il testo dei film non è nel DOM iniziale; l'iniezione SEO vive solo dove FastAPI
+   serve il web (deploy Fly); l'analisi resta spenta finché `ANALYTICS_SRC` è vuota; il dominio è
+   `N/A` finché non ci sono donazioni.
+6. **Storia**: la chiusura del ciclo è annotata in `docs/stato-e-diario.md`.
 
 ## Regole di blocco
 
@@ -39,9 +40,9 @@ automatico: senza test il passo è rosso. Regole complete e tabella per area: `A
 - 8. Analisi cookieless condizionale: `ANALYTICS_SRC` vuota = nessuno script; valorizzata = un tag async | files: `backend/app/config.py`, `backend/app/routers/seo.py`, `backend/tests/test_seo_analytics.py` | done: con variabile vuota il sorgente non contiene lo script; con un valore contiene esattamente un tag | Stato: DONE
 - 9. Eventi misurati sul client: apertura film, click su acquisto, condivisione, cambio città | files: `app/src/utils/analytics.js` (nuovo), `app/src/screens/MovieDetailScreen.js`, `app/src/screens/FilmsTab.js` | done: nessun identificatore personale nel payload; test verifica i quattro eventi | Stato: DONE
 - 10. Aggiornare la privacy policy con analisi e tile delle mappe, e la versione | files: `app/src/constants/legal.js`, `docs/legal/privacy-policy.md` | done: la policy nomina il fornitore di analisi e i tile, e la versione coincide nelle due copie | Stato: DONE (nota: l'analisi resta spenta e la policy non nomina alcun fornitore, per decisione utente del 2026-12-10; la nomina si farà all'attivazione)
-- 11. Dominio personalizzato: passo condizionale, `N/A` finché non ci sono donazioni; nel piano resta il comando esatto | files: `docs/deploy.md` | done: `N/A` con nota "si attiva con la prima donazione"; i comandi `fly certs` sono nel documento | Stato: N/A
-- 12. Aggiornare `docs/deploy.md`, `docs/app/overview.md` e `docs/index.md` con PWA, SEO e analisi | files: `docs/deploy.md`, `docs/app/overview.md`, `docs/index.md` | done: ogni nuova variabile d'ambiente è documentata con il suo effetto | Stato: TODO
-- 13. Diario e gate finale | files: `docs/stato-e-diario.md` | done: tutti i gate verdi, diario aggiornato | Stato: TODO
+- 11. Dominio personalizzato: passo condizionale, `N/A` finché non ci sono donazioni; nel piano resta il comando esatto | files: `docs/deploy.md` | done: `N/A` con nota "si attiva con la prima donazione"; i comandi `fly certs` sono nel documento | Stato: N/A (si attiva con la prima donazione; i comandi fly certs sono in docs/deploy.md)
+- 12. Aggiornare `docs/deploy.md`, `docs/app/overview.md` e `docs/index.md` con PWA, SEO e analisi | files: `docs/deploy.md`, `docs/app/overview.md`, `docs/index.md` | done: ogni nuova variabile d'ambiente è documentata con il suo effetto | Stato: DONE
+- 13. Diario e gate finale | files: `docs/stato-e-diario.md` | done: tutti i gate verdi, diario aggiornato | Stato: DONE
 
 ## Criteri di giudizio
 

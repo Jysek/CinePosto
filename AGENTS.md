@@ -27,10 +27,10 @@ L'ambiente primario è **Docker** (funziona uguale su Windows e macOS, e non ric
 |---|---|
 | Avvia tutto (Docker + backend + app) | `make dev` |
 | Avvia il backend | `make up` |
-| Test backend (254) | `make test` |
+| Test backend (286) | `make test` |
 | Test scraper (728) | `make test-scraper` |
-| Test app (75) | `cd app; npm test` |
-| Test entrypoint job (8) | `make deploy-test` |
+| Test app (161) | `cd app; npm test` |
+| Test deploy e asset web (13) | `make deploy-test` |
 | Lint | `make lint` |
 | Messaggi di console ASCII | `make check-console` |
 | Seed DB dai JSON | `make seed` |
@@ -49,8 +49,8 @@ Senza Docker (fallback, richiede Python 3.12 locale), dal componente giusto:
 | Test scraper | `python3 -m pytest tests/ -q` (728 test) |
 | Lint scraper | `python3 -m ruff check scraper/ tests/` e `python3 -m ruff format --check scraper/ tests/` |
 | Run scraper (una volta) | `python3 -m scraper.main --once` |
-| Test backend | `python -m pytest tests/ -q` (254 test) |
-| Test entrypoint job | `python -m pytest deploy/tests -q` (8 test) |
+| Test backend | `python -m pytest tests/ -q` (286 test) |
+| Test deploy e asset web | `python -m pytest deploy/tests -q` (13 test) |
 | Seed DB dai JSON | `python -m app.seed_from_json` |
 | Avvio backend | `uvicorn app.main:app --reload --port 8000` |
 | App: web | `npx expo start --web` |
@@ -167,6 +167,7 @@ lo usa, se quel test asserisce il suo effetto osservabile (testo, stato, chiamat
 | Migrazione idempotente | `backend/app/maintenance/*.py` | `test_maintenance_*.py`, eseguita due volte di fila | `make test` |
 | Seed dai JSON | `backend/app/seed_from_json.py` | `test_seed_*.py` | `make test` |
 | Job notturno | `deploy/fly_entrypoint.py` | `deploy/tests/test_fly_entrypoint.py` | `make deploy-test` |
+| Asset web (manifest, service worker, icone, OG) | `deploy/web/` | `deploy/tests/test_web_assets.py` | `make deploy-test` |
 | Schermata | `app/src/screens/*.js` | `app/src/screens/__tests__/<Nome>.test.js` | `cd app; npm test` |
 | Componente UI | `app/src/components/*.js` | `app/src/components/__tests__/<Nome>.test.js` | `cd app; npm test` |
 | Utility, costanti, client API | `app/src/utils/`, `app/src/constants/`, `app/src/api/` | `__tests__/` accanto al file | `cd app; npm test` |
@@ -176,10 +177,11 @@ Il test deve descrivere il comportamento, non il nome della funzione: `test_retu
 non `test1`. Un test che passa con qualunque implementazione (asserzione tautologica, `toBeTruthy`
 su un valore costante) non conta come copertura.
 
-**Debito noto al `2026-12-08`** (non si aumenta, si chiude): `app/src/screens/` ha test solo per
-`LegalScreen`; `app/src/components/` solo per `CinemaBadge`, `CinemaFilterSheet`, `mapHtml` e
-`AppFooter`;
-`app/src/api/api.js` non ha test; i service del backend sono coperti solo dai test dei router.
+**Debito noto al `2026-12-10`** (non si aumenta, si chiude): `app/src/screens/` ha test per
+`LegalScreen`, `LocationTab`, `MovieDetailScreen` e `FilmsTab` (manca `SearchTab`);
+`app/src/components/` per `AppFooter`, `CinemaBadge`, `CinemaFilterSheet`, `CityPickerSheet` e
+`mapHtml` (gli altri no); `app/src/api/api.js` ha `api.test.js`; i service del backend sono
+coperti dai test dei router, e `seo_service` ha test dedicati.
 Regola transitoria: **ogni modifica a un file di questo elenco porta con sé il test del
 comportamento toccato**, e il ciclo `v1-qualita-lancio` chiude il resto. Un file nuovo senza test
 è sempre rosso, senza eccezioni.

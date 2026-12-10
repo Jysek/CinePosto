@@ -1,6 +1,9 @@
 # CinePosto — Contratto API (v1)
 
-> Verificato su `feat/backend-nazionale` (`a9a0425`) il `2026-12-10`: proxy fidati nel rate limit
+> Verificato su `main` (`6b1648a`) il `2026-12-10`: rotte web di sistema per SEO e PWA
+> (`/robots.txt`, `/sitemap.xml`, `/manifest.json`, `/sw.js`, §4.13), head iniettato a runtime
+> nelle risposte HTML della SPA (non JSON) e misura spenta senza `ANALYTICS_SRC`.
+> Precedente `feat/backend-nazionale` (`a9a0425`) il `2026-12-10`: proxy fidati nel rate limit
 > (`TRUSTED_PROXIES`) con budget separato di 60/min per le locandine, cache del proxy normalizzata
 > e con tetto su disco. Filtri nazionali (`region`, `province`, `q`, `city`, `cinema_slug`),
 > paginazione con `X-Total-Count`, cache HTTP con ETag/304, rate limit con `429` e proxy locandine
@@ -773,6 +776,29 @@ sulle città con sale coperte**; il massimo misurato è Perugia con 174 KB, sott
 verificato su Roma e Milano perché non hanno sale coperte: va rimisurato quando arriveranno i
 loro connettori. Se una città supererà il tetto, si pagina **per data**, non per cinema. Il gap
 è tracciato in [problemi-aperti.md](../problemi-aperti.md) come P2 del `2026-12-10`.
+
+---
+
+### 4.13 Rotte web di sistema
+
+Non sono API JSON: stanno **fuori** da `/api/v1` e fuori da OpenAPI (`include_in_schema=False`).
+Servono il web quando FastAPI lo serve con `WEB_DIST` (deploy Fly); con Caddy davanti il Caddyfile
+non proxa queste rotte al backend, quindi meta, `robots.txt` e `sitemap.xml` non ci sono e Caddy
+serve solo i file statici. Il deploy canonico resta Fly. Lì i deep link `/`, `/film/{id}` e
+`/cinema/{slug}` restano **HTML** con il `<head>` iniettato a runtime (titolo, description,
+canonical, Open Graph, Twitter, JSON-LD); il contratto JSON resta sotto `/api/v1` (§4.1-§4.12).
+
+| Metodo | Path | Content type | Cache-Control | Note |
+|---|---|---|---|---|
+| `GET` | `/robots.txt` | `text/plain` | `public, max-age=3600` | generato dalla configurazione: consente il sito, esclude `/api/` e annuncia la sitemap |
+| `GET` | `/sitemap.xml` | `application/xml` | `public, max-age=600` | dal DB: home, cinema del DB e film con spettacolo oggi; `lastmod` dalla run; niente duplicati |
+| `GET` | `/manifest.json` | `application/manifest+json` | `public, max-age=3600` | servito da `WEB_DIST`; `404` se la cartella o il file mancano |
+| `GET` | `/sw.js` | `text/javascript` | `no-cache` | servito da `WEB_DIST`; sempre rivalidato, così una versione vecchia non resta attiva; `404` se manca |
+
+`robots.txt` e `sitemap.xml` non dipendono da `WEB_DIST`: la sitemap legge il DB e la base
+pubblica (`PUBLIC_BASE_URL`). `manifest.json` e `sw.js` sono file dell'export web: senza
+`WEB_DIST` rispondono `404`, senza inventare contenuti. Le rotte sono registrate **prima** del
+catch-all della SPA, quindi non vengono coperte dal fallback.
 
 ---
 

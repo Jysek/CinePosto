@@ -1,8 +1,7 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`8c2971b`, 2026-12-05): copertura chiusa al **100%** dei 92 comuni, **26
-> sale** permanenti, tutte e **26 in produzione**. Baseline di produzione del 2026-12-05:
-> 1.129 spettacoli attivi, `is_stale=false`, 26 fonti. Backend 114 test, scraper 555.
+> Verificato su `main` (`6b1648a`, 2026-12-10): 286 test backend, 728 scraper, 161 app (21 suite),
+> 13 deploy; Playwright 40 (39 eseguiti + 1 skip previsto), `expo-doctor` 20/20.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -10,37 +9,26 @@ passato e non si cancellano le righe precedenti.
 
 ## Stato attuale
 
-**Cosa funziona end-to-end**: lo scraping delle sale coperte, il backend FastAPI e l'app Expo su
-web, iOS e Android dalla stessa codebase. La CI testa backend, scraper, app (Jest e smoke Playwright) ed export web a ogni push.
+**Cosa funziona end-to-end**: lo scraping delle sale coperte, il backend FastAPI, l'app Expo su
+web, iOS e Android dalla stessa codebase e il **web installabile come PWA**. Il web è una SPA con
+head iniettato dal backend (SEO), `robots.txt` e `sitemap.xml` generati dal DB, manifest e service
+worker con pagina «Sei offline»; la misura è predisposta e spenta. La CI testa backend, scraper,
+app (Jest e Playwright), export web e deploy a ogni push.
 
 | Area | Stato | Dove |
 |---|---|---|
-| Scraper | 26 connettori attivi (23 classi, 3 parametrizzate su più sale) | `scraper/copertura.md` |
-| Backend | 12 endpoint REST, 114 test | `backend/api.md` |
-| App | web + iOS + Android, dati dall'API, 51 test Jest + smoke Playwright | `app/overview.md` |
-| Deploy | online su Fly.io (`cineposto.fly.dev`), macchina sempre accesa, job con retry e sentinella | `deploy.md` |
+| Scraper | 30 sale coperte dal registro, 728 test | `scraper/copertura.md` |
+| Backend | 12 endpoint REST + 4 rotte web (SEO/PWA), 286 test | `backend/api.md` |
+| App | web + iOS + Android, 161 test Jest, 40 Playwright (39+1), PWA e offline | `app/overview.md` |
+| Deploy | online su Fly.io (`cineposto.fly.dev`), immagini con gli asset PWA, job con retry e sentinella | `deploy.md` |
+| Misura | spenta: `ANALYTICS_SRC` vuota, sink inerte, nessun cookie; privacy 1.2 | `app/overview.md` |
 
-**In corso / prossimo passo**: il ciclo «sprint a fiducia dati» è chiuso (piano
-`docs/briefs/sprint-a-fiducia-dati/plan.md`): dedup anti-sequel, Wikidata/riedizioni, Melies D+7,
-Astra/Ed Lewis/Sant'Angelo e canarino a due livelli. Run live del 2026-12-05: 48 film attivi, 0
-errori, 23 fonti fresche su 26, 705 showings locali su 8 date, `validate_output.py` verde (48/48
-con showing, poster e descrizione). La baseline di produzione del 2026-12-05 è 1.129 showings,
-`is_stale=false`, 26 fonti. Le sale a zero dopo la run sono tre: Astra di San Giustino,
-Sant'Angelo ed Ed Lewis, le stesse della baseline, tutte `occasionale` o con settimana vuota
-legittima; nessuna sala `settimanale` a zero. Restano tre voci 🟠 chiuse con prova e senza fonte
-(Cascia, Cinema Impero di Norcia, Cinema Eden di Città di Castello) più Ed Lewis, che è nel
-perimetro ma con una fonte fragile (tetto di 5 pagine/30 eventi). Resta aperto che la fonte
-primaria di The Space non è leggibile dalla produzione (Cloudflare 403 sugli IP datacenter): le
-due sale sono coperte dal ripiego CineMap, ripiego accettato, vedi `problemi-aperti.md`.
+**In corso / prossimo passo**: il ciclo `v1-web-distribuzione` è chiuso (SEO, robots/sitemap, PWA
+offline e misura condizionale). Il prossimo è `v1-qualita-lancio` (design, accessibilità AA,
+prestazioni, documenti e lancio). Restano condizionati: il dominio personalizzato è N/A finché non
+arrivano donazioni; l'analisi resta spenta in attesa della scelta del fornitore (U3).
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
-
-**Nuova partenza (2026-12-08)**: il progetto smette di essere "l'Umbria" e diventa un prodotto
-nazionale pubblicabile. Il contratto è `product.md`, la release è `release-v1.md` (sei sprint da
-due settimane), i cicli eseguibili sono in `docs/briefs/v1-*`. I 17 cicli precedenti sono
-archiviati in `docs/briefs/_archivio/`. La copertura dell'Umbria resta il banco di prova, non
-più il perimetro. I conteggi dei test in questa sezione vanno riallineati nel ciclo
-`v1-qualita-lancio`.
 
 ## Diario
 
@@ -910,3 +898,29 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   al primo avvio senza città l'app chiede l'accesso alla posizione da sola, oltre al pulsante
   esplicito. Aggiornati `legal.js`, la copia `docs/legal/privacy-policy.md` e il piano; il test
   legale vieta la vecchia formula ed è verde.
+
+- **2026-12-10** — ciclo `v1-web-distribuzione` (blocchi 1-3 e chiusura documentale): il web ora è
+  trovabile, condivisibile, installabile e misurato (spento). I meta si iniettano a runtime nel
+  `spa_fallback` per `/`, `/film/{id}` e `/cinema/{slug}`: titolo, description, canonical, Open
+  Graph, Twitter, JSON-LD, manifest, `theme-color`, tag iOS e registrazione del service worker.
+  Finding reale durante il lavoro: l'export Expo porta già un `<title>CinePosto</title>` e senza
+  rimuoverlo i crawler avrebbero letto quello generico invece del titolo della pagina; il
+  `<title>` viene sostituito, non duplicato. `robots.txt` e `sitemap.xml` sono generati dal DB
+  (home, sale del DB e film con spettacolo oggi, `lastmod` dalla run, niente duplicati). PWA:
+  manifest, icone 192 e 512, `og.png` 1200×630, `offline.html` e service worker network-first per
+  l'HTML (mai HTML in cache, `cache: no-cache`, fallback «Sei offline») e cache-first per
+  `/_expo/*` (hash nel nome), con `CACHE_VERSION` da cambiare quando cambia la strategia. Gli
+  asset vivono in `deploy/web` e vengono copiati nelle due immagini (Fly in `/app/static`, Caddy
+  in `/srv`); `scripts/serve-web.mjs` li sovrappone all'export per Playwright e
+  `make check-app-web`. Misura: quattro eventi (`film_open`, `buy_click`, `share`, `city_change`)
+  con allowlist `filmId`/`cinemaSlug`/`city`/`region`, sink `globalThis.cinepostoAnalytics` inerte
+  senza fornitore, nessun cookie, storage o fetch; `ANALYTICS_SRC` vuota = spenta. Privacy e note
+  legali 1.2 dichiarano che oggi non c'è alcuna misura attiva, nessun cookie e nessun fornitore
+  nominato (per decisione utente; il criterio del passo 10 resta annotato nel piano); la schermata
+  legale mostra `PRIVACY_VERSION` anche per le note. Dominio N/A: non si compra nulla. I test
+  degli asset PWA sono in `deploy/tests` perché il container backend non vede `deploy/`. Numeri:
+  286 test backend, 13 deploy (8 entrypoint + 5 asset web), 161 app (21 suite), 40 Playwright (39
+  eseguiti + 1 skip previsto), 728 scraper, `expo-doctor` 20/20; gate verdi. Limiti dichiarati: il
+  testo dei film non è nel DOM iniziale (Google esegue il JS; la copertura piena richiederebbe
+  SSR); l'iniezione SEO vive solo dove FastAPI serve il web (deploy Fly), non nello stack Caddy;
+  l'analisi si attiva solo dopo la scelta del fornitore.

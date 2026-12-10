@@ -1,6 +1,6 @@
 # Release v1.0 - CinePosto nazionale
 
-> Scritto l'`2026-12-08` su `main` (`d82b111`); board aggiornata il `2026-12-09` (`75ae0e2`).
+> Scritto l'`2026-12-08` su `main` (`d82b111`); board aggiornata il `2026-12-10` (`6b1648a`).
 > Contratto di prodotto: [product.md](product.md).
 > Piani eseguibili: `docs/briefs/v1-*/plan.md`. Prompt pronti: `docs/briefs/PROMPTS.md`.
 
@@ -18,7 +18,7 @@ La release è pubblicata quando **tutti** questi sono veri e verificabili:
 3. Dataset di produzione non `is_stale`, sentinella verde, sale mute elencate.
 4. Home che apre sulla città giusta; risposta API di una città sotto 500 KB.
 5. Accessibilità AA sulle tre schermate, LCP < 2,5 s su 4G, stati espliciti ovunque.
-6. Analisi cookieless attiva, nessun banner necessario.
+6. Misura cookieless predisposta e spenta finché non si sceglie il fornitore (U3), nessun banner necessario.
 7. `robots.txt`, `sitemap.xml`, anteprime social, PWA installabile.
 8. Documenti allineati al codice, diario aggiornato.
 
@@ -129,7 +129,7 @@ se diverge, vince il piano.
 | `v1-scraper-nazionale` | 2 | registro | TODO |
 | `v1-backend-nazionale` | 3 | scraper | TODO |
 | `v1-app-nazionale` | 4 | backend | TODO |
-| `v1-web-distribuzione` | 5 | app | TODO |
+| `v1-web-distribuzione` | 5 | app | DONE: SEO, robots/sitemap, PWA offline, misura condizionale; dominio N/A |
 | `v1-qualita-lancio` | 6 | tutti | TODO |
 | `v1-ricavi` | dopo | qualità | TODO |
 | `v1-store` | finanziato | qualità + 150 € | TODO |
@@ -140,7 +140,7 @@ se diverge, vince il piano.
 |---|---|---|---|
 | U1 | Scegliere l'indirizzo email pubblico di contatto | prima del passo 4 del ciclo legale | il ciclo legale si ferma lì |
 | U2 | Confermare nome e città del titolare per la privacy policy | sprint 1 | il ciclo legale si ferma |
-| U3 | Scegliere tra GoatCounter e Cloudflare Web Analytics | sprint 5 | l'analisi resta spenta, il lancio procede |
+| U3 | Scegliere tra GoatCounter e Cloudflare Web Analytics | sprint 5 | la misura è predisposta con `ANALYTICS_SRC`, resta spenta finché non si sceglie |
 | U4 | Scegliere il canale di donazione (GitHub Sponsors, Ko-fi) | dopo il lancio | il ciclo ricavi resta a metà |
 | U5 | Decidere se e quando aprire un account Apple/Google | dopo i 150 € | il ciclo store non parte |
 

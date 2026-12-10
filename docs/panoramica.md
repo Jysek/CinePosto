@@ -1,8 +1,12 @@
 # CinePosto — Panoramica del sistema
 
-> Verificato su `feat/backend-nazionale` (`a9a0425`, `2026-12-10`): registro nazionale a 30 sale coperte
-> (26 manuali dell'Umbria + 4 di piattaforma in Lombardia, Sardegna e Veneto), orchestrazione
-> guidata dal registro, canarino a 30 fonti; conteggi dei test 254 backend, 728 scraper, 75 app.
+> Verificato su `main` (`6b1648a`, `2026-12-10`): web installabile (PWA), meta SEO iniettati a
+> runtime, `robots.txt` e `sitemap.xml` dal DB, misura predisposta e spenta senza fornitore.
+> Conteggi dei test: 286 backend, 728 scraper, 161 app, 13 deploy.
+> Precedente `feat/backend-nazionale` (`a9a0425`, `2026-12-10`): registro nazionale a 30 sale
+> coperte (26 manuali dell'Umbria + 4 di piattaforma in Lombardia, Sardegna e Veneto),
+> orchestrazione guidata dal registro, canarino a 30 fonti; conteggi dei test 254 backend,
+> 728 scraper, 75 app.
 > Precedente: `a74b403` (`2026-12-02`): copertura chiusa al 100% dei 92 comuni, 26 sale
 > permanenti (Cinema al Ridotto di Assisi è la nuova entrata); run di produzione con 26 cinema.
 > Precedente: `59e5705` (`2026-12-02`): deploy delle fonti ufficiali di Pegasus, Lucioli e Carpine,
@@ -44,6 +48,14 @@ flowchart LR
 **Una mattina tipo**: alle 09:00 il timer systemd sveglia lo scraper → i 30 connettori raccolgono la programmazione dei prossimi 8 giorni → i titoli vengono normalizzati e deduplicati → Wikidata arricchisce ogni film (poster, regista, anno, sinossi) → escono 3 JSON "DB-ready" → il backend li importa nel DB SQLite (seed idempotente: le righe non più
 presenti nei JSON si **archiviano** con `removed_at`, mai cancellate) → da quel momento l'app riceve
 dati freschi dall'API.
+
+Lo stesso DB alimenta tre letture pubbliche: l'API REST sotto `/api/v1`, la sitemap e i meta
+iniettati nelle pagine HTML del web. L'export Expo resta una SPA client-rendered: FastAPI
+sostituisce il `<head>` a runtime per `/`, `/film/{id}` e `/cinema/{slug}` (niente prerender), e
+gli asset PWA (manifest, service worker, icone, pagina offline) vivono in `deploy/web` e vengono
+copiati nelle immagini. La misura è predisposta ma spenta: nessun fornitore, nessun cookie.
+Dettagli in [deploy.md](deploy.md), [app/overview.md](app/overview.md) e
+[backend/api.md](backend/api.md).
 
 ## 2. Stadio 1 — Scraper (`scraper/`)
 
@@ -87,9 +99,9 @@ schemas/      → DTO Pydantic: il contratto JSON verso l'app (trasversale)
 - `Film` — PK = id intero + vincolo UNIQUE su (titolo normalizzato, anno): il titolo è troppo fragile per fare da chiave (apostrofi, trattini, remake omonimi).
 - `Showing` — la classe associativa: film X, al cinema Y, il giorno Z, con la lista orari. UNIQUE su (film, cinema, data) = il re-import non crea mai duplicati.
 
-**Endpoint principali** (12 totali, Swagger su `/docs`): `/api/v1/film/oggi`, `/film/settimana`, `/film/search?q=`, `/film/{id}`, `/cinema`, `/cinema/{slug}/showings`, `/showings?date=` o `?date_from=&date_to=`, `/dataset` (stato e freschezza dei dati, pubblico), più 2 admin protetti da token (`/admin/reimport`, `/admin/dataset-info`) e `/health`.
+**Endpoint principali** (12 REST, Swagger su `/docs`, più 4 rotte web di sistema per SEO/PWA fuori da `/api/v1`): `/api/v1/film/oggi`, `/film/settimana`, `/film/search?q=`, `/film/{id}`, `/cinema`, `/cinema/{slug}/showings`, `/showings?date=` o `?date_from=&date_to=`, `/dataset` (stato e freschezza dei dati, pubblico), più 2 admin protetti da token (`/admin/reimport`, `/admin/dataset-info`) e `/health`. Le rotte web di sistema sono `/robots.txt`, `/sitemap.xml`, `/manifest.json` e `/sw.js`.
 
-- Numeri: **254 test** (unit sui repository, seed con archiviazione dei residui e guardia di identità, script di manutenzione, end-to-end con TestClient su DB in-memory).
+- Numeri: **286 test** (unit sui repository, seed con archiviazione dei residui e guardia di identità, script di manutenzione, end-to-end con TestClient su DB in-memory).
 - Decisioni chiave: **SQLite anche in produzione** (D4 — un file, zero amministrazione, carico di lettura minuscolo: perfetto per l'MVP), **Wikidata-only senza TMDB** (D1 — niente API key, niente limiti commerciali).
 
 📂 Dettaglio: [backend/architecture.md](backend/architecture.md) · [backend/schema-mapping.md](backend/schema-mapping.md) (come ogni campo JSON diventa colonna) · [backend/api.md](backend/api.md) (contratto API completo per l'app)
@@ -129,7 +141,7 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 
 ## 7. Qualità
 
-- **990 test automatici lato server** verdi (728 scraper, 254 backend, 8 entrypoint) e **75 test app**, lint ruff pulito su entrambi, CI a 2 job.
+- **1.027 test Python** verdi (728 scraper, 286 backend, 13 deploy) e **161 test app**, lint ruff pulito su entrambi, CI a 2 job.
 - Seed **idempotente**: importare gli stessi JSON N volte produce sempre lo stesso DB.
 - Docstring complete su tutto il codice di produzione (backend, scraper, connettori).
 

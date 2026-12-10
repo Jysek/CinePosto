@@ -1,6 +1,9 @@
 # Backend — Architettura tecnica
 
-> Verificato su `feat/backend-nazionale` (`a9a0425`) il `2026-12-10`: migrazioni idempotenti e
+> Verificato su `main` (`6b1648a`) il `2026-12-10`: rotte web di sistema per SEO e PWA
+> (`routers/seo.py`), sitemap e `robots.txt` dal DB, head iniettato a runtime nel `spa_fallback`
+> con cache per path e versione della run, misura spenta senza `ANALYTICS_SRC`.
+> Precedente `feat/backend-nazionale` (`a9a0425`) il `2026-12-10`: migrazioni idempotenti e
 > creazione delle tabelle nel lifespan, rate limit con proxy fidati (`TRUSTED_PROXIES`) e budget
 > separato per le locandine, proxy locandine con cache normalizzata e tetto su disco. Filtri
 > nazionali con `X-Total-Count`, cache HTTP con ETag/`304`, modello con `province` e indici su
@@ -209,11 +212,36 @@ girano anche da sole (`python -m app.maintenance.<nome>`).
 | `GET`  | `/api/v1/dataset` | Riepilogo pubblico del dataset: conteggi e freschezza dei dati |
 | `POST` | `/api/v1/admin/reimport` | Rilegge JSON scraper (header `X-Admin-Token` richiesto) |
 | `GET`  | `/api/v1/admin/dataset-info` | Conteggi e ultima data dataset (protetto) |
+| `GET`  | `/robots.txt` | `robots.txt` generato: allow del sito, no alle API, sitemap annunciata (fuori `/api/v1`) |
+| `GET`  | `/sitemap.xml` | Sitemap dal DB: home, cinema e film con spettacolo oggi (fuori `/api/v1`) |
+| `GET`  | `/manifest.json` | Manifest PWA da `WEB_DIST` (fuori `/api/v1`) |
+| `GET`  | `/sw.js` | Service worker da `WEB_DIST` (fuori `/api/v1`) |
 
 Tutti gli endpoint sono **sola lettura** salvo `/admin/reimport`. I dati arrivano dallo scraper, non da utenti.
 Le letture pubbliche JSON sotto `/api/v1/` (escluse `/img/` e `/admin/`) portano ETag debole,
 `Cache-Control` 60/300 e `304` su `If-None-Match`; le liste paginate portano `X-Total-Count`.
 Il contratto autorevole (URL, query params, forma delle risposte, codici HTTP) è [api.md](api.md).
+
+### Web: SEO, sitemap e PWA
+
+`app/routers/seo.py` serve le quattro rotte web di sistema. `robots.txt` e `sitemap.xml` passano
+da `app/services/seo_service.py`, che orchestra i repository (`cinema_repo`, `film_repo`) e i
+modelli: la sitemap elenca la home, i cinema del DB e i film con uno spettacolo oggi, con
+`lastmod` dalla run importata (`dataset_service`) e senza duplicati. Nessuna query nel router.
+
+I meta delle pagine pubbliche non sono un file statico: `spa_fallback` (`app/main.py`) legge
+`index.html` da `WEB_DIST`, chiama `seo_service.head_for_path` e inietta il blocco `<head>` prima
+di `</head>`, sostituendo il `<title>` generico dell'export. La cache in memoria è per path +
+versione della run + identità di `index.html` (mtime e dimensione) + base pubblica/analisi, con
+LRU di 256 voci; l'ETag è debole, `Cache-Control` è `public, max-age=60` e `If-None-Match`
+produce `304`. Solo l'HTML della SPA viene trasformato: i file statici e `/_expo/*` restano
+identici. Questo ETag HTML è separato dal middleware ETag JSON, che marca solo `/api/v1/`.
+
+Il router `seo` è registrato **prima** del catch-all della SPA: una rotta registrata dopo non
+verrebbe mai raggiunta. `PUBLIC_BASE_URL` (default `https://cineposto.fly.dev`) costruisce
+canonical, `og:url`, sitemap e robots; `ANALYTICS_SRC` vuota lascia l'analisi spenta, un URL
+`https://` aggiunge un solo `<script async>`. Senza `WEB_DIST` il catch-all non esiste: è la
+configurazione con Caddy davanti, che serve l'export senza iniezione.
 
 ---
 

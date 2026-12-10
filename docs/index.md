@@ -1,8 +1,9 @@
 # Documentazione CinePosto
 
 Aggregatore della programmazione dei cinema dell'Umbria: uno scraper Python raccoglie i palinsesti,
-un backend FastAPI li serve via REST, un'app React Native (Expo) li mostra su web, iOS e Android.
-Nessuna registrazione utente.
+un backend FastAPI li serve via REST, un'app React Native (Expo) li mostra su web, iOS e Android
+e il web è installabile come PWA (manifest, service worker, pagina offline). Nessuna registrazione
+utente.
 
 > Questa cartella racconta **cosa il progetto è oggi**, non la sua storia. Se un capitolo
 > contraddice il codice, vince il codice e il capitolo si corregge. Ogni documento vivo dichiara in
@@ -31,9 +32,9 @@ Nessuna registrazione utente.
 | `release-v1.md` | La release v1.0: sprint, dipendenze, ordine di esecuzione, cosa resta fuori | si aggiorna a ogni sprint |
 | `development.md` | Setup nativo (venv + npm), test, lint, variabili d'ambiente | completo |
 | `development-windows.md` | Setup su Windows con Docker, app sul telefono, firewall | completo |
-| `deploy.md` | Produzione su Fly.io: macchina, volume, segreti, scraping, backup, costi | completo |
+| `deploy.md` | Produzione su Fly.io: macchina, volume, segreti, scraping, backup, costi; SEO a runtime, PWA e `ANALYTICS_SRC` | completo |
 | `scraper/architecture.md` | Connettori, normalizzazione, Wikidata, delta, deploy systemd | completo |
-| `scraper/copertura.md` | Registro nazionale delle sale: fonti, tabella per regione (totale, coperte, in attesa, escluse, stagionali), le 26 sale coperte e il dettaglio Umbria | si rigenera con il registro |
+| `scraper/copertura.md` | Registro nazionale delle sale: fonti, tabella per regione (totale, coperte, in attesa, escluse, stagionali), le 30 sale coperte e il dettaglio Umbria | si rigenera con il registro |
 | `scraper/piattaforme.md` | Censimento delle piattaforme dei cinema: metodo, campione di 50 sale, piattaforme con almeno 5 sale e scelta dei connettori | si rigenera con il censimento |
 | `scraper/data/platform_census.json` | Dato versionato del censimento: campioni, indizi di markup e aggregazione per dominio | generato da `scraper/scraper/tools/platform_census.py` |
 | `scraper/data/cinemas_master.json` | Dato versionato del registro nazionale: slug, comune, provincia, coordinate, stato e fonte | generato da `scraper/scraper/tools/ingest_cinemas.py` |
@@ -41,8 +42,8 @@ Nessuna registrazione utente.
 | `scraper/connettori/*.md` | Schede di implementazione per connettore: le sei storiche (PostModernissimo, Zenith, Castello, Concordia, Metropolis, The Space Terni) e le diciannove sale dell'ondata 2-4 (schema.org, Clarici, HTML, CineMap) | si aggiorna a ogni sala |
 | `backend/architecture.md` | Layering, modelli, endpoint | completo |
 | `backend/schema-mapping.md` | Come ogni campo JSON diventa colonna (autorevole per il seed) | completo |
-| `backend/api.md` | Contratto API completo | completo |
-| `app/overview.md` | Stack, schermate (incluse le pagine legali), client API, avvio | completo |
+| `backend/api.md` | Contratto API completo e rotte web di sistema (SEO/PWA) | completo |
+| `app/overview.md` | Stack, schermate (incluse le pagine legali), client API, PWA/offline, misura e avvio | completo |
 | `briefs/<slug>/plan-brief.md` + `plan.md` | Contratto e piano di un ciclo di lavoro (decisioni chiuse, passi, lane) | si aggiorna durante il ciclo |
 | `briefs/PROMPTS.md` | I prompt pronti da incollare per eseguire e rivedere ogni ciclo, nell'ordine | si aggiorna a ogni ciclo |
 | `legal/*.md` | Copia d'archivio delle pagine legali pubblicate, con la stessa versione dell'app | si aggiorna a ogni modifica legale |
