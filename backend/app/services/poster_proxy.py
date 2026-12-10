@@ -16,10 +16,13 @@ Qui vivono le difese, perché un URL in ingresso è input esterno:
   fuori allowlist.
 - **Dimensione**: il corpo è letto in streaming con un tetto (`max_bytes`); al
   superamento la richiesta fallisce e nessun file finisce in cache.
-- **Cache su disco**: prima della rete si cerca `<sha256(url)>.<ext>` nella
-  cache; una seconda richiesta per lo stesso URL non tocca il CDN. La scrittura
-  è atomica (file temporaneo + `os.replace`) e la directory viene creata se
-  manca.
+- **Timeout complessivo**: `asyncio.timeout` avvolge richiesta e stream; il
+  tetto vale sul totale, non sulla singola operazione httpx.
+- **Cache su disco**: dopo validazione e allowlist si cerca
+  `<sha256(url)>.<ext>` nella cache, **prima** di qualsiasi uscita in rete
+  (risoluzione DNS inclusa): un hit restituisce i byte senza DNS né HTTP. La
+  scrittura è atomica (file temporaneo + `os.replace`) e la directory viene
+  creata se manca.
 
 Gli errori di dominio sono due: `PosterHostNotAllowed` (l'URL non è ammesso) e
 `PosterNotFound` (non è stato possibile ottenere un'immagine valida).
@@ -104,6 +107,10 @@ async def fetch_poster(
 ) -> tuple[bytes, str]:
     """Restituisce `(bytes, media_type)` della locandina, dalla cache o dalla rete.
 
+    Ordine deliberato: URL valido -> allowlist -> cache -> DNS -> HTTP. Un hit
+    di cache non deve fare né DNS né rete: byte già scaricati non creano SSRF,
+    quindi il controllo degli indirizzi serve solo prima della connessione.
+    `timeout` è il tetto complessivo della richiesta e dello stream.
     `transport` esiste per i test: in produzione resta None e httpx usa il
     transport reale. `cache_dir` viene creata al primo salvataggio.
     """
@@ -111,37 +118,42 @@ async def fetch_poster(
     if host not in allowlist:
         raise PosterHostNotAllowed(f"Host non in allowlist: {host}")
 
-    await _assert_public_host(host)
-
     cached = _read_cached(cache_dir, url)
     if cached is not None:
         return cached
 
+    await _assert_public_host(host)
+
     try:
-        async with httpx.AsyncClient(
-            follow_redirects=False,
-            timeout=timeout,
-            transport=transport,
-            headers={"User-Agent": USER_AGENT},
-        ) as client:
-            async with client.stream("GET", url) as response:
-                # Nessun redirect seguito: 3xx, 4xx e 5xx sono tutti "non trovato".
-                if response.status_code != 200:
-                    raise PosterNotFound(f"Locandina non disponibile (HTTP {response.status_code})")
+        async with asyncio.timeout(timeout):
+            async with httpx.AsyncClient(
+                follow_redirects=False,
+                timeout=timeout,
+                transport=transport,
+                headers={"User-Agent": USER_AGENT},
+            ) as client:
+                async with client.stream("GET", url) as response:
+                    # Nessun redirect seguito: 3xx, 4xx e 5xx sono tutti "non trovato".
+                    if response.status_code != 200:
+                        raise PosterNotFound(f"Locandina non disponibile (HTTP {response.status_code})")
 
-                media = _media_type_from_header(response.headers.get("content-type"))
-                if media is None:
-                    raise PosterNotFound("Content-Type non è un'immagine ammessa")
-                media_type, extension = media
+                    media = _media_type_from_header(response.headers.get("content-type"))
+                    if media is None:
+                        raise PosterNotFound("Content-Type non è un'immagine ammessa")
+                    media_type, extension = media
 
-                content = bytearray()
-                async for chunk in response.aiter_bytes():
-                    content.extend(chunk)
-                    if len(content) > max_bytes:
-                        raise PosterNotFound("Locandina oltre il limite di dimensione")
+                    content = bytearray()
+                    async for chunk in response.aiter_bytes():
+                        content.extend(chunk)
+                        if len(content) > max_bytes:
+                            raise PosterNotFound("Locandina oltre il limite di dimensione")
+    except TimeoutError as exc:
+        # `asyncio.timeout` scade anche se il server manda byte lentamente:
+        # il tetto è sul totale, non sulla singola operazione httpx.
+        raise PosterNotFound(f"Locandina oltre il tempo massimo di {timeout} s") from exc
     except httpx.HTTPError as exc:
-        # Timeout, DNS, connessione rifiutata, corpo interrotto: per il client
-        # sono tutti indistinguibili, e l'app ha già il suo fallback.
+        # Timeout per-operazione, DNS, connessione rifiutata, corpo interrotto:
+        # per il client sono tutti indistinguibili, e l'app ha già il suo fallback.
         raise PosterNotFound(f"Errore HTTP nel recupero della locandina: {exc}") from exc
 
     try:

@@ -5,6 +5,7 @@ finti hanno la risoluzione DNS sostituita con `monkeypatch`. I test degli IP
 privati usano indirizzi letterali, che non richiedono nemmeno il DNS.
 """
 
+import asyncio
 import hashlib
 from pathlib import Path
 
@@ -41,14 +42,20 @@ def _image_handler(content: bytes = BODY, content_type: str = "image/jpeg"):
 
 
 async def _fetch(
-    url: str, tmp_path: Path, handler, *, allowlist: set[str] | None = None, max_bytes: int = 5 * 1024 * 1024
+    url: str,
+    tmp_path: Path,
+    handler,
+    *,
+    allowlist: set[str] | None = None,
+    max_bytes: int = 5 * 1024 * 1024,
+    timeout: float = 1.0,
 ):
     """Scorciatoia: `fetch_poster` con transport finto e cache temporanea."""
     return await poster_proxy.fetch_poster(
         url,
         allowlist=allowlist or {"images.example"},
         cache_dir=tmp_path,
-        timeout=1.0,
+        timeout=timeout,
         max_bytes=max_bytes,
         transport=httpx.MockTransport(handler),
     )
@@ -137,6 +144,28 @@ async def test_second_call_uses_the_disk_cache_with_one_network_request(tmp_path
 
 
 @pytest.mark.asyncio
+async def test_cache_hit_does_not_resolve_or_call_the_network(tmp_path, monkeypatch):
+    monkeypatch.setattr(poster_proxy, "_assert_public_host", _allow_every_host)
+    handler, calls = _image_handler()
+    first = await _fetch(URL, tmp_path, handler)
+    assert len(calls) == 1
+
+    async def _fail_public_host(host: str) -> None:
+        raise AssertionError(f"DNS non deve essere chiamato per un hit di cache: {host}")
+
+    def _fail_resolution(host: str) -> list[str]:
+        raise AssertionError(f"il resolver non deve essere chiamato per un hit di cache: {host}")
+
+    monkeypatch.setattr(poster_proxy, "_assert_public_host", _fail_public_host)
+    monkeypatch.setattr(poster_proxy, "_resolve_addresses", _fail_resolution)
+
+    second = await _fetch(URL, tmp_path, handler)
+
+    assert second == first == (BODY, "image/jpeg")
+    assert len(calls) == 1
+
+
+@pytest.mark.asyncio
 async def test_redirect_is_not_followed(tmp_path, monkeypatch):
     monkeypatch.setattr(poster_proxy, "_assert_public_host", _allow_every_host)
     calls: list[httpx.Request] = []
@@ -180,6 +209,20 @@ async def test_httpx_error_becomes_a_missing_poster(tmp_path, monkeypatch):
 
     with pytest.raises(poster_proxy.PosterNotFound):
         await _fetch(URL, tmp_path, handler)
+
+
+@pytest.mark.asyncio
+async def test_total_timeout_is_a_not_found(tmp_path, monkeypatch):
+    monkeypatch.setattr(poster_proxy, "_assert_public_host", _allow_every_host)
+
+    async def slow_handler(request: httpx.Request) -> httpx.Response:
+        await asyncio.sleep(0.2)
+        return httpx.Response(200, headers={"content-type": "image/jpeg"}, content=BODY)
+
+    with pytest.raises(poster_proxy.PosterNotFound):
+        await _fetch(URL, tmp_path, slow_handler, timeout=0.01)
+
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_allowed_hosts_from_db_uses_poster_urls_and_ignores_nulls(session):
