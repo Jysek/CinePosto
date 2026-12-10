@@ -34,6 +34,10 @@ COPY scraper/ /opt/scraper-src/
 RUN pip install /opt/scraper-src
 
 COPY --from=web /web/dist ./static
+# Manifest, service worker e icone PWA vivono fuori dall'export Expo: vanno
+# accanto agli asset, cosi' il spa_fallback e le rotte /manifest.json e /sw.js
+# li trovano dentro WEB_DIST.
+COPY deploy/web/ ./static/
 COPY deploy/fly_entrypoint.py ./fly_entrypoint.py
 
 ENV WEB_DIST=/app/static \

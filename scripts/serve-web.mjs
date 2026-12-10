@@ -5,11 +5,16 @@
 // se un percorso non esiste (deep link di react-navigation su web) rispondiamo
 // con `index.html`, come farebbe un host reale.
 //
+// Overlay `deploy/web`: manifest PWA, service worker, icone, pagina offline e
+// immagine social non fanno parte dell'export (in produzione li serve FastAPI o
+// Caddy). Qui si servono sopra l'export, così Playwright prova gli stessi file.
+// La cartella si ricava risalendo da ROOT: con `app/dist` diventa `deploy/web`.
+//
 // Uso: node scripts/serve-web.mjs <cartella-export> [porta]
 
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const [, , dirArg, portArg] = process.argv;
 if (!dirArg) {
@@ -19,13 +24,15 @@ if (!dirArg) {
 
 const ROOT = resolve(dirArg);
 const PORT = Number(portArg || process.env.PORT || 3000);
+const OVERLAY_ROOT = resolve(ROOT, '..', '..', 'deploy', 'web');
+const HAS_OVERLAY = existsSync(OVERLAY_ROOT);
 
 if (!existsSync(join(ROOT, 'index.html'))) {
   console.error(`Nessun index.html in ${ROOT}: manca l'export web?`);
   process.exit(1);
 }
 
-// Tipi serviti dall'export di Expo/Metro.
+// Tipi serviti dall'export di Expo e dall'overlay PWA.
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -44,22 +51,31 @@ const MIME = {
   '.map': 'application/json; charset=utf-8',
 };
 
-// True solo se il percorso risolto resta dentro ROOT: evita il path traversal.
-const isInsideRoot = (target) =>
-  target === ROOT || target.startsWith(ROOT + (process.platform === 'win32' ? '\\' : '/'));
+// True solo se il percorso risolto resta dentro la root: evita il path traversal.
+// Vale per entrambe le root (export e overlay).
+const isInsideRoot = (root, target) => target === root || target.startsWith(root + sep);
+
+// File richiesto dentro `root`, o null se il percorso esce dalla root o non esiste.
+// Se il percorso è una cartella si prova il suo `index.html`.
+const fileInRoot = (root, urlPath) => {
+  const candidate = resolve(join(root, normalize(urlPath)));
+  if (!isInsideRoot(root, candidate) || !existsSync(candidate)) return null;
+  if (statSync(candidate).isDirectory()) {
+    const index = join(candidate, 'index.html');
+    return existsSync(index) ? index : null;
+  }
+  return candidate;
+};
 
 const server = createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-  const candidate = resolve(join(ROOT, normalize(urlPath)));
 
-  let file = isInsideRoot(candidate) ? candidate : null;
-  if (file && existsSync(file) && statSync(file).isDirectory()) {
-    file = join(file, 'index.html');
-  }
+  // L'overlay ha la precedenza: è lui che porta manifest, service worker, icone,
+  // pagina offline e immagine social. Se il file non è lì, si usa l'export.
+  let file = HAS_OVERLAY ? fileInRoot(OVERLAY_ROOT, urlPath) : null;
+  if (!file) file = fileInRoot(ROOT, urlPath);
   // Fallback SPA: qualunque rotta sconosciuta torna index.html.
-  if (!file || !existsSync(file)) {
-    file = join(ROOT, 'index.html');
-  }
+  if (!file) file = join(ROOT, 'index.html');
 
   res.writeHead(200, {
     'Content-Type': MIME[extname(file).toLowerCase()] || 'application/octet-stream',
@@ -70,5 +86,6 @@ const server = createServer((req, res) => {
 
 server.listen(PORT, () => {
   console.log(`Export web su http://localhost:${PORT} (da ${ROOT})`);
+  if (HAS_OVERLAY) console.log(`Overlay PWA da ${OVERLAY_ROOT}`);
   console.log('Ctrl+C per fermare.');
 });

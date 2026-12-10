@@ -1,0 +1,24 @@
+{
+  "name": "CinePosto",
+  "short_name": "CinePosto",
+  "description": "La programmazione dei cinema in Umbria: orari, film e sale aggiornati ogni giorno.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141414",
+  "theme_color": "#141414",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

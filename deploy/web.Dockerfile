@@ -16,3 +16,6 @@ RUN npx expo export --platform web --output-dir dist
 FROM caddy:2-alpine
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /app/dist /srv
+# Manifest, service worker e icone PWA stanno fuori dall'export Expo: Caddy li
+# serve da /srv, che e' la root del file_server.
+COPY deploy/web/ /srv/

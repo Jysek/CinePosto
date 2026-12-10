@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sorgente del disegno dell'anteprima social di CinePosto.
+
+  Il file che i crawler scaricano e' og.png (1200x630), committato accanto a
+  questo SVG: non si genera a build time. Questo SVG e' il riferimento di
+  layout (sfondo, wordmark, testi) e non deve coincidere al pixel: usa i font
+  di sistema, mentre il PNG e' stato rasterizzato con Arial Bold.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="og-title">
+  <title id="og-title">CinePosto - La programmazione dei cinema in Umbria</title>
+
+  <rect width="1200" height="630" fill="#141414" />
+
+  <!-- Logo/wordmark in alto a sinistra, margine 64: la "C" rossa, il resto bianco. -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="64" y="190" font-size="96" font-weight="700">
+      <tspan fill="#E50914">Cine</tspan><tspan fill="#FFFFFF">Posto</tspan>
+    </text>
+    <text x="66" y="228" font-size="20" font-weight="700" letter-spacing="2" fill="#FFFFFF">TROVA IL TUO CINEMA IN UMBRIA</text>
+  </g>
+
+  <!-- Testi dell'anteprima: titolo bianco, sottotitolo grigio. -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="64" y="399" font-size="54" font-weight="700" fill="#FFFFFF">La programmazione dei cinema in Umbria</text>
+    <text x="64" y="479" font-size="34" fill="#B3B3B3">Orari, film e sale aggiornati ogni giorno</text>
+  </g>
+</svg>

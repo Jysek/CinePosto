@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141414" />
+    <title>Sei offline - CinePosto</title>
+    <style>
+      /* Pagina di emergenza servita dal service worker: niente risorse esterne,
+         cosi' regge anche quando la rete manca davvero. */
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #141414;
+        color: #ffffff;
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+      }
+      main {
+        max-width: 420px;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: 32px;
+        font-weight: 700;
+      }
+      p {
+        margin: 0 0 28px;
+        color: #b3b3b3;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      button {
+        padding: 12px 28px;
+        border: 0;
+        border-radius: 999px;
+        background: #e50914;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #b20710;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Sei offline</h1>
+      <p>
+        Per gli orari aggiornati dei cinema serve la connessione a internet. Controlla la rete e
+        riprova.
+      </p>
+      <button type="button" onclick="location.reload()">Riprova</button>
+    </main>
+  </body>
+</html>
