@@ -26,7 +26,7 @@ dietro il proxy, niente ricerca troncata in silenzio, niente disco pieno.
 
 | Domanda | Risposta |
 |---|---|
-| Chi è il proxy fidato che può dichiarare l'IP del client? | Elenco esplicito `TRUSTED_PROXIES` (CSV di IP/CIDR), **default vuoto** = nessuno fidato. In produzione: `172.16.0.0/12` sull'host con Caddy (rete bridge Docker) e `fdaa::/16` su Fly (rete 6PN). Solo un peer in elenco fa leggere `X-Forwarded-For`; si prende l'ultimo hop **non** fidato, altrimenti `client.host`. |
+| Chi è il proxy fidato e come si ricava l'IP del client? | Elenco esplicito `TRUSTED_PROXIES` (CSV di IP/CIDR), **default vuoto** = nessuno fidato; solo un peer in elenco può dichiarare l'IP del client. Sull'host con Caddy (`172.16.0.0/12`, rete bridge Docker) si legge `X-Forwarded-For` e si prende l'ultimo hop non fidato. Su Fly il proxy raggiunge la macchina via **IPv4 privato** (`172.16.0.0/12`, non 6PN) e l'ultimo `X-Forwarded-For` è l'IP pubblico dell'app: lì si legge `Fly-Client-IP` (`CLIENT_IP_HEADER=fly-client-ip`), che il proxy sovrascrive e che il client non può scegliere. |
 | Quante locandine può chiedere un utente? | Secchio dedicato, 60/min per IP (`poster_rate_limit_requests`), separato dalle 120 delle API: una pagina con 20 poster non consuma il budget dei dati. |
 | Cosa succede quando la cache locandine è piena? | Tetto 64 MB (`poster_cache_max_bytes`) sul volume da 1 GB; prima di scrivere si cancellano le locandine più vecchie (mtime). Un file singolo oltre il tetto non viene salvato. |
 | La ricerca deve mostrare tutto o i primi 500? | Il client pagina da solo (`offset` + `X-Total-Count`) e la schermata riceve la lista completa: `SearchTab` non cambia. Se l'header manca, si tiene la prima pagina (comportamento di oggi). |
@@ -34,6 +34,12 @@ dietro il proxy, niente ricerca troncata in silenzio, niente disco pieno.
 
 ## Criteri di successo
 
+0. (revisione dopo la review di correttezza) Con peer `172.16.26.18` — il proxy Fly —
+   due `Fly-Client-IP` diversi producono due chiavi; con peer non fidato l'header è
+   ignorato. La prima versione del contratto diceva `fdaa::/16`: la doc Fly
+   (`/networking/request-headers`, `/networking/app-services`) dice che il proxy
+   raggiunge la VM via IPv4 privato e che l'ultimo `X-Forwarded-For` è l'IP pubblico
+   dell'app, quindi su Fly serve l'header esplicito.
 1. Un file SQLite con schema vecchio (senza `cinemas.province`) + `TestClient`:
    `GET /api/v1/cinema` → 200 con `province: null`; senza le migrazioni nel
    lifespan → 500.
