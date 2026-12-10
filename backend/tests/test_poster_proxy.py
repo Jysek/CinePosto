@@ -7,6 +7,7 @@ privati usano indirizzi letterali, che non richiedono nemmeno il DNS.
 
 import asyncio
 import hashlib
+import os
 from pathlib import Path
 import time
 
@@ -231,6 +232,48 @@ async def test_cache_evicts_oldest_files_to_stay_under_the_cap(tmp_path, monkeyp
     assert sum(sizes) <= 1024
     newest = tmp_path / f"{hashlib.sha256(urls[-1].encode('utf-8')).hexdigest()}.jpg"
     assert newest.read_bytes() == content
+
+
+@pytest.mark.asyncio
+async def test_write_removes_orphan_temp_files_older_than_one_hour(tmp_path, monkeypatch):
+    monkeypatch.setattr(poster_proxy, "_assert_public_host", _allow_every_host)
+    handler, _ = _image_handler()
+    orphan = tmp_path / ".poster.jpg.vecchio.tmp"
+    orphan.write_bytes(b"scrittura interrotta")
+    old = time.time() - poster_proxy._ORPHAN_TEMP_MAX_AGE_SECONDS - 60
+    os.utime(orphan, (old, old))
+
+    await _fetch(URL, tmp_path, handler)
+
+    assert not orphan.exists()
+
+
+@pytest.mark.asyncio
+async def test_write_leaves_recent_temp_files_alone(tmp_path, monkeypatch):
+    monkeypatch.setattr(poster_proxy, "_assert_public_host", _allow_every_host)
+    handler, _ = _image_handler()
+    recent = tmp_path / ".poster.jpg.recente.tmp"
+    recent.write_bytes(b"scrittura in corso")
+
+    await _fetch(URL, tmp_path, handler)
+
+    assert recent.exists()
+
+
+@pytest.mark.asyncio
+async def test_write_error_still_serves_the_downloaded_poster(tmp_path, monkeypatch):
+    monkeypatch.setattr(poster_proxy, "_assert_public_host", _allow_every_host)
+
+    def _fail_write(*args, **kwargs):
+        raise OSError("disco pieno simulato")
+
+    monkeypatch.setattr(poster_proxy, "_write_cached", _fail_write)
+    handler, calls = _image_handler()
+
+    content, media_type = await _fetch(URL, tmp_path, handler)
+
+    assert (content, media_type) == (BODY, "image/jpeg")
+    assert len(calls) == 1
 
 
 @pytest.mark.asyncio

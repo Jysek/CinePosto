@@ -18,8 +18,11 @@ Qui vivono le difese, perché un URL in ingresso è input esterno:
   superamento la richiesta fallisce e nessun file finisce in cache.
 - **Timeout complessivo**: `asyncio.timeout` avvolge risoluzione DNS, richiesta
   e stream; il tetto vale sul totale, non sulla singola operazione httpx. Il DNS
-  sta dentro il timeout: un resolver lento non occupa un thread condiviso oltre
-  il tetto e diventa un poster mancante come qualunque altro errore di rete.
+  sta dentro il timeout, ma `asyncio.timeout` annulla solo l'await: il
+  `getaddrinfo` bloccante gira in un thread di `asyncio.to_thread` e non è
+  cancellabile. La garanzia è quindi sulla **richiesta**, che torna entro il
+  tetto con un poster mancante; il thread della risoluzione si libera quando il
+  resolver risponde, anche dopo la scadenza.
 - **Cache su disco**: dopo validazione e allowlist si cerca
   `<sha256(url senza fragment)>.<ext>` nella cache, **prima** di qualsiasi
   uscita in rete (risoluzione DNS inclusa): un hit restituisce i byte senza DNS
@@ -27,8 +30,11 @@ Qui vivono le difese, perché un URL in ingresso è input esterno:
   La cache ha un tetto (`max_cache_bytes`): prima di scrivere si cancellano i
   file più vecchi per mtime finché il nuovo corpo ci sta; un corpo singolo oltre
   il tetto non viene salvato (warning). La scrittura è atomica (file temporaneo
-  + `os.replace`) e la directory viene creata se manca. Un `OSError` viene
-  loggato, mai propagato: un disco pieno non impedisce di servire il poster.
+  + `os.replace`) e la directory viene creata se manca. Prima di ogni scrittura
+  i `.tmp` orfani più vecchi di un'ora (crash tra `mkstemp` e `os.replace`)
+  vengono rimossi; quelli recenti restano, potrebbero essere scritture in corso.
+  Un `OSError` viene loggato, mai propagato: un disco pieno non impedisce di
+  servire il poster.
 
 Gli errori di dominio sono due: `PosterHostNotAllowed` (l'URL non è ammesso) e
 `PosterNotFound` (non è stato possibile ottenere un'immagine valida).
@@ -43,6 +49,7 @@ import os
 from pathlib import Path
 import socket
 import tempfile
+import time
 from urllib.parse import urlsplit
 
 import httpx
@@ -71,6 +78,12 @@ _EXTENSION_MEDIA_TYPES = {extension: media_type for media_type, extension in _ME
 
 _ALLOWED_PORTS = (None, 443)
 _ALLOWED_SCHEMES = ("http", "https")
+
+# Un crash tra `mkstemp` e `os.replace` lascia un `.tmp` che inizia con ".":
+# `_cache_entries` lo esclude dal tetto e nessun percorso lo cancella. Oltre
+# questa età è un orfano e va rimosso. I più recenti non si toccano, perché
+# potrebbero appartenere a una scrittura ancora in corso.
+_ORPHAN_TEMP_MAX_AGE_SECONDS = 3600
 
 
 class PosterHostNotAllowed(Exception):
@@ -132,8 +145,9 @@ async def fetch_poster(
 
     try:
         async with asyncio.timeout(timeout):
-            # Il DNS sta dentro il timeout: un resolver lento non deve occupare
-            # oltre il tetto un thread condiviso con tutti gli endpoint sync.
+            # Il DNS sta dentro il timeout: oltre il tetto la richiesta torna
+            # comunque un poster mancante. La `getaddrinfo` bloccante del
+            # thread non è cancellabile e si libera quando il resolver risponde.
             await _assert_public_host(host)
             async with httpx.AsyncClient(
                 follow_redirects=False,
@@ -289,6 +303,29 @@ def _cache_entries(cache_dir: Path) -> list[tuple[float, Path, int]]:
     return entries
 
 
+def _remove_orphan_temps(cache_dir: Path) -> None:
+    """Rimuove i `.tmp` orfani (scritture interrotte) più vecchi del tetto di età.
+
+    Un crash tra `mkstemp` e `os.replace` lascia un file che inizia con "." e
+    che `_cache_entries` esclude dal tetto: senza questa pulizia resterebbe per
+    sempre. I temporanei recenti non si toccano, perché una scrittura potrebbe
+    essere ancora in corso.
+    """
+    threshold = time.time() - _ORPHAN_TEMP_MAX_AGE_SECONDS
+    for path in cache_dir.iterdir():
+        if not path.name.startswith(".") or not path.name.endswith(".tmp") or not path.is_file():
+            continue
+        try:
+            if path.stat().st_mtime > threshold:
+                continue
+            path.unlink()
+        except FileNotFoundError:
+            # Un'altra richiesta l'ha già rimosso: il file è comunque sparito.
+            pass
+        except OSError as exc:
+            logger.warning("Cache locandine: impossibile rimuovere il temporaneo %s: %s", path, exc)
+
+
 def _evict_for_space(cache_dir: Path, incoming: int, max_cache_bytes: int) -> None:
     """Cancella i file meno recenti (mtime) finché `incoming` byte entrano nel tetto."""
     entries = _cache_entries(cache_dir)
@@ -321,6 +358,7 @@ def _write_cached(cache_dir: Path, url: str, extension: str, content: bytes, max
         )
         return
     cache_dir.mkdir(parents=True, exist_ok=True)
+    _remove_orphan_temps(cache_dir)
     _evict_for_space(cache_dir, len(content), max_cache_bytes)
     target = cache_dir / _cache_filename(url, extension)
     file_descriptor, temp_name = tempfile.mkstemp(prefix=f".{target.name}.", suffix=".tmp", dir=cache_dir)
