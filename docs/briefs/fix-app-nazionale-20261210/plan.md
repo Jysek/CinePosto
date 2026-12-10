@@ -20,10 +20,12 @@
 
 Tre paragrafi nella sezione `dati` (dopo i log tecnici, prima dei dati di programmazione):
 
-1. `Posizione, solo se scegli «Usa la mia posizione»: l'app chiede il permesso al sistema e legge
-   le coordinate del dispositivo. Le coordinate servono soltanto a scegliere la città più vicina
-   tra quelle del catalogo, restano sul dispositivo e non vengono salvate né inviate al server.
-   Se neghi il permesso, scegli la città a mano e il servizio funziona allo stesso modo.`
+1. `Posizione: al primo avvio, se non hai ancora scelto una città, l'app chiede l'accesso alla
+   posizione per proporti la città più vicina; lo stesso avviene quando tocchi «Usa la mia
+   posizione». Se l'accesso è concesso, l'app legge le coordinate del dispositivo. Le coordinate
+   servono soltanto a scegliere la città più vicina tra quelle del catalogo, restano sul
+   dispositivo e non vengono salvate né inviate al server. Se neghi il permesso, scegli la città
+   a mano e il servizio funziona allo stesso modo.`
 2. `Città e preferiti: la città o la regione che scegli e i cinema che aggiungi ai preferiti
    restano nella memoria locale del dispositivo (lo storage dell'app; sul web è il localStorage
    del browser). I preferiti non vengono inviati a CinePosto né condivisi con terzi; si
@@ -42,7 +44,7 @@ La data in vigore diventa il 10 dicembre 2026 e la versione la 1.1; la copia
 - 4. Onda 1, lane MovieDetail P1: riga «Orari a <scopeLabel>» sotto «Orari per data» con `testID` e nuovo test che mocka `getFilmById` e `useCity`; commit | files: app/src/screens/MovieDetailScreen.js,app/src/screens/__tests__/MovieDetailScreen.test.js | done: `npx jest src/screens/__tests__/MovieDetailScreen.test.js --ci` verde; con scope Perugia si legge la città e non la sala di Terni | Stato: DONE
 - 5. Gate completo e conteggi reali: `npm test -- --ci`, `npx expo export --platform web`, `npx expo-doctor@latest`, `npx playwright test` | files: nessuno | done: quattro comandi verdi; annotare test/suite/smoke | Stato: DONE
 - 6. Documentazione: aggiornare `overview.md` (chip nel dettaglio, scelta manuale che vince, privacy 1.1, conteggi, intestazione di verifica) e aggiungere la riga di diario; commit docs | files: docs/app/overview.md,docs/stato-e-diario.md | done: i conteggi coincidono con il gate e il diario cita i tre finding chiusi | Stato: DONE
-- 7. Review a contesto fresco: un `reviewer` (correttezza e sicurezza) e un `reviewer-contract` (coerenza col brief) sul diff del ciclo; i P0/P1 nuovi si correggono con un worker e si rifà il gate, i P2 si annotano | files: docs/briefs/fix-app-nazionale-20261210/plan.md | done: nessun P0/P1 aperto; stato del piano aggiornato nello stesso commit | Stato: TODO
+- 7. Review a contesto fresco: un `reviewer` (correttezza e sicurezza) e un `reviewer-contract` (coerenza col brief) sul diff del ciclo; i P0/P1 nuovi si correggono con un worker e si rifà il gate, i P2 si annotano | files: docs/briefs/fix-app-nazionale-20261210/plan.md | done: nessun P0/P1 aperto; stato del piano aggiornato nello stesso commit | Stato: DONE
 - 8. Push del branch di lavoro su `origin` (mai `--force`, mai sul branch di default) | files: nessuno | done: `git status -sb` mostra il branch allineato al remoto | Stato: TODO
 
 ## Lanes

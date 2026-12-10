@@ -112,8 +112,8 @@ test("le tre copie d'archivio dichiarano versione e data dell'app", () => {
   }
 });
 
-// Privacy 1.1 (2026-12-10): l'app legge la posizione su richiesta, tiene città
-// e preferiti in memoria locale e invia all'API solo il nome dello scope. Il
+// Privacy 1.1 (2026-12-10): l'app legge la posizione con il permesso, tiene
+// città e preferiti in memoria locale e invia all'API solo il nome dello scope. Il
 // test fissa le voci nel testo dell'app e nella copia d'archivio: se uno dei
 // tre paragrafi sparisce, diventa rosso.
 test('la privacy dichiara posizione, memoria locale e città inviata all API', () => {
@@ -121,7 +121,9 @@ test('la privacy dichiara posizione, memoria locale e città inviata all API', (
   const testi = [testoUnito([sezioneDati]), leggiDocumento('privacy-policy.md')];
 
   for (const testo of testi) {
-    expect(testo).toContain('Posizione, solo se scegli');
+    expect(testo).toContain('al primo avvio');
+    expect(testo).toContain('Usa la mia posizione');
+    expect(testo).not.toContain('solo se scegli');
     expect(testo).toContain('coordinate');
     expect(testo).toContain('restano sul dispositivo');
     expect(testo).toContain('preferiti');

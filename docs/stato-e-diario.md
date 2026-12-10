@@ -904,3 +904,9 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   previsto). Gate: `npm test`, `expo export --platform web`, `expo-doctor` (20/20) e
   `playwright test` verdi. Aggiornati `docs/app/overview.md`, `docs/legal/` e questo diario. I P2
   della review restano fuori ciclo.
+
+- **2026-12-10** — review del ciclo `fix-app-nazionale-20261210`: chiuso il P0 emerso sul testo
+  della posizione. La privacy non dice più «solo se scegli "Usa la mia posizione"»: dichiara che
+  al primo avvio senza città l'app chiede l'accesso alla posizione da sola, oltre al pulsante
+  esplicito. Aggiornati `legal.js`, la copia `docs/legal/privacy-policy.md` e il piano; il test
+  legale vieta la vecchia formula ed è verde.

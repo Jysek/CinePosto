@@ -14,7 +14,7 @@ CinePosto non ha account utente, non richiede registrazione e non chiede dati an
 
 Log tecnici del server: quando il browser o l'app chiamano l'API vengono registrati automaticamente indirizzo IP, user agent, data e ora della richiesta e l'indirizzo richiesto. Servono a far funzionare il servizio e a riconoscere gli abusi.
 
-Posizione, solo se scegli «Usa la mia posizione»: l'app chiede il permesso al sistema e legge le coordinate del dispositivo. Le coordinate servono soltanto a scegliere la città più vicina tra quelle del catalogo, restano sul dispositivo e non vengono salvate né inviate al server. Se neghi il permesso, scegli la città a mano e il servizio funziona allo stesso modo.
+Posizione: al primo avvio, se non hai ancora scelto una città, l'app chiede l'accesso alla posizione per proporti la città più vicina; lo stesso avviene quando tocchi «Usa la mia posizione». Se l'accesso è concesso, l'app legge le coordinate del dispositivo. Le coordinate servono soltanto a scegliere la città più vicina tra quelle del catalogo, restano sul dispositivo e non vengono salvate né inviate al server. Se neghi il permesso, scegli la città a mano e il servizio funziona allo stesso modo.
 
 Città e preferiti: la città o la regione che scegli e i cinema che aggiungi ai preferiti restano nella memoria locale del dispositivo (lo storage dell'app; sul web è il localStorage del browser). I preferiti non vengono inviati a CinePosto né condivisi con terzi; si cancellano eliminando i dati dell'app o del sito.
 
