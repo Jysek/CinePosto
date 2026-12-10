@@ -34,6 +34,7 @@ automatico: senza test il passo è rosso. Regole complete e tabella per area: `A
 - 2. Creare `CityContext`: città corrente, caricamento da `AsyncStorage` (`@cineposto_city`), setter, stato "non scelta" | files: `app/src/context/CityContext.js` (nuovo), `app/App.js` | done: un test monta il provider, setta la città, la rilegge da storage | Stato: TODO
 - 3. Creare `CityPickerSheet` sul modello di `CinemaFilterSheet`: elenco città raggruppate per regione, ricerca senza accenti, riga "Tutta la regione", riga "Usa la mia posizione" | files: `app/src/components/CityPickerSheet.js` (nuovo), `app/src/utils/search.js` | done: test con tre città e una ricerca "perug" trova Perugia | Stato: TODO
 - 4. Home: la chip della città apre il picker, la query usa `city` e la griglia non chiede più il dataset nazionale | files: `app/src/screens/FilmsTab.js`, `app/src/api/api.js` | done: con città impostata la richiesta contiene `city=` e il test verifica il parametro | Stato: TODO
+- 4b. Paginare la lista cinema come gli spettacoli: la release esce con 300+ sale, il default del backend è 200, e Home e mappa perdono cinema in silenzio | files: `app/src/api/api.js`, `app/src/api/__tests__/api.test.js` | done: 2 pagine finte (250 + 150, totale 400) → 400 cinema, la seconda richiesta porta `offset=250`; header assente → prima pagina | Stato: TODO
 - 5. Calcolo della città più vicina sul dispositivo, con `expo-location`, fallback su ultima città e su picker | files: `app/src/utils/nearestCity.js` (nuovo), `app/src/context/CityContext.js`, `app/app.json` | done: test con coordinate di Perugia e Terni sceglie Perugia; negato il permesso, non lancia errori | Stato: TODO
 - 6. Preferiti cinema: storage dedicato `@cineposto_favorite_cinemas`, stella nella riga della mappa e filtro "solo preferiti" | files: `app/src/api/api.js`, `app/src/screens/LocationTab.js`, `app/src/components/CinemaBadge.js` | done: aggiunta e rimozione persistono; il filtro mostra solo i preferiti | Stato: TODO
 - 7. Condivisione di un film: `Share.share()` con titolo, sala e link web | files: `app/src/utils/share.js` (nuovo), `app/src/screens/MovieDetailScreen.js` | done: test verifica che il testo contenga titolo e URL assoluto | Stato: TODO
@@ -54,7 +55,7 @@ automatico: senza test il passo è rosso. Regole complete e tabella per area: `A
 
 ## Lanes
 
-- **lane-contesto** — passi 1, 2, 3, 4, 5, 9.
+- **lane-contesto** — passi 1, 2, 3, 4, 4b, 5, 9.
   File: `app/package.json`, `app/package-lock.json`, `app/app.json`, `app/App.js`,
   `app/src/context/CityContext.js`, `app/src/components/CityPickerSheet.js`,
   `app/src/screens/FilmsTab.js`, `app/src/utils/nearestCity.js`, `app/src/api/api.js`,
