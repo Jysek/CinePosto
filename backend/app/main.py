@@ -14,6 +14,8 @@ from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.config import get_settings
 from app.database import Base, engine
+from app.maintenance.migrate_cinema_province import ensure_cinema_province_column_on_engine
+from app.maintenance.migrate_indexes import ensure_indexes_on_engine
 from app.middleware.ratelimit import RateLimiter, rate_limit_middleware
 
 # Import dei moduli models — necessario perche' SQLAlchemy scopra tutte le tabelle
@@ -65,14 +67,20 @@ def _etag_matches(if_none_match: str | None, etag: str) -> bool:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Startup / shutdown hook: crea le tabelle se mancano, poi cede il controllo.
+    """Startup / shutdown hook: migra lo schema, crea le tabelle mancanti, poi cede il controllo.
 
-    Non esistono migrazioni (`AGENTS.md`: Alembic solo quando il DB non sarà più
-    ricreabile dal seed). Lo schema evolve con `Base.metadata.create_all`, che non
-    modifica tabelle già esistenti: un cambio di colonna richiede un mini-script di
-    migrazione idempotente in `app/maintenance/` (quello di `removed_at` gira a ogni
-    seed, vedi docs/backend/architecture.md).
+    Non esistono migrazioni versionate (`AGENTS.md`: Alembic solo quando il DB non
+    sarà più ricreabile dal seed). `Base.metadata.create_all` non modifica tabelle
+    già esistenti, quindi un cambio di colonna passa da un mini-script idempotente
+    in `app/maintenance/`: qui gira a OGNI avvio, così un DB di produzione già
+    esistente è aggiornato prima della prima richiesta (il seed delle 09:00 non è
+    più l'unico momento in cui l'ALTER viene eseguito).
     """
+    # PRIMA di create_all: su un DB esistente create_all non altera le tabelle, e
+    # senza questi due passi un DB legacy senza `cinemas.province` risponderebbe 500
+    # a ogni endpoint che carica Cinema fino al seed successivo.
+    ensure_cinema_province_column_on_engine(engine)
+    ensure_indexes_on_engine(engine)
     Base.metadata.create_all(bind=engine)
 
     # Il limiter nasce con il processo e si azzera al riavvio (in memoria, accettato
@@ -83,6 +91,15 @@ async def lifespan(app: FastAPI):
         settings.rate_limit_requests,
         settings.rate_limit_window_seconds,
     )
+    # Budget separato per il proxy locandine: una pagina con 20 poster non consuma
+    # le richieste delle API.
+    app.state.poster_rate_limiter = RateLimiter(
+        settings.poster_rate_limit_requests,
+        settings.rate_limit_window_seconds,
+    )
+    # Reti dei proxy nostri (default: nessuna): il middleware legge il peer reale
+    # così il rate limit non mette tutti gli utenti nello stesso secchio.
+    app.state.trusted_proxies = settings.trusted_proxies_networks
     yield
     # (nessun teardown particolare per SQLite)
 
