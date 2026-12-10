@@ -1,6 +1,6 @@
 # CinePosto — Panoramica del sistema
 
-> Verificato su `main` (`a9a0425`, `2026-12-10`): registro nazionale a 30 sale coperte
+> Verificato su `feat/backend-nazionale` (`a9a0425`, `2026-12-10`): registro nazionale a 30 sale coperte
 > (26 manuali dell'Umbria + 4 di piattaforma in Lombardia, Sardegna e Veneto), orchestrazione
 > guidata dal registro, canarino a 30 fonti; conteggi dei test 254 backend, 728 scraper, 75 app.
 > Precedente: `a74b403` (`2026-12-02`): copertura chiusa al 100% dei 92 comuni, 26 sale

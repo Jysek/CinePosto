@@ -1,6 +1,6 @@
 # Sviluppo su Windows
 
-> Verificato su `main` (`a9a0425`, `2026-12-10`): conteggi allineati (254 backend, 75 app, 728
+> Verificato su `feat/backend-nazionale` (`a9a0425`, `2026-12-10`): conteggi allineati (254 backend, 75 app, 728
 > scraper di cui 1 `xfail`).
 > Precedente: `8d8323a` (`2026-12-02`): 114 backend, 471 scraper.
 > Precedente: `c42a931` (`2026-11-30`): 25 sale, 415 scraper.
