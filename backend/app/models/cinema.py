@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Float, String
+from sqlalchemy import Float, Index, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -22,6 +22,11 @@ class Cinema(Base):
     """
 
     __tablename__ = "cinemas"
+    __table_args__ = (
+        Index("ix_cinemas_region", "region"),
+        Index("ix_cinemas_city", "city"),
+        Index("ix_cinemas_province", "province"),
+    )
 
     slug: Mapped[str] = mapped_column(String, primary_key=True)
     name: Mapped[str] = mapped_column(String, nullable=False)

@@ -1,6 +1,9 @@
 # Backend — Architettura tecnica
 
-> Verificato su `main` (`a31ee4d`) il `2026-12-03`: `showings` porta `display_title` e
+> Verificato su `feat/backend-nazionale` (`f7742f7`) il `2026-12-10`: `cinemas.province` dal
+> registro e indici dei filtri nazionali su regione, città, provincia e `showings(date,
+> cinema_slug)`, con migrazione idempotente `migrate_indexes.py` chiamata dal seed.
+> Precedente `a31ee4d` (2026-12-03): `showings` porta `display_title` e
 > `display_title_normalized` (forma del titolo per sala, ricerca inclusa), con migrazione
 > idempotente `migrate_display_title.py` chiamata dal seed.
 > Precedente `b27b223` (2026-11-29): `showing_service` è l'unica fonte della finestra di default
@@ -42,11 +45,14 @@ name        string NOT NULL
 city        string NOT NULL
 address     string NOT NULL
 region      string default "Umbria"
+province    string nullable                 -- provincia del registro, es. "Perugia"
 lat         float NOT NULL
 lon         float NOT NULL
 website     string nullable
 phone       string nullable
 maps_place_url string nullable             -- place URL di Google Maps, vedi «Seed»
+
+INDEX  ix_cinemas_region, ix_cinemas_city, ix_cinemas_province
 ```
 
 ### Film (`films`)
@@ -109,7 +115,7 @@ scraped_at    datetime default now
 removed_at    datetime nullable             -- archiviazione (soft delete), vedi «Seed»
 
 UNIQUE(film_id, cinema_slug, date)
-INDEX  ix_showings_date, ix_showings_film, ix_showings_cinema
+INDEX  ix_showings_date, ix_showings_film, ix_showings_cinema, ix_showings_date_cinema
 ```
 
 > **Titolo per sala** (decisione 4): la forma pubblicata da una sala vive sullo spettacolo, non
@@ -263,7 +269,7 @@ perché sono film che l'app mostra due volte.
 | Framework | FastAPI | Async, Pydantic integrato, Swagger auto |
 | ORM | SQLAlchemy 2.0 sync | Sufficiente per la scala, più semplice di async |
 | DB dev + prod | **SQLite** (D4) | Bassa concorrenza, lettura-pesante, zero ops |
-| Migrations | **nessun tool (niente Alembic)** | Le tabelle nascono con `Base.metadata.create_all` nel lifespan; le colonne nuove arrivano con un `ALTER TABLE` idempotente (`app/maintenance/migrate_removed_at.py`, `migrate_maps_place_url.py`, `migrate_display_title.py`), perché il DB contiene storico e non si ricrea dal seed. Alembic va introdotto solo quando il DB non sarà più ricreabile (regola di `AGENTS.md`) |
+| Migrations | **nessun tool (niente Alembic)** | Le tabelle nascono con `Base.metadata.create_all` nel lifespan; le colonne e gli indici nuovi arrivano con migrazioni idempotenti (`app/maintenance/migrate_removed_at.py`, `migrate_maps_place_url.py`, `migrate_cinema_province.py`, `migrate_display_title.py`, `migrate_indexes.py`) eseguite dal seed, perché il DB contiene storico e non si ricrea dal seed. Alembic va introdotto solo quando il DB non sarà più ricreabile (regola di `AGENTS.md`) |
 | Arricchimento dati | **Wikidata via scraper** (D1) | Già fatto a monte, gratis, niente API key |
 | Scheduling | **Esterno** (systemd timer + `--once`) (D2/L3) | Backend resta stateless rispetto allo scraping |
 | Identità Cinema | **PK slug stringa** (D3) | Allineato JSON, URL parlanti |

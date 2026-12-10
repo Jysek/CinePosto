@@ -33,6 +33,7 @@ from app.config import get_settings
 from app.database import Base, SessionLocal, engine
 from app.maintenance.migrate_cinema_province import ensure_cinema_province_column
 from app.maintenance.migrate_display_title import ensure_display_title_column
+from app.maintenance.migrate_indexes import ensure_indexes
 from app.maintenance.migrate_maps_place_url import ensure_maps_place_url_column
 from app.maintenance.migrate_removed_at import ensure_removed_at_columns
 from app.models import Cinema, Film, Showing  # noqa: F401
@@ -463,6 +464,8 @@ def seed_from_json(
     ensure_cinema_province_column(db.connection())
     # Forma del titolo per sala (decisione 4): colonne nuove su `showings`.
     ensure_display_title_column(db.connection())
+    # Indici dei filtri nazionali: CREATE INDEX idempotente sui DB gia' creati.
+    ensure_indexes(db.connection())
 
     cinemas_data = _load_json(output_dir / "cinemas.json")
     films_data = _load_json(output_dir / "films.json")
