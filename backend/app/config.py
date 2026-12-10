@@ -116,6 +116,17 @@ class Settings(BaseSettings):
     # in produzione (DB su /data) finisce sul volume persistente.
     poster_cache_dir: Path | None = None
 
+    # Base pubblica del sito: canonical, og:url, sitemap e robots. Senza dominio
+    # proprio il web vive su fly.dev: cambiarla e' una variabile, non un deploy.
+    # Lo slash finale si normalizza via (sitemap e canonical compongono `base + path`).
+    public_base_url: str = "https://cineposto.fly.dev"
+
+    # Analisi cookieless (piano v1-web-distribuzione, passo 8): vuota = nessuno
+    # script iniettato. Con un valore si inietta un solo `<script async src=...>`;
+    # il fornitore lo sceglie chi configura, il codice non ne privilegia nessuno.
+    # Nessun cookie e nessun identificatore personale: e' un vincolo del brief.
+    analytics_src: str = ""
+
     # CORS: se .env non specifica CORS_ORIGINS, usa i default dev.
     cors_origins: list[str] = Field(default_factory=lambda: list(_DEV_CORS_DEFAULTS))
 
@@ -183,6 +194,35 @@ class Settings(BaseSettings):
     def _resolve_scraper_dir(cls, v: Path) -> Path:
         """Risolve il path a assoluto al load: il seed non dipende dalla CWD di lancio."""
         return v.expanduser().resolve()
+
+    @field_validator("public_base_url", mode="after")
+    @classmethod
+    def _normalize_public_base_url(cls, v: str) -> str:
+        """Toglie lo slash finale e pretende uno schema http(s) esplicito.
+
+        Meglio fermarsi all'avvio che pubblicare canonical e sitemap con un URL
+        relativo o con `ftp://`: un motore di ricerca non li accetterebbe e
+        l'errore passerebbe inosservato fino alla prima ispezione.
+        """
+        base = v.strip().rstrip("/")
+        if not base.startswith(("http://", "https://")):
+            raise ValueError("PUBLIC_BASE_URL deve iniziare con http:// o https://")
+        _scheme, separator, host = base.partition("://")
+        if not separator or not host:
+            raise ValueError("PUBLIC_BASE_URL deve indicare un host, non solo lo schema")
+        return base
+
+    @field_validator("analytics_src", mode="after")
+    @classmethod
+    def _validate_analytics_src(cls, v: str) -> str:
+        """Vuota = analisi spenta. Valorizzata = solo https, cosi' il sito non
+        carica script in chiaro da una rete non fidata."""
+        src = v.strip()
+        if not src:
+            return ""
+        if not src.startswith("https://"):
+            raise ValueError("ANALYTICS_SRC deve iniziare con https:// (o restare vuota)")
+        return src
 
     @field_validator("admin_token", mode="after")
     @classmethod

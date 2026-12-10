@@ -1,19 +1,21 @@
 """FastAPI entrypoint — composizione app + router + middleware + lifecycle."""
 
+from collections import OrderedDict
 from contextlib import asynccontextmanager
 import hashlib
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy.orm import Session
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.config import get_settings
-from app.database import Base, engine
+from app.database import Base, engine, get_db
 from app.maintenance.migrate_cinema_province import ensure_cinema_province_column_on_engine
 from app.maintenance.migrate_indexes import ensure_indexes_on_engine
 from app.middleware.ratelimit import RateLimiter, rate_limit_middleware
@@ -21,12 +23,18 @@ from app.middleware.ratelimit import RateLimiter, rate_limit_middleware
 # Import dei moduli models — necessario perche' SQLAlchemy scopra tutte le tabelle
 # prima di chiamare Base.metadata.create_all().
 from app.models import Cinema, Film, Showing  # noqa: F401
-from app.routers import admin, cinema, dataset, film, images, showings
+from app.routers import admin, cinema, dataset, film, images, seo, showings
+from app.services import seo_service
 
 # Prefissi che non entrano nella cache HTTP pubblica:
 # - /api/v1/img/ è il proxy locandine, che ha già una cache immutable propria;
 # - /api/v1/admin/ non è pubblico e non va messo in cache da intermediari.
 _HTTP_CACHE_EXCLUDED_PREFIXES = ("/api/v1/img/", "/api/v1/admin/")
+
+# Tetto della cache dell'HTML SPA iniettato: le pagine richieste sono poche
+# (home, film e cinema di oggi) e una LRU impedisce che un crawler che inventa
+# URL faccia crescere la memoria senza limite.
+_HTML_CACHE_MAX_ENTRIES = 256
 
 
 def _is_cacheable_read(request: Request, response: Response) -> bool:
@@ -184,6 +192,9 @@ def create_app() -> FastAPI:
     app.include_router(showings.router, prefix="/api/v1")
     app.include_router(images.router, prefix="/api/v1")
     app.include_router(admin.router, prefix="/api/v1")
+    # Rotte pubbliche non-API (robots, sitemap, manifest, service worker). Stanno
+    # qui, PRIMA del catch-all: una rotta registrata dopo non verrebbe mai raggiunta.
+    app.include_router(seo.router)
 
     # /health resta senza versione (usato da UptimeRobot / monitoring)
     @app.get("/health", tags=["health"])
@@ -201,15 +212,69 @@ def create_app() -> FastAPI:
         if assets.is_dir():
             app.mount("/_expo", StaticFiles(directory=assets), name="expo-assets")
 
+        index_path = web_root / "index.html"
+        # Cache dell'HTML SPA già iniettato. La chiave porta la versione della run
+        # (così un nuovo seed la invalida), il path, l'identità dell'index.html
+        # (mtime e dimensione: cambia solo con un deploy) e la configurazione che
+        # finisce nel <head> (base e analisi). Il corpo è la SPA: cache-arlo per
+        # path evita di rileggere e riscrivere il file a ogni crawler.
+        html_cache: OrderedDict[tuple, tuple[bytes, str]] = OrderedDict()
+
+        def _spa_html(path: str, db: Session) -> tuple[bytes, str]:
+            """HTML della SPA con il <head> della pagina: (corpo, ETag debole)."""
+            try:
+                stat = index_path.stat()
+            except OSError:
+                # Export assente o incompleto: stessa risposta di una rotta
+                # inesistente, invece di un 500 al primo crawler.
+                raise HTTPException(status_code=404)
+            settings = get_settings()
+            head, version = seo_service.head_for_path(db, path, settings.public_base_url, settings.analytics_src)
+            key = (
+                path,
+                version,
+                str(index_path),
+                stat.st_mtime_ns,
+                stat.st_size,
+                settings.public_base_url,
+                settings.analytics_src,
+            )
+            cached = html_cache.get(key)
+            if cached is not None:
+                html_cache.move_to_end(key)
+                return cached
+
+            source = index_path.read_text(encoding="utf-8")
+            body = seo_service.inject_head(source, head).encode("utf-8")
+            entry = (body, _weak_etag(body))
+            html_cache[key] = entry
+            if len(html_cache) > _HTML_CACHE_MAX_ENTRIES:
+                html_cache.popitem(last=False)
+            return entry
+
         @app.get("/{full_path:path}", include_in_schema=False)
-        def spa_fallback(full_path: str):
-            """Serve il file richiesto; per le rotte SPA sconosciute torna index.html."""
+        def spa_fallback(full_path: str, request: Request, db: Session = Depends(get_db)):
+            """Serve il file richiesto; per le rotte SPA inietta i meta in index.html.
+
+            Solo l'HTML della SPA viene trasformato: gli asset (compresi quelli
+            sotto `/_expo`, serviti dal mount) escono identici, con i loro header.
+            """
             if full_path.startswith(("api/", "docs", "redoc", "openapi.json")):
                 raise HTTPException(status_code=404)
             candidate = (web_root / full_path).resolve()
             if candidate.is_file() and web_root in candidate.parents:
                 return FileResponse(candidate)
-            return FileResponse(web_root / "index.html")
+
+            body, etag = _spa_html(request.url.path, db)
+            headers = {
+                # Copia fresca breve: un seed o un deploy non devono aspettare la
+                # cache di un intermediario; la rivalidazione è gratis con l'ETag.
+                "cache-control": "public, max-age=60",
+                "etag": etag,
+            }
+            if _etag_matches(request.headers.get("if-none-match"), etag):
+                return Response(status_code=304, headers=headers)
+            return Response(content=body, media_type="text/html", headers=headers)
 
     return app
 

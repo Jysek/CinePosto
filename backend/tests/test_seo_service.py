@@ -1,0 +1,136 @@
+"""Test del servizio SEO: titolo e JSON-LD per home, film e cinema.
+
+Il contratto del ciclo `v1-web-distribuzione` (passo 1) chiede un test per tipo
+di pagina che verifichi il titolo e il campo principale del JSON-LD. Qui si
+coprono anche i due comportamenti che tengono su l'iniezione: il marcatore
+`</head>` e l'impossibilita' di chiudere il tag script dal JSON-LD.
+"""
+
+from dataclasses import replace
+
+import pytest
+
+from app.config import get_settings
+from app.models import Film
+from app.services import seo_service
+
+BASE_URL = "https://test.example"
+
+
+@pytest.fixture
+def base_url_env(monkeypatch):
+    """Fissa la base pubblica, cosi' canonical e og:image non dipendono dal default."""
+    monkeypatch.setenv("PUBLIC_BASE_URL", BASE_URL)
+    get_settings.cache_clear()
+    yield BASE_URL
+    get_settings.cache_clear()
+
+
+def test_home_page_has_site_title_and_website_json_ld(session, base_url_env):
+    page = seo_service.home_page(session)
+
+    assert "CinePosto" in page.title
+    assert page.canonical_path == "/"
+    assert page.image_url == f"{BASE_URL}/og.png"
+    assert page.indexable is True
+    assert page.json_ld is not None
+    assert page.json_ld["@type"] == "WebSite"
+    assert page.json_ld["name"] == "CinePosto"
+    assert page.json_ld["url"] == f"{BASE_URL}/"
+
+
+def test_film_page_has_film_title_and_movie_json_ld(session, sample_film, base_url_env):
+    page = seo_service.film_page(session, sample_film.id)
+
+    assert page is not None
+    assert sample_film.title in page.title
+    assert page.canonical_path == f"/film/{sample_film.id}"
+    assert page.description == "Trama del film di test."
+    # Il poster e' https: diventa l'immagine social, senza ripiegare su og.png.
+    assert page.image_url == sample_film.poster_url
+    assert page.json_ld is not None
+    assert page.json_ld["@type"] == "Movie"
+    assert page.json_ld["name"] == sample_film.title
+    assert page.json_ld["url"] == f"{BASE_URL}/film/{sample_film.id}"
+    assert page.json_ld["image"] == sample_film.poster_url
+
+
+def test_film_page_falls_back_to_site_image_without_a_https_poster(session, sample_film, base_url_env):
+    sample_film.poster_url = "http://example.com/poster.jpg"
+    session.commit()
+
+    page = seo_service.film_page(session, sample_film.id)
+
+    assert page is not None
+    assert page.image_url == f"{BASE_URL}/og.png"
+    assert "image" not in (page.json_ld or {})
+
+
+def test_cinema_page_has_cinema_name_and_movie_theater_json_ld(session, sample_cinema, base_url_env):
+    page = seo_service.cinema_page(session, sample_cinema.slug)
+
+    assert page is not None
+    assert sample_cinema.name in page.title
+    assert page.canonical_path == f"/cinema/{sample_cinema.slug}"
+    assert page.json_ld is not None
+    assert page.json_ld["@type"] == "MovieTheater"
+    assert page.json_ld["name"] == sample_cinema.name
+    assert page.json_ld["address"]["addressLocality"] == "Perugia"
+    assert page.json_ld["geo"]["latitude"] == sample_cinema.lat
+
+
+def test_unknown_film_and_cinema_have_no_page(session, base_url_env):
+    assert seo_service.film_page(session, 999_999) is None
+    assert seo_service.cinema_page(session, "cinema-che-non-esiste") is None
+
+
+def test_head_for_unknown_film_is_home_with_noindex(session, base_url_env):
+    head, version = seo_service.head_for_path(session, "/film/999999", BASE_URL, "")
+
+    assert 'content="noindex,follow"' in head
+    assert "<title>CinePosto - La programmazione dei cinema in Umbria</title>" in head
+    # Senza dataset_meta la versione e' stabile: la cache non si invalida per caso.
+    assert version == "no-run"
+
+
+def test_inject_head_replaces_the_export_title_and_keeps_the_body():
+    html = "<html><head><title>vecchio</title></head><body>corpo</body></html>"
+
+    injected = seo_service.inject_head(html, '<title>nuovo</title><meta name="x" content="y">')
+
+    # Un solo <title>: quello iniettato. Quello dell'export (generico) sparisce,
+    # altrimenti i crawler leggerebbero il primo e ignorerebbero il meta della pagina.
+    assert injected == ('<html><head><title>nuovo</title><meta name="x" content="y"></head><body>corpo</body></html>')
+    assert injected.count("<title") == 1
+
+
+def test_inject_head_leaves_html_without_marker_untouched():
+    html = "<html><body>senza head</body></html>"
+
+    assert seo_service.inject_head(html, "<meta>") == html
+
+
+def test_json_ld_cannot_close_the_script_tag(session, base_url_env):
+    """Un titolo che contiene `</script>` resta testo, non spezza il documento."""
+    hostile = Film(
+        title="</script><script>alert('x')</script>",
+        title_normalized="film ostile",
+        year=2026,
+    )
+    session.add(hostile)
+    session.commit()
+
+    head, _version = seo_service.head_for_path(session, f"/film/{hostile.id}", BASE_URL, "")
+
+    assert "</script><script>alert" not in head
+    assert "<\\/script><script>alert" in head
+    # Il title HTML e' escapato a parte: niente tag eseguibile nel documento.
+    assert "<title>&lt;/script&gt;" in head
+
+
+def test_indexable_false_changes_only_the_robots_meta(session, base_url_env):
+    page = replace(seo_service.home_page(session), indexable=False)
+
+    head = seo_service.render_head(page, BASE_URL, "")
+
+    assert 'content="noindex,follow"' in head
