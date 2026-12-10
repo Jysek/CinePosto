@@ -772,7 +772,7 @@ invece del pin di coordinate. Niente Places API di Google (chiave, costi, privac
 manuali curati a mano bastano ed è il dato "giusto"; le 4 sale di piattaforma non hanno la
 place URL (campo opzionale). `validate_output.py` segnala un **warning** se un
 cinema non ce l'ha (il campo è opzionale) e un **errore** se una URL presente è malformata (non
-à `https://www.google.com/maps/place/…`: manderebbe l'utente da una parte sbagliata di Maps).
+è `https://www.google.com/maps/place/…`: manderebbe l'utente da una parte sbagliata di Maps).
 
 Il sorgente è `CINEMA_LOCATIONS` in `config.py` (derivato da `MANUAL_CINEMA_LOCATIONS` +
 registro): slug, nome, indirizzo, city, region, province, lat, lon, website, maps_place_url.

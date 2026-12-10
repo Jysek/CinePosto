@@ -78,7 +78,7 @@ test: ## Test del backend (226)  ->  docker compose run --rm backend python -m p
 canary: ## Canarino live delle fonti: struttura + silenzio, una GET per URL unico
 	$(SCRAPER) python -m scraper.canary
 
-deploy-test: ## Test dell'entrypoint del job notturno (7)  ->  docker compose run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q
+deploy-test: ## Test dell'entrypoint del job notturno (8)  ->  docker compose run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q
 	$(COMPOSE) run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q
 
 lint: ## Ruff (check + format) su backend, scraper e deploy
