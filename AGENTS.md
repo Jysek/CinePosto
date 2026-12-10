@@ -27,9 +27,9 @@ L'ambiente primario è **Docker** (funziona uguale su Windows e macOS, e non ric
 |---|---|
 | Avvia tutto (Docker + backend + app) | `make dev` |
 | Avvia il backend | `make up` |
-| Test backend (226) | `make test` |
+| Test backend (243) | `make test` |
 | Test scraper (728) | `make test-scraper` |
-| Test app (71) | `cd app; npm test` |
+| Test app (75) | `cd app; npm test` |
 | Test entrypoint job (8) | `make deploy-test` |
 | Lint | `make lint` |
 | Messaggi di console ASCII | `make check-console` |
@@ -49,7 +49,7 @@ Senza Docker (fallback, richiede Python 3.12 locale), dal componente giusto:
 | Test scraper | `python3 -m pytest tests/ -q` (728 test) |
 | Lint scraper | `python3 -m ruff check scraper/ tests/` e `python3 -m ruff format --check scraper/ tests/` |
 | Run scraper (una volta) | `python3 -m scraper.main --once` |
-| Test backend | `python -m pytest tests/ -q` (226 test) |
+| Test backend | `python -m pytest tests/ -q` (243 test) |
 | Test entrypoint job | `python -m pytest deploy/tests -q` (8 test) |
 | Seed DB dai JSON | `python -m app.seed_from_json` |
 | Avvio backend | `uvicorn app.main:app --reload --port 8000` |
