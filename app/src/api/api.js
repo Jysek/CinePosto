@@ -58,11 +58,52 @@ export const getShowingsToday = async () => {
   return res.json();
 };
 
-export const getShowings = async (filters = {}) => {
-  const res = await fetch(`${API_BASE}/showings${buildQuery(filters)}`);
-  if (!res.ok) throw new Error('Errore nel caricamento spettacoli');
-  return res.json();
+// Tetto di sicurezza: il backend espone il totale in X-Total-Count e le
+// pagine sono da 500 righe; 20 pagine fermano un totale incoerente senza
+// trasformare un errore in un ciclo infinito.
+const MAX_LIST_PAGES = 20;
+const SHOWINGS_ERROR = 'Errore nel caricamento spettacoli';
+
+// Legge X-Total-Count come intero non negativo; null se manca o non e' valido.
+const readTotalCount = (res) => {
+  const raw = res.headers?.get ? res.headers.get('X-Total-Count') : null;
+  if (raw === null || raw === undefined || String(raw).trim() === '') return null;
+  const total = Number(raw);
+  return Number.isInteger(total) && total >= 0 ? total : null;
 };
+
+// Scarica tutte le pagine di una lista: la prima senza offset, poi con
+// offset=items.length finche' il totale non e' raggiunto. Se l'header manca
+// (o non e' un numero) resta il comportamento storico: solo la prima pagina.
+const fetchAllPages = async (path, filters, errorMessage) => {
+  const fetchPage = (offset) => {
+    const params = offset === undefined ? filters : { ...filters, offset };
+    return fetch(`${API_BASE}${path}${buildQuery(params)}`);
+  };
+
+  const firstRes = await fetchPage(undefined);
+  if (!firstRes.ok) throw new Error(errorMessage);
+  const firstPage = await firstRes.json();
+  if (!Array.isArray(firstPage)) return firstPage;
+
+  const total = readTotalCount(firstRes);
+  if (total === null) return firstPage;
+
+  let items = firstPage.slice();
+  let pages = 1;
+  while (items.length > 0 && items.length < total && pages < MAX_LIST_PAGES) {
+    const res = await fetchPage(items.length);
+    if (!res.ok) throw new Error(errorMessage);
+    const page = await res.json();
+    pages += 1;
+    if (!Array.isArray(page) || page.length === 0) break;
+    items = items.concat(page);
+  }
+  return items;
+};
+
+export const getShowings = async (filters = {}) =>
+  fetchAllPages('/showings', filters, SHOWINGS_ERROR);
 
 // Stato del dataset: conteggi e freschezza dei dati. Pubblico, nessun token.
 export const getDatasetInfo = async () => {
