@@ -205,3 +205,20 @@ Il parametro `page` è rispettato: il connettore legge fino a `ED_LEWIS_MAX_PAGE
   (massimo Perugia, 174.466 byte). Quando i connettori copriranno Roma e Milano, rimisurare il
   payload; se una città supera il tetto, paginare per data (non per cinema) e aggiornare
   `docs/backend/api.md`.
+
+I dodici P2 di `docs/reviews/v1-backend-nazionale-2026-12-10.md` non sono stati corretti nel
+ciclo `fix-p0p1-backend-nazionale` (perimetro in `docs/briefs/fix-p0p1-backend-nazionale/plan-brief.md`,
+§Esclusioni). Il referto ha `file:riga` e prova di ognuno; qui restano tracciati:
+
+- **`HEAD` senza ETag** — `backend/app/main.py:32`: `_is_cacheable_read` esige `GET`; `HEAD` non riceve ETag né Cache-Control. Fix: accettare `GET` e `HEAD`.
+- **Limiter sui path statici** — `backend/app/middleware/ratelimit.py:94`: su Fly il budget copre `/_expo/*` e il fallback SPA. Fix: limiter ai soli path `/api/`.
+- **Query sincrona nel router async** — `backend/app/routers/images.py:46`: `get_poster` è `async` ma fa una query sincrona sull'event loop, prima della cache. Fix: threadpool o allowlist dopo la cache.
+- **Indici non usabili dai filtri** — `backend/app/repositories/cinema_repo.py:32`: i filtri usano `lower(trim(colonna))`, gli indici restano inutilizzati e manca l'`EXPLAIN` documentato. Fix: indici di espressione o correzione del documento.
+- **Test dell'offset debole** — `backend/tests/test_routers_filters.py:247`: asserisce solo lunghezza e totale; con `offset=0` resterebbe verde. Fix: asserire le righe esatte.
+- **Città senza cinema non testata su `/cinema`** — `backend/tests/test_routers_filters.py:197`: `docs/backend/api.md:260` promette `200`, `[]`, totale `0`. Fix: test.
+- **Commento con byte diversi dalla misura** — `backend/app/config.py:22` (870 B/riga) contro `docs/backend/api.md:729-746` (845 B/riga). Fix: allineare.
+- **Citazione «brief B9» inesistente** — `backend/app/config.py:83`: il brief elenca B1-B8, il proxy è la B5. Fix: correggere la citazione.
+- **Repository senza chiamanti** — `backend/app/repositories/showing_repo.py:60`: `list_by_date_range` e `list_by_date` non hanno chiamanti di produzione. Fix: rimuoverli col test che li copre.
+- **Esempi mancanti per tre parametri** — `docs/backend/api.md:200-204`, `473-476`: `region`, `cinema_slug`, `offset` senza esempio di risposta. Fix: un esempio per ciascuno.
+- **Contraddizione sul DNS rebinding** — `docs/briefs/v1-backend-nazionale/plan-brief.md:51` promette «nessuna richiesta verso IP privati» mentre `backend/app/services/poster_proxy.py:12` dichiara il limite noto. Fix: allineare il brief o fissare il transport all'IP validato.
+- **Refuso nel messaggio di migrazione** — `backend/app/maintenance/migrate_cinema_province.py:54`: segnalato dal referto, non riproducibile (il messaggio nomina già `province`). Da rileggere prima di correggere.
