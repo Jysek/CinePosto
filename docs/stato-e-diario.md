@@ -1,7 +1,7 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`6b1648a`, 2026-12-10): 287 test backend, 728 scraper, 161 app (21 suite),
-> 13 deploy; Playwright 40 (39 eseguiti + 1 skip previsto), `expo-doctor` 20/20.
+> Verificato su `main` (`6b5d029`, 2026-12-10): 287 test backend, 728 scraper, 161 app (21 suite),
+> 13 deploy; Playwright 46 (45 eseguiti + 1 skip previsto), `expo-doctor` 20/20.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -19,8 +19,8 @@ app (Jest e Playwright), export web e deploy a ogni push.
 |---|---|---|
 | Scraper | 30 sale coperte dal registro, 728 test | `scraper/copertura.md` |
 | Backend | 12 endpoint REST + 4 rotte web (SEO/PWA), 287 test | `backend/api.md` |
-| App | web + iOS + Android, 161 test Jest, 40 Playwright (39+1), PWA e offline | `app/overview.md` |
-| Deploy | online su Fly.io (`cineposto.fly.dev`), immagini con gli asset PWA, job con retry e sentinella | `deploy.md` |
+| App | web + iOS + Android, 161 test Jest, 46 Playwright (45+1), PWA e offline | `app/overview.md` |
+| Deploy | online su Fly.io (`cineposto.fly.dev`), immagine `deployment-01M9H0K6712KEMJC1NTHGAQGG6` del 2026-12-10 con SEO e PWA, job con retry e sentinella | `deploy.md` |
 | Misura | spenta: `ANALYTICS_SRC` vuota, sink inerte, nessun cookie; privacy 1.2 | `app/overview.md` |
 
 **In corso / prossimo passo**: il ciclo `v1-web-distribuzione` è chiuso (SEO, robots/sitemap, PWA
@@ -924,3 +924,10 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   testo dei film non è nel DOM iniziale (Google esegue il JS; la copertura piena richiederebbe
   SSR); l'iniezione SEO vive solo dove FastAPI serve il web (deploy Fly), non nello stack Caddy;
   l'analisi si attiva solo dopo la scelta del fornitore.
+- **2026-12-10** — applicati i P0/P1 del review web. Deploy dell'immagine
+  `deployment-01M9H0K6712KEMJC1NTHGAQGG6` (commit `6b5d029`) con meta SEO, PWA e il titolo della
+  pagina non più sovrascritto da React Navigation; live: `/` con `og:title` e JSON-LD,
+  `/robots.txt` `text/plain`, `/sitemap.xml` `application/xml`, `/manifest.json`
+  `application/manifest+json`, `/sw.js` `text/javascript` e `no-cache`, service worker attivo,
+  titolo corretto su `/` e `/film/44`. Nuovi test Playwright: 6 (tre rotte per due project). Dieci
+  degli undici P2 del review restano aperti; `docs/app/overview.md` cita ancora 40 test Playwright.

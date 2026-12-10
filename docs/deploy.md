@@ -1,9 +1,14 @@
 # Deploy
 
-> Verificato su `main` (`6b1648a`, `2026-12-10`): meta SEO iniettati a runtime, `robots.txt` e
-> `sitemap.xml` generati dal DB, PWA con manifest, service worker e pagina offline, misura
-> condizionale spenta. Gli asset `deploy/web` sono copiati nelle immagini (Fly in `/app/static`,
-> Caddy in `/srv`) e serviti da FastAPI con `WEB_DIST` sul deploy Fly.
+> Verificato su `main` (`6b5d029`, `2026-12-10`): deploy dell'immagine
+> `deployment-01M9H0K6712KEMJC1NTHGAQGG6` con il ciclo web (meta SEO iniettati a runtime,
+> `robots.txt` e `sitemap.xml` generati dal DB, PWA con manifest, service worker e pagina offline,
+> misura condizionale spenta) e il titolo della pagina non più sovrascritto dalla navigazione. Gli
+> asset `deploy/web` sono copiati nelle immagini (Fly in `/app/static`, Caddy in `/srv`) e serviti
+> da FastAPI con `WEB_DIST` sul deploy Fly. Live: `/` 3213 byte con `og:title` e JSON-LD,
+> `/robots.txt` `text/plain`, `/sitemap.xml` `application/xml`, `/manifest.json`
+> `application/manifest+json`, `/sw.js` `text/javascript` e `no-cache`, service worker attivo;
+> titolo corretto su `/` e `/film/44`.
 > Precedente: `dede1f2` (`2026-12-05`): deploy dell'immagine
 > `deployment-01M93XKCW99PT76QRSC2DWTM4H` con il ciclo «fiducia dati» (dedup sequel, Wikidata
 > riedizioni/cache v2, Melies D+7, Astra/Ed Lewis/Sant'Angelo, canarino a due livelli). Volume

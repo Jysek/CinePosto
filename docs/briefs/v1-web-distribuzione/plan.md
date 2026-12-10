@@ -1,6 +1,6 @@
 # Piano - Distribuzione web, SEO e misura
 
-> Verificato su main (`6b1648a`) il `2026-12-10`. Classe L, stile full. Ciclo chiuso.
+> Verificato su main (`6b5d029`) il `2026-12-10`. Classe L, stile full. Ciclo chiuso.
 > Contratto e decisioni: [plan-brief.md](plan-brief.md). Origine: richiesta utente del `2026-12-08`.
 
 ## How to resume
@@ -9,7 +9,7 @@
 2. **Registro**: questo piano resta come traccia delle decisioni e dei file toccati, non è più un
    ingresso operativo. Il prossimo ciclo è `docs/briefs/v1-qualita-lancio/plan.md`.
 3. **Gate del ciclo**: `make lint`, `make test` (287 backend), `make deploy-test` (13),
-   `cd app; npm test` (161), `npx expo export --platform web`, `npx playwright test` (40: 39
+   `cd app; npm test` (161), `npx expo export --platform web`, `npx playwright test` (46: 45
    eseguiti + 1 skip previsto), `npx expo-doctor` (20/20), `make test-scraper` (728).
 4. **Trappole**: il `spa_fallback` di `backend/app/main.py` esiste solo se `WEB_DIST` è impostata;
    gli asset `deploy/web/` sono copiati in entrambe le immagini (Fly in `/app/static`, Caddy in
@@ -43,6 +43,7 @@ automatico: senza test il passo è rosso. Regole complete e tabella per area: `A
 - 11. Dominio personalizzato: passo condizionale, `N/A` finché non ci sono donazioni; nel piano resta il comando esatto | files: `docs/deploy.md` | done: `N/A` con nota "si attiva con la prima donazione"; i comandi `fly certs` sono nel documento | Stato: N/A (si attiva con la prima donazione; i comandi fly certs sono in docs/deploy.md)
 - 12. Aggiornare `docs/deploy.md`, `docs/app/overview.md` e `docs/index.md` con PWA, SEO e analisi | files: `docs/deploy.md`, `docs/app/overview.md`, `docs/index.md` | done: ogni nuova variabile d'ambiente è documentata con il suo effetto | Stato: DONE
 - 13. Diario e gate finale | files: `docs/stato-e-diario.md` | done: tutti i gate verdi, diario aggiornato | Stato: DONE
+- 14. Deploy e verifica live del ciclo web | files: `docs/stato-e-diario.md`, `docs/deploy.md` | done: immagine `deployment-01M9H0K6712KEMJC1NTHGAQGG6` del `2026-12-10` sana su Fly; `/` con `og:title` e JSON-LD, `/robots.txt` `text/plain`, `/sitemap.xml` `application/xml`, `/manifest.json` `application/manifest+json`, `/sw.js` `text/javascript` con `no-cache`; titolo live corretto | Stato: DONE
 
 ## Criteri di giudizio
 
