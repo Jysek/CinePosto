@@ -130,10 +130,13 @@ export default function App() {
     return <SplashScreen onAnimationEnd={() => setShowSplash(false)} />;
   }
 
+  // Sul web il <title> arriva dal server (meta SEO iniettati a runtime): React
+  // Navigation di default lo sostituisce con il nome della rotta («FilmsHome»).
+  // L'override resta spento così browser e crawler leggono il titolo della pagina.
   return (
     <SafeAreaProvider>
       <CityProvider>
-        <NavigationContainer linking={linking}>
+        <NavigationContainer linking={linking} documentTitle={{ enabled: false }}>
           <HomeTabs />
         </NavigationContainer>
       </CityProvider>

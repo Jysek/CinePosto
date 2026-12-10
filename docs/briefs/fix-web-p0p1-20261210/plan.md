@@ -63,8 +63,8 @@ plan-brief, intestazioni, test di sitemap/analytics/sw), il dominio personalizza
 ## Passi
 
 - 0. Committare il piano | files: `docs/briefs/fix-web-p0p1-20261210/plan.md` | done: `git show --stat HEAD` elenca il piano e nessun altro file | Stato: DONE
-- 1. Disattivare l'override del titolo in `NavigationContainer` | files: `app/App.js` | done: `documentTitle={{ enabled: false }}` presente; l'app non scrive `document.title` in nessun altro punto | Stato: TODO
-- 2. Test e2e: il titolo servito sopravvive al mount | files: `app/e2e/title.spec.js` (nuovo) | done: per `/`, `/film/2` e `/cinema/postmodernissimo` il test serve un `<title>` marcatore, attende il mount e asserisce `document.title` = marcatore; riattivando l'override il test diventa rosso | Stato: TODO
+- 1. Disattivare l'override del titolo in `NavigationContainer` | files: `app/App.js` | done: `documentTitle={{ enabled: false }}` presente; l'app non scrive `document.title` in nessun altro punto | Stato: DONE
+- 2. Test e2e: il titolo servito sopravvive al mount | files: `app/e2e/title.spec.js` (nuovo) | done: per `/`, `/film/2` e `/cinema/postmodernissimo` il test serve un `<title>` marcatore, attende il mount e asserisce `document.title` = marcatore; riattivando l'override il test diventa rosso | Stato: DONE
 - 3. Gate completo | files: — | done: i sette comandi del gate exit 0; `git status --porcelain` pulito | Stato: TODO
 - 4. Deploy dell'immagine corrente su Fly | files: — | done: `fly deploy --ha=false` exit 0; `fly status` mostra la macchina sana; l'id `deployment-…` è letto da `fly releases --json` | Stato: TODO
 - 5. Verifica live di meta, file e titolo | files: — | done: `/` ha `og:title` e JSON-LD; `/robots.txt` `text/plain`; `/sitemap.xml` `application/xml`; `/manifest.json` `application/manifest+json`; `/sw.js` `text/javascript` con `no-cache`; Playwright live: titolo non «FilmsHome» su `/` e `/film/2`, service worker registrato | Stato: TODO
