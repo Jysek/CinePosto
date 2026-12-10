@@ -52,3 +52,7 @@ def main():
         print("OK: migrazione applicata (colonna cinemas.province aggiunta)")
     else:
         print("OK: nessuna migrazione necessaria (la colonna province esiste gia')")
+
+
+if __name__ == "__main__":
+    main()
