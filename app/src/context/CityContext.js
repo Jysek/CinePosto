@@ -21,10 +21,14 @@ import {
   parseScope,
 } from '../utils/cities';
 import { nearestCity } from '../utils/nearestCity';
+import { withTimeout } from '../utils/timeout';
 
 export const CITY_STORAGE_KEY = '@cineposto_city';
 export const LOCATION_ASKED_KEY = '@cineposto_location_asked';
 const ASKED_VALUE = 'true';
+// Il permesso di posizione può restare appeso (prompt ignorato): oltre questo
+// limite l'app smette di aspettare e passa alla scelta manuale.
+const LOCATION_TIMEOUT_MS = 10000;
 
 const CityContext = createContext(null);
 
@@ -89,33 +93,51 @@ export function CityProvider({ children }) {
     }
   }, []);
 
+  // Legge la posizione una volta e la converte in città. Nessun effetto
+  // collaterale: il salvataggio avviene solo se il tentativo arriva in tempo.
+  const readDeviceCity = useCallback(async () => {
+    const permission = await Location.requestForegroundPermissionsAsync();
+    if (!permission.granted) return { ok: false, reason: 'denied' };
+    const position = await Location.getCurrentPositionAsync({
+      accuracy: Location.Accuracy.Balanced,
+    });
+    const cinemas = catalogRef.current.length
+      ? catalogRef.current
+      : await loadCatalog();
+    if (!cinemas) return { ok: false, reason: 'catalog' };
+    const nearest = nearestCity(cinemas, position.coords);
+    if (!nearest) return { ok: false, reason: 'no-cities' };
+    return {
+      ok: true,
+      scope: { city: nearest.city, region: nearest.region },
+    };
+  }, [loadCatalog]);
+
   // Chiede il permesso, legge la posizione una volta e la converte in città.
   // Non solleva mai: un permesso negato è un esito normale, non un errore.
   const locate = useCallback(
     async () => {
       setLocating(true);
       try {
-        const permission = await Location.requestForegroundPermissionsAsync();
-        if (!permission.granted) return { ok: false, reason: 'denied' };
-        const position = await Location.getCurrentPositionAsync({
-          accuracy: Location.Accuracy.Balanced,
-        });
-        const cinemas = catalogRef.current.length
-          ? catalogRef.current
-          : await loadCatalog();
-        if (!cinemas) return { ok: false, reason: 'catalog' };
-        const nearest = nearestCity(cinemas, position.coords);
-        if (!nearest) return { ok: false, reason: 'no-cities' };
-        const next = { city: nearest.city, region: nearest.region };
-        await saveScope(next);
-        return { ok: true, scope: next };
+        const result = await withTimeout(
+          readDeviceCity(),
+          LOCATION_TIMEOUT_MS,
+          'timeout'
+        );
+        if (!result.ok) return result;
+        await saveScope(result.scope);
+        return result;
       } catch (error) {
-        return { ok: false, reason: 'error', message: error.message };
+        return {
+          ok: false,
+          reason: error.message === 'timeout' ? 'timeout' : 'error',
+          message: error.message,
+        };
       } finally {
         setLocating(false);
       }
     },
-    [loadCatalog, saveScope]
+    [readDeviceCity, saveScope]
   );
 
   useEffect(() => {
