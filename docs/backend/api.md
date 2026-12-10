@@ -1,6 +1,9 @@
 # CinePosto — Contratto API (v1)
 
-> Verificato su `main` (`a31ee4d`) il `2026-12-03`: gli spettacoli espongono `display_title`
+> Verificato su `feat/backend-nazionale` (`291882a`) il `2026-12-10`: misura del payload del
+> palinsesto nazionale, con il limite di default, su un DB seedato dalla run del `2026-12-10`
+> (§4.11).
+> Precedente `main` (`a31ee4d`) il `2026-12-03`: gli spettacoli espongono `display_title`
 > (forma del titolo pubblicata dalla sala, `null` quando coincide col canonico), ereditato da
 > `ShowingDetail` e `ShowingWithCinema` (§3, §4.6, §4.8).
 > Precedente `8d8323a` (2026-12-02): 26 sale coperte, nuova entrata il Cinema al Ridotto
@@ -550,6 +553,46 @@ del mattino delle 09:00 (timer systemd: scraper e poi seed).
 
 **Errori**: nessun errore dedicato. Un DB vuoto è uno stato **legittimo**, non un 500: risponde
 200 con `is_stale: true`, `latest_scraped_at: null`, `age_hours: null` e conteggi a 0.
+
+---
+
+### 4.11 Misura del payload del palinsesto nazionale
+
+Misura del `2026-12-10` sulla `feat/backend-nazionale` (`291882a`), su un DB locale seedato
+dalla run del `2026-12-10`: 30 sale, 1040 spettacoli attivi nella finestra
+`2026-12-10..2026-12-17`. Ogni riga è la risposta di
+`GET /api/v1/showings?city=<città>&date_from=2026-12-10&date_to=2026-12-17` con il limite di
+default (500); i byte sono il corpo JSON **non compresso** (prima del GZip), come lo produce il
+backend.
+
+| Città | Righe | `X-Total-Count` | Byte | Sotto il tetto di 500 KB |
+|---|---:|---:|---:|---|
+| Perugia | 197 | 197 | 174.466 (~170 KB) | sì |
+| Brescia | 191 | 191 | 140.707 (~137 KB) | sì |
+| Cagliari | 106 | 106 | 83.843 (~82 KB) | sì |
+| Rovigo | 97 | 97 | 75.884 (~74 KB) | sì |
+| Roma | 0 | 0 | 2 (corpo `[]`) | non misurabile |
+| Milano | 0 | 0 | 2 (corpo `[]`) | non misurabile |
+
+**Dump globale**: `GET /api/v1/showings?date_from=2026-12-10&date_to=2026-12-17` senza `limit`
+restituisce **500 righe su 1040 totali**, 422.400 byte (~412 KB). Il default taglia la pagina, non
+il totale: chi vuole l'intero dump pagina con `offset` leggendo `X-Total-Count` (§4.8).
+
+**Metodo**: script temporaneo in `backend/data/` eseguito con
+`docker compose run --rm -e PYTHONPATH=/app backend python /data/<script>.py`, mai committato.
+Lo script chiama l'app con `TestClient` e misura `len(response.content)` e l'header
+`X-Total-Count`.
+
+**Esito per Roma e Milano**: `GET /showings?city=Roma` e `?city=Milano` rispondono `200` con
+corpo `[]`, `X-Total-Count: 0` e 2 byte. Nel registro nazionale (`scraper/data/cinemas_master.json`)
+Roma ha 53 sale e Milano 29, **tutte `pending`**: zero sale `covered`, quindi non esistono
+spettacoli da misurare e la città non è un caso di payload grande.
+
+**Esito sul tetto B3**: il limite di 500 KB per la risposta di una città è verificato **solo
+sulle città con sale coperte**; il massimo misurato è Perugia con 174 KB, sotto il tetto. Non è
+verificato su Roma e Milano perché non hanno sale coperte: va rimisurato quando arriveranno i
+loro connettori. Se una città supererà il tetto, si pagina **per data**, non per cinema. Il gap
+è tracciato in [problemi-aperti.md](../problemi-aperti.md) come P2 del `2026-12-10`.
 
 ---
 

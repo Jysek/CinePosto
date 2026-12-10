@@ -194,3 +194,14 @@ Il parametro `page` è rispettato: il connettore legge fino a `ED_LEWIS_MAX_PAGE
   `meta.platform_covered` con le 4 sale fuori Umbria. **Data**: `2026-12-09`. Il file è protetto
   da `AGENTS.md` («si modifica solo su richiesta esplicita»): la modifica va chiesta all'utente,
   non fatta in autonomia. Fix: estendere la frase alle sale del registro nazionale.
+
+### P2 del ciclo backend nazionale (2026-12-10)
+
+- **Tetto di 500 KB non verificabile su Roma e Milano** — `docs/backend/api.md` §4.11.
+  **Prova**: `scraper/data/cinemas_master.json` → Roma 53 sale e Milano 29, tutte `status:
+  "pending"`, zero `covered`; `GET /api/v1/showings?city=Roma&date_from=2026-12-10&date_to=2026-12-17`
+  → `200`, corpo `[]`, `X-Total-Count: 0` (2 byte). **Data**: `2026-12-10`. La decisione B3
+  («la risposta di una città resta sotto 500 KB») è misurata solo sulle città con sale coperte
+  (massimo Perugia, 174.466 byte). Quando i connettori copriranno Roma e Milano, rimisurare il
+  payload; se una città supera il tetto, paginare per data (non per cinema) e aggiornare
+  `docs/backend/api.md`.
