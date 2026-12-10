@@ -388,7 +388,8 @@ export default function MovieDetailScreen({ route, navigation }) {
                 <TouchableOpacity
                   onPress={() => setSynopsisExpanded(!synopsisExpanded)}
                   accessibilityRole="button"
-                  accessibilityLabel={synopsisExpanded ? 'Mostra meno trama' : 'Leggi tutta la trama'}
+                  accessibilityLabel={synopsisExpanded ? 'Mostra meno' : 'Leggi di più...'}
+                  accessibilityHint={synopsisExpanded ? 'Riduce la trama a tre righe' : 'Mostra tutta la trama'}
                   accessibilityState={{ expanded: synopsisExpanded }}
                   activeOpacity={0.7}
                   style={styles.inlineAction}
@@ -409,7 +410,7 @@ export default function MovieDetailScreen({ route, navigation }) {
                 Linking.openURL(`https://www.youtube.com/results?search_query=${q}`);
               }}
               accessibilityRole="button"
-              accessibilityLabel="Guarda il trailer su YouTube"
+              accessibilityLabel="Guarda trailer su YouTube"
               activeOpacity={0.7}
             >
               <Ionicons name="logo-youtube" size={20} color={Colors.primaryText} />
@@ -503,7 +504,7 @@ export default function MovieDetailScreen({ route, navigation }) {
                       testID={`buy-cinema-${group.slug}`}
                       onPress={() => openBuyUrl(group.buy_url, group.slug)}
                       accessibilityRole="link"
-                      accessibilityLabel={`Acquista sul sito di ${group.name}`}
+                      accessibilityLabel={`Vai al sito di ${group.name}`}
                       activeOpacity={0.7}
                       style={styles.inlineAction}
                     >

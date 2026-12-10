@@ -56,6 +56,7 @@ export default function AppFooter({ onOpenLegal }) {
           <TouchableOpacity
             accessibilityRole="link"
             activeOpacity={0.7}
+            style={styles.contactLink}
             onPress={() => Linking.openURL(`mailto:${EMAIL_CONTATTO}`)}
           >
             <Text style={styles.linkText}>{`Contatto: ${EMAIL_CONTATTO}`}</Text>
@@ -116,5 +117,9 @@ const styles = StyleSheet.create({
   contactText: {
     color: Colors.lightGray,
     fontSize: 13,
+  },
+  contactLink: {
+    minHeight: 44,
+    justifyContent: 'center',
   },
 });

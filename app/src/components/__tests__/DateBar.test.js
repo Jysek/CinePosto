@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 import DateBar from '../DateBar';
 import Colors from '../../constants/colors';
 import { TOUCH } from '../../constants/theme';
-import { getNext7Days, isToday } from '../../utils/dates';
+import { getNext7Days, isToday, formatShortDate } from '../../utils/dates';
 
 const LONG_DATE_OPTIONS = { weekday: 'long', day: 'numeric', month: 'long' };
 const longDate = (date) =>
@@ -51,7 +51,9 @@ test('ogni chip è un bottone con etichetta estesa e stato selezionato', async (
   expect(todayChip.props.accessibilityState).toEqual({ selected: true });
 
   const tomorrowChip = screen.getByTestId(`date-chip-${tomorrow}`);
-  expect(tomorrowChip.props.accessibilityLabel).toBe(longDate(tomorrow));
+  expect(tomorrowChip.props.accessibilityLabel).toBe(
+    `${formatShortDate(tomorrow)}, ${longDate(tomorrow)}`
+  );
   expect(tomorrowChip.props.accessibilityState).toEqual({ selected: false });
   expect(isToday(tomorrow)).toBe(false);
 });

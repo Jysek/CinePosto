@@ -13,7 +13,9 @@ const LONG_DATE_OPTIONS = { weekday: 'long', day: 'numeric', month: 'long' };
 // ma la data completa, e per oggi anche la parola «Oggi».
 function accessibleDateLabel(dateStr) {
   const longDate = new Date(`${dateStr}T12:00:00`).toLocaleDateString('it-IT', LONG_DATE_OPTIONS);
-  return isToday(dateStr) ? `Oggi, ${longDate}` : longDate;
+  // L'etichetta accessibile contiene il testo visibile ("Oggi" o "Sab 12"):
+  // altrimenti WCAG 2.5.3 (label in name) non è soddisfatto.
+  return isToday(dateStr) ? `Oggi, ${longDate}` : `${formatShortDate(dateStr)}, ${longDate}`;
 }
 
 export default function DateBar({ selectedDate, onDateSelect }) {

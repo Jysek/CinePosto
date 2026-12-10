@@ -1,17 +1,17 @@
 // Avviso non bloccante: la programmazione mostrata non è aggiornata.
-// Stile allineato alla palette scura dell'app (Colors) e al bottone
-// "Riprova" di FilmsTab. Non copre la griglia né sostituisce lo stato
-// di errore: i dati vecchi si mostrano, l'avviso li accompagna.
+// Stile allineato alla palette scura dell'app: nessun bordo colorato a
+// sinistra, solo un gradino di tono e un'azione invertita.
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import Colors from '../constants/colors';
+import { RADIUS, SPACE, TYPE } from '../constants/theme';
 import { formatDateTime } from '../utils/dates';
 
 export default function StaleDataBanner({ latestScrapedAt, onRetry }) {
   return (
-    <View style={styles.banner}>
-      <Ionicons name="warning-outline" size={22} color={Colors.primary} style={styles.icon} />
+    <View style={styles.banner} accessibilityRole="alert">
+      <Ionicons name="warning-outline" size={22} color={Colors.primaryText} style={styles.icon} accessible={false} />
       <View style={styles.textBlock}>
         <Text style={styles.title}>Programmazione non aggiornata</Text>
         <Text style={styles.detail}>
@@ -21,8 +21,14 @@ export default function StaleDataBanner({ latestScrapedAt, onRetry }) {
         </Text>
       </View>
       {onRetry && (
-        <TouchableOpacity style={styles.retryButton} onPress={onRetry} activeOpacity={0.7}>
-          <Ionicons name="refresh" size={16} color={Colors.white} />
+        <TouchableOpacity
+          style={styles.retryButton}
+          onPress={onRetry}
+          activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel="Riprova a caricare la programmazione"
+        >
+          <Ionicons name="refresh" size={16} color={Colors.dark} accessible={false} />
           <Text style={styles.retryText}>Riprova</Text>
         </TouchableOpacity>
       )}
@@ -34,16 +40,13 @@ const styles = StyleSheet.create({
   banner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.surface,
-    // Bordo accentato a sinistra: visibile ma meno aggressivo di un banner pieno.
-    borderLeftWidth: 4,
-    borderLeftColor: Colors.primary,
-    borderRadius: 8,
-    marginHorizontal: 16,
-    marginBottom: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    gap: 10,
+    backgroundColor: Colors.card,
+    borderRadius: RADIUS.card,
+    marginHorizontal: SPACE.lg,
+    marginBottom: SPACE.md,
+    paddingHorizontal: SPACE.md,
+    paddingVertical: SPACE.md,
+    gap: SPACE.sm,
   },
   icon: {
     marginTop: 2,
@@ -53,27 +56,27 @@ const styles = StyleSheet.create({
   },
   title: {
     color: Colors.white,
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: TYPE.label,
+    fontWeight: '700',
   },
   detail: {
     color: Colors.lightGray,
-    fontSize: 12,
+    fontSize: TYPE.caption,
     marginTop: 2,
   },
-  // Stesso look del bottone "Riprova" di FilmsTab (retryButton/retryText).
   retryButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.primary,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
+    justifyContent: 'center',
+    backgroundColor: Colors.white,
+    minHeight: 44,
+    paddingHorizontal: SPACE.md,
+    borderRadius: RADIUS.button,
     gap: 6,
   },
   retryText: {
-    color: Colors.white,
-    fontSize: 13,
-    fontWeight: '600',
+    color: Colors.dark,
+    fontSize: TYPE.label,
+    fontWeight: '700',
   },
 });

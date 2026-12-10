@@ -17,6 +17,7 @@ import LegalScreen from './src/screens/LegalScreen';
 import { CityProvider } from './src/context/CityContext';
 import { WEB_BASE } from './src/utils/share';
 import { installFocusStyles } from './src/utils/focusStyles';
+import { installInertGuard } from './src/utils/webA11y';
 import Colors from './src/constants/colors';
 
 const Stack = createNativeStackNavigator();
@@ -133,10 +134,17 @@ export default function App() {
   const [showSplash, setShowSplash] = useState(true);
 
   // Sul web il focus da tastiera non esiste di default in react-native-web:
-  // il foglio di stile lo rende visibile su ogni controllo.
+  // il foglio di stile lo rende visibile su ogni controllo. Le schermate
+  // inattive restano montate: `inert` impedisce di tabulare dentro quelle
+  // nascoste.
   useEffect(() => {
     if (Platform.OS !== 'web') return undefined;
-    return installFocusStyles();
+    const removeFocusStyles = installFocusStyles();
+    const stopInertGuard = installInertGuard();
+    return () => {
+      removeFocusStyles();
+      stopInertGuard();
+    };
   }, []);
 
   if (showSplash) {

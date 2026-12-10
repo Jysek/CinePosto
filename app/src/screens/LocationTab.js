@@ -307,7 +307,7 @@ export default function LocationTab({ route }) {
                     onPress={() => openInMaps(cinema)}
                     activeOpacity={0.7}
                     accessibilityRole="button"
-                    accessibilityLabel={`Apri ${cinema.name} su Google Maps`}
+                    accessibilityHint="Apre Google Maps"
                     accessibilityState={{ selected: highlightedSlug === cinema.slug }}
                   >
                     <CinemaBadge

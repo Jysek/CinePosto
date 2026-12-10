@@ -1,5 +1,7 @@
 // Schermata "Cerca": ricerca film per titolo con debounce e annullamento
 // delle risposte obsolete (conta solo l'ultima query digitata).
+// Ha gli stessi quattro stati delle altre schermate dati: caricamento, vuoto,
+// errore, offline.
 import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
@@ -10,14 +12,19 @@ import {
   TouchableOpacity,
   StyleSheet,
   StatusBar,
-  ActivityIndicator,
   Keyboard,
   Platform,
 } from 'react-native';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import PosterImage from '../components/PosterImage';
+import Skeleton from '../components/Skeleton';
+import EmptyState from '../components/EmptyState';
+import ErrorState from '../components/ErrorState';
+import OfflineNotice from '../components/OfflineNotice';
 import Colors from '../constants/colors';
+import { RADIUS, SPACE, TYPE } from '../constants/theme';
 import { getNext7Days } from '../utils/dates';
+import { useNetworkStatus } from '../utils/network';
 import { searchFilms, getShowings } from '../api/api';
 
 const SEARCH_DEBOUNCE_MS = 300;
@@ -27,9 +34,9 @@ export default function SearchTab({ navigation }) {
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
+  const [error, setError] = useState(null);
+  const offline = useNetworkStatus();
 
-  // Timer del debounce e contatore per scartare le risposte "vecchie":
-  // se l'utente digita in fretta, solo l'ultima ricerca conta.
   const debounceTimer = useRef(null);
   const requestId = useRef(0);
 
@@ -37,29 +44,25 @@ export default function SearchTab({ navigation }) {
     return () => clearTimeout(debounceTimer.current);
   }, []);
 
-  // Annulla la ricerca in corso: ferma il debounce e invalida la risposta in
-  // volo (requestId), altrimenti una richiesta partita prima del «clear»
-  // ripopolerebbe la lista sotto il campo vuoto.
   const resetSearch = () => {
     clearTimeout(debounceTimer.current);
     requestId.current += 1;
     setResults([]);
     setSearched(false);
     setLoading(false);
+    setError(null);
   };
 
   const runSearch = async (text) => {
-    // Con meno di 2 caratteri handleSearch non chiama questa funzione: nessuna
-    // richiesta di orari parte per una ricerca vuota.
     if (text.trim().length < 2) return;
 
     const id = ++requestId.current;
     setLoading(true);
     setSearched(true);
+    setError(null);
     try {
       // Due sole richieste: i film che corrispondono al testo e gli spettacoli
-      // della settimana, che il backend restituisce già denormalizzati con
-      // film e cinema annidati (prima era una richiesta per ogni cinema).
+      // della settimana, che il backend restituisce già denormalizzati.
       const week = getNext7Days();
       const [filmsData, showings] = await Promise.all([
         searchFilms(text),
@@ -67,28 +70,28 @@ export default function SearchTab({ navigation }) {
       ]);
 
       const filmCinemaMap = {};
-      filmsData.forEach((f) => { filmCinemaMap[f.id] = new Set(); });
+      filmsData.forEach((f) => {
+        filmCinemaMap[f.id] = new Set();
+      });
 
-      // Match per id del film: uno spettacolo di un film che non è tra i
-      // risultati viene semplicemente ignorato.
       showings.forEach((s) => {
-        // ShowingDetail annida film e cinema: s.film.id (non s.film_id).
         const cinemaName = s.cinema?.name;
         const set = filmCinemaMap[s.film?.id];
         if (cinemaName && set) set.add(cinemaName);
       });
 
-      // Nel frattempo è partita una ricerca più recente: ignora questa.
       if (id !== requestId.current) return;
 
       const enriched = filmsData.map((f) => ({
         ...f,
-        // Un film senza orari nella settimana resta senza cinema, come prima.
         cinemaNames: [...(filmCinemaMap[f.id] || [])],
       }));
       setResults(enriched);
     } catch (e) {
-      console.warn('Errore nella ricerca:', e.message);
+      if (id === requestId.current) {
+        console.warn('Errore nella ricerca:', e.message);
+        setError('Non riesco a cercare ora. Controlla la connessione e riprova.');
+      }
     } finally {
       if (id === requestId.current) setLoading(false);
     }
@@ -110,7 +113,13 @@ export default function SearchTab({ navigation }) {
   };
 
   const renderItem = ({ item }) => (
-    <TouchableOpacity style={styles.resultItem} onPress={() => handlePress(item)} activeOpacity={0.7}>
+    <TouchableOpacity
+      style={styles.resultItem}
+      onPress={() => handlePress(item)}
+      activeOpacity={0.7}
+      accessibilityRole="button"
+      accessibilityLabel={`Apri ${item.title}`}
+    >
       {item.poster_url ? (
         <PosterImage uri={item.poster_url} style={styles.poster} />
       ) : (
@@ -129,21 +138,25 @@ export default function SearchTab({ navigation }) {
           </Text>
         )}
       </View>
-      <Ionicons name="chevron-forward" size={18} color={Colors.gray} />
+      <Ionicons name="chevron-forward" size={18} color={Colors.gray} accessible={false} />
     </TouchableOpacity>
   );
+
+  const showHint = !searched && !loading && !error;
 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       <View style={styles.header}>
-        {/* Versione senza tagline: a questa dimensione non sarebbe leggibile */}
         <Image source={require('../../assets/logo_header.png')} style={styles.logo} resizeMode="contain" />
       </View>
 
+      {offline && <OfflineNotice />}
+
       <View style={styles.searchContainer}>
-        <Ionicons name="search" size={18} color={Colors.gray} style={styles.searchIcon} />
+        <Ionicons name="search" size={18} color={Colors.gray} style={styles.searchIcon} accessible={false} />
         <TextInput
+          testID="search-input"
           style={styles.searchInput}
           placeholder="Cerca film..."
           placeholderTextColor={Colors.gray}
@@ -151,21 +164,48 @@ export default function SearchTab({ navigation }) {
           onChangeText={handleSearch}
           autoFocus
           returnKeyType="search"
+          accessibilityLabel="Cerca un film"
         />
         {query.length > 0 && (
-          <TouchableOpacity onPress={() => { setQuery(''); resetSearch(); }}>
-            <Ionicons name="close-circle" size={18} color={Colors.gray} />
+          <TouchableOpacity
+            testID="search-clear"
+            style={styles.clearButton}
+            onPress={() => {
+              setQuery('');
+              resetSearch();
+            }}
+            accessibilityRole="button"
+            accessibilityLabel="Pulisci la ricerca"
+            activeOpacity={0.7}
+          >
+            <Ionicons name="close-circle" size={20} color={Colors.gray} accessible={false} />
           </TouchableOpacity>
         )}
       </View>
 
       {loading ? (
-        <ActivityIndicator size="large" color={Colors.primary} style={styles.loader} />
+        <Skeleton variant="list" count={5} testID="search-loading" />
+      ) : error ? (
+        <ErrorState
+          testID="search-error"
+          title="Ricerca non disponibile"
+          message={error}
+          onRetry={() => runSearch(query)}
+        />
+      ) : showHint ? (
+        <EmptyState
+          testID="search-empty-hint"
+          icon="search-outline"
+          title="Cerca un film"
+          message="Scrivi almeno due lettere del titolo."
+        />
       ) : searched && results.length === 0 ? (
-        <View style={styles.emptyContainer}>
-          <Ionicons name="search-outline" size={48} color={Colors.gray} />
-          <Text style={styles.emptyText}>Nessun film trovato</Text>
-        </View>
+        <EmptyState
+          testID="search-empty"
+          icon="search-outline"
+          title="Nessun film trovato"
+          message="Prova con un altro titolo o con meno parole."
+        />
       ) : (
         <FlatList
           data={results}
@@ -188,11 +228,9 @@ const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     justifyContent: 'center',
-    // Sul telefono i 50px evitano il notch; sul web non servono.
-    marginTop: Platform.OS === 'web' ? 16 : 50,
-    marginBottom: 4,
+    marginTop: Platform.OS === 'web' ? SPACE.lg : SPACE.xxl,
+    marginBottom: SPACE.xs,
   },
-  // ~44% dello schermo invece di ~60%: l'header non domina più la pagina
   logo: {
     width: 172,
     height: 52,
@@ -201,38 +239,46 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.surface,
-    marginHorizontal: 16,
-    marginBottom: 12,
-    borderRadius: 12,
-    paddingHorizontal: 12,
+    marginHorizontal: SPACE.lg,
+    marginBottom: SPACE.md,
+    borderRadius: RADIUS.button,
+    paddingHorizontal: SPACE.md,
+    minHeight: 44,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   searchIcon: {
-    marginRight: 8,
+    marginRight: SPACE.sm,
   },
   searchInput: {
     flex: 1,
     color: Colors.white,
-    fontSize: 16,
-    paddingVertical: 12,
+    fontSize: TYPE.body,
+    paddingVertical: SPACE.sm,
+    minHeight: 44,
   },
-  loader: {
-    marginTop: 40,
+  clearButton: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   list: {
-    paddingHorizontal: 16,
+    paddingHorizontal: SPACE.lg,
   },
   resultItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: SPACE.md,
+    minHeight: 76,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.card,
+    borderBottomColor: Colors.border,
   },
   poster: {
     width: 45,
     height: 67,
-    borderRadius: 4,
-    marginRight: 12,
+    borderRadius: RADIUS.poster,
+    marginRight: SPACE.md,
   },
   posterPlaceholder: {
     backgroundColor: Colors.card,
@@ -241,34 +287,25 @@ const styles = StyleSheet.create({
   },
   posterText: {
     color: Colors.lightGray,
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: TYPE.heading,
+    fontWeight: '700',
   },
   resultInfo: {
     flex: 1,
   },
   resultTitle: {
     color: Colors.white,
-    fontSize: 15,
+    fontSize: TYPE.body,
     fontWeight: '600',
     marginBottom: 2,
   },
   resultMeta: {
     color: Colors.gray,
-    fontSize: 12,
+    fontSize: TYPE.caption,
     marginBottom: 2,
   },
   resultCinemas: {
-    color: Colors.primary,
-    fontSize: 11,
-  },
-  emptyContainer: {
-    alignItems: 'center',
-    marginTop: 60,
-    gap: 12,
-  },
-  emptyText: {
-    color: Colors.gray,
-    fontSize: 16,
+    color: Colors.primaryText,
+    fontSize: TYPE.caption,
   },
 });

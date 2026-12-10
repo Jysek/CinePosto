@@ -1,0 +1,173 @@
+// Accessibilità dell'export web: axe dopo il render dei dati (fixture
+// deterministiche, non rete di produzione) e controlli che axe non copre
+// (target tattili, focus da tastiera). Gira su mobile e desktop.
+const { test, expect } = require('@playwright/test');
+const axePath = require.resolve('axe-core/axe.min.js');
+const fixture = require('./fixtures/api.json');
+
+const ATTESA_RENDER = 20000;
+
+// Stessa risposta del contratto API usata dallo smoke: niente rete reale.
+function corpoFixture(pathname) {
+  if (pathname.endsWith('/cinema')) return fixture.cinemas;
+  if (pathname.endsWith('/showings')) return fixture.showings;
+  if (pathname.endsWith('/dataset')) return fixture.dataset;
+  const filmMatch = pathname.match(/\/film\/(\d+)$/);
+  if (filmMatch) {
+    const id = Number(filmMatch[1]);
+    const film = fixture.showings.map((s) => s.film).find((f) => f && f.id === id);
+    if (!film) return null;
+    const showings = fixture.showings
+      .filter((s) => s.film && s.film.id === id)
+      .map(({ film: nested, ...rest }) => rest);
+    return { ...film, showings };
+  }
+  return null;
+}
+
+async function intercettaApi(page) {
+  await page.route('**/api/v1/**', async (route) => {
+    const { pathname } = new URL(route.request().url());
+    const body = corpoFixture(pathname);
+    if (body === null) {
+      await route.fulfill({ status: 404, body: 'endpoint non previsto' });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      headers: {
+        'content-type': 'application/json',
+        'access-control-allow-origin': '*',
+      },
+      body: JSON.stringify(body),
+    });
+  });
+}
+
+async function scegliPerugia(page) {
+  const invito = page.getByTestId('home-city-invite-button');
+  if ((await invito.count()) > 0) await invito.click();
+  else await page.getByTestId('home-city-chip').click();
+  await page.getByTestId('city-picker-search').fill('Perugia');
+  await page
+    .locator('[data-testid="city-picker-row"]')
+    .filter({ hasText: 'Perugia' })
+    .first()
+    .click();
+  await expect(page.locator('[data-testid^="movie-card-"]').first()).toBeVisible({
+    timeout: ATTESA_RENDER,
+  });
+}
+
+async function violazioniGravi(page) {
+  await page.addScriptTag({ path: axePath });
+  return page.evaluate(async () => {
+    const result = await window.axe.run(document, {
+      runOnly: {
+        type: 'tag',
+        values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
+      },
+    });
+    return result.violations
+      .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+      .map((v) => ({
+        id: v.id,
+        impact: v.impact,
+        help: v.help,
+        nodes: v.nodes.map((n) => n.target.join(' ')),
+      }));
+  });
+}
+
+test.beforeEach(async ({ page }) => {
+  await intercettaApi(page);
+  await page.goto('/');
+});
+
+test('Home: axe non trova violazioni gravi dopo i dati', async ({ page }) => {
+  await scegliPerugia(page);
+  expect(await violazioniGravi(page)).toEqual([]);
+});
+
+test('Dettaglio film: axe non trova violazioni gravi dopo i dati', async ({ page }) => {
+  await scegliPerugia(page);
+  await page.locator('[data-testid^="movie-card-"]').first().click();
+  await expect(page.getByTestId('share-film')).toBeVisible({ timeout: ATTESA_RENDER });
+
+  expect(await violazioniGravi(page)).toEqual([]);
+});
+
+test('Località: axe non trova violazioni gravi dopo i dati', async ({ page }) => {
+  await scegliPerugia(page);
+  await page.getByText('Località', { exact: true }).click();
+  await expect(page.locator('[data-testid^="cinema-row-"]').first()).toBeVisible({
+    timeout: ATTESA_RENDER,
+  });
+
+  expect(await violazioniGravi(page)).toEqual([]);
+});
+
+test('i target interattivi rispettano la soglia del progetto', async ({ page }, testInfo) => {
+  await scegliPerugia(page);
+  const soglia = testInfo.project.name === 'mobile' ? 44 : 24;
+
+  const misure = await page
+    .locator('a, button, input, [role="button"], [role="link"], [role="tab"]')
+    .evaluateAll((elements) =>
+      elements
+        .map((element) => {
+          const rect = element.getBoundingClientRect();
+          const style = window.getComputedStyle(element);
+          return {
+            label:
+              element.getAttribute('aria-label') ||
+              element.textContent?.trim().slice(0, 40) ||
+              element.tagName,
+            width: Math.round(rect.width),
+            height: Math.round(rect.height),
+            visible:
+              rect.width > 0 &&
+              rect.height > 0 &&
+              style.visibility !== 'hidden' &&
+              style.display !== 'none' &&
+              Number(style.opacity) > 0,
+          };
+        })
+        .filter((item) => item.visible)
+    );
+
+  const piccoli = misure.filter((m) => m.width < soglia || m.height < soglia);
+  expect(piccoli).toEqual([]);
+});
+
+test('il focus da tastiera è visibile sul web', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Controllo del focus solo su desktop');
+  await scegliPerugia(page);
+
+  let trovato = false;
+  for (let i = 0; i < 12 && !trovato; i += 1) {
+    await page.keyboard.press('Tab');
+    trovato = await page.evaluate(() => {
+      const active = document.activeElement;
+      if (!active || active === document.body) return false;
+      const style = window.getComputedStyle(active);
+      return (
+        style.outlineStyle !== 'none' &&
+        parseFloat(style.outlineWidth) >= 2 &&
+        style.outlineColor !== 'rgba(0, 0, 0, 0)'
+      );
+    });
+  }
+
+  expect(trovato).toBe(true);
+});
+
+test('la pagina ha un solo main landmark e un titolo leggibile', async ({ page }) => {
+  await scegliPerugia(page);
+  await expect(page.locator('main')).toHaveCount(1);
+  await expect(page).toHaveTitle(/CinePosto/i);
+  // Il footer legale è raggiungibile e i suoi link hanno un nome.
+  const privacy = page.getByTestId('footer-link-privacy');
+  await privacy.scrollIntoViewIfNeeded();
+  await expect(privacy).toBeVisible();
+});

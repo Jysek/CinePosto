@@ -89,12 +89,12 @@ export default function CityPickerSheet({
           accessibilityLabel={`Tutta la regione ${region}`}
           accessibilityState={{ selected: regionSelected }}
         >
-          <Ionicons name="map-outline" size={CHEVRON_SIZE} color={Colors.primary} />
+          <Ionicons name="map-outline" size={CHEVRON_SIZE} color={Colors.primaryText} />
           <Text style={[styles.rowName, regionSelected && styles.rowNameActive]}>
             Tutta la regione
           </Text>
           {regionSelected && (
-            <Ionicons name="checkmark" size={20} color={Colors.primary} />
+            <Ionicons name="checkmark" size={20} color={Colors.primaryText} />
           )}
         </TouchableOpacity>
         {rows.map((entry) => {
@@ -121,7 +121,7 @@ export default function CityPickerSheet({
                 </Text>
               </View>
               {isSelected && (
-                <Ionicons name="checkmark" size={20} color={Colors.primary} />
+                <Ionicons name="checkmark" size={20} color={Colors.primaryText} />
               )}
             </TouchableOpacity>
           );
@@ -156,9 +156,9 @@ export default function CityPickerSheet({
             accessibilityState={{ disabled: locating }}
           >
             {locating ? (
-              <ActivityIndicator size="small" color={Colors.primary} />
+              <ActivityIndicator size="small" color={Colors.primaryText} />
             ) : (
-              <Ionicons name="locate" size={20} color={Colors.primary} />
+              <Ionicons name="locate" size={20} color={Colors.primaryText} />
             )}
             <Text style={[styles.rowName, styles.locateText]}>Usa la mia posizione</Text>
           </TouchableOpacity>
@@ -178,7 +178,7 @@ export default function CityPickerSheet({
 
           <ScrollView style={styles.list} contentContainerStyle={styles.listContent}>
             {catalogStatus === 'loading' && (
-              <ActivityIndicator size="small" color={Colors.primary} style={styles.spinner} />
+              <ActivityIndicator size="small" color={Colors.primaryText} style={styles.spinner} />
             )}
             {catalogStatus === 'error' && (
               <View style={styles.errorBox}>
@@ -189,7 +189,7 @@ export default function CityPickerSheet({
                   onPress={onRetry}
                   accessibilityRole="button"
                 >
-                  <Ionicons name="refresh" size={16} color={Colors.white} />
+                  <Ionicons name="refresh" size={16} color={Colors.dark} />
                   <Text style={styles.retryText}>Riprova</Text>
                 </TouchableOpacity>
               </View>
@@ -230,12 +230,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.card,
+    borderBottomColor: Colors.border,
   },
   title: {
     color: Colors.white,
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: 20,
+    fontWeight: '700',
   },
   closeButton: {
     minWidth: CLOSE_TOUCH_SIZE,
@@ -261,11 +261,9 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   regionTitle: {
-    color: Colors.gray,
-    fontSize: 12,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
+    color: Colors.lightGray,
+    fontSize: 13,
+    fontWeight: '600',
     marginTop: 16,
     marginBottom: 4,
     marginHorizontal: 16,
@@ -278,7 +276,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     gap: 12,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.card,
+    borderBottomColor: Colors.border,
   },
   rowActive: {
     backgroundColor: Colors.card,
@@ -292,11 +290,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   rowNameActive: {
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontWeight: '600',
   },
   locateText: {
-    color: Colors.primary,
+    color: Colors.primaryText,
   },
   rowCount: {
     color: Colors.gray,
@@ -318,17 +316,20 @@ const styles = StyleSheet.create({
   retryButton: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     alignSelf: 'flex-start',
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.white,
     paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 8,
+    minHeight: 44,
+    borderRadius: 10,
     marginHorizontal: 16,
     gap: 6,
   },
   retryText: {
-    color: Colors.white,
+    color: Colors.dark,
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: '700',
   },
 });
+
+
