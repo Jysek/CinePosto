@@ -166,6 +166,12 @@ export default function FilmsTab({ navigation, route }) {
     loadData();
   }, [loadData]);
 
+  // Cambiare città invalida il filtro cinema: lo slug di un'altra città
+  // lascerebbe la griglia vuota e la chip mostrerebbe lo slug grezzo.
+  useEffect(() => {
+    setSelectedCinema(null);
+  }, [scope.city, scope.region]);
+
   const onRefresh = useCallback(() => {
     setRefreshing(true);
     loadData();
@@ -340,7 +346,11 @@ export default function FilmsTab({ navigation, route }) {
             {/* Chip del filtro attivo, per vederlo e toglierlo al volo */}
             {selectedCinema && (
               <View style={styles.activeFilters}>
-                <TouchableOpacity style={styles.filterChip} onPress={() => setSelectedCinema(null)}>
+                <TouchableOpacity
+                  testID="home-cinema-filter-chip"
+                  style={styles.filterChip}
+                  onPress={() => setSelectedCinema(null)}
+                >
                   <Text style={styles.filterChipText}>{cinemaName(selectedCinema)}</Text>
                   <Ionicons name="close" size={14} color={Colors.white} />
                 </TouchableOpacity>

@@ -277,6 +277,37 @@ test('Selezione chiude il pannello e mostra la chip in Home', async ({ page }) =
   expect(errori).toEqual([]);
 });
 
+test('Cambiando citta il filtro cinema si azzera', async ({ page }) => {
+  await apriHome(page);
+
+  // Filtra su una sala di Perugia.
+  await page.getByLabel('Filtra per cinema').click();
+  await page.getByTestId('cinema-filter-search').fill('postmodern');
+  await page
+    .locator('[data-testid="cinema-filter-row"]')
+    .filter({ hasText: 'PostModernissimo' })
+    .click();
+  await expect(page.getByTestId('home-cinema-filter-chip')).toBeVisible();
+
+  // Cambia città: lo slug di Perugia non vale più e la griglia deve tornare
+  // completa, senza chip che mostra lo slug grezzo.
+  await page.getByTestId('home-city-chip').click();
+  await page.getByTestId('city-picker-search').fill('Terni');
+  await page
+    .locator('[data-testid="city-picker-row"]')
+    .filter({ hasText: 'Terni' })
+    .first()
+    .click();
+
+  await expect(page.getByTestId('home-city-chip')).toHaveText(/Terni/);
+  await expect(page.getByTestId('home-cinema-filter-chip')).toHaveCount(0);
+  await expect(page.locator('[data-testid^="movie-card-"]').first()).toBeVisible({
+    timeout: ATTESA_RENDER,
+  });
+
+  expect(errori).toEqual([]);
+});
+
 test('Localita: le sale della citta scelta, poi tutta la regione', async ({ page }) => {
   await apriHome(page);
 

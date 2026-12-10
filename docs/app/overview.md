@@ -6,7 +6,7 @@
 > paginato (`X-Total-Count`, tetto 20 pagine), preferiti cinema in
 > `@cineposto_favorite_cinemas`, condivisione con link web assoluto, `.ics` reale,
 > deep link `/film/:id`, `/cinema/:slug`, `/oggi/:date`. 147 test app (Jest + React Native
-> Testing Library, 18 suite) e 36 smoke Playwright (35 eseguiti + 1 skip previsto).
+> Testing Library, 18 suite) e 38 smoke Playwright (37 eseguiti + 1 skip previsto).
 > La storia del file sta in `docs/stato-e-diario.md`.
 
 App mobile/web di CinePosto: mostra i film in programmazione dei cinema italiani nel
@@ -431,7 +431,7 @@ Due comandi coprono i regressi dell'app.
 cd app
 npm test                          # Jest + React Native Testing Library: 147 test, 18 suite
 npx expo export --platform web    # export necessario prima degli E2E
-npx playwright test               # smoke sull'export web: 36 test (18 per project; 1 skip totale)
+npx playwright test               # smoke sull'export web: 38 test (19 per project; 1 skip totale)
 ```
 
 `npm test` copre contesto città (lettura da storage, permesso negato, città più vicina,
@@ -440,9 +440,9 @@ timeout), elenco città e ricerca senza accenti, `CityPickerSheet`, `CinemaFilte
 preferiti cinema, nessuna coordinata negli URL), condivisione, `.ics` (escape, piegatura,
 cavallo di mezzanotte), Località con preferiti e filtro, contenuti e schermata legali.
 `npx playwright test` apre l'export statico a 390×844 (project `mobile`) e 1280×800 (project
-`desktop`); dei 36 test complessivi 35 girano e 1 è saltato, il controllo della piega nel project `desktop`
+`desktop`); dei 38 test complessivi 37 girano e 1 è saltato, il controllo della piega nel project `desktop`
 (la piega interessa solo il telefono). Copre primo avvio con l'invito alla città,
-persistenza al riavvio, filtro cinema nell'ambito, nessuna coordinata nelle richieste API,
+persistenza al riavvio, filtro cinema nell'ambito, cambio città che azzera il filtro, nessuna coordinata nelle richieste API,
 Località per città e per regione, preferiti con stella/filtro/riavvio, clustering con 80 sale,
 deep link a film/cinema/giorno, link rotto con messaggio, condivisione (Web Share registrata) e
 download di un `.ics` di oggi letto dal disco. Le fixture

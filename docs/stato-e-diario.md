@@ -882,7 +882,9 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   appunti) e `.ics` reale (escape RFC 5545, righe piegate, evento a cavallo di mezzanotte).
   Deep link `/film/:id`, `/cinema/:slug`, `/oggi/:date`, `/legal/:section`; un film inesistente
   mostra «Film non trovato». Mappa centrata sullo scope (zoom 11 città, 8 regione) e clustering
-  nativo MapLibre sopra le 60 sale. Numeri: 147 test app (erano 75) e 36 smoke Playwright (35
+  nativo MapLibre sopra le 60 sale. Cambiare città azzera il filtro cinema della Home (con un
+  test Playwright visto rosso prima del fix: la chip mostrava lo slug della sala di prima e la
+  griglia restava vuota). Numeri: 147 test app (erano 75) e 38 smoke Playwright (37
   eseguiti + 1 skip previsto). Gate: `npm test`, `expo export --platform web`, `playwright test`
   ed `expo-doctor` (20/20) verdi; nessun `dist`, `test-results`, `.expo` o `node_modules`
   committato. Aggiornato `docs/app/overview.md`. Limiti dichiarati: il foglio di condivisione
