@@ -1,5 +1,7 @@
-// Schermata Home ("Films"): film in cartellone nella data selezionata, con
-// hero in evidenza, barra date, griglia di locandine e filtro per cinema.
+// Schermata Home ("Films"): film in cartellone nella città scelta e nella data
+// selezionata, con hero in evidenza, barra date, griglia di locandine e filtro
+// per cinema. La città è un contesto esplicito: senza, la home invita a
+// sceglierla invece di mostrare un elenco nazionale silenzioso.
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   View,
@@ -19,10 +21,13 @@ import DateBar from '../components/DateBar';
 import MovieGrid from '../components/MovieGrid';
 import StaleDataBanner from '../components/StaleDataBanner';
 import CinemaFilterSheet from '../components/CinemaFilterSheet';
+import CityPickerSheet from '../components/CityPickerSheet';
 import AppFooter from '../components/AppFooter';
 import Colors from '../constants/colors';
 import { getToday } from '../utils/dates';
-import { getCinemas, getDatasetInfo, getShowings } from '../api/api';
+import { cinemasInScope, hasScope, scopeFilters, scopeLabel } from '../utils/cities';
+import { useCity } from '../context/CityContext';
+import { getDatasetInfo, getShowings } from '../api/api';
 
 // Raggruppa gli spettacoli di una data in una card per film.
 // Ogni showing (ShowingDetail) porta con sé film e cinema annidati: così ogni
@@ -64,9 +69,12 @@ function buildDailyFilms(showings) {
   }));
 }
 
-export default function FilmsTab({ navigation }) {
+// Data da deep link (/oggi/:date): si accetta solo il formato YYYY-MM-DD,
+// altrimenti si torna a oggi invece di mostrare una data impossibile.
+const LINKED_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+export default function FilmsTab({ navigation, route }) {
   const [films, setFilms] = useState([]);
-  const [cinemas, setCinemas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -76,15 +84,43 @@ export default function FilmsTab({ navigation }) {
   // true mentre si ricaricano i dati dopo un cambio data (loading resta
   // per il primo caricamento a schermo intero)
   const [updating, setUpdating] = useState(false);
-  const [selectedDate, setSelectedDate] = useState(getToday);
+  const [selectedDate, setSelectedDate] = useState(() => {
+    const linked = route?.params?.date;
+    return typeof linked === 'string' && LINKED_DATE_PATTERN.test(linked)
+      ? linked
+      : getToday();
+  });
   // Contatore dei caricamenti: solo l'ultimo avviato può scrivere lo stato.
   const lastLoadId = useRef(0);
 
   // Unico filtro: cinema selezionato (slug, es. 'uci-perugia'; null = tutti)
   const [selectedCinema, setSelectedCinema] = useState(null);
   const [filterModalVisible, setFilterModalVisible] = useState(false);
+  const [cityPickerVisible, setCityPickerVisible] = useState(false);
+
+  // Contesto città: la scelta vive in CityContext, qui si legge e si mostra.
+  const {
+    scope,
+    ready,
+    cities,
+    catalog,
+    catalogStatus,
+    locating,
+    chooseCity,
+    chooseRegion,
+    locate,
+    refreshCatalog,
+  } = useCity();
+  const scopeChosen = hasScope(scope);
 
   const loadData = useCallback(async () => {
+    // Senza città non si chiede nulla al backend: la home mostra l'invito.
+    if (!hasScope(scope)) {
+      setLoading(false);
+      setUpdating(false);
+      setRefreshing(false);
+      return;
+    }
     // Cambiando data due volte in fretta partono due caricamenti: solo
     // l'ultimo può scrivere nello stato, altrimenti la griglia può mostrare
     // la data A con la pill della data B (e spegnere lo spinner sbagliato).
@@ -103,16 +139,15 @@ export default function FilmsTab({ navigation }) {
         })
         .catch((e) => console.warn('Stato dei dati non disponibile:', e.message));
 
-      // Due sole richieste per i contenuti: l'elenco cinema (serve al modal
-      // filtro, anche per le sale che in questa data non hanno film) e gli
-      // spettacoli della data, che il backend restituisce già denormalizzati
-      // con film e cinema annidati. Prima si faceva una richiesta per cinema.
-      const [cinemasData, showings] = await Promise.all([
-        getCinemas(),
-        getShowings({ date: selectedDate }),
-      ]);
+      // Una sola richiesta per i contenuti: gli spettacoli della data, già
+      // filtrati per città o regione dal backend (le coordinate non escono
+      // mai dal dispositivo). Il backend li restituisce denormalizzati con
+      // film e cinema annidati.
+      const showings = await getShowings({
+        date: selectedDate,
+        ...scopeFilters(scope),
+      });
       if (!isCurrent()) return;
-      setCinemas(cinemasData);
       setFilms(buildDailyFilms(showings));
     } catch (e) {
       if (isCurrent()) setError(e.message);
@@ -123,11 +158,19 @@ export default function FilmsTab({ navigation }) {
         setUpdating(false);
       }
     }
-  }, [selectedDate]);
+    // Le dipendenze sono i campi dello scope: l'oggetto cambia identità a ogni
+    // render del provider e rilancerebbe la richiesta a ogni tick.
+  }, [selectedDate, scope.city, scope.region]);
 
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  // Cambiare città invalida il filtro cinema: lo slug di un'altra città
+  // lascerebbe la griglia vuota e la chip mostrerebbe lo slug grezzo.
+  useEffect(() => {
+    setSelectedCinema(null);
+  }, [scope.city, scope.region]);
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
@@ -137,6 +180,9 @@ export default function FilmsTab({ navigation }) {
   const handleMoviePress = (movie) => {
     navigation.navigate('MovieDetail', { id: movie.id, date: selectedDate });
   };
+
+  // Sale dell'ambito scelto, dal catalogo già scaricato dal contesto.
+  const scopeCinemas = cinemasInScope(catalog, scope);
 
   // Sale con almeno uno spettacolo nella data scelta. Le altre restano nel
   // filtro (una sala muta non deve sparire) ma con l'etichetta «nessun orario».
@@ -157,9 +203,36 @@ export default function FilmsTab({ navigation }) {
     .sort((a, b) => shownTitle(a).localeCompare(shownTitle(b)));
 
   // Nome leggibile del cinema a partire dallo slug (i dati arrivano dall'API).
-  const cinemaName = (slug) => cinemas.find((c) => c.slug === slug)?.name || slug;
+  const cinemaName = (slug) => scopeCinemas.find((c) => c.slug === slug)?.name || slug;
 
   const featuredMovies = filteredFilms.slice(0, 6);
+
+  // Un solo selettore città per tutti i rami della schermata: il contesto si
+  // può cambiare anche dallo stato di errore, senza restare bloccati.
+  const cityPicker = (
+    <CityPickerSheet
+      visible={cityPickerVisible}
+      cities={cities}
+      selected={scope}
+      locating={locating}
+      catalogStatus={catalogStatus}
+      onSelect={(next) => {
+        if (next.city) chooseCity(next.city, next.region);
+        else chooseRegion(next.region);
+      }}
+      onLocate={locate}
+      onRetry={refreshCatalog}
+      onClose={() => setCityPickerVisible(false)}
+    />
+  );
+
+  if (!ready) {
+    return (
+      <View style={styles.centered}>
+        <ActivityIndicator size="large" color={Colors.primary} />
+      </View>
+    );
+  }
 
   if (loading) {
     return (
@@ -187,6 +260,16 @@ export default function FilmsTab({ navigation }) {
           <Ionicons name="refresh" size={18} color={Colors.white} />
           <Text style={styles.retryText}>Riprova</Text>
         </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.secondaryButton}
+          onPress={() => setCityPickerVisible(true)}
+          activeOpacity={0.7}
+        >
+          <Text style={styles.secondaryText}>
+            {scopeChosen ? `Cambia città (${scopeLabel(scope)})` : 'Scegli la città'}
+          </Text>
+        </TouchableOpacity>
+        {cityPicker}
       </View>
     );
   }
@@ -204,10 +287,27 @@ export default function FilmsTab({ navigation }) {
           />
         }
       >
-        {/* Header con logo centrato e bottone filtro cinema */}
+        {/* Header con logo centrato */}
         <View style={styles.header}>
           {/* Versione senza tagline: a questa dimensione non sarebbe leggibile */}
           <Image source={require('../../assets/logo_header.png')} style={styles.logo} resizeMode="contain" />
+        </View>
+
+        {/* Contesto sempre visibile (decisione A7): città corrente + filtro cinema */}
+        <View style={styles.scopeRow}>
+          <TouchableOpacity
+            testID="home-city-chip"
+            style={styles.cityChip}
+            onPress={() => setCityPickerVisible(true)}
+            accessibilityRole="button"
+            accessibilityLabel="Cambia città"
+          >
+            <Ionicons name="location" size={14} color={Colors.white} />
+            <Text style={styles.cityChipText}>
+              {scopeChosen ? scopeLabel(scope) : 'Scegli la città'}
+            </Text>
+            <Ionicons name="chevron-down" size={14} color={Colors.white} />
+          </TouchableOpacity>
           <TouchableOpacity
             onPress={() => setFilterModalVisible(true)}
             style={styles.iconButton}
@@ -218,54 +318,88 @@ export default function FilmsTab({ navigation }) {
           </TouchableOpacity>
         </View>
 
-        {/* Avviso programmazione vecchia: non bloccante, non copre la griglia */}
-        {dataset?.is_stale && (
-          <StaleDataBanner latestScrapedAt={dataset.latest_scraped_at} onRetry={onRefresh} />
-        )}
-
-        {/* Chip del filtro attivo, per vederlo e toglierlo al volo */}
-        {selectedCinema && (
-          <View style={styles.activeFilters}>
-            <TouchableOpacity style={styles.filterChip} onPress={() => setSelectedCinema(null)}>
-              <Text style={styles.filterChipText}>{cinemaName(selectedCinema)}</Text>
-              <Ionicons name="close" size={14} color={Colors.white} />
+        {!scopeChosen ? (
+          <View style={styles.invite} testID="home-city-invite">
+            <Ionicons name="location-outline" size={48} color={Colors.primary} />
+            <Text style={styles.inviteTitle}>Scegli la città</Text>
+            <Text style={styles.inviteText}>
+              Ti mostro i film in programmazione nei cinema vicino a te. La
+              posizione resta sul telefono: al server va solo il nome della città.
+            </Text>
+            <TouchableOpacity
+              testID="home-city-invite-button"
+              style={styles.retryButton}
+              onPress={() => setCityPickerVisible(true)}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="location" size={18} color={Colors.white} />
+              <Text style={styles.retryText}>Scegli la città</Text>
             </TouchableOpacity>
           </View>
+        ) : (
+          <>
+            {/* Avviso programmazione vecchia: non bloccante, non copre la griglia */}
+            {dataset?.is_stale && (
+              <StaleDataBanner latestScrapedAt={dataset.latest_scraped_at} onRetry={onRefresh} />
+            )}
+
+            {/* Chip del filtro attivo, per vederlo e toglierlo al volo */}
+            {selectedCinema && (
+              <View style={styles.activeFilters}>
+                <TouchableOpacity
+                  testID="home-cinema-filter-chip"
+                  style={styles.filterChip}
+                  onPress={() => setSelectedCinema(null)}
+                >
+                  <Text style={styles.filterChipText}>{cinemaName(selectedCinema)}</Text>
+                  <Ionicons name="close" size={14} color={Colors.white} />
+                </TouchableOpacity>
+              </View>
+            )}
+
+            <SwipeableHero movies={featuredMovies} onPress={handleMoviePress} />
+
+            <DateBar selectedDate={selectedDate} onDateSelect={setSelectedDate} />
+
+            {/* Spinner + griglia attenuata mentre si caricano gli orari
+                della nuova data selezionata */}
+            {updating && !refreshing && (
+              <ActivityIndicator size="small" color={Colors.primary} style={styles.updatingSpinner} />
+            )}
+
+            {/* Tutti i film, ognuno una sola volta: i pallini colorati
+                indicano in quali cinema è programmato */}
+            <View
+              style={[
+                styles.rows,
+                updating && styles.rowsUpdating,
+                // react-native-web 0.21 depreca la prop `pointerEvents` in favore dello stile.
+                updating && { pointerEvents: 'none' },
+              ]}
+            >
+              {updating && films.length === 0 ? (
+                <ActivityIndicator
+                  size="large"
+                  color={Colors.primary}
+                  style={styles.firstLoadSpinner}
+                />
+              ) : filteredFilms.length === 0 ? (
+                <Text style={styles.noResults}>
+                  {`Nessun film in questa data a ${scopeLabel(scope)}`}
+                </Text>
+              ) : (
+                <>
+                  <Text style={styles.gridTitle}>
+                    {selectedCinema ? cinemaName(selectedCinema) : `Film a ${scopeLabel(scope)}`}
+                  </Text>
+                  <MovieGrid movies={filteredFilms} onMoviePress={handleMoviePress} />
+                </>
+              )}
+            </View>
+          </>
         )}
 
-        <SwipeableHero movies={featuredMovies} onPress={handleMoviePress} />
-
-        <DateBar selectedDate={selectedDate} onDateSelect={setSelectedDate} />
-
-        {/* Spinner + griglia attenuata mentre si caricano gli orari
-            della nuova data selezionata */}
-        {updating && !refreshing && (
-          <ActivityIndicator size="small" color={Colors.primary} style={styles.updatingSpinner} />
-        )}
-
-        {/* Tutti i film, ognuno una sola volta: i pallini colorati
-            indicano in quali cinema è programmato */}
-        <View
-          style={[
-            styles.rows,
-            updating && styles.rowsUpdating,
-            // react-native-web 0.21 depreca la prop `pointerEvents` in favore dello stile.
-            updating && { pointerEvents: 'none' },
-          ]}
-        >
-          {filteredFilms.length === 0 ? (
-            <Text style={styles.noResults}>Nessun film trovato</Text>
-          ) : (
-            <>
-              <Text style={styles.gridTitle}>
-                {selectedCinema ? cinemaName(selectedCinema) : 'Tutti i film'}
-              </Text>
-              <MovieGrid movies={filteredFilms} onMoviePress={handleMoviePress} />
-            </>
-          )}
-        </View>
-
-        {/* Footer sempre presente, anche senza risultati: è fuori dal ramo
+        {/* Footer sempre presente, anche senza città o risultati: è fuori dal ramo
             condizionale della griglia, così i testi legali restano raggiungibili. */}
         <AppFooter onOpenLegal={(section) => navigation.navigate('Legal', { section })} />
       </ScrollView>
@@ -273,7 +407,7 @@ export default function FilmsTab({ navigation }) {
       {/* Filtro cinema: bottom sheet con ricerca e lista scorrevole */}
       <CinemaFilterSheet
         visible={filterModalVisible}
-        cinemas={cinemas}
+        cinemas={scopeCinemas}
         selectedSlug={selectedCinema}
         cinemasWithShowings={cinemasWithShowings}
         onSelect={(slug) => {
@@ -282,6 +416,7 @@ export default function FilmsTab({ navigation }) {
         }}
         onClose={() => setFilterModalVisible(false)}
       />
+      {cityPicker}
     </View>
   );
 }
@@ -304,7 +439,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     // Sul telefono i 32px bastano per il notch; sul web ne servono meno.
     marginTop: Platform.OS === 'web' ? 12 : 32,
-    marginBottom: 12,
+    marginBottom: 8,
     paddingHorizontal: 16,
   },
   // Logo compatto: lascia spazio al cartellone senza dominare la piega
@@ -312,10 +447,49 @@ const styles = StyleSheet.create({
     width: 132,
     height: 40,
   },
+  scopeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    marginBottom: 12,
+  },
+  cityChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.surface,
+    borderWidth: 1,
+    borderColor: Colors.card,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 18,
+    gap: 6,
+  },
+  cityChipText: {
+    color: Colors.white,
+    fontSize: 13,
+    fontWeight: '600',
+  },
   iconButton: {
-    position: 'absolute',
-    right: 16,
     padding: 8,
+  },
+  invite: {
+    alignItems: 'center',
+    paddingHorizontal: 24,
+    paddingTop: 32,
+    paddingBottom: 16,
+    gap: 12,
+  },
+  inviteTitle: {
+    color: Colors.white,
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+  inviteText: {
+    color: Colors.lightGray,
+    fontSize: 14,
+    textAlign: 'center',
+    lineHeight: 20,
   },
   activeFilters: {
     flexDirection: 'row',
@@ -370,6 +544,9 @@ const styles = StyleSheet.create({
   updatingSpinner: {
     marginTop: 16,
   },
+  firstLoadSpinner: {
+    marginTop: 32,
+  },
   retryButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -383,6 +560,16 @@ const styles = StyleSheet.create({
   retryText: {
     color: Colors.white,
     fontSize: 15,
+    fontWeight: '600',
+  },
+  secondaryButton: {
+    marginTop: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+  },
+  secondaryText: {
+    color: Colors.primary,
+    fontSize: 14,
     fontWeight: '600',
   },
   gridTitle: {

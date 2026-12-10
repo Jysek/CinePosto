@@ -1,8 +1,9 @@
 # DOCS — Documentazione tecnica CinePosto Scraper
 
-> Verificato su `main` (`75ae0e2`) il `2026-12-09`: registro nazionale delle sale in
-> `data/cinemas_master.json` (MiC + OSM, 20 regioni, 849 sale, 26 coperte); canarino a due
-> livelli (offline sulle fixture, live con marcatore e history); 26 sale coperte, nuova entrata
+> Verificato su `main` (`1254f1f`) il `2026-12-09`: registro nazionale delle sale in
+> `data/cinemas_master.json` (MiC + OSM, 20 regioni, 849 sale, 30 coperte: 26 manuali + 4 di
+> piattaforma); canarino a due livelli (offline sulle fixture, live con marcatore e history);
+> orchestrazione guidata dal registro con rate limit per host, budget e ripresa da checkpoint.
 > il Cinema al Ridotto di Assisi. Conteggi: 612 test scraper; backend non toccato in questa
 > sessione.
 > Precedente: `09ae080` (2026-11-30): metadati film presi dalle pagine delle sale (CineMap,
@@ -45,7 +46,7 @@ scraper/
 ├── metadata.py          # Enrichment Wikidata (poster, regista, durata, anno; niente trama)
 ├── normalizer.py        # Normalizzazione titoli, fuzzy match, Levenshtein
 ├── title_aliases.py     # Alias di titoli fra fonti + match cross-fonte (match_cross_source)
-├── source_canary.py     # Canarino offline: 26 fonti, marcatori, cadenza e silenzio
+├── source_canary.py     # Canarino offline: 30 fonti, marcatori, cadenza e silenzio
 ├── canary.py            # Canarino live: una GET per URL, marcatore + history
 ├── browser.py           # CloakBrowser singleton (Chromium anti-fingerprint)
 └── connectors/
@@ -372,7 +373,7 @@ già scaricato e non fa I/O.
 Il canarino ha due livelli, come deciso dal brief (decisione 3): uno offline che gira in CI e uno
 live che si lancia a mano.
 
-- **Offline (`source_canary.py`)** — `CANARY_SOURCES` ha una voce per ciascuna delle 26 sale di
+- **Offline (`source_canary.py`)** - `CANARY_SOURCES` ha una voce per ciascuna delle 30 sale coperte di
   `CINEMA_LOCATIONS`, con l'URL che il connettore legge davvero, un marcatore strutturale e la
   cadenza attesa (`SOURCE_CADENCE`). Dove il repository ha una fixture, `test_source_canary.py`
   riesegue il parser della sala e confronta il conteggio atteso; PostModernissimo e UCI restano a
@@ -571,26 +572,53 @@ Gestisce il file `output/errors.json` in modo accumulativo.
 Flusso principale:
 
 1. Calcola `today` e `week_dates`
-2. Chiama `connector.scrape(today, week_dates)` per tutti i connettori in sequenza
-3. Per connettori falliti: attende `SCRAPER_RETRY_DELAY` secondi (default 300s) e riprova una volta
-4. Per connettori falliti al retry: carica cache dal file `output/cache/{slug}.json` come fallback
-5. `_deduplicate_films(all_films)` — match cross-fonte (`match_cross_source`: alias OR fuzzy grezzo OR fuzzy canonico) sui titoli grezzi, raggruppamento transitivo, merge `present_in`
-6. `enrich_film(film)` per ogni film — Wikidata (con try/except per continuare in caso di errore)
-7. `_merge_films_by_wikidata_id(all_films)` — seconda fusione, per identità Wikidata (dopo l'arricchimento: prima `wikidata_id` non esiste ancora)
-8. `merge_films(all_films, previous_data, today)` — delta con run precedente
-9. Scrittura atomica (4 file):
-   - `movies.json` — stato interno completo con `history[]` e `present_in[]`
-   - `films.json` — tabella `films` DB-ready (solo film `in_programmazione`)
-   - `showings.json` — tabella `showings` DB-ready
-   - `cinemas.json` — tabella `cinemas` DB-ready
-10. `save_snapshot(today)` — snapshot giornaliero
-11. `write_errors(all_errors, today)` — aggiorna errors.json
-12. `close_browser()` — cleanup CloakBrowser
+2. Chiede i connettori al registro (`connectors_for(region, chain)`): `main.py` non
+   contiene più la lista delle 26 istanze. `--list` stampa le sale selezionate senza rete;
+   `--only-region` e `--only-chain` filtrano; `--budget-seconds` impone il tetto di tempo.
+   Una selezione vuota (filtro senza sale o registro illeggibile) esce 1 prima di avviare la
+   run: nessun file di stato o di output viene creato.
+3. Chiama `connector.scrape(today, week_dates)` per tutti i connettori in sequenza. Ogni
+   richiesta passa da `http.retry_request`, che applica il rate limit condiviso di **1
+   richiesta al secondo per host** (`HostRateLimiter`).
+4. Dopo ogni sala scrive il risultato e lo stato in `output/.run/` (checkpoint atomico). Una
+   run interrotta riparte dalle sale mancanti; un budget scaduto scrive lo stato parziale e
+   **non** tocca i quattro JSON finali. Una run filtrata per regione o catena è **parziale**:
+   scrive i quattro JSON in `output/.run/partial/` (cartella svuotata a ogni run), lascia
+   intatti i finali, non aggiorna `history/` né `errors.json` e chiude lo stato con
+   `reason: "partial"`.
+5. Per connettori falliti: attende `SCRAPER_RETRY_DELAY` secondi (default 300s) e riprova una
+   volta. L'attesa non supera mai il budget residuo: a budget esaurito salta il retry e chiude
+   con `budget_exhausted`.
+6. Per connettori falliti al retry: carica cache dal file `output/cache/{slug}.json` come fallback
+7. `_deduplicate_films(all_films)` — match cross-fonte (`match_cross_source`: alias OR fuzzy grezzo OR fuzzy canonico) sui titoli grezzi, raggruppamento transitivo, merge `present_in`
+8. `enrich_film(film)` per ogni film — Wikidata (con try/except per continuare in caso di errore)
+9. `_merge_films_by_wikidata_id(all_films)` — seconda fusione, per identità Wikidata (dopo l'arricchimento: prima `wikidata_id` non esiste ancora)
+10. `merge_films(all_films, previous_data, today)` — delta con run precedente
+11. Scrittura atomica (4 file) in `output/` — in `output/.run/partial/` per una run filtrata:
+    - `movies.json` — stato interno completo con `history[]` e `present_in[]`
+    - `films.json` — tabella `films` DB-ready (solo film `in_programmazione`)
+    - `showings.json` — tabella `showings` DB-ready
+    - `cinemas.json` — tabella `cinemas` DB-ready
+12. `save_snapshot(today)` — snapshot giornaliero (solo run completa)
+13. `write_errors(all_errors, today)` — aggiorna errors.json (solo run completa)
+14. `close_browser()` — cleanup CloakBrowser
 
-**Ritorno ed exit code.** `run_scraper()` restituisce `ScrapeSummary(active_films, fresh_sources)`.
-`run_exit_code()` traduce il riepilogo nel codice del processo: **1** se non resta nessun film
-attivo **oppure** nessuna fonte ha prodotto film freschi (cache e delta non contano), 0 altrimenti.
-`main()` passa il codice a `sys.exit`; il job di produzione usa l'exit code per decidere se seedare.
+**Checkpoint e ripresa.** `output/.run/state.json` dichiara data, `complete`, motivo
+(`budget`, `partial` o null), sale completate e mancanti; `output/.run/results/<slug>.json` contiene
+film ed errori definitivi della sala. Una seconda invocazione dello stesso giorno riprende
+solo una run incompleta: se `complete` è `true` riparte da zero. Una sala già fatta non si
+riesegue, una sala fallita ha il suo checkpoint con `failed: true`. La cache di ieri non
+conta come fonte fresca; un checkpoint fresco di oggi sì.
+
+**Ritorno ed exit code.** `run_scraper()` restituisce
+`ScrapeSummary(active_films, fresh_sources, budget_exhausted, partial)`.
+`run_exit_code()` traduce il riepilogo nel codice del processo: **0** per la run fermata dal
+budget, anche se filtrata; **1** per una run filtrata (`partial`), anche se ha prodotto film;
+**1** se non resta
+nessun film attivo **oppure** nessuna fonte ha prodotto film freschi (cache e delta non contano).
+`main()` passa il codice a `sys.exit`; il job di produzione usa l'exit code per decidere se
+seedare. Una run filtrata esce 1 proprio perché il job non deve seedare: i quattro JSON finali
+restano quelli dell'ultima run completa.
 
 ### `_deduplicate_films(films) -> list[Film]`
 
@@ -741,13 +769,17 @@ Il campo `maps_place_url` è la place URL di Google Maps del luogo salvato, **ra
 (su Maps si apre il luogo e si prende l'URL risolto, senza i parametri di sessione `hl`/`entry`/
 `g_ep`, che scadono). Serve all'app per aprire la scheda del luogo — nome, foto, recensioni, orari —
 invece del pin di coordinate. Niente Places API di Google (chiave, costi, privacy): 26 cinema
-curati a mano bastano ed è il dato "giusto". `validate_output.py` segnala un **warning** se un
+manuali curati a mano bastano ed è il dato "giusto"; le 4 sale di piattaforma non hanno la
+place URL (campo opzionale). `validate_output.py` segnala un **warning** se un
 cinema non ce l'ha (il campo è opzionale) e un **errore** se una URL presente è malformata (non
-à `https://www.google.com/maps/place/…`: manderebbe l'utente da una parte sbagliata di Maps).
+è `https://www.google.com/maps/place/…`: manderebbe l'utente da una parte sbagliata di Maps).
 
-Il sorgente è `CINEMA_LOCATIONS` in `config.py` (slug, nome, indirizzo, city, region, lat, lon,
-website, maps_place_url): la serializzazione `cinemas_to_json` non filtra le chiavi, quindi ogni
-campo del dizionario finisce nel JSON.
+Il sorgente è `CINEMA_LOCATIONS` in `config.py` (derivato da `MANUAL_CINEMA_LOCATIONS` +
+registro): slug, nome, indirizzo, city, region, province, lat, lon, website, maps_place_url.
+La serializzazione `cinemas_to_json` non filtra le chiavi, quindi ogni campo del dizionario
+finisce nel JSON. `province` è obbligatoria in `cinemas.json` per le sale coperte (nome
+esteso, dal registro o dal manuale) e `validate_output.py` la tratta come errore critico se
+manca.
 
 **Campi nullable:** `poster`, `description`, `director`, `duration`, `genres` (può essere `null`), `screen`, `language`, `source_url`, `session_attributes`, `display_title`.
 
@@ -822,23 +854,25 @@ main.run_scraper()
 
 Il registro nazionale è un **file dati versionato**, non un dizionario Python:
 `scraper/data/cinemas_master.json`. Contiene le sale di tutta Italia con `slug`, nome, comune,
-provincia, regione, coordinate, stato e fonte. Le 26 sale coperte restano la base manuale
-(`CINEMA_LOCATIONS` in `config.py`) con gli stessi slug; il resto del registro è il catalogo da
-cui partiranno i connettori nazionali.
+provincia, regione, coordinate, stato e fonte. Le 26 sale manuali restano la base
+(`MANUAL_CINEMA_LOCATIONS` in `config.py`) con gli stessi slug; 4 sale sono coperte da
+connettori di piattaforma verificati dal censimento; il resto è il catalogo da cui partiranno
+i prossimi connettori.
 
 | Aspetto | Scelta |
 |---|---|
 | File | `data/cinemas_master.json` (dato), `tools/ingest_cinemas.py` (costruzione e verifica) |
-| Fonti | MiC-DGCA (elenco sale storiche attive, giugno 2026), OpenStreetMap via Overpass, le 26 sale manuali |
+| Fonti | MiC-DGCA (elenco sale storiche attive, giugno 2026), OpenStreetMap via Overpass, le 26 sale manuali, il censimento delle piattaforme (`data/platform_census.json`) |
 | Cache | `data/raw/mic-sale-storiche-2026-06.pdf` e `.csv`, `data/raw/osm-<regione>.json`, `data/raw/comuni-italiani.json` (supporto comune/provincia/CAP) |
 | Stati | `covered`, `pending`, `excluded`, `seasonal` |
-| Fonti della voce | `manual`, `mic`, `osm` |
-| Chiave stabile | `slug`: invariato per le 26 sale, generato per le nuove |
+| Fonti della voce | `manual`, `mic`, `osm` (la promozione a `covered` non cambia la fonte) |
+| Chiave stabile | `slug`: invariato per le 26 sale manuali, generato per le nuove |
 
 La logica è divisa in tre moduli: `tools/registry_data.py` (costanti, normalizzazione e
-lettura di MiC/comuni/26 sale), `tools/registry_sources.py` (cache Overpass e caricamento OSM)
-e `tools/registry_merge.py` (fusione, deduplica e `--check`). `tools/ingest_cinemas.py` è il
-CLI e l'unico punto d'ingresso.
+lettura di MiC/comuni/26 sale, `PLATFORM_COVERED`), `tools/registry_sources.py` (cache
+Overpass e caricamento OSM) e `tools/registry_merge.py` (fusione, deduplica, promozione delle
+sale di piattaforma e `--check`). `tools/ingest_cinemas.py` è il CLI e l'unico punto
+d'ingresso.
 
 Comandi:
 
@@ -854,15 +888,21 @@ python -m scraper.tools.ingest_cinemas --check
 `fetch_osm_region()` non chiama Overpass quando il file `data/raw/osm-<regione>.json` è
 presente. `--source all --fetch-missing` è il comando per completare più cache mancanti; le
 scarica una alla volta con attesa esponenziale, senza cicli infiniti. `--check` valida schema,
-20 regioni, 26 coperte, coordinate, slug, `osm_id`, `mic_id`, la regola di deduplica
-(nome normalizzato + comune + distanza < 150 m), l'appartenenza del comune alla regione e il
-match MiC↔OSM nella stessa città; rifiuta un registro sotto le 800 sale. Le verifiche manuali
-stanno in `ENTRY_OVERRIDES` con la data, le righe MiC fuori regione in `meta.incoherent_mic`.
-La tabella per regione e i numeri veri sono in [copertura.md](copertura.md).
+20 regioni, **30 coperte** (26 manuali + 4 di piattaforma), coordinate, slug, `osm_id`,
+`mic_id`, la regola di deduplica, l'appartenenza del comune alla regione, il match MiC↔OSM
+nella stessa città e `meta.platform_covered`; rifiuta un registro sotto le 800 sale. Le
+verifiche manuali stanno in `ENTRY_OVERRIDES` con la data, le righe MiC fuori regione in
+`meta.incoherent_mic`. La tabella per regione e i numeri veri sono in
+[copertura.md](copertura.md); il metodo del censimento in [piattaforme.md](piattaforme.md).
 
-La pipeline giornaliera (`main.py`) **non legge ancora** `cinemas_master.json`: oggi registra i
-26 connettori uno per uno. Il refactor che legge il registro è il ciclo
-`v1-scraper-nazionale`; questo ciclo lascia `main.py` intatto di proposito.
+**Il registro è l'unico punto in cui si dichiara chi è coperto.** `scraper/scraper/registry.py`
+legge il file e tiene la tabella slug → factory dei connettori (le 26 sale manuali più le 4 di
+piattaforma); `main.py` chiama `connectors_for(region, chain)` e non contiene più la lista
+delle istanze. `config.CINEMA_LOCATIONS` si deriva dal registro con il dizionario manuale come
+fallback (i 26 valori verificati vincono campo per campo). Aggiungere una sala significa
+aggiungere una riga al registro e una factory, non toccare l'orchestrazione. Le sale di
+piattaforma sono dichiarate in `PLATFORM_COVERED` (slug, connettore, data di verifica): il
+reingest le rimette `covered` e `--check` fallisce se una di esse sparisce o cambia stato.
 
 ---
 

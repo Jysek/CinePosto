@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from scraper.config import CINEMA_LOCATIONS
+from scraper.config import MANUAL_CINEMA_LOCATIONS
 from scraper.tools.registry_data import (
     ACCESS_DATE,
     AMBIGUOUS_MARGIN,
@@ -25,6 +25,7 @@ from scraper.tools.registry_data import (
     MIN_REGISTRY_SIZE,
     OSM_LICENSE,
     OSM_URL,
+    PLATFORM_COVERED,
     REGION_NAMES,
     REGIONS,
     REQUIRED_FIELDS,
@@ -250,6 +251,24 @@ def _assign_slugs(entries: list[dict]) -> None:
         used.add(candidate)
 
 
+def _apply_platform_covered(entries: list[dict]) -> None:
+    """Promuove a coperte le sale con connettore di piattaforma verificato.
+
+    La fonte anagrafica resta quella del registro (OSM/MiC): si aggiornano solo
+    stato, data di verifica e una nota che cita il connettore, senza cancellare
+    le note di deduzione già presenti.
+    """
+    for entry in entries:
+        platform = PLATFORM_COVERED.get(entry["slug"])
+        if platform is None:
+            continue
+        entry["status"] = "covered"
+        entry["verified_at"] = platform["verified_at"]
+        note = f"connettore {platform['connector']} verificato il {platform['verified_at']}"
+        existing = entry.get("note")
+        entry["note"] = f"{existing}; {note}" if existing else note
+
+
 def _sort_entries(entries: list[dict]) -> list[dict]:
     order = {region["name"]: index for index, region in enumerate(REGIONS)}
     return sorted(
@@ -421,6 +440,7 @@ def build_registry(
             entry.update(override)
             overrides_applied += 1
     _assign_slugs(entries)
+    _apply_platform_covered(entries)
     entries = _sort_entries(entries)
     counts = _counts(entries)
     registry = {
@@ -460,6 +480,7 @@ def build_registry(
                 },
             },
             "counts": counts,
+            "platform_covered": sorted(PLATFORM_COVERED),
             "by_region": _by_region(entries),
             "match_stats": {
                 "mic_unique": len(mic_records),
@@ -521,7 +542,7 @@ def _validate_duplicates(entries: list[dict], errors: list[str]) -> None:
 
 def _validate_manual(entries: list[dict], errors: list[str]) -> None:
     by_slug = {entry["slug"]: entry for entry in entries}
-    for slug, info in CINEMA_LOCATIONS.items():
+    for slug, info in MANUAL_CINEMA_LOCATIONS.items():
         entry = by_slug.get(slug)
         if entry is None:
             errors.append(f"manca la sala manuale: {slug}")
@@ -554,6 +575,27 @@ def _validate_dedup(entries: list[dict], errors: list[str]) -> None:
                         f"doppione: {first['slug']} e {second['slug']} a {distance:.1f} m "
                         f"({first['city']}, {first['name']})"
                     )
+
+
+def _validate_platform_covered(entries: list[dict], meta: dict, errors: list[str]) -> None:
+    """Le sale di piattaforma dichiarate in meta devono essere coperte e datate."""
+    declared = meta.get("platform_covered")
+    expected = sorted(PLATFORM_COVERED)
+    if declared != expected:
+        errors.append(f"meta.platform_covered non torna: {declared!r} != {expected!r}")
+    by_slug = {entry["slug"]: entry for entry in entries}
+    for slug, info in PLATFORM_COVERED.items():
+        entry = by_slug.get(slug)
+        if entry is None:
+            errors.append(f"manca la sala di piattaforma: {slug}")
+            continue
+        if entry.get("status") != "covered":
+            errors.append(f"{slug}: sala di piattaforma con stato {entry.get('status')!r}")
+        if entry.get("verified_at") != info["verified_at"]:
+            errors.append(f"{slug}: verified_at {entry.get('verified_at')!r} != {info['verified_at']!r}")
+        expected_note = f"connettore {info['connector']} verificato il {info['verified_at']}"
+        if expected_note not in (entry.get("note") or ""):
+            errors.append(f"{slug}: nota senza «{expected_note}»")
 
 
 def _validate_city_region(entries: list[dict], comuni: dict, errors: list[str]) -> None:
@@ -611,6 +653,7 @@ def check_registry(
     _validate_dedup(entries, errors)
     counts = _counts(entries)
     meta = registry.get("meta", {})
+    _validate_platform_covered(entries, meta, errors)
     stats = meta.get("match_stats", {})
     if stats:
         if stats.get("mic_consumed", 0) + stats.get("mic_unmatched", 0) + stats.get("mic_incoherent", 0) != stats.get(

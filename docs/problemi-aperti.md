@@ -69,11 +69,6 @@ coerenza col contratto). Non bloccano; il dettaglio è nei referti di sessione.
   `app/src/constants/__tests__/legal.test.js:118`: le regex su geolocalizzazione, posizione,
   preferiti e «30 giorni» non girano sui tre file `docs/legal/*.md`, quindi una frase falsa
   reintrodotta solo nella copia resta verde. Fix: applicare le stesse regex alle copie.
-- **Conteggio test stantio in `docs/app/overview.md`** — righe 6 e 342 dicono «64 test (+1 todo)»,
-  ma l'ultimo gate è 71 (`docs/stato-e-diario.md:765`) e il `test.todo` non esiste più
-  (`docs/app/overview.md:349`). Fix: 71 e rimuovere la frase sul todo.
-- **Conteggio test stantio in `AGENTS.md`** — riga 32 dice «Test app (32)», l'ultimo gate è 71
-  (`docs/stato-e-diario.md:765`). Fix: allineare il numero.
 - **Intestazioni di verifica ferme** — `docs/problemi-aperti.md:3` (`8c2971b`),
   `docs/briefs/v1-legal-prodotto/plan-brief.md:3` e `plan.md:3` (`d82b111`),
   `docs/release-v1.md:3` (`d82b111`) sono state modificate nei commit del ciclo ma dichiarano il
@@ -175,3 +170,55 @@ Il parser legge il markup reale delle date (`h3` + `.views-field-nothing` + `dc:
 ### Ed Lewis: la fonte comunale è paginata ma il tetto lascia fuori gli eventi oltre la quinta pagina
 **Dove**: `scraper/scraper/connectors/cinema_ed_lewis.py:172` (`collect_ed_lewis_events`) · **Prova**: sonde del `2026-12-05` → `GET https://comune.montone.pg.it/eventi` 200 con `total="207"` e `load-url="https://comune.montone.pg.it/menu/2619123/carica"`; `GET …/carica?page=2` 200 JSON `{"data": [6 eventi]}`, `meta.last_page=35`, 0 eventi in comune con la pagina 1 · **Data**: `2026-12-05`
 Il parametro `page` è rispettato: il connettore legge fino a `ED_LEWIS_MAX_PAGES=5` pagine / `ED_LEWIS_MAX_EVENTS=30` eventi, deduplica per `id` e tiene la pagina 1 se una successiva fallisce. Resta il limite reale: la fonte è un elenco di **eventi comunali** (non una programmazione cinematografica) con 207 eventi in 35 pagine, quindi un evento della sala oltre la quinta pagina resta fuori e gli eventi misti richiedono filtro. Se la sala pubblica con regolarità su un canale dedicato, valutare una fonte più diretta.
+
+### P2 del ciclo scraper nazionale (2026-12-09)
+
+- **Quattro `website` del registro rispondono 404** — `scraper/data/cinemas_master.json`:
+  `cinema-teatro-nuovo-varese` (`https://www.filmstudio90.it/cinema-teatro-nuovo-varese/`),
+  `arena-4-palme-bari` (`https://www.multicinemagalleria.it/arena-4-palme-2/`),
+  `cinema-centrale-viareggio` (`http://www.viareggiocinema.com/cinema-centrale/`) e
+  `giometti-cinema-pesaro-pesaro` (`https://www.ucicinemas.it/uci_pesaro/index.php/`).
+  **Prova**: `scraper/data/platform_census.json` → i quattro campioni hanno `"status": 404`;
+  tabella in `docs/scraper/piattaforme.md` §Falsi positivi. **Data**: `2026-12-09`. Le prime tre
+  sono `pending` e non bloccano la run; la quarta è una sala `pending` con un dominio che non la
+  serve più. Fix: rivalutare gli URL al prossimo giro di registro.
+- **`main.py` è a 615 righe, sopra la soglia di 400** — `scraper/scraper/main.py` contiene ancora
+  dedup, fusione per Wikidata, delta e scrittura output; il blocco stato/checkpoint è già stato
+  estratto in `run_state.py`. **Prova**: `(Get-Content scraper/scraper/main.py).Count` = 615;
+  `AGENTS.md` §Qualità strutturale («oltre 400 righe si spezza»). **Data**: `2026-12-09`. Fix:
+  estrarre in un modulo `dedup.py`/`merge.py` con i test già esistenti, senza cambiare il
+  comportamento.
+- **`NOTICE` parla ancora di sole sale dell'Umbria** — `NOTICE:27-29` dice «siti pubblici delle
+  singole sale dell'Umbria», mentre il registro copre 30 sale in Umbria, Lombardia, Sardegna e
+  Veneto. **Prova**: `scraper/data/cinemas_master.json` → `meta.counts.covered=30` e
+  `meta.platform_covered` con le 4 sale fuori Umbria. **Data**: `2026-12-09`. Il file è protetto
+  da `AGENTS.md` («si modifica solo su richiesta esplicita»): la modifica va chiesta all'utente,
+  non fatta in autonomia. Fix: estendere la frase alle sale del registro nazionale.
+
+### P2 del ciclo backend nazionale (2026-12-10)
+
+- **Tetto di 500 KB non verificabile su Roma e Milano** — `docs/backend/api.md` §4.12.
+  **Prova**: `scraper/data/cinemas_master.json` → Roma 53 sale e Milano 29, tutte `status:
+  "pending"`, zero `covered`; `GET /api/v1/showings?city=Roma&date_from=2026-12-10&date_to=2026-12-17`
+  → `200`, corpo `[]`, `X-Total-Count: 0` (2 byte). **Data**: `2026-12-10`. La decisione B3
+  («la risposta di una città resta sotto 500 KB») è misurata solo sulle città con sale coperte
+  (massimo Perugia, 174.466 byte). Quando i connettori copriranno Roma e Milano, rimisurare il
+  payload; se una città supera il tetto, paginare per data (non per cinema) e aggiornare
+  `docs/backend/api.md`.
+
+I dodici P2 di `docs/reviews/v1-backend-nazionale-2026-12-10.md` non sono stati corretti nel
+ciclo `fix-p0p1-backend-nazionale` (perimetro in `docs/briefs/fix-p0p1-backend-nazionale/plan-brief.md`,
+§Esclusioni). Il referto ha `file:riga` e prova di ognuno; qui restano tracciati:
+
+- **`HEAD` senza ETag** — `backend/app/main.py:32`: `_is_cacheable_read` esige `GET`; `HEAD` non riceve ETag né Cache-Control. Fix: accettare `GET` e `HEAD`.
+- **Limiter sui path statici** — `backend/app/middleware/ratelimit.py:94`: su Fly il budget copre `/_expo/*` e il fallback SPA. Fix: limiter ai soli path `/api/`.
+- **Query sincrona nel router async** — `backend/app/routers/images.py:46`: `get_poster` è `async` ma fa una query sincrona sull'event loop, prima della cache. Fix: threadpool o allowlist dopo la cache.
+- **Indici non usabili dai filtri** — `backend/app/repositories/cinema_repo.py:32`: i filtri usano `lower(trim(colonna))`, gli indici restano inutilizzati e manca l'`EXPLAIN` documentato. Fix: indici di espressione o correzione del documento.
+- **Test dell'offset debole** — `backend/tests/test_routers_filters.py:247`: asserisce solo lunghezza e totale; con `offset=0` resterebbe verde. Fix: asserire le righe esatte.
+- **Città senza cinema non testata su `/cinema`** — `backend/tests/test_routers_filters.py:197`: `docs/backend/api.md:260` promette `200`, `[]`, totale `0`. Fix: test.
+- **Commento con byte diversi dalla misura** — `backend/app/config.py:22` (870 B/riga) contro `docs/backend/api.md:729-746` (845 B/riga). Fix: allineare.
+- **Citazione «brief B9» inesistente** — `backend/app/config.py:83`: il brief elenca B1-B8, il proxy è la B5. Fix: correggere la citazione.
+- **Repository senza chiamanti** — `backend/app/repositories/showing_repo.py:60`: `list_by_date_range` e `list_by_date` non hanno chiamanti di produzione. Fix: rimuoverli col test che li copre.
+- **Esempi mancanti per tre parametri** — `docs/backend/api.md:200-204`, `473-476`: `region`, `cinema_slug`, `offset` senza esempio di risposta. Fix: un esempio per ciascuno.
+- **Contraddizione sul DNS rebinding** — `docs/briefs/v1-backend-nazionale/plan-brief.md:51` promette «nessuna richiesta verso IP privati» mentre `backend/app/services/poster_proxy.py:12` dichiara il limite noto. Fix: allineare il brief o fissare il transport all'IP validato.
+- **Refuso nel messaggio di migrazione** — `backend/app/maintenance/migrate_cinema_province.py:54`: segnalato dal referto, non riproducibile (il messaggio nomina già `province`). Da rileggere prima di correggere.

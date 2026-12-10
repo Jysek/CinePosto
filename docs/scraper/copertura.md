@@ -1,23 +1,27 @@
 # Registro nazionale delle sale cinematografiche
 
-> Verificato su `main` (`75ae0e2`) il `2026-12-09`. Dato versionato:
+> Verificato su `main` (`1254f1f`) il `2026-12-09`. Dato versionato:
 > `scraper/data/cinemas_master.json`. Le 26 sale dell'Umbria restano la base manuale con gli
-> stessi slug; il resto del registro è classificato con uno stato esplicito. Questo ciclo non
-> scrape nessun sito di cinema: costruisce solo l'elenco.
+> stessi slug; altre 4 sale sono coperte da connettori di piattaforma verificati dal censimento
+> del `2026-12-09`; il resto del registro è classificato con uno stato esplicito. Il censimento
+> ha letto una home per 50 sale, nessuna run completa sui siti.
 
 ## A cosa serve
 
 Il registro è un file dati versionato, non un dizionario Python. Ogni voce ha `slug`, `name`,
 `city`, `province`, `region`, `lat`, `lon`, `status` e `source`; i campi opzionali sono
 `address`, `website`, `phone`, `chain`, `mic_id`, `osm_id`, `verified_at` e `note`. La chiave
-`slug` è stabile: le 26 sale già coperte la mantengono identica a `CINEMA_LOCATIONS`.
+`slug` è stabile: le 26 sale manuali la mantengono identica a `CINEMA_LOCATIONS`; le 4 sale di
+piattaforma usano lo slug del registro, che è anche la chiave del connettore.
 `mic_id` è un identificativo sintetico e stabile (hash dei campi MiC), non un codice
 ministeriale: il PDF non ne espone uno.
 
 Gli stati sono quattro: `covered` (connettore e run live), `pending` (sala nel registro, in
 attesa di connettore), `excluded` (sala chiusa, con nota) e `seasonal` (arena o drive-in
 all'aperto, fuori perimetro per la regola stagionale). Le fonti sono `manual` (le 26 sale),
-`mic` (anagrafica MiC + coordinate OSM) e `osm` (solo OpenStreetMap).
+`mic` (anagrafica MiC + coordinate OSM) e `osm` (solo OpenStreetMap). La copertura di una sala
+di piattaforma è dichiarata in `scraper/scraper/tools/registry_data.py` → `PLATFORM_COVERED`:
+la fonte anagrafica resta MiC/OSM, cambia solo lo stato.
 
 ## Fonti
 
@@ -51,9 +55,13 @@ serve solo a normalizzare comune, provincia e CAP di MiC e OSM: le sale vengono 
 4. **Deduplica**: stesso nome normalizzato, stesso comune e distanza inferiore a 150 m. I casi
    dubbi restano `pending` con una nota.
 5. **Verifica**: `python -m scraper.tools.ingest_cinemas --check` controlla schema, 20 regioni,
-   26 coperte, coordinate, slug, id, distanze, città dentro la regione e `osm_id` MiC nella
+   30 coperte, coordinate, slug, id, distanze, città dentro la regione e `osm_id` MiC nella
    stessa città; rifiuta un registro sotto le 800 sale. Le verifiche manuali, come il Pavone
    chiuso, stanno in `ENTRY_OVERRIDES` con la data.
+6. **Piattaforme**: le sale lette da un connettore di piattaforma verificato dal censimento
+   sono promosse a `covered` da `PLATFORM_COVERED`, con `verified_at` e una nota che cita il
+   connettore. Il reingest non le perde: se lo slug manca o lo stato non torna, `--check`
+   esce 1.
 
 ## Numeri veri
 
@@ -61,9 +69,9 @@ serve solo a normalizzare comune, provincia e CAP di MiC e OSM: le sale vengono 
 |---|---:|---:|---:|---:|---:|
 | Valle d'Aosta | 1 | 0 | 1 | 0 | 0 |
 | Piemonte | 61 | 0 | 61 | 0 | 0 |
-| Lombardia | 140 | 0 | 137 | 2 | 1 |
+| Lombardia | 140 | 2 | 135 | 2 | 1 |
 | Trentino-Alto Adige | 9 | 0 | 9 | 0 | 0 |
-| Veneto | 68 | 0 | 67 | 1 | 0 |
+| Veneto | 68 | 1 | 66 | 1 | 0 |
 | Friuli-Venezia Giulia | 13 | 0 | 13 | 0 | 0 |
 | Liguria | 33 | 0 | 32 | 0 | 1 |
 | Emilia-Romagna | 100 | 0 | 97 | 0 | 3 |
@@ -78,8 +86,8 @@ serve solo a normalizzare comune, provincia e CAP di MiC e OSM: le sale vengono 
 | Basilicata | 7 | 0 | 6 | 1 | 0 |
 | Calabria | 14 | 0 | 14 | 0 | 0 |
 | Sicilia | 40 | 0 | 39 | 0 | 1 |
-| Sardegna | 8 | 0 | 8 | 0 | 0 |
-| **Italia** | **849** | **26** | **796** | **8** | **19** |
+| Sardegna | 8 | 1 | 7 | 0 | 0 |
+| **Italia** | **849** | **30** | **792** | **8** | **19** |
 
 I numeri sono quelli del JSON, non stime. `--check` confronta i conteggi e la tabella per
 regione con le voci, quindi una modifica a mano che li lascia disallineati fa fallire il gate.
@@ -95,7 +103,9 @@ elementi OSM senza un'ancora entro 3 km/15 km restano nel percorso deferred. La 
 accettazione è 800 sale (decisione del `2026-12-09`); l'obiettivo 1.000+ richiede una fonte
 di geocoding dei comuni, in un ciclo successivo.
 
-## Le 26 sale coperte
+## Le 30 sale coperte
+
+### Le 26 sale manuali dell'Umbria
 
 | # | Slug | Sala | Comune | Provincia | OSM |
 |---|---|---|---|---|---|
@@ -130,6 +140,24 @@ Tutte e 26 sono in Umbria, hanno `status: covered` e `source: manual`. Lo slug �
 stabile già usata da database, API e documentazione; il test di regressione confronta nome,
 città e coordinate a meno di 50 metri da `CINEMA_LOCATIONS`. Il dettaglio della ricognizione
 umbra, con le esclusioni e le arene, resta in appendice.
+
+### Le 4 sale di piattaforma
+
+Verificate dal censimento del `2026-12-09` e coperte dal connettore Creaweb/Webtic. La fonte
+anagrafica resta quella del registro (`osm` o `mic`); il connettore e la fixture sono la prova
+della copertura.
+
+| Slug | Sala | Comune | Regione | Connettore | Verificata |
+|---|---|---|---|---|---|
+| `cinema-moretto-brescia` | Cinema Moretto | Brescia | Lombardia | `RegnoDelCinemaConnector` | 2026-12-09 |
+| `multisala-oz-brescia` | Multisala Oz | Brescia | Lombardia | `RegnoDelCinemaConnector` | 2026-12-09 |
+| `notorious-cinemas-cagliari-cagliari` | Notorious Cinemas Cagliari | Cagliari | Sardegna | `NotoriousCinemasConnector` | 2026-12-09 |
+| `notorious-cinemas-rovigo-rovigo` | Notorious Cinemas - Rovigo | Rovigo | Veneto | `NotoriousCinemasConnector` | 2026-12-09 |
+
+Le altre sale della stessa piattaforma restano `pending`: lo schema di URL è identico, ma senza
+una fixture non si dichiara coperta una sala. I dettagli e i limiti stanno in
+[piattaforme.md](piattaforme.md) e nelle schede
+[regnodelcinema.md](connettori/regnodelcinema.md) e [notorious.md](connettori/notorious.md).
 
 ## Da verificare
 
@@ -182,7 +210,7 @@ giorni prima dell'apertura della stagione e si chiude a settembre.
 
 # Umbria — dettaglio della ricognizione 2026-12-01
 
-> Questa parte è il verbale della ricognizione umbra che ha portato alle 26 sale coperte.
+> Questa parte è il verbale della ricognizione umbra che ha portato alle 26 sale umbre coperte.
 > Resta come prova delle esclusioni e delle arene; il registro nazionale sopra è la fonte di
 > verità per le sale e i conteggi.
 
@@ -392,7 +420,7 @@ Toscana) e non entrano nella tabella.
 - La voce OSM «Cinema Corso» di Orvieto è la **Multisala Corso** (riga 21 del registro).
 - **Nessun candidato nuovo** e nessun elemento resta «da verificare». La presenza in OSM non
   prova che una sala sia attiva: Pavone, Eden e Cascia sono taggate ma chiuse o non attive.
-- Nota di conteggio: il [`plan-brief.md`](../../briefs/copertura-verifica-osm/plan-brief.md)
+- Nota di conteggio: il [`plan-brief.md`](../../briefs/_archivio/copertura-verifica-osm/plan-brief.md)
   parla di «24 elementi umbri»; sono i **24 cinema**, il venticinquesimo elemento è l'arena
   `open_air`.
 

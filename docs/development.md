@@ -1,7 +1,11 @@
 # Guida allo sviluppo
 
-> Verificato su `8c2971b` (`2026-12-05`): canarino live (`make canary`) e conteggi allineati
-> (114 backend, 555 scraper, 32 test app).
+> Verificato su `a9a0425` (`2026-12-10`): migrazioni nel lifespan, proxy fidati per il rate limit,
+> budget dedicato e cache con tetto per le locandine; conteggi allineati (254 backend, 728
+> scraper, 75 test app).
+> Precedente: `1254f1f` (`2026-12-09`): registro a 30 coperte e conteggi allineati.
+> Precedente: `8c2971b` (`2026-12-05`): canarino live e conteggi allineati (114 backend, 555
+> scraper, 32 test app).
 > Precedente: `a7878fc` (`2026-12-05`): conteggi allineati (114 backend, 471 scraper di
 > cui 1 `xfail`, 32 test app).
 > Precedente: `8d8323a` (`2026-12-02`): conteggi allineati (114 backend, 471 scraper di
@@ -171,7 +175,7 @@ Swagger UI: `http://localhost:8000/docs`.
 ### Test
 
 ```bash
-python -m pytest tests/ -q       # 133 test (~2s)
+python -m pytest tests/ -q       # 254 test
 python -m pytest tests/ -v       # verbose
 ```
 
@@ -199,6 +203,12 @@ Setup dei test:
 | `SEED_ARCHIVE_ENABLED` | `true` | Il seed archivia i residui non più nei JSON (`removed_at`), mai cancellati. `false` = solo upsert |
 | `SEED_ARCHIVE_MIN_RATIO` | `0.5` | Guardia anti-fonte-rotta: sotto questo ratio importati/già nel DB l'archiviazione per quel cinema si salta |
 | `ADMIN_TOKEN` | *(auto-generato)* | Se vuoto o `"change-me-before-deploy"`, il backend genera un token random e lo stampa una volta al boot |
+| `TRUSTED_PROXIES` | *(vuoto)* | CSV di IP/CIDR dei proxy nostri. Solo se il peer diretto è in elenco il rate limit legge `X-Forwarded-For` (ultimo hop non fidato) o l'header indicato da `CLIENT_IP_HEADER`; vuoto = nessuno fidato, vale il peer diretto. In produzione: `172.16.0.0/12` dietro Caddy (rete bridge Docker) e `172.16.0.0/12` su Fly (il proxy raggiunge la VM su IPv4 privato, non sulla rete 6PN) |
+| `CLIENT_IP_HEADER` | *(vuoto)* | Header in cui il proxy di deployment scrive l'IP del client, letto **solo** se il peer diretto è in `TRUSTED_PROXIES`; vuoto = mai letto, si usa `X-Forwarded-For`. Su Fly vale `fly-client-ip`: lì il proxy sovrascrive `Fly-Client-IP`, mentre l'ultimo `X-Forwarded-For` è l'IP pubblico dell'app (condiviso). Header assente o non un IP → si torna allo scan di `X-Forwarded-For` |
+| `POSTER_RATE_LIMIT_REQUESTS` | `60` | Budget del proxy locandine: richieste/minuto per IP nella stessa finestra del rate limit. Separato dalle 120 delle API, così una pagina con 20 poster non consuma il budget dei dati |
+| `POSTER_CACHE_MAX_BYTES` | `67108864` (64 MB) | Tetto della cache su disco delle locandine: prima di scrivere si cancellano i file più vecchi (mtime); un file singolo oltre il tetto non viene salvato |
+| `POSTER_ALLOWED_HOSTS` | *(vuoto)* | CSV di host extra ammessi dal proxy locandine, oltre a quelli dei `poster_url` nel DB. Opzionale; vuoto = solo host del DB |
+| `POSTER_CACHE_DIR` | *(derivata dal DB)* | Cartella della cache locandine. Opzionale; se assente è `poster_cache` accanto al file SQLite (`/data/poster_cache` in Docker, `backend/data/poster_cache` in dev) |
 
 ---
 
@@ -218,7 +228,7 @@ EXPO_PUBLIC_API_BASE="http://<IP-LAN>:8000/api/v1" npx expo start
 - **Web**: apri `http://localhost:8081` (o premi `w`).
 - **Telefono**: Expo Go → scansiona il QR (telefono e backend sulla stessa Wi-Fi).
 - **Build web statica**: `npx expo export --platform web` → `dist/`.
-- **Test dei componenti**: `npm test` (Jest + React Native Testing Library) — 32 test su
+- **Test dei componenti**: `npm test` (Jest + React Native Testing Library) - 75 test su
   griglia, ricerca, `CinemaBadge`, `CinemaFilterSheet` e HTML della mappa.
 - **Smoke E2E**: `npx expo export --platform web` e poi `npx playwright test` — 12 test
   sull'export web (project `mobile` 390×844 e `desktop` 1280×800). La prima volta serve

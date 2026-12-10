@@ -122,6 +122,19 @@ def test_every_output_declares_run_timestamp_with_explicit_offset():
         )
 
 
+def test_cinemas_to_json_emits_province_when_present():
+    """La provincia fa parte del contratto: si emette quando la voce la porta."""
+    payload = cinemas_to_json(
+        {
+            "cinema-a": {"name": "Cinema A", "province": "Perugia"},
+            "cinema-b": {"name": "Cinema B"},
+        }
+    )
+
+    assert payload["cinemas"][0]["province"] == "Perugia"
+    assert "province" not in payload["cinemas"][1]
+
+
 def test_cinema_error_to_dict():
     e = CinemaError(
         cinema="Test",

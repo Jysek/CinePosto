@@ -20,6 +20,13 @@ primary_region = "fra"
   ENV = "production"
   # Aggiornare quando si aggancia un dominio personalizzato.
   CORS_ORIGINS = '["https://cineposto.fly.dev"]'
+  # Il proxy di Fly raggiunge la VM su IPv4 privato (es. peer 172.16.26.18), non sulla
+  # rete 6PN: è l'unico peer fidato.
+  TRUSTED_PROXIES = "172.16.0.0/12"
+  # L'ultimo X-Forwarded-For su Fly è l'IP pubblico dell'app, condiviso da tutti gli
+  # utenti: il client IP arriva dall'header che il proxy sovrascrive e il client non
+  # può scegliere.
+  CLIENT_IP_HEADER = "fly-client-ip"
 
 [[mounts]]
   source = "cineposto_data"

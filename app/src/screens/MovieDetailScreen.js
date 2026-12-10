@@ -1,5 +1,5 @@
-// Schermata dettaglio film: poster, metadati, trama, link al trailer e orari
-// raggruppati per cinema nella data scelta.
+// Schermata dettaglio film: poster, metadati, trama, link al trailer, orari
+// raggruppati per cinema nella data scelta, condivisione e file .ics.
 import React, { useEffect, useState, useMemo } from 'react';
 import {
   View,
@@ -21,6 +21,10 @@ import Colors from '../constants/colors';
 import { cinemaColor } from '../constants/cinemas';
 import { getToday, getNext7Days, formatShortDate, isToday } from '../utils/dates';
 import { getFilmById } from '../api/api';
+import { useCity } from '../context/CityContext';
+import { hasScope, scopeLabel } from '../utils/cities';
+import { shareFilm } from '../utils/share';
+import { buildIcs, downloadIcsWeb, icsFileName, shareIcsFile } from '../utils/ics';
 
 const HEADER_HEIGHT = 300;
 
@@ -40,7 +44,10 @@ const HEIGHT_TOLERANCE_PX = 1;
 const WEB_BLUR = Platform.OS === 'web' ? { filter: 'blur(22px)' } : null;
 
 export default function MovieDetailScreen({ route, navigation }) {
-  const { id, date } = route.params;
+  // Un deep link senza id è un caso previsto: si mostra il messaggio, non si
+  // manda in crash la schermata su `route.params`.
+  const { id, date } = route.params ?? {};
+  const { scope } = useCity();
   const [film, setFilm] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedDate, setSelectedDate] = useState(date || getToday);
@@ -50,6 +57,9 @@ export default function MovieDetailScreen({ route, navigation }) {
   const [synopsisOverflows, setSynopsisOverflows] = useState(false);
   // Orari di questo film, ognuno con il proprio `cinema` (per raggrupparli).
   const [showings, setShowings] = useState([]);
+  // Esito di condivisione e calendario: messaggio comprensibile, mai stack trace.
+  const [shareFeedback, setShareFeedback] = useState(null);
+  const [calendarFeedback, setCalendarFeedback] = useState(null);
 
   useEffect(() => {
     const load = async () => {
@@ -61,11 +71,19 @@ export default function MovieDetailScreen({ route, navigation }) {
         const data = await getFilmById(id);
         setFilm(data);
 
+        // Contesto città (A7): si mostrano le sale della città o regione
+        // scelta, non quelle a 800 km. Senza città si mostra tutto.
+        const inScope = (data.showings || []).filter((s) => {
+          if (!hasScope(scope)) return true;
+          if (scope.city) return s.cinema?.city === scope.city;
+          return s.cinema?.region === scope.region;
+        });
+
         // Il backend restituisce gli spettacoli da oggi in poi, anche oltre i
         // 7 giorni: li si riporta alla finestra del selettore date, altrimenti
         // una data fuori finestra risulterebbe selezionata senza tab attivo.
         const week = new Set(getNext7Days());
-        const inWeek = (data.showings || []).filter((s) => week.has(s.date));
+        const inWeek = inScope.filter((s) => week.has(s.date));
         setShowings(inWeek);
         // Molti film sono programmati in un solo giorno: se la data d'ingresso
         // non ha spettacoli per questo film, salta alla prima data utile.
@@ -78,7 +96,7 @@ export default function MovieDetailScreen({ route, navigation }) {
       }
     };
     load();
-  }, [id]);
+  }, [id, scope.city, scope.region]);
 
   // Raggruppa gli spettacoli del giorno selezionato per cinema, ordinati per
   // nome (i cinema arrivano dall'API, non c'è più un ordine fisso hardcoded).
@@ -92,6 +110,7 @@ export default function MovieDetailScreen({ route, navigation }) {
           groups[slug] = {
             slug,
             name: show.cinema?.name || slug,
+            address: show.cinema?.address || null,
             buy_url: show.buy_url,
             // Forma pubblicata dalla sala, assente quando coincide col canonico.
             displayTitle: null,
@@ -147,6 +166,45 @@ export default function MovieDetailScreen({ route, navigation }) {
   const posterUrl = film.poster_url || null;
   const genres = film.genres?.split(',').map((g) => g.trim()).join(' · ') || '';
 
+  const handleShare = async () => {
+    try {
+      const result = await shareFilm(film);
+      setShareFeedback(result.copied ? 'Link copiato negli appunti.' : null);
+    } catch (error) {
+      console.warn('Condivisione non riuscita:', error.message);
+      setShareFeedback('Condivisione non disponibile su questo dispositivo.');
+    }
+  };
+
+  // "Aggiungi al calendario" per un gruppo cinema: evento sul primo orario
+  // del giorno scelto. Web = download del file; telefono = foglio di
+  // condivisione, così il calendario di sistema importa l'evento.
+  const handleAddToCalendar = async (group) => {
+    const entry = group.entries[0];
+    if (!entry) return;
+    const cinema = { slug: group.slug, name: group.name, address: group.address };
+    try {
+      const content = buildIcs({
+        film,
+        cinema,
+        date: selectedDate,
+        time: entry.time,
+      });
+      const fileName = icsFileName(film, cinema, selectedDate);
+      if (Platform.OS === 'web') {
+        downloadIcsWeb(content, fileName);
+      } else {
+        await shareIcsFile(content, fileName);
+      }
+      setCalendarFeedback(
+        `${film.title} · ${group.name} · ${isToday(selectedDate) ? 'oggi' : formatShortDate(selectedDate)} ore ${entry.time}`
+      );
+    } catch (error) {
+      console.warn('Calendario non preparato:', error.message);
+      setCalendarFeedback('Non riesco a preparare il file del calendario.');
+    }
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
@@ -199,6 +257,26 @@ export default function MovieDetailScreen({ route, navigation }) {
                 <Text style={styles.year}>{film.year}</Text>
               )}
             </View>
+          </View>
+
+          {/* Condivisione: link web assoluto, foglio di sistema o appunti */}
+          <View style={styles.section}>
+            <TouchableOpacity
+              testID="share-film"
+              style={styles.shareButton}
+              onPress={handleShare}
+              accessibilityRole="button"
+              accessibilityLabel="Condividi questo film"
+              activeOpacity={0.7}
+            >
+              <Ionicons name="share-social-outline" size={18} color={Colors.white} />
+              <Text style={styles.shareButtonText}>Condividi</Text>
+            </TouchableOpacity>
+            {shareFeedback && (
+              <Text style={styles.feedback} testID="share-feedback">
+                {shareFeedback}
+              </Text>
+            )}
           </View>
 
           {/* Trama */}
@@ -258,6 +336,14 @@ export default function MovieDetailScreen({ route, navigation }) {
           {/* Date selector */}
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Orari per data</Text>
+            {/* Contesto A7/D3: la città o regione si legge sempre accanto agli
+                orari, anche quando la data scelta non ha spettacoli. */}
+            {hasScope(scope) && (
+              <View style={styles.scopeRow} testID="movie-scope-label">
+                <Ionicons name="location-outline" size={14} color={Colors.primary} />
+                <Text style={styles.scopeText}>Orari a {scopeLabel(scope)}</Text>
+              </View>
+            )}
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.dateScroll}>
               {dates.map((date) => (
                 <TouchableOpacity
@@ -334,15 +420,35 @@ export default function MovieDetailScreen({ route, navigation }) {
                       <Text style={styles.linkText}>Vai al sito →</Text>
                     </TouchableOpacity>
                   )}
+                  {/* Evento per il primo orario di questa sala nella data scelta */}
+                  <TouchableOpacity
+                    testID={`calendar-add-${group.slug}`}
+                    style={styles.calendarButton}
+                    onPress={() => handleAddToCalendar(group)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Aggiungi al calendario ${group.name}`}
+                    activeOpacity={0.7}
+                  >
+                    <Ionicons name="calendar-outline" size={16} color={Colors.primary} />
+                    <Text style={styles.calendarButtonText}>Aggiungi al calendario</Text>
+                  </TouchableOpacity>
                 </View>
               ))}
             </View>
           ) : (
             <View style={styles.section}>
               <Text style={styles.emptyText}>
-                Nessun orario disponibile per {isToday(selectedDate) ? 'oggi' : formatShortDate(selectedDate)}
+                {hasScope(scope)
+                  ? `Nessuna sala a ${scope.city || scope.region} per questo film, in questa data.`
+                  : `Nessun orario disponibile per ${isToday(selectedDate) ? 'oggi' : formatShortDate(selectedDate)}`}
               </Text>
             </View>
+          )}
+
+          {calendarFeedback && (
+            <Text style={styles.feedback} testID="calendar-feedback">
+              {calendarFeedback}
+            </Text>
           )}
         </View>
       </ScrollView>
@@ -456,6 +562,18 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 10,
+  },
+  scopeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: -4,
+    marginBottom: 10,
+  },
+  scopeText: {
+    color: Colors.primary,
+    fontSize: 13,
+    fontWeight: '600',
   },
   overview: {
     color: Colors.lightGray,
@@ -585,5 +703,39 @@ const styles = StyleSheet.create({
     color: Colors.white,
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  shareButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.surface,
+    borderWidth: 1,
+    borderColor: Colors.card,
+    borderRadius: 10,
+    paddingVertical: 12,
+    gap: 8,
+  },
+  shareButtonText: {
+    color: Colors.white,
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  calendarButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 8,
+    minHeight: 36,
+  },
+  calendarButtonText: {
+    color: Colors.primary,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  feedback: {
+    color: Colors.lightGray,
+    fontSize: 13,
+    marginTop: 8,
+    textAlign: 'center',
   },
 });

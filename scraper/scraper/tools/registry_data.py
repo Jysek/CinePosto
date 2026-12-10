@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import unicodedata
 
-from scraper.config import BASE_DIR, CINEMA_LOCATIONS
+from scraper.config import BASE_DIR, MANUAL_CINEMA_LOCATIONS
 
 DATA_DIR = BASE_DIR / "data"
 RAW_DIR = DATA_DIR / "raw"
@@ -44,9 +44,30 @@ ENTRY_OVERRIDES = {
         "note": "attività cinematografica cessata (verifica 2026-12-01); la presenza in OSM non prova che sia attivo",
     },
 }
+# Sale coperte da un connettore di piattaforma, verificate dal censimento del
+# 2026-12-09: il registro le promuove a "covered" senza toccare la fonte
+# anagrafica (OSM/MiC), che resta quella del dato.
+PLATFORM_COVERED: dict[str, dict] = {
+    "cinema-moretto-brescia": {
+        "connector": "RegnoDelCinemaConnector",
+        "verified_at": "2026-12-09",
+    },
+    "multisala-oz-brescia": {
+        "connector": "RegnoDelCinemaConnector",
+        "verified_at": "2026-12-09",
+    },
+    "notorious-cinemas-cagliari-cagliari": {
+        "connector": "NotoriousCinemasConnector",
+        "verified_at": "2026-12-09",
+    },
+    "notorious-cinemas-rovigo-rovigo": {
+        "connector": "NotoriousCinemasConnector",
+        "verified_at": "2026-12-09",
+    },
+}
 REQUIRED_FIELDS = ("slug", "name", "city", "province", "region", "lat", "lon", "status", "source")
 MIN_REGISTRY_SIZE = 800
-COVERED_COUNT = 26
+COVERED_COUNT = len(MANUAL_CINEMA_LOCATIONS) + len(PLATFORM_COVERED)
 MAX_DISTANCE_SAME_NAME_M = 150
 MAX_DISTANCE_MANUAL_OSM_M = 250
 MAX_INFERENCE_CITY_M = 3000
@@ -444,7 +465,7 @@ def city_regions(comuni: dict, city: str) -> set[str]:
 def load_manual() -> list[dict]:
     """Le 26 sale già coperte: slug e coordinate restano quelli di config.py."""
     records = []
-    for slug, info in CINEMA_LOCATIONS.items():
+    for slug, info in MANUAL_CINEMA_LOCATIONS.items():
         city = info["city"]
         province = PROVINCE_BY_CITY.get(normalize_text(city), "")
         records.append(
@@ -467,8 +488,17 @@ def load_manual() -> list[dict]:
 
 
 def _chain_from_name(name: str) -> str | None:
-    normalized = normalize_text(name)
+    """Catena dichiarata dal nome, solo su parole intere.
+
+    Il confronto per sottostringa marcava «Cityplex Politeama Lucioli» come UCI
+    (l-UCI-oli) e avrebbe mandato la sala al connettore sbagliato nei filtri per
+    catena: qui il nome è già normalizzato in token e la keyword deve combaciare
+    con una sequenza intera di token.
+    """
+    tokens = normalize_text(name).split()
     for keyword, chain in CHAIN_KEYWORDS.items():
-        if keyword in normalized:
+        keyword_tokens = keyword.split()
+        width = len(keyword_tokens)
+        if any(tokens[index : index + width] == keyword_tokens for index in range(len(tokens) - width + 1)):
             return chain
     return None

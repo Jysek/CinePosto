@@ -799,3 +799,114 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   `react-native-screens` 4.31.0. Il job `App (Expo web)` era rosso sul solo controllo
   versioni; test Jest (71), export web e `expo-doctor` 20/20 verdi da `npm ci` pulito.
   Commit `chore(app)` dedicato; CI ufficiale da verificare sul push.
+
+- **2026-12-09** — ciclo `v1-scraper-nazionale` (passi 1-14). Nuovo
+  `scraper/scraper/registry.py`: legge `cinemas_master.json`, espone `covered_cinemas()` e
+  `connectors_for(region|chain)`, e tiene l'unica tabella slug → factory; `main.py` non ha più
+  la lista dei 26 connettori. `CINEMA_LOCATIONS` deriva dal registro con
+  `MANUAL_CINEMA_LOCATIONS` come fallback (26 valori identici). CLI `--list`, `--only-region`,
+  `--only-chain`, `--budget-seconds`; ogni sala scrive un checkpoint in `output/.run/` e una run
+  interrotta riprende dalle mancanti (`run_state.py`); una run fermata dal budget esce 0 senza
+  toccare i quattro JSON finali. Rate limit condiviso di 1 req/s per host (`HostRateLimiter`),
+  The Space e UCI parametrizzati per sala. Censimento una tantum di 50 home a 1 req/s con UA del
+  progetto: 0 `403`, 4 `404` registrati, 5 piattaforme candidate; due connettori Creaweb/Webtic
+  nuovi (Regno del Cinema e Notorious) con fixture e test. Registro a **30 coperte** (26 manuali
+  + 4 di piattaforma: Moretto, Oz, Cagliari, Rovigo), canarino offline a 30 voci (28 con
+  conteggio), `--check` verde. `make canary` non eseguito (live, non autorizzato) e nessuna run
+  completa `make scrape`. Gate: ruff check/format, 689 test scraper, `ingest_cinemas --check`;
+  equivalenti locali di `make lint`/`make test-scraper` perché Docker non è disponibile nella
+  sessione. Aggiornati `docs/scraper/architecture.md`, `copertura.md`, `piattaforme.md`, le
+  schede dei due connettori, `docs/index.md`, i conteggi di `AGENTS.md`/README/development e
+  `docs/problemi-aperti.md` (tre P2 nuovi).
+
+- **2026-12-09** — ciclo `fix-scraper-nazionale-20261209`: applicati i quattro finding P0/P1
+  della review `v1-scraper-nazionale` (`docs/reviews/v1-scraper-nazionale-20261209.md`). Le run
+  filtrate (`--only-region`/`--only-chain`) non scrivono più i quattro JSON finali: finiscono in
+  `output/.run/partial/`, lo stato resta `complete=false` con `reason: "partial"` ed escono 1;
+  una selezione vuota esce 1 prima di creare qualsiasi file. Il retry dei connettori falliti non
+  supera più il budget residuo (niente attesa fissa di 300s con `--budget-seconds`). Il venue
+  lookup di The Space passa da `retry_request` (rate limit per host). Aggiunti i test offline di
+  `fetch_sample` (200/403/errore di rete, User-Agent, pacing) e i test P0/budget a orologio finto.
+  I P2 della review restano aperti. Gate: pytest scraper, ruff check/format, `make
+  check-console` verdi; Docker non disponibile, fallback locale documentato in `AGENTS.md`.
+  Aggiornato `docs/scraper/architecture.md`.
+
+- **2026-12-10** — ciclo `v1-backend-nazionale` (passi 1-12), branch `feat/backend-nazionale`. Il
+  contratto dei cinema acquisisce `province`: da `cinemas.json` a `cinemas.province` e a
+  `CinemaOut`; run del `2026-12-10` committata con 30 sale, 59 film attivi e 1040 spettacoli nella
+  finestra 10-17 dicembre; migrazioni idempotenti `migrate_cinema_province.py` e
+  `migrate_indexes.py`. Filtri `region`/`province`/`q` su `/cinema` e
+  `city`/`region`/`cinema_slug` su `/showings`, limiti (500 showings, 200 cinema) con
+  `X-Total-Count`, indici su regione/città/provincia e `showings(date, cinema_slug)`. ETag
+  debole più `Cache-Control` 60/300 e `304`; rate limit 120/min/IP con `429` e `Retry-After`
+  (esenti `/health`, `/api/v1/img/*` e `OPTIONS`); proxy `GET /api/v1/img/poster` con allowlist
+  dal DB più `POSTER_ALLOWED_HOSTS`, nessun redirect, blocco degli IP non pubblici, timeout
+  totale 5 s, tetto 5 MB, cache sha256 immutabile. Misura: Perugia 197 righe/174 KB, Brescia
+  191/141 KB, Cagliari 106/84 KB, Rovigo 97/76 KB, dump globale default 500/1040 righe per
+  412 KB; Roma e Milano hanno 0 sale coperte (tutte `pending`), P2 in `problemi-aperti.md` e
+  tetto B3 da rimisurare. Gate: `make lint` e `make test` (226) verdi; `make test-scraper`
+  (728) eseguito una sola volta al passo 1; `make deploy-test` N/A (`deploy/` non toccato);
+  nessun `.db` né cache committato. Aggiornati `docs/backend/api.md` (esempi veri),
+  `docs/backend/architecture.md`, `docs/backend/schema-mapping.md`, `docs/development.md`,
+  `docs/scraper/architecture.md` e i conteggi in AGENTS/README/panoramica.
+
+- **2026-12-10** — ciclo `fix-p0p1-backend-nazionale`: chiusi i 2 P0 e i 5 P1 del review
+  `v1-backend-nazionale`. Le migrazioni idempotenti (`cinemas.province`, indici) girano nel
+  lifespan prima di `create_all`, così un DB di produzione già esistente è aggiornato al primo
+  avvio e non solo al seed. La chiave del rate limit è il peer diretto, oppure — solo se il
+  peer è in `TRUSTED_PROXIES` (default vuoto) — l'ultimo hop non fidato di `X-Forwarded-For`
+  dietro Caddy (`172.16.0.0/12`) o `Fly-Client-IP` (`CLIENT_IP_HEADER`) su Fly, dove il proxy
+  raggiunge la VM su IPv4 privato e l'ultimo `X-Forwarded-For` è l'IP pubblico dell'app. Le
+  locandine hanno un budget proprio di 60/min per IP, separato dalle 120 delle API. Il
+  proxy locandine calcola il nome di cache sull'URL senza `#fragment`, tiene la cache sotto 64 MB
+  con eviction per mtime e include la risoluzione DNS nel timeout complessivo. L'app pagina da
+  sola gli spettacoli oltre la prima pagina. Conteggi: 254 test backend, 75 test app, 728 scraper.
+  Aggiornati `docs/backend/architecture.md`, `docs/backend/api.md`, `docs/development.md` e
+  `docs/deploy.md`.
+
+- **2026-12-10** — ciclo `v1-app-nazionale` (passi 1-12), branch `feat/app-nazionale` creato
+  sopra `feat/backend-nazionale` perché il brief dichiara quella dipendenza. Modalità `single`:
+  manca la condizione «nessuna lane dipende dal codice di un'altra» (lane-mappa usa
+  `CityContext`, lane-azioni i preferiti in `api.js`, lane-test copre tutto) e `api.js`/`LocationTab.js`
+  restano contesi; i blocchi sono stati eseguiti in sequenza con gate a ogni confine. Aggiunti
+  `expo-location`, `expo-file-system`, `expo-sharing` (solo con `npx expo install`, permesso
+  motivato in `app.json`). `CityContext` tiene città/regione in `@cineposto_city`, legge il
+  catalogo cinema una volta (`getCinemas` ora pagina con `X-Total-Count`, prima si fermava a 200
+  sale), risolve la città più vicina sul dispositivo e non richiede la posizione più di una volta
+  (`@cineposto_location_asked`); il tentativo di posizione ha un timeout di 10 s, così un prompt
+  ignorato non blocca l'avvio. Senza città la home mostra un invito esplicito e non chiede
+  spettacoli; con la città le richieste portano solo `city` o `region`. `CityPickerSheet` elenca
+  le città per regione con ricerca senza accenti e «Tutta la regione». Preferiti **cinema** in
+  `@cineposto_favorite_cinemas` con stella e filtro su mappa ed elenco. Condivisione con link
+  assoluto `https://cineposto.fly.dev/film/{id}` (foglio di sistema, Web Share, altrimenti
+  appunti) e `.ics` reale (escape RFC 5545, righe piegate, evento a cavallo di mezzanotte).
+  Deep link `/film/:id`, `/cinema/:slug`, `/oggi/:date`, `/legal/:section`; un film inesistente
+  mostra «Film non trovato». Mappa centrata sullo scope (zoom 11 città, 8 regione) e clustering
+  nativo MapLibre sopra le 60 sale. Cambiare città azzera il filtro cinema della Home (con un
+  test Playwright visto rosso prima del fix: la chip mostrava lo slug della sala di prima e la
+  griglia restava vuota). Numeri: 147 test app (erano 75) e 38 smoke Playwright (37
+  eseguiti + 1 skip previsto). Gate: `npm test`, `expo export --platform web`, `playwright test`
+  ed `expo-doctor` (20/20) verdi; nessun `dist`, `test-results`, `.expo` o `node_modules`
+  committato. Aggiornato `docs/app/overview.md`. Limiti dichiarati: il foglio di condivisione
+  nativo del `.ics` non è provato su un telefono fisico (verificato per contenuto e con download
+  reale in Playwright); la Cerca resta sul catalogo nazionale e il dettaglio che apre è filtrato
+  dal contesto; sopra 60 sale la mappa usa punti aggregati e non i loghi.
+
+- **2026-12-10** — ciclo `fix-app-nazionale-20261210`: chiusi i tre finding P0/P1 della review
+  `v1-app-nazionale-2026-12-10.md`. Privacy 1.1 (in vigore dal 10 dicembre 2026): dichiara la
+  posizione letta sul dispositivo e mai inviata, città e preferiti in memoria locale, e il solo
+  nome di città/regione inviato all'API; il test legale asserisce le voci in `legal.js` e nella
+  copia d'archivio, e le copie `docs/legal/` sono allineate (note 1.1, termini 1.0). `CityContext`
+  non sovrascrive più una scelta manuale fatta mentre la posizione è in corso: un contatore delle
+  scelte manuali viene confrontato prima di salvare, e `locate()` esplicita continua a funzionare.
+  Il dettaglio film mostra «Orari a <città>» sotto «Orari per data», anche su una data senza
+  spettacoli. Numeri: 149 test app (19 suite) e 38 smoke Playwright (37 eseguiti + 1 skip
+  previsto). Gate: `npm test`, `expo export --platform web`, `expo-doctor` (20/20) e
+  `playwright test` verdi. Aggiornati `docs/app/overview.md`, `docs/legal/` e questo diario. I P2
+  della review restano fuori ciclo.
+
+- **2026-12-10** — review del ciclo `fix-app-nazionale-20261210`: chiuso il P0 emerso sul testo
+  della posizione. La privacy non dice più «solo se scegli "Usa la mia posizione"»: dichiara che
+  al primo avvio senza città l'app chiede l'accesso alla posizione da sola, oltre al pulsante
+  esplicito. Aggiornati `legal.js`, la copia `docs/legal/privacy-policy.md` e il piano; il test
+  legale vieta la vecchia formula ed è verde.

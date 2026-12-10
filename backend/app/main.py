@@ -1,35 +1,108 @@
 """FastAPI entrypoint — composizione app + router + middleware + lifecycle."""
 
 from contextlib import asynccontextmanager
+import hashlib
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.config import get_settings
 from app.database import Base, engine
+from app.maintenance.migrate_cinema_province import ensure_cinema_province_column_on_engine
+from app.maintenance.migrate_indexes import ensure_indexes_on_engine
+from app.middleware.ratelimit import RateLimiter, rate_limit_middleware
 
 # Import dei moduli models — necessario perche' SQLAlchemy scopra tutte le tabelle
 # prima di chiamare Base.metadata.create_all().
 from app.models import Cinema, Film, Showing  # noqa: F401
-from app.routers import admin, cinema, dataset, film, showings
+from app.routers import admin, cinema, dataset, film, images, showings
+
+# Prefissi che non entrano nella cache HTTP pubblica:
+# - /api/v1/img/ è il proxy locandine, che ha già una cache immutable propria;
+# - /api/v1/admin/ non è pubblico e non va messo in cache da intermediari.
+_HTTP_CACHE_EXCLUDED_PREFIXES = ("/api/v1/img/", "/api/v1/admin/")
+
+
+def _is_cacheable_read(request: Request, response: Response) -> bool:
+    """True solo per le letture pubbliche JSON sotto /api/v1/ da marcare con ETag."""
+    if request.method != "GET":
+        return False
+    path = request.url.path
+    if not path.startswith("/api/v1/") or path.startswith(_HTTP_CACHE_EXCLUDED_PREFIXES):
+        return False
+    if response.status_code != 200:
+        return False
+    return response.headers.get("content-type", "").startswith("application/json")
+
+
+def _weak_etag(body: bytes) -> str:
+    """ETag debole: l'hash è del body così com'è, non un identificatore di versione."""
+    return f'W/"{hashlib.sha256(body).hexdigest()}"'
+
+
+def _normalized_etag(tag: str) -> str:
+    """Toglie il prefisso di debolezza per il confronto debole (RFC 9110)."""
+    tag = tag.strip()
+    if tag.startswith("W/"):
+        tag = tag[2:]
+    return tag
+
+
+def _etag_matches(if_none_match: str | None, etag: str) -> bool:
+    """Confronto debole: accetta una lista separata da virgole oppure `*`."""
+    if not if_none_match:
+        return False
+    candidates = [candidate.strip() for candidate in if_none_match.split(",")]
+    if "*" in candidates:
+        return True
+    expected = _normalized_etag(etag)
+    return any(_normalized_etag(candidate) == expected for candidate in candidates)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Startup / shutdown hook: crea le tabelle se mancano, poi cede il controllo.
+    """Startup / shutdown hook: migra lo schema, crea le tabelle mancanti, poi cede il controllo.
 
-    Non esistono migrazioni (`AGENTS.md`: Alembic solo quando il DB non sarà più
-    ricreabile dal seed). Lo schema evolve con `Base.metadata.create_all`, che non
-    modifica tabelle già esistenti: un cambio di colonna richiede un mini-script di
-    migrazione idempotente in `app/maintenance/` (quello di `removed_at` gira a ogni
-    seed, vedi docs/backend/architecture.md).
+    Non esistono migrazioni versionate (`AGENTS.md`: Alembic solo quando il DB non
+    sarà più ricreabile dal seed). `Base.metadata.create_all` non modifica tabelle
+    già esistenti, quindi un cambio di colonna passa da un mini-script idempotente
+    in `app/maintenance/`: qui gira a OGNI avvio, così un DB di produzione già
+    esistente è aggiornato prima della prima richiesta (il seed delle 09:00 non è
+    più l'unico momento in cui l'ALTER viene eseguito).
     """
+    # PRIMA di create_all: su un DB esistente create_all non altera le tabelle, e
+    # senza questi due passi un DB legacy senza `cinemas.province` risponderebbe 500
+    # a ogni endpoint che carica Cinema fino al seed successivo.
+    ensure_cinema_province_column_on_engine(engine)
+    ensure_indexes_on_engine(engine)
     Base.metadata.create_all(bind=engine)
+
+    # Il limiter nasce con il processo e si azzera al riavvio (in memoria, accettato
+    # dal brief). Ricrearlo qui a ogni lifespan isola i test: il fixture `client`
+    # entra in `with TestClient(app)` una volta per test.
+    settings = get_settings()
+    app.state.rate_limiter = RateLimiter(
+        settings.rate_limit_requests,
+        settings.rate_limit_window_seconds,
+    )
+    # Budget separato per il proxy locandine: una pagina con 20 poster non consuma
+    # le richieste delle API.
+    app.state.poster_rate_limiter = RateLimiter(
+        settings.poster_rate_limit_requests,
+        settings.rate_limit_window_seconds,
+    )
+    # Reti dei proxy nostri (default: nessuna): il middleware legge il peer reale
+    # così il rate limit non mette tutti gli utenti nello stesso secchio.
+    app.state.trusted_proxies = settings.trusted_proxies_networks
+    # Header esplicito del deployment (es. `fly-client-ip`), letto dal middleware
+    # solo se il peer e' fidato; vuoto = scan di `X-Forwarded-For`.
+    app.state.client_ip_header = settings.client_ip_header
     yield
     # (nessun teardown particolare per SQLite)
 
@@ -39,7 +112,8 @@ def create_app() -> FastAPI:
 
     Tenere la costruzione in una funzione (invece che a livello modulo) permette
     di creare app configurate diversamente nei test e rende esplicito l'ordine
-    di composizione: middleware CORS → router → route di monitoring.
+    di composizione: middleware (ETag → GZip → rate limit → CORS) → router →
+    route di monitoring.
     """
     settings = get_settings()
 
@@ -50,7 +124,47 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    # ORDINE DEI MIDDLEWARE: con add_middleware l'ultimo aggiunto è il più esterno.
+    # Dal più interno al più esterno: ETag → GZip → rate limit → CORS.
+    # - ETag deve vedere il JSON NON compresso: l'hash non cambia con o senza gzip.
+    # - Il rate limit sta fuori da GZip/ETag: un rifiuto non costa hashing/compressione.
+    # - CORS fuori da tutto: gli header CORS arrivano anche su 304 e 429.
+    @app.middleware("http")
+    async def http_cache_middleware(request: Request, call_next):
+        """ETag debole + Cache-Control sulle sole letture pubbliche JSON."""
+        response = await call_next(request)
+        if not _is_cacheable_read(request, response):
+            return response
+
+        # Consumiamo il body solo per le risposte che marchiamo: le altre
+        # proseguono in streaming, senza copia.
+        body = b"".join([chunk async for chunk in response.body_iterator])
+        etag = _weak_etag(body)
+
+        headers = dict(response.headers)
+        headers["etag"] = etag
+        headers["cache-control"] = (
+            f"public, max-age={settings.http_cache_max_age_seconds}, "
+            f"stale-while-revalidate={settings.http_cache_stale_while_revalidate_seconds}"
+        )
+
+        if _etag_matches(request.headers.get("if-none-match"), etag):
+            # 304: corpo vuoto, ma ETag e Cache-Control restano (RFC 9110).
+            headers.pop("content-length", None)
+            return Response(status_code=304, headers=headers)
+
+        return Response(content=body, status_code=200, headers=headers)
+
+    # Compressione anche senza Caddy davanti (su Fly il web statico è servito da qui).
+    # Sopra l'ETag: l'hash resta quello del JSON non compresso.
+    app.add_middleware(GZipMiddleware, minimum_size=1024)
+
+    # Rate limit per IP: sopra GZip/ETag, sotto CORS. Il limiter vive in
+    # app.state (creato nel lifespan), così i test possono sostituirlo.
+    app.add_middleware(BaseHTTPMiddleware, dispatch=rate_limit_middleware)
+
     # CORS: le origin sono in .env (JSON array); se assente, config.py mette i default dev (localhost).
+    # Aggiunto per ultimo = middleware più esterno: gli header CORS girano anche su 304 e 429.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -58,16 +172,17 @@ def create_app() -> FastAPI:
         allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],
+        # Senza questo, il browser nasconde gli header alle pagine: X-Total-Count
+        # serve alla paginazione, ETag al client che rivalida, Retry-After al 429.
+        expose_headers=["ETag", "Retry-After", "X-Total-Count"],
     )
-
-    # Compressione anche senza Caddy davanti (su Fly il web statico è servito da qui).
-    app.add_middleware(GZipMiddleware, minimum_size=1024)
 
     # Router principali sotto /api/v1
     app.include_router(cinema.router, prefix="/api/v1")
     app.include_router(dataset.router, prefix="/api/v1")
     app.include_router(film.router, prefix="/api/v1")
     app.include_router(showings.router, prefix="/api/v1")
+    app.include_router(images.router, prefix="/api/v1")
     app.include_router(admin.router, prefix="/api/v1")
 
     # /health resta senza versione (usato da UptimeRobot / monitoring)

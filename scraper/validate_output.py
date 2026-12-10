@@ -153,6 +153,11 @@ def validate_cinemas() -> None:
         name = c.get("name", "?")
         if not c.get("slug"):
             _err(f"Cinema '{name}': slug mancante")
+        # La provincia e' nel contratto per tutte le sale del registro (manuali e
+        # di piattaforma): mancante o vuota e' un errore critico, non un avviso.
+        province = c.get("province")
+        if not province or not str(province).strip():
+            _err(f"Cinema '{name}': province mancante")
         if not c.get("lat") or not c.get("lon"):
             _warn(f"Cinema '{name}': coordinate mancanti")
         if not c.get("website"):

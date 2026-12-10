@@ -30,6 +30,7 @@ class Showing(Base):
         Index("ix_showings_date", "date"),
         Index("ix_showings_film", "film_id"),
         Index("ix_showings_cinema", "cinema_slug"),
+        Index("ix_showings_date_cinema", "date", "cinema_slug"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)

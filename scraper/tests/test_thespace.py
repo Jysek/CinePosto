@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 import responses
 
+from scraper import http
 from scraper.config import (
     CINEMAP_CORCIANO_URL,
     THE_SPACE_AUTH_URL,
@@ -80,6 +81,8 @@ def test_cinema_name_and_slug_come_from_instance():
 @responses.activate
 def test_connector_uses_configured_cinema_id_in_films_url():
     responses.add(responses.POST, THE_SPACE_AUTH_URL, json={"result": {}}, status=200)
+    # 403 = blocco permanente: il venue lookup non viene ritentato e vale l'id di config.
+    responses.add(responses.GET, THE_SPACE_CINEMAS_URL, status=403)
     responses.add(responses.GET, thespace_films_url(THE_SPACE_TERNI_ID), json={"result": []}, status=200)
 
     _terni().scrape(TERNI_DATE, dates=[TERNI_DATE])
@@ -119,13 +122,35 @@ def test_resolves_corciano_venue_id_from_the_same_cinemas_endpoint():
 @responses.activate
 def test_falls_back_to_hardcoded_venue_id_when_cinemas_endpoint_fails():
     responses.add(responses.POST, THE_SPACE_AUTH_URL, json={"result": {}}, status=200)
-    # /showings/cinemas non è registrato: la risoluzione fallisce e vale l'id di config.
+    # 403 = blocco permanente: la risoluzione fallisce senza retry e vale l'id di config.
+    responses.add(responses.GET, THE_SPACE_CINEMAS_URL, status=403)
     responses.add(responses.GET, thespace_films_url(THE_SPACE_TERNI_ID), json={"result": []}, status=200)
 
     result = _terni().scrape(TERNI_DATE, dates=[TERNI_DATE])
 
     assert result.errors == []
     assert any(f"{thespace_films_url(THE_SPACE_TERNI_ID)}?" in url for url in _requested_films_urls())
+
+
+@responses.activate
+def test_venue_lookup_goes_through_the_shared_rate_limiter(monkeypatch):
+    # Il venue id non è un dato di palinsesto, ma la richiesta resta una GET reale:
+    # deve passare dalla coda per host condivisa come auth e films, non scavalcarla.
+    waited_urls: list[str] = []
+
+    def _record_wait(url: str) -> float:
+        waited_urls.append(url)
+        return 0.0
+
+    monkeypatch.setattr(http.RATE_LIMITER, "wait", _record_wait)
+    responses.add(responses.POST, THE_SPACE_AUTH_URL, json={"result": {}}, status=200)
+    responses.add(responses.GET, THE_SPACE_CINEMAS_URL, json=_fixture(CINEMAS_FIXTURE), status=200)
+    responses.add(responses.GET, thespace_films_url(THE_SPACE_TERNI_ID), json={"result": []}, status=200)
+
+    _terni().scrape(TERNI_DATE, dates=[TERNI_DATE])
+
+    assert THE_SPACE_CINEMAS_URL in waited_urls
+    assert _requested_films_urls()
 
 
 @responses.activate

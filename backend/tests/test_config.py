@@ -4,6 +4,8 @@ Il token admin protegge gli endpoint di riimportazione. In sviluppo è comodo ge
 al volo (e stamparlo, per poterlo usare); in produzione no: o c'è, o il processo non parte.
 """
 
+import ipaddress
+
 from pydantic import ValidationError
 import pytest
 
@@ -51,3 +53,30 @@ def test_never_prints_the_token_in_production(capsys):
     captured = capsys.readouterr()
     assert placeholder not in captured.out
     assert placeholder not in captured.err
+
+
+def test_no_proxy_is_trusted_by_default():
+    """Fuori produzione la chiave del limiter resta il peer diretto."""
+    assert _settings(trusted_proxies="").trusted_proxies_networks == ()
+
+
+def test_parses_the_trusted_proxies_csv_into_networks():
+    settings = _settings(trusted_proxies=" 172.16.0.0/12 , fdaa::/16 ,, ")
+
+    assert settings.trusted_proxies_networks == (
+        ipaddress.ip_network("172.16.0.0/12"),
+        ipaddress.ip_network("fdaa::/16"),
+    )
+
+
+def test_invalid_trusted_proxy_fails_fast():
+    """Una rete scritta male deve fermare l'avvio, non far contare tutti insieme."""
+    settings = _settings(trusted_proxies="non-un-indirizzo")
+
+    with pytest.raises(ValueError, match="TRUSTED_PROXIES: voce non valida 'non-un-indirizzo'"):
+        _ = settings.trusted_proxies_networks
+
+
+def test_client_ip_header_is_empty_by_default():
+    """Senza un header esplicito del deployment la chiave resta sullo scan XFF."""
+    assert _settings().client_ip_header == ""

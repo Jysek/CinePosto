@@ -49,7 +49,7 @@ NOMINATIM_COORDINATES = {
 TEATRO_METASTASIO_COORDINATES = (43.0715631, 12.6125373)
 
 # Le 5 sale che non hanno un palinsesto ricorrente: restano coperte dal canarino ma
-# non producono falsi allarmi di silenzio. Tutte le altre 21 sono `settimanale`.
+# non producono falsi allarmi di silenzio. Tutte le altre 25 sono `settimanale`.
 # Sant'Angelo e' stata aggiunta il 2026-12-05: la canaria live l'ha vista muta da 15
 # giorni, ma tutte le history registrate hanno zero spettacoli e la sala pubblica a
 # settimane alterne (decisione 7 del brief: settimana vuota legittima).
@@ -134,7 +134,7 @@ def test_source_silence_threshold_is_two_weeks():
 
 def test_source_cadence_covers_exactly_the_cinema_locations():
     assert set(SOURCE_CADENCE) == set(CINEMA_LOCATIONS)
-    assert len(SOURCE_CADENCE) == 26
+    assert len(SOURCE_CADENCE) == 30
 
 
 def test_source_cadence_values_are_the_expected_cadences():

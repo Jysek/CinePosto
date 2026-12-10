@@ -70,4 +70,43 @@ describe('buildMapHtml', () => {
     expect(withoutLogo).toContain('"logo":null');
     expect(withoutLogo).not.toContain('data:image');
   });
+
+  test('con molte sale attiva il clustering nativo, senza nodi DOM', () => {
+    const many = Array.from({ length: 120 }, (_, index) => ({
+      ...CINEMAS[0],
+      slug: `cinema-${index}`,
+      name: `Cinema ${index}`,
+      coords: { latitude: 43 + index * 0.01, longitude: 12 + index * 0.01 },
+    }));
+
+    const html = buildMapHtml(many);
+
+    expect(html).toContain('CLUSTERED = true');
+    expect(html).toContain('cluster: true');
+    expect(html).toContain('addSource');
+  });
+
+  test('con poche sale resta sui marker DOM', () => {
+    const html = buildMapHtml(CINEMAS);
+
+    expect(html).toContain('CLUSTERED = false');
+    expect(html).toContain('maplibregl.Marker');
+  });
+
+  test('centra la mappa sulla città scelta', () => {
+    const html = buildMapHtml(CINEMAS, {
+      center: { lat: 43.1129, lon: 12.3933 },
+      zoom: 11,
+    });
+
+    expect(html).toContain('CENTER = [12.3933,43.1129]');
+    expect(html).toContain('ZOOM = 11');
+  });
+
+  test('senza centro resta sull inquadratura dell Umbria', () => {
+    const html = buildMapHtml(CINEMAS);
+
+    expect(html).toContain('CENTER = [12.33,43.105]');
+    expect(html).toContain('ZOOM = 10');
+  });
 });

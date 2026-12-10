@@ -2,7 +2,7 @@
 
 Secondo livello del canarino deciso dal brief (decisione 3). Il primo livello e'
 offline (`source_canary.py`) e in CI riesegue i parser sulle fixture; questo modulo
-fa una GET per ogni URL unico delle 26 sale, controlla che il marcatore
+fa una GET per ogni URL unico delle 30 sale, controlla che il marcatore
 strutturale sia nel corpo della pagina e legge la history per contare i giorni
 dall'ultimo spettacolo.
 
@@ -157,7 +157,7 @@ def _verdict(source: SourceCanary, structure: str, silence: int | None) -> tuple
 
 
 def run_canary(today: date, history_dir: Path = HISTORY_DIR) -> list[SourceResult]:
-    """Esegue il canarino e restituisce un esito per ciascuna delle 26 sale."""
+    """Esegue il canarino e restituisce un esito per ciascuna delle 30 sale."""
     grouped = _group_by_url(today)
     session = requests.Session()
     session.headers.update(

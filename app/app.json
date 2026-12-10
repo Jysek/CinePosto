@@ -26,6 +26,13 @@
         {
           "backgroundColor": "#141414"
         }
+      ],
+      "expo-sharing",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "CinePosto usa la tua posizione solo per mostrarti i cinema della città in cui sei. Le coordinate restano sul telefono e non vengono inviate al server."
+        }
       ]
     ]
   }

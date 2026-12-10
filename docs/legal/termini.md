@@ -1,6 +1,6 @@
 # Termini d'uso
 
-> Copia d'archivio del testo pubblicato nell'app (fonte: app/src/constants/legal.js). Versione (TERMS_VERSION): 1.0 - in vigore dall'8 dicembre 2026.
+> Copia d'archivio del testo pubblicato nell'app (fonte: app/src/constants/legal.js). Versione (TERMS_VERSION): 1.0 - in vigore dal 10 dicembre 2026.
 
 ## Che cos'è CinePosto
 

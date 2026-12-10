@@ -13,7 +13,6 @@ import requests
 from scraper.config import (
     DEFAULT_USER_AGENT,
     PROJECT_USER_AGENT,
-    REQUEST_TIMEOUT,
     THE_SPACE_AUTH_URL,
     THE_SPACE_BASE_URL,
     THE_SPACE_CINEMAS_URL,
@@ -171,11 +170,12 @@ class TheSpaceConnector(BaseConnector):
         """Risolve il venue id corrente dal nome, con fallback su quello configurato.
 
         The Space può rinumerare i cinema: `/showings/cinemas` è l'elenco pubblico
-        che lega nome e id. La chiamata è best-effort e senza retry — non è un dato
-        di palinsesto, e un fallimento si risolve da sé con `self._cinema_id`.
+        che lega nome e id. La chiamata resta best-effort ma passa dal rate limit
+        per host e dal retry condiviso (`retry_request`); se fallisce si risolve
+        con l'id configurato in `self._cinema_id`.
         """
         try:
-            resp = session.get(THE_SPACE_CINEMAS_URL, timeout=REQUEST_TIMEOUT)
+            resp = retry_request("get", THE_SPACE_CINEMAS_URL, session, label="THESPACE")
             resp.raise_for_status()
             venues = _extract_venues(resp.json())
         except Exception as exc:

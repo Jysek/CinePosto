@@ -1208,14 +1208,14 @@
       "lat": 45.5354445,
       "lon": 10.2232797,
       "name": "Cinema Moretto",
-      "note": "comune dedotto dalla sala più vicina (Sociale, 225 m); provincia dedotta dalla sala più vicina (Sociale, 225 m)",
+      "note": "comune dedotto dalla sala più vicina (Sociale, 225 m); provincia dedotta dalla sala più vicina (Sociale, 225 m); connettore RegnoDelCinemaConnector verificato il 2026-12-09",
       "osm_id": "node/12823775584",
       "province": "Brescia",
       "region": "Lombardia",
       "slug": "cinema-moretto-brescia",
       "source": "osm",
-      "status": "pending",
-      "verified_at": null,
+      "status": "covered",
+      "verified_at": "2026-12-09",
       "website": "https://www.ilregnodelcinema.com/moretto/"
     },
     {
@@ -1270,13 +1270,15 @@
       "lon": 10.1778353,
       "mic_id": "mic-73671d43fbe5",
       "name": "Multisala Oz",
+      "note": "connettore RegnoDelCinemaConnector verificato il 2026-12-09",
       "osm_id": "node/1265574878",
       "phone": "+39 030 3507911",
       "province": "Brescia",
       "region": "Lombardia",
       "slug": "multisala-oz-brescia",
       "source": "mic",
-      "status": "pending",
+      "status": "covered",
+      "verified_at": "2026-12-09",
       "website": "https://www.ilregnodelcinema.com/multisalaoz/"
     },
     {
@@ -3858,14 +3860,14 @@
       "lat": 45.0282863,
       "lon": 11.7774108,
       "name": "Notorious Cinemas - Rovigo",
-      "note": "provincia dedotta dal comune (RO)",
+      "note": "provincia dedotta dal comune (RO); connettore NotoriousCinemasConnector verificato il 2026-12-09",
       "osm_id": "node/2383309043",
       "province": "Rovigo",
       "region": "Veneto",
       "slug": "notorious-cinemas-rovigo-rovigo",
       "source": "osm",
-      "status": "pending",
-      "verified_at": null,
+      "status": "covered",
+      "verified_at": "2026-12-09",
       "website": "https://www.notoriouscinemas.it/rovigo/index.php"
     },
     {
@@ -8363,7 +8365,6 @@
     },
     {
       "address": "Largo Stanislao Falchi 3, 05100 Terni TR",
-      "chain": "UCI Cinemas",
       "city": "Terni",
       "lat": 42.5607416,
       "lon": 12.6462966,
@@ -12903,15 +12904,15 @@
       "lat": 39.2272644,
       "lon": 9.0977525,
       "name": "Notorious Cinemas Cagliari",
-      "note": "provincia dedotta dal comune (CA)",
+      "note": "provincia dedotta dal comune (CA); connettore NotoriousCinemasConnector verificato il 2026-12-09",
       "osm_id": "node/1452759826",
       "phone": "+39 070 779 7732",
       "province": "Cagliari",
       "region": "Sardegna",
       "slug": "notorious-cinemas-cagliari-cagliari",
       "source": "osm",
-      "status": "pending",
-      "verified_at": null,
+      "status": "covered",
+      "verified_at": "2026-12-09",
       "website": "https://www.notoriouscinemas.it/cagliari/index.php"
     },
     {
@@ -13038,9 +13039,9 @@
         "total": 33
       },
       "Lombardia": {
-        "covered": 0,
+        "covered": 2,
         "excluded": 2,
-        "pending": 137,
+        "pending": 135,
         "seasonal": 1,
         "total": 140
       },
@@ -13073,9 +13074,9 @@
         "total": 45
       },
       "Sardegna": {
-        "covered": 0,
+        "covered": 1,
         "excluded": 0,
-        "pending": 8,
+        "pending": 7,
         "seasonal": 0,
         "total": 8
       },
@@ -13115,17 +13116,17 @@
         "total": 1
       },
       "Veneto": {
-        "covered": 0,
+        "covered": 1,
         "excluded": 1,
-        "pending": 67,
+        "pending": 66,
         "seasonal": 0,
         "total": 68
       }
     },
     "counts": {
-      "covered": 26,
+      "covered": 30,
       "excluded": 8,
-      "pending": 796,
+      "pending": 792,
       "seasonal": 19,
       "total": 849
     },
@@ -13162,6 +13163,12 @@
       "osm_skipped": 524
     },
     "overrides_applied": 1,
+    "platform_covered": [
+      "cinema-moretto-brescia",
+      "multisala-oz-brescia",
+      "notorious-cinemas-cagliari-cagliari",
+      "notorious-cinemas-rovigo-rovigo"
+    ],
     "schema_version": 1,
     "skipped_osm": [
       {

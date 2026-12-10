@@ -13,6 +13,8 @@ import SearchTab from './src/screens/SearchTab';
 import LocationTab from './src/screens/LocationTab';
 import MovieDetailScreen from './src/screens/MovieDetailScreen';
 import LegalScreen from './src/screens/LegalScreen';
+import { CityProvider } from './src/context/CityContext';
+import { WEB_BASE } from './src/utils/share';
 import Colors from './src/constants/colors';
 
 const Stack = createNativeStackNavigator();
@@ -22,6 +24,32 @@ const stackScreenOptions = {
   headerShown: false,
   contentStyle: { backgroundColor: Colors.background },
   animation: 'slide_from_right',
+};
+
+// Deep linking (passo 9): /film/:id apre il dettaglio, /cinema/:slug la mappa
+// sulla sala, /oggi/:data la home su quella data. Il dettaglio esiste in due
+// stack: la rotta pubblica punta a quello della tab Films, la copia dentro
+// Cerca resta raggiungibile via /cerca/film/:id.
+const linking = {
+  prefixes: [WEB_BASE, 'cineposto://'],
+  config: {
+    screens: {
+      Films: {
+        screens: {
+          FilmsHome: 'oggi/:date',
+          MovieDetail: 'film/:id',
+          Legal: 'legal/:section',
+        },
+      },
+      Cerca: {
+        screens: {
+          SearchHome: 'cerca',
+          MovieDetail: 'cerca/film/:id',
+        },
+      },
+      'Località': 'cinema/:slug',
+    },
+  },
 };
 
 // Films e Cerca sono piccoli stack (lista → dettaglio) DENTRO le tab:
@@ -104,9 +132,11 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <NavigationContainer>
-        <HomeTabs />
-      </NavigationContainer>
+      <CityProvider>
+        <NavigationContainer linking={linking}>
+          <HomeTabs />
+        </NavigationContainer>
+      </CityProvider>
     </SafeAreaProvider>
   );
 }

@@ -202,7 +202,11 @@ def film_to_dict(film: Film) -> dict:
 
 
 def cinemas_to_json(locations: dict) -> dict:
-    """Serializza CINEMA_LOCATIONS in cinemas.json (DB-ready per la tabella cinemas)."""
+    """Serializza CINEMA_LOCATIONS in cinemas.json (DB-ready per la tabella cinemas).
+
+    I campi arrivano dal dizionario cosi' come sono: `province` viene emessa
+    quando la voce la porta (manuale o registro), assente altrimenti.
+    """
     return {
         "generated_at": datetime.now(_ROME).isoformat(),
         "cinemas": [{"slug": slug, **data} for slug, data in locations.items()],

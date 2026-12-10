@@ -15,7 +15,7 @@ Nessuna registrazione utente.
 | L'agente che deve fare una modifica | `stato-e-diario.md` (dove siamo) → `problemi-aperti.md` (cosa è rotto) → il capitolo dell'area che tocchi |
 | Nuovo nel progetto | `product.md` (cosa deve diventare) → `panoramica.md` → `development-windows.md` (oppure `development.md`) |
 | Devi pianificare o riprendere un lavoro | `release-v1.md` (sprint e ordine) → `briefs/PROMPTS.md` (prompt pronti) |
-| Devi lavorare sullo scraper | `scraper/architecture.md` → `scraper/copertura.md` → `scraper/connettori/README.md` |
+| Devi lavorare sullo scraper | `scraper/architecture.md` → `scraper/copertura.md` → `scraper/piattaforme.md` → `scraper/connettori/README.md` |
 | Devi lavorare sul backend | `backend/architecture.md` → `backend/schema-mapping.md` → `backend/api.md` |
 | Devi lavorare sull'app | `app/overview.md` |
 | Devi mettere in produzione | `deploy.md` |
@@ -34,6 +34,8 @@ Nessuna registrazione utente.
 | `deploy.md` | Produzione su Fly.io: macchina, volume, segreti, scraping, backup, costi | completo |
 | `scraper/architecture.md` | Connettori, normalizzazione, Wikidata, delta, deploy systemd | completo |
 | `scraper/copertura.md` | Registro nazionale delle sale: fonti, tabella per regione (totale, coperte, in attesa, escluse, stagionali), le 26 sale coperte e il dettaglio Umbria | si rigenera con il registro |
+| `scraper/piattaforme.md` | Censimento delle piattaforme dei cinema: metodo, campione di 50 sale, piattaforme con almeno 5 sale e scelta dei connettori | si rigenera con il censimento |
+| `scraper/data/platform_census.json` | Dato versionato del censimento: campioni, indizi di markup e aggregazione per dominio | generato da `scraper/scraper/tools/platform_census.py` |
 | `scraper/data/cinemas_master.json` | Dato versionato del registro nazionale: slug, comune, provincia, coordinate, stato e fonte | generato da `scraper/scraper/tools/ingest_cinemas.py` |
 | `scraper/connettori/README.md` | Come si scrive un connettore e quali esistono | completo |
 | `scraper/connettori/*.md` | Schede di implementazione per connettore: le sei storiche (PostModernissimo, Zenith, Castello, Concordia, Metropolis, The Space Terni) e le diciannove sale dell'ondata 2-4 (schema.org, Clarici, HTML, CineMap) | si aggiorna a ogni sala |

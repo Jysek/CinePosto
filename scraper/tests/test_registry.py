@@ -9,9 +9,10 @@ import sys
 
 import pytest
 
-from scraper.config import CINEMA_LOCATIONS
+from scraper.config import MANUAL_CINEMA_LOCATIONS
+from scraper.registry import registry_locations
 from scraper.tools import ingest_cinemas as ingest
-from scraper.tools.registry_data import MATCH_SCORE_UNIQUE_MIN
+from scraper.tools.registry_data import MATCH_SCORE_UNIQUE_MIN, PLATFORM_COVERED, _chain_from_name
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 MASTER = BASE_DIR / "data" / "cinemas_master.json"
@@ -142,10 +143,42 @@ def test_all_twenty_regions_are_present():
     assert {entry["region"] for entry in CINEMAS} == ingest.REGION_NAMES
 
 
-def test_covered_count_is_exactly_twenty_six():
+def test_covered_count_is_exactly_thirty():
     covered = [entry for entry in CINEMAS if entry["status"] == "covered"]
+    assert ingest.COVERED_COUNT == 30
     assert len(covered) == ingest.COVERED_COUNT
-    assert {entry["source"] for entry in covered} == {"manual"}
+    assert {entry["source"] for entry in covered} == {"manual", "osm", "mic"}
+
+
+def test_platform_covered_sales_are_covered_with_the_verified_connector_note():
+    assert set(REGISTRY["meta"]["platform_covered"]) == set(PLATFORM_COVERED)
+    for slug, info in PLATFORM_COVERED.items():
+        entry = BY_SLUG[slug]
+        assert entry["status"] == "covered"
+        assert entry["verified_at"] == info["verified_at"]
+        # La fonte anagrafica resta quella del dato (OSM/MiC), mai "manual".
+        assert entry["source"] in {"osm", "mic"}
+        assert f"connettore {info['connector']} verificato il {info['verified_at']}" in entry["note"]
+
+
+def test_registry_locations_lend_province_to_the_platform_cinemas():
+    """`province` e' in `_LOCATION_FIELDS`: le sale di piattaforma la prendono dal registro."""
+    locations = registry_locations()
+
+    for slug in PLATFORM_COVERED:
+        assert locations[slug].get("province"), f"{slug}: province assente dal registro"
+
+
+def test_chain_detection_matches_whole_words_only():
+    assert _chain_from_name("UCI Cinemas Perugia") == "UCI Cinemas"
+    assert _chain_from_name("The Space Cinema Terni") == "The Space Cinema"
+    assert _chain_from_name("Cityplex Politeama Lucioli") is None
+
+
+def test_lucioli_cinema_is_not_marked_as_uci_chain():
+    lucioli = BY_SLUG["politeama-lucioli"]
+    assert lucioli.get("chain") is None
+    assert BY_SLUG["uci-perugia"].get("chain") == "UCI Cinemas"
 
 
 def test_counts_and_by_region_match_the_metadata():
@@ -175,9 +208,9 @@ def test_mic_and_osm_rows_are_all_accounted_for():
     assert osm_in_registry <= stats["osm_consumed"] + stats["osm_only"]
 
 
-@pytest.mark.parametrize("slug", sorted(CINEMA_LOCATIONS))
+@pytest.mark.parametrize("slug", sorted(MANUAL_CINEMA_LOCATIONS))
 def test_manual_cinemas_keep_slug_name_city_and_coordinates(slug):
-    info = CINEMA_LOCATIONS[slug]
+    info = MANUAL_CINEMA_LOCATIONS[slug]
     entry = BY_SLUG.get(slug)
     assert entry is not None, f"manca la sala manuale {slug}"
     assert entry["name"] == info["name"]
@@ -186,6 +219,12 @@ def test_manual_cinemas_keep_slug_name_city_and_coordinates(slug):
     assert entry["source"] == "manual"
     distance = ingest.haversine_m(entry["lat"], entry["lon"], info["lat"], info["lon"])
     assert distance <= 50
+
+
+@pytest.mark.parametrize("slug", sorted(MANUAL_CINEMA_LOCATIONS))
+def test_manual_cinemas_declare_their_province(slug):
+    """Ogni sala manuale porta la provincia nel contratto con il backend."""
+    assert MANUAL_CINEMA_LOCATIONS[slug].get("province"), f"{slug}: province mancante"
 
 
 def test_no_same_name_same_city_pairs_within_150_metres():
@@ -222,12 +261,19 @@ def test_region_command_builds_from_cache_without_network(tmp_path, monkeypatch)
     assert data["meta"]["counts"]["total"] >= ingest.MIN_REGISTRY_SIZE
 
 
-def test_mic_only_build_writes_a_valid_json(tmp_path):
+def test_mic_only_build_keeps_the_manual_sales_and_a_valid_json(tmp_path):
     master = tmp_path / "mic.json"
     assert ingest.main(["--source", "mic", "--master", str(master)]) == 0
     data = json.loads(master.read_text(encoding="utf-8"))
     assert data["meta"]["sources"]["mic"]["unique"] >= 900
-    assert len(data["cinemas"]) == ingest.COVERED_COUNT
+    built = {entry["slug"] for entry in data["cinemas"]}
+    # Un build solo-MiC non può contenere le 4 sale di piattaforma (una è OSM,
+    # tre sono OSM-only): le 26 manuali devono però esserci tutte e valide.
+    assert set(MANUAL_CINEMA_LOCATIONS) <= built
+    assert data["meta"]["counts"]["total"] == len(data["cinemas"])
+    for entry in data["cinemas"]:
+        for field in ingest.REQUIRED_FIELDS:
+            assert entry.get(field) not in (None, ""), f"{entry['slug']}: manca {field}"
 
 
 def test_build_registry_matches_homonym_in_the_same_city():

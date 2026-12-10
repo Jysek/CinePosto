@@ -31,7 +31,9 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.database import Base, SessionLocal, engine
+from app.maintenance.migrate_cinema_province import ensure_cinema_province_column
 from app.maintenance.migrate_display_title import ensure_display_title_column
+from app.maintenance.migrate_indexes import ensure_indexes
 from app.maintenance.migrate_maps_place_url import ensure_maps_place_url_column
 from app.maintenance.migrate_removed_at import ensure_removed_at_columns
 from app.models import Cinema, Film, Showing  # noqa: F401
@@ -93,6 +95,9 @@ def _seed_cinemas(db: Session, data: dict) -> int:
                 "city": entry["city"],
                 "address": entry["address"],
                 "region": entry.get("region", "Umbria"),
+                # Provincia dal registro (valore esteso): nessun default inventato,
+                # un JSON vecchio senza il campo lascia la colonna a NULL.
+                "province": entry.get("province"),
                 "lat": entry["lat"],
                 "lon": entry["lon"],
                 "website": entry.get("website"),
@@ -455,8 +460,12 @@ def seed_from_json(
     # Colonna nuova sul DB esistente: stessa regola di `removed_at` — ALTER TABLE
     # idempotente invece di ricreare il database.
     ensure_maps_place_url_column(db.connection())
+    # Provincia della sala: dal registro/manuale al DB, nullable finche' manca.
+    ensure_cinema_province_column(db.connection())
     # Forma del titolo per sala (decisione 4): colonne nuove su `showings`.
     ensure_display_title_column(db.connection())
+    # Indici dei filtri nazionali: CREATE INDEX idempotente sui DB gia' creati.
+    ensure_indexes(db.connection())
 
     cinemas_data = _load_json(output_dir / "cinemas.json")
     films_data = _load_json(output_dir / "films.json")

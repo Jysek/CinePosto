@@ -1,15 +1,68 @@
-"""Shared HTTP helper: retry_request with exponential backoff, 403 non-retried."""
+"""Shared HTTP helper: per-host rate limit, retry with exponential backoff, 403 non-retried."""
 
-from __future__ import annotations
-
+from collections.abc import Callable
 import logging
+import threading
 import time
+from urllib.parse import urlparse
 
 import requests
 
-from scraper.config import REQUEST_RETRY, REQUEST_TIMEOUT, RETRY_BACKOFF
+from scraper.config import HOST_RATE_LIMIT_SECONDS, REQUEST_RETRY, REQUEST_TIMEOUT, RETRY_BACKOFF
 
 logger = logging.getLogger(__name__)
+
+
+class HostRateLimiter:
+    """Spazia le richieste allo stesso host: 1 req/s condivisa tra i connettori.
+
+    Il pacing è per host, non per connettore: due sale che puntano allo stesso
+    dominio condividono la stessa coda. Il lock copre lettura e aggiornamento
+    dello stato (e il sonno stesso), così due thread non prenotano lo stesso
+    istante. `clock` e `sleep` sono iniettabili per i test con orologio finto.
+    """
+
+    def __init__(
+        self,
+        min_interval: float = HOST_RATE_LIMIT_SECONDS,
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
+        self.min_interval = min_interval
+        self._clock = clock
+        self._sleep = sleep
+        self._last_request: dict[str, float] = {}
+        self._lock = threading.Lock()
+
+    def wait(self, url: str) -> float:
+        """Dorme il tempo che manca all'intervallo dell'host e ritorna i secondi dormiti.
+
+        Host assente (URL relativo o malformato) e limite disattivato non
+        producono attesa: in quei casi non c'è nulla da spaziare.
+        """
+        host = (urlparse(url).hostname or "").lower()
+        if not host or self.min_interval <= 0:
+            return 0.0
+        with self._lock:
+            last = self._last_request.get(host)
+            delay = 0.0
+            if last is not None:
+                delay = self.min_interval - (self._clock() - last)
+            if delay > 0:
+                self._sleep(delay)
+            # Timestamp dopo il sonno: l'orologio finto avanza di quanto dormito.
+            self._last_request[host] = self._clock()
+            return max(delay, 0.0)
+
+    def reset(self) -> None:
+        """Svuota lo stato degli host. Serve all'isolamento tra i test, non alla produzione."""
+        with self._lock:
+            self._last_request.clear()
+
+
+# Unico limiter del processo: tutti i connettori passano di qui, quindi la coda
+# per host è condivisa anche tra sale diverse sullo stesso dominio.
+RATE_LIMITER = HostRateLimiter()
 
 
 def retry_request(
@@ -19,11 +72,13 @@ def retry_request(
     label: str = "",
     **kwargs,
 ) -> requests.Response:
-    """Esegue una richiesta HTTP con retry e backoff esponenziale.
+    """Esegue una richiesta HTTP con rate limit per host, retry e backoff esponenziale.
 
     Fino a REQUEST_RETRY tentativi con attesa RETRY_BACKOFF^n tra l'uno e
-    l'altro. Eccezione: il 403 NON viene ritentato — è un blocco anti-bot
-    permanente, insistere peggiora la reputazione del nostro IP.
+    l'altro. Prima di ogni tentativo (anche i retry) passa dal limiter per
+    host, così due connettori sullo stesso dominio condividono la coda.
+    Eccezione: il 403 NON viene ritentato — è un blocco anti-bot permanente,
+    insistere peggiora la reputazione del nostro IP.
 
     Args:
         method: nome del metodo della session ("get", "post").
@@ -34,6 +89,7 @@ def retry_request(
     """
     last_exc = None
     for attempt in range(1, REQUEST_RETRY + 1):
+        RATE_LIMITER.wait(url)
         try:
             resp = getattr(session, method)(url, timeout=REQUEST_TIMEOUT, **kwargs)
             if resp.status_code == 403:

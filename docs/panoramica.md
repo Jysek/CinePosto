@@ -1,9 +1,10 @@
 # CinePosto — Panoramica del sistema
 
-> Verificato su `main` (`a74b403`, `2026-12-02`): copertura chiusa al 100% dei 92 comuni, 26 sale
-> permanenti (Cinema al Ridotto di Assisi è la nuova entrata); run di produzione con 26 cinema,
-> 54 film e 1.042 spettacoli attivi, fonti ufficiali per Pegasus, Lucioli e Carpine; conteggi dei
-> test 133 backend, 506 scraper (di cui 1 `xfail`).
+> Verificato su `feat/backend-nazionale` (`a9a0425`, `2026-12-10`): registro nazionale a 30 sale coperte
+> (26 manuali dell'Umbria + 4 di piattaforma in Lombardia, Sardegna e Veneto), orchestrazione
+> guidata dal registro, canarino a 30 fonti; conteggi dei test 254 backend, 728 scraper, 75 app.
+> Precedente: `a74b403` (`2026-12-02`): copertura chiusa al 100% dei 92 comuni, 26 sale
+> permanenti (Cinema al Ridotto di Assisi è la nuova entrata); run di produzione con 26 cinema.
 > Precedente: `59e5705` (`2026-12-02`): deploy delle fonti ufficiali di Pegasus, Lucioli e Carpine,
 > 55 film e 994 spettacoli, stessi 469 test.
 > Precedente: `c42a931` (`2026-11-30`): audit di programmazione siti vs app; 25 sale.
@@ -11,7 +12,10 @@
 
 > **Il documento da leggere per capire il progetto da cima a fondo.** Spiega cosa fa ogni componente, come si parlano e perché sono stati fatti così. Per il dettaglio di ogni parte, i link alle aree tecniche sono in fondo a ogni sezione.
 
-**Cos'è**: aggregatore della programmazione dei cinema dell'Umbria. L'utente apre l'app e vede in un posto solo cosa danno stasera nelle **26 sale coperte**, con orari, scheda film e link per comprare il biglietto. L'elenco aggiornato delle sale sta in [`scraper/copertura.md`](scraper/copertura.md). Nessuna registrazione.
+**Cos'è**: aggregatore della programmazione dei cinema. Parte dalle **30 sale coperte** del
+registro nazionale (26 in Umbria + 4 di piattaforma), con orari, scheda film e link per comprare
+il biglietto. L'elenco aggiornato delle sale sta in [`scraper/copertura.md`](scraper/copertura.md).
+Nessuna registrazione.
 
 ---
 
@@ -37,7 +41,7 @@ flowchart LR
     class SITI,APP api
 ```
 
-**Una mattina tipo**: alle 09:00 il timer systemd sveglia lo scraper → i 26 connettori raccolgono la programmazione dei prossimi 8 giorni → i titoli vengono normalizzati e deduplicati → Wikidata arricchisce ogni film (poster, regista, anno, sinossi) → escono 3 JSON "DB-ready" → il backend li importa nel DB SQLite (seed idempotente: le righe non più
+**Una mattina tipo**: alle 09:00 il timer systemd sveglia lo scraper → i 30 connettori raccolgono la programmazione dei prossimi 8 giorni → i titoli vengono normalizzati e deduplicati → Wikidata arricchisce ogni film (poster, regista, anno, sinossi) → escono 3 JSON "DB-ready" → il backend li importa nel DB SQLite (seed idempotente: le righe non più
 presenti nei JSON si **archiviano** con `removed_at`, mai cancellate) → da quel momento l'app riceve
 dati freschi dall'API.
 
@@ -54,11 +58,11 @@ Ogni cinema ha il suo **connettore** (pattern Strategy: stessa interfaccia `scra
 | API non documentata | chiamate dirette all'API Cloud Run (ricostruita dal traffico di rete) |
 | schema.org | JSON-LD o microdata `Movie`+`ScreeningEvent`, con l'estrattore condiviso `SchemaOrgExtractor` |
 
-Le **26 sale** e la tecnica di ciascuna sono nel registro [`scraper/copertura.md`](scraper/copertura.md); le schede tecniche delle famiglie non banali stanno in [`scraper/connettori/README.md`](scraper/connettori/README.md).
+Le **30 sale** e la tecnica di ciascuna sono nel registro [`scraper/copertura.md`](scraper/copertura.md); le schede tecniche delle famiglie non banali stanno in [`scraper/connettori/README.md`](scraper/connettori/README.md); il metodo con cui si sceglie una piattaforma è in [`scraper/piattaforme.md`](scraper/piattaforme.md).
 
 Dopo la raccolta: **normalizzazione titoli** (minuscole, via accenti e punteggiatura — serve a capire che "Dune – Parte 2" e "DUNE Parte 2" sono lo stesso film), **dedup**, **arricchimento Wikidata** (SPARQL, con cache locale per non ribombardare l'endpoint), **delta tracking** (un film che sparisce dalla programmazione viene marcato "rimosso" dopo 7 giorni, non cancellato subito).
 
-- Numeri: **506 test**, 26 connettori; l'output copre le 26 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
+- Numeri: **728 test**, 30 connettori; l'output copre le 30 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
 - Etica scraping: rispetto robots.txt, rate limiting, una run al giorno, User-Agent identificabile con contatto reale (RF-09/RNF-04).
 - Produzione: una macchina Fly.io con volume persistente; il run giornaliero è un thread dell'entrypoint che esegue `--once` e poi il seed (decisione L3: lo scraper resta `--once`, nessuno scheduler dentro il pacchetto).
 
@@ -85,7 +89,7 @@ schemas/      → DTO Pydantic: il contratto JSON verso l'app (trasversale)
 
 **Endpoint principali** (12 totali, Swagger su `/docs`): `/api/v1/film/oggi`, `/film/settimana`, `/film/search?q=`, `/film/{id}`, `/cinema`, `/cinema/{slug}/showings`, `/showings?date=` o `?date_from=&date_to=`, `/dataset` (stato e freschezza dei dati, pubblico), più 2 admin protetti da token (`/admin/reimport`, `/admin/dataset-info`) e `/health`.
 
-- Numeri: **133 test** (unit sui repository, seed con archiviazione dei residui e guardia di identità, script di manutenzione, end-to-end con TestClient su DB in-memory).
+- Numeri: **254 test** (unit sui repository, seed con archiviazione dei residui e guardia di identità, script di manutenzione, end-to-end con TestClient su DB in-memory).
 - Decisioni chiave: **SQLite anche in produzione** (D4 — un file, zero amministrazione, carico di lettura minuscolo: perfetto per l'MVP), **Wikidata-only senza TMDB** (D1 — niente API key, niente limiti commerciali).
 
 📂 Dettaglio: [backend/architecture.md](backend/architecture.md) · [backend/schema-mapping.md](backend/schema-mapping.md) (come ogni campo JSON diventa colonna) · [backend/api.md](backend/api.md) (contratto API completo per l'app)
@@ -120,12 +124,12 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 | L5 | Scope congelato dal 07/07 | ultima settimana solo fix e polish, zero feature nuove |
 | D1 | Wikidata-only per i metadati film | gratuito, senza API key, licenza aperta |
 | D3 | PK Film intera + UNIQUE naturale; PK Cinema = slug | titoli fragili come chiavi; slug stabili e parlanti |
-| D4 | SQLite anche in produzione | 26 sale e letture leggere: un DB server sarebbe sovradimensionato |
+| D4 | SQLite anche in produzione | 30 sale coperte e letture leggere: un DB server sarebbe sovradimensionato |
 | D5 | App in JavaScript (`.js`), TS rimandato | priorità alla consegna; migrazione post-MVP |
 
 ## 7. Qualità
 
-- **647 test automatici** verdi (506 scraper di cui 1 `xfail`, 133 backend, 8 entrypoint), lint ruff pulito su entrambi, CI a 2 job.
+- **990 test automatici lato server** verdi (728 scraper, 254 backend, 8 entrypoint) e **75 test app**, lint ruff pulito su entrambi, CI a 2 job.
 - Seed **idempotente**: importare gli stessi JSON N volte produce sempre lo stesso DB.
 - Docstring complete su tutto il codice di produzione (backend, scraper, connettori).
 
@@ -138,6 +142,7 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 | Il sistema in generale | questo documento |
 | Come presentarlo il 14/07 | [presentazione-14-luglio.md](presentazione-14-luglio.md) |
 | Lo scraper in dettaglio | [scraper/architecture.md](scraper/architecture.md) |
+| Come si sceglie una piattaforma | [scraper/piattaforme.md](scraper/piattaforme.md) |
 | Il backend in dettaglio | [backend/architecture.md](backend/architecture.md) + [backend/schema-mapping.md](backend/schema-mapping.md) |
 | Il contratto API | [backend/api.md](backend/api.md) |
 | L'app | [app/overview.md](app/overview.md) |

@@ -1,6 +1,9 @@
 # Schema mapping — JSON scraper → DB backend
 
-> Verificato su `main` (`a31ee4d`) il `2026-12-03`: titolo per sala (`display_title` +
+> Verificato su `main` (`4d1451f`) il `2026-12-10`: campo `province` nel contratto
+> `cinemas.json` → colonna `cinemas.province` → `CinemaOut` (§1), con migrazione
+> idempotente `ensure_cinema_province_column` (§4.1).
+> Precedente `a31ee4d` (2026-12-03): titolo per sala (`display_title` +
 > `display_title_normalized`) dal JSON alla colonna `showings` e da lì all'API (§3); migrazione
 > idempotente `ensure_display_title_column` (§4.1).
 > Precedente `09ae080` (2026-11-30): sinossi ridotta a testo semplice al confine del seed,
@@ -39,6 +42,7 @@ Schema completamente in **inglese** (decisione L1+L2): tabelle DB e chiavi JSON 
       "address": "Via del Carmine 4, 06121 Perugia PG",
       "city": "Perugia",
       "region": "Umbria",
+      "province": "Perugia",
       "lat": 43.1129,
       "lon": 12.3933,
       "website": "https://www.postmodernissimo.com",
@@ -58,6 +62,7 @@ Schema completamente in **inglese** (decisione L1+L2): tabelle DB e chiavi JSON 
 | `address` | `address` | |
 | `city` | `city` | |
 | `region` | `region` | default `"Umbria"` se mancante |
+| `province` | `province` | nullable: nome esteso della provincia (es. `"Perugia"`, non la sigla), dal registro o dal manuale; un JSON legacy senza il campo lascia `NULL` |
 | `lat` | `lat` | float |
 | `lon` | `lon` | float |
 | `website` | `website` | nullable |
@@ -354,7 +359,8 @@ anni lo stesso film torna al cinema e voglio riusare/risalire ai dati vecchi»).
 
 Le colonne che si aggiungono **dopo** il primo schema arrivano con migrazioni **idempotenti**
 (`app/maintenance/`: `ALTER TABLE` solo se la colonna manca): `removed_at` su films/showings per
-l'archiviazione, `maps_place_url` su cinemas per la place URL di Google Maps,
+l'archiviazione, `maps_place_url` su cinemas per la place URL di Google Maps, `province` su
+cinemas per la provincia della sala,
 `display_title`/`display_title_normalized` su showings per il titolo di sala
 (`migrate_display_title.py`, chiamata dal seed prima di leggere i JSON). Il DB contiene
 storico e non si ricrea dal seed, quindi qui non serve `create_all` da zero né Alembic.

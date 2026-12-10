@@ -7,6 +7,8 @@ import os
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from scraper.registry import merge_locations, registry_locations
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 # SCRAPER_OUTPUT_DIR sposta l'output fuori dall'albero del codice: serve su Fly (volume
 # montato in /data) e in qualunque container dove il package sta in site-packages.
@@ -14,6 +16,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = Path(os.getenv("SCRAPER_OUTPUT_DIR", BASE_DIR / "output")).expanduser().resolve()
 HISTORY_DIR = OUTPUT_DIR / "history"
 CACHE_DIR = OUTPUT_DIR / "cache"
+# Stato e checkpoint di una run in corso: sono runtime, non un contratto. Si creano
+# solo quando serve (mai all'import) e stanno sotto output/.run, già ignorata da git.
+RUN_DIR = OUTPUT_DIR / ".run"
 MOVIES_JSON = OUTPUT_DIR / "movies.json"
 ERRORS_JSON = OUTPUT_DIR / "errors.json"
 CINEMAS_JSON = OUTPUT_DIR / "cinemas.json"
@@ -24,13 +29,14 @@ CINEMAS_JSON = OUTPUT_DIR / "cinemas.json"
 # alle pagine ufficiali il 2026-12-03 per le 7 schede riviste; servono per aprire il
 # luogo salvato (nome, foto, recensioni) invece del pin di coordinate. Le URL sono
 # senza i parametri di sessione (hl/entry/g_ep), che scadono e non vanno salvati.
-CINEMA_LOCATIONS: dict[str, dict] = {
+MANUAL_CINEMA_LOCATIONS: dict[str, dict] = {
     "postmodernissimo": {
         "name": "PostModernissimo",
         # Verificato dal sito ufficiale postmodernissimo.com (2026-07-02)
         "address": "Via del Carmine 4, 06121 Perugia PG",
         "city": "Perugia",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.1129,
         "lon": 12.3933,
         "website": "https://www.postmodernissimo.com",
@@ -42,6 +48,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Via Pierluigi Nervi, 06073 Corciano PG",
         "city": "Corciano",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.0990,
         "lon": 12.3144,
         "website": "https://www.thespacecinema.it",
@@ -55,6 +62,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Viale Donato Bramante, Snc, 05100 Terni TR",
         "city": "Terni",
         "region": "Umbria",
+        "province": "Terni",
         "lat": 42.5727,
         "lon": 12.6355,
         "website": "https://www.thespacecinema.it",
@@ -68,6 +76,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Viale Centova 1D, 06100 Perugia PG",
         "city": "Perugia",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.0965,
         "lon": 12.3554,
         "website": "https://ucicinemas.it",
@@ -79,6 +88,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Via Benedetto Bonfigli, 5, 06126 Perugia PG",
         "city": "Perugia",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.10421,
         "lon": 12.39403,
         "website": "https://cinemazenith.it",
@@ -90,6 +100,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Piazza Gioberti, 06012 Città di Castello PG",
         "city": "Città di Castello",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.45808,
         "lon": 12.24147,
         "website": "https://www.nuovocinemacastello.it",
@@ -101,6 +112,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Largo Carlo Goldoni 9, 06055 Marsciano PG",
         "city": "Marsciano",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 42.90966,
         "lon": 12.33726,
         "website": "https://www.cineconcordia.it",
@@ -112,6 +124,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Piazza Carlo Marx, 06019 Umbertide PG",
         "city": "Umbertide",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.30572,
         "lon": 12.33572,
         "website": "https://www.cinemametropolis.it",
@@ -127,6 +140,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Via Roma 25, 06083 Bastia Umbra PG",
         "city": "Bastia Umbra",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.067976,
         "lon": 12.551408,
         "website": "https://www.cinemaesperiabastia.it",
@@ -137,6 +151,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Via Paolo Rolli 12, 06059 Todi PG",
         "city": "Todi",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 42.783265,
         "lon": 12.404545,
         "website": "https://www.cinemanidodellaquila.it",
@@ -147,6 +162,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Via della Viola 1, 06122 Perugia PG",
         "city": "Perugia",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.111615,
         "lon": 12.392027,
         "website": "https://www.cinegatti.it/sale/cinema-melies/",
@@ -157,6 +173,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Via Lucida 6, 06122 Perugia PG",
         "city": "Perugia",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.117312,
         "lon": 12.388545,
         "website": "https://www.cinegatti.it/sale/cinema-sant-angelo/",
@@ -168,6 +185,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Via Garibaldi 141, 06034 Foligno PG",
         "city": "Foligno",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 42.9578779,
         "lon": 12.7078703,
         "website": "https://www.cinemaclarici.it",
@@ -179,6 +197,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Corso Cavour 84, 06034 Foligno PG",
         "city": "Foligno",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 42.9539747,
         "lon": 12.7058513,
         "website": "https://www.cinemaclarici.it",
@@ -190,6 +209,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Via Giovanni Ansidei 47/c, 06024 Gubbio PG",
         "city": "Gubbio",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.3517003,
         "lon": 12.5804433,
         "website": "https://www.cinemaastra.com",
@@ -200,6 +220,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Piazzetta San Domenico 1, 06061 Castiglione del Lago PG",
         "city": "Castiglione del Lago",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.1267154,
         "lon": 12.0526383,
         "website": "https://www.nuovocinemacaporali.it",
@@ -212,6 +233,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Vicolo San Filippo 19, 06049 Spoleto PG",
         "city": "Spoleto",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 42.7347318,
         "lon": 12.7368038,
         "website": "https://cinemasalafrau.it",
@@ -225,6 +247,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Piazza Bovio 1, 06049 Spoleto PG",
         "city": "Spoleto",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 42.7346316,
         "lon": 12.735021,
         "website": "https://cinemasalapegasus.it/",
@@ -235,6 +258,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Via Vittorio Emanuele 22, 05035 Narni TR",
         "city": "Narni",
         "region": "Umbria",
+        "province": "Terni",
         "lat": 42.5166715,
         "lon": 12.5158509,
         "website": "https://www.cinemanarni.com",
@@ -245,6 +269,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Viale Don Bosco 38, 06023 Gualdo Tadino PG",
         "city": "Gualdo Tadino",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.2330523,
         "lon": 12.7842322,
         "website": "https://www.educareallavitabuona.it",
@@ -256,6 +281,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Via dei Cartari 13, 05018 Orvieto TR",
         "city": "Orvieto",
         "region": "Umbria",
+        "province": "Terni",
         "lat": 42.718139,
         "lon": 12.1104056,
         "website": "https://www.cinetusciavillage.it/mco",
@@ -266,6 +292,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Largo Stanislao Falchi 3, 05100 Terni TR",
         "city": "Terni",
         "region": "Umbria",
+        "province": "Terni",
         "lat": 42.5607416,
         "lon": 12.6462966,
         "website": "https://www.cinemapoliteamaterni.it",
@@ -276,6 +303,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Piazzale Giacomo Matteotti, 06063 Magione PG",
         "city": "Magione",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.142613,
         "lon": 12.203699,
         "website": "https://www.cinegatti.it/sale/nuovo-cinema-carpine/",
@@ -286,6 +314,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Via Citernese 1/B, 06016 San Giustino PG",
         "city": "San Giustino",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.5477097,
         "lon": 12.1774431,
         "website": "https://www.astrazioni.net",
@@ -299,6 +328,7 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Ex Mattatoio, 06014 Montone PG",
         "city": "Montone",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.3623727,
         "lon": 12.3264425,
         "website": "https://montonein.it",
@@ -314,12 +344,20 @@ CINEMA_LOCATIONS: dict[str, dict] = {
         "address": "Ridotto del Teatro Comunale Metastasio, Piazzetta Verdi, 06081 Assisi PG",
         "city": "Assisi",
         "region": "Umbria",
+        "province": "Perugia",
         "lat": 43.071598,
         "lon": 12.6123285,
         "website": "https://www.16noniassisi.it",
         "maps_place_url": "https://www.google.com/maps/place/Teatro+Metastasio+di+Assisi/@43.071598,12.6123285,17z/data=!3m1!4b1!4m6!3m5!1s0x132e9d37b823c211:0x63c4f15dbea1377!8m2!3d43.071598!4d12.6123285!16s%2Fg%2F11b5wmp7ds",
     },
 }
+
+# Le 26 sale storiche restano il fallback manuale: i valori verificati a mano
+# (indirizzi, coordinate, URL Maps) vincono sempre campo per campo. Il registro
+# nazionale riempie solo i campi che qui mancano e, quando conterrà altre sale
+# coperte, le aggiungerà in coda senza toccare il dizionario storico.
+CINEMA_LOCATIONS = merge_locations(MANUAL_CINEMA_LOCATIONS, registry_locations())
+
 SCRAPER_LOG = BASE_DIR / "scraper.log"
 WIKIDATA_CACHE = BASE_DIR / ".wikidata_cache.json"
 
@@ -367,7 +405,13 @@ UCI_BASE_URL = "https://ucicinemas.it"
 UCI_CINEMA_URL = f"{UCI_BASE_URL}/cinema/perugia/"
 # Undocumented Cloud Run backend — reverse-engineered from XHR traffic. May change on redeployment.
 UCI_API_BASE = "https://myuci---uci-backend-production-nfluwp7wga-oc.a.run.app"
-UCI_PROGRAMMING_URL = f"{UCI_API_BASE}/api/theatres/uci-cinemas-perugia/programming/{{date}}"
+# Il teatro è parametrizzato sullo slug dell'API: Perugia è il default e le altre sale
+# UCI usano lo stesso endpoint cambiando il segnaposto `{theatre}`. `UCI_PROGRAMMING_URL`
+# resta la stringa storica (con `{date}` ancora placeholder) perché `source_canary.py`,
+# `canary.py` e `healthcheck.py` la importano e la formattano così com'è.
+UCI_THEATRE_API_SLUG = "uci-cinemas-perugia"
+UCI_PROGRAMMING_URL_TEMPLATE = f"{UCI_API_BASE}/api/theatres/{{theatre}}/programming/{{date}}"
+UCI_PROGRAMMING_URL = UCI_PROGRAMMING_URL_TEMPLATE.format(theatre=UCI_THEATRE_API_SLUG, date="{date}")
 
 POSTMOD_CINEMA_NAME = "PostModernissimo"
 POSTMOD_CINEMA_SLUG = "postmodernissimo"
@@ -522,6 +566,23 @@ ED_LEWIS_EVENTI_URL = "https://comune.montone.pg.it/eventi"
 ED_LEWIS_MAX_PAGES = 5
 ED_LEWIS_MAX_EVENTS = 30
 
+# --- Sale di piattaforma verificate dal censimento del 2026-12-09 ------------
+# Pagine del tema Creaweb/Webtic: una GET per sala copre la settimana pubblicata.
+# Lo slug è quello del registro; la fonte anagrafica resta OSM/MiC (la promozione
+# a "covered" vive in `tools/registry_data.PLATFORM_COVERED`).
+REGNODELCINEMA_MORETTO_NAME = "Cinema Moretto"
+REGNODELCINEMA_MORETTO_SLUG = "cinema-moretto-brescia"
+REGNODELCINEMA_MORETTO_URL = "https://www.ilregnodelcinema.com/moretto/"
+REGNODELCINEMA_OZ_NAME = "Multisala Oz"
+REGNODELCINEMA_OZ_SLUG = "multisala-oz-brescia"
+REGNODELCINEMA_OZ_URL = "https://www.ilregnodelcinema.com/multisalaoz/"
+NOTORIOUS_CAGLIARI_NAME = "Notorious Cinemas Cagliari"
+NOTORIOUS_CAGLIARI_SLUG = "notorious-cinemas-cagliari-cagliari"
+NOTORIOUS_CAGLIARI_URL = "https://www.notoriouscinemas.it/cagliari/index.php"
+NOTORIOUS_ROVIGO_NAME = "Notorious Cinemas - Rovigo"
+NOTORIOUS_ROVIGO_SLUG = "notorious-cinemas-rovigo-rovigo"
+NOTORIOUS_ROVIGO_URL = "https://www.notoriouscinemas.it/rovigo/index.php"
+
 REQUEST_TIMEOUT = 30
 
 DEFAULT_USER_AGENT = (
@@ -533,6 +594,10 @@ DEFAULT_USER_AGENT = (
 PROJECT_USER_AGENT = "CinePosto/1.0 (+https://github.com/Jysek/CinePosto; 55837328+Jysek@users.noreply.github.com)"
 REQUEST_RETRY = 3
 RETRY_BACKOFF = 2
+# Etica dello scraping: al massimo una richiesta al secondo per host, condivisa
+# tra tutti i connettori che puntano allo stesso dominio (vedi
+# `http.HostRateLimiter`). Le soglie stanno qui, non nei singoli connettori.
+HOST_RATE_LIMIT_SECONDS = 1.0
 
 CLOAKBROWSER_FINGERPRINT_SEED = int(os.environ.get("CLOAKBROWSER_FINGERPRINT_SEED", "42069"))
 CLOAKBROWSER_HEADLESS = os.environ.get("CLOAKBROWSER_HEADLESS", "true").lower() == "true"
@@ -582,6 +647,11 @@ SOURCE_CADENCE: dict[str, str] = {
     "cinema-teatro-astra-san-giustino": "occasionale",
     "cinema-ed-lewis": "occasionale",
     "cinema-ridotto-assisi": "occasionale",
+    # Piattaforme: le pagine Creaweb pubblicano la settimana intera.
+    "cinema-moretto-brescia": "settimanale",
+    "multisala-oz-brescia": "settimanale",
+    "notorious-cinemas-cagliari-cagliari": "settimanale",
+    "notorious-cinemas-rovigo-rovigo": "settimanale",
 }
 
 WIKIDATA_ENDPOINT = "https://query.wikidata.org/sparql"

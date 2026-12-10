@@ -52,8 +52,8 @@ Una scheda dedicata serve quando la tecnica **non è banale** o va studiata prim
 codice (markup proprietario, microdata, API da ricostruire). Le sale coperte da connettori
 diretti — **The Space Cinema Corciano, UCI Cinemas Perugia** — sono descritte in
 [../architecture.md](../architecture.md); PostModernissimo ha una scheda sua perché il parser
-del payload RSC va conosciuto prima di toccarlo. L'elenco completo e aggiornato delle **26 sale
-implementate** sta in [../copertura.md](../copertura.md).
+del payload RSC va conosciuto prima di toccarlo. L'elenco completo e aggiornato delle **30 sale
+coperte** (26 manuali + 4 di piattaforma) sta in [../copertura.md](../copertura.md).
 
 ## Indice
 
@@ -81,6 +81,8 @@ implementate** sta in [../copertura.md](../copertura.md).
 | Cinema Teatro Don Bosco | [cinema-don-bosco.md](cinema-don-bosco.md) | fonte indiretta CineMap (il sito ufficiale non pubblica orari) | scheda CineMap |
 | Cityplex Politeama Lucioli | [politeama-lucioli.md](politeama-lucioli.md) | HTML ufficiale (indice + schede film) | indice + una scheda per film |
 | Nuovo Cinema Carpine | [nuovo-cinema-carpine.md](nuovo-cinema-carpine.md) | schema.org microdata (piattaforma cinegatti) | una pagina per sala |
+| Cinema Moretto / Multisala Oz | [regnodelcinema.md](regnodelcinema.md) | HTML Creaweb/Webtic (piattaforma condivisa) | una pagina per sala, 1 richiesta |
+| Notorious Cinemas Cagliari / Rovigo | [notorious.md](notorious.md) | HTML Creaweb/Webtic (stesso schema del Regno) | una pagina per sala, 1 richiesta |
 
 Le prime quattro condividono lo stesso vocabolario di dati ([schema.org](https://schema.org)
 `Movie` + `ScreeningEvent`) ma **tre forme diverse**:
@@ -91,6 +93,10 @@ Le prime quattro condividono lo stesso vocabolario di dati ([schema.org](https:/
 
 Regola d'oro della `copertura.md`: **agganciarsi ai microdata/JSON-LD, mai alle classi CSS
 del tema** (`pw_row`, `sfe_cel`, `w_film_showtime`, `timeslot`… cambiano da tema a tema).
+L'unica eccezione ammessa è una **piattaforma condivisa** con un contratto di markup
+documentato e fixture committate (Creaweb/Webtic: Regno del Cinema e Notorious): lì le
+classi sono la struttura della piattaforma, non un dettaglio di un singolo sito, e un
+restyling deve far fallire i test prima di toccare il parser.
 
 ---
 

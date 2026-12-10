@@ -1,6 +1,7 @@
-"""Test del campo maps_place_url: ogni cinema di CINEMA_LOCATIONS porta la place
-URL di Google Maps e finisce — senza modifiche ai serializer — in cinemas.json e
-nella validazione dell'output.
+"""Test del campo maps_place_url: ogni cinema manuale di CINEMA_LOCATIONS porta la
+place URL di Google Maps e finisce — senza modifiche ai serializer — in
+cinemas.json e nella validazione dell'output. Le sale di piattaforma del registro
+non hanno la place URL: il campo resta opzionale.
 
 Il campo è nato per aprire dall'app la scheda del **luogo salvato** su Maps (nome,
 foto, recensioni) invece del pin di coordinate. Le URL sono state raccolte a mano
@@ -17,8 +18,9 @@ from urllib.parse import unquote_plus
 
 import pytest
 
-from scraper.config import CINEMA_LOCATIONS
+from scraper.config import CINEMA_LOCATIONS, MANUAL_CINEMA_LOCATIONS
 from scraper.models import cinemas_to_json
+from scraper.tools.registry_data import PLATFORM_COVERED
 from validate_output import ERRORS, WARNINGS, validate_cinemas
 
 # La validazione gira su un cinemas.json reale in output/: la si punta a una
@@ -50,24 +52,40 @@ def _maps_place_name(url: str) -> str:
     return unquote_plus(url.split("/place/", 1)[1].split("/@", 1)[0])
 
 
-def test_cinemas_to_json_includes_maps_place_url_for_every_cinema():
-    """Tutti i cinema hanno una place URL che finisce intatta in cinemas.json.
+def test_cinemas_to_json_includes_maps_place_url_for_every_manual_cinema():
+    """Le 26 sale manuali hanno una place URL che finisce intatta in cinemas.json.
 
     `cinemas_to_json` fa `{"slug": slug, **data}`: ogni chiave nuova in
     CINEMA_LOCATIONS si propaga da sola — il test lo garantisce, così nessuna
     evoluzione di contratto resta indietro per un filtro dimenticato.
     """
-    result = cinemas_to_json(CINEMA_LOCATIONS)
+    result = cinemas_to_json(MANUAL_CINEMA_LOCATIONS)
 
     cinema_entries = result["cinemas"]
     slugs = [c["slug"] for c in cinema_entries]
     assert len(cinema_entries) == 26
-    assert set(slugs) == set(CINEMA_LOCATIONS)
+    assert set(slugs) == set(MANUAL_CINEMA_LOCATIONS)
 
     for entry in cinema_entries:
-        expected = CINEMA_LOCATIONS[entry["slug"]]["maps_place_url"]
+        expected = MANUAL_CINEMA_LOCATIONS[entry["slug"]]["maps_place_url"]
         assert entry["maps_place_url"] == expected
         assert entry["maps_place_url"].startswith("https://www.google.com/maps/place/")
+
+
+def test_cinemas_to_json_appends_platform_sales_without_maps_place_url():
+    """Le 4 sale di piattaforma entrano in cinemas.json senza place URL.
+
+    Il campo resta opzionale: nessuna URL Maps inventata per sale che non hanno
+    una scheda luogo verificata.
+    """
+    result = cinemas_to_json(CINEMA_LOCATIONS)
+
+    cinema_entries = result["cinemas"]
+    assert len(cinema_entries) == 30
+    by_slug = {entry["slug"]: entry for entry in cinema_entries}
+    assert set(PLATFORM_COVERED) <= set(by_slug)
+    for slug in PLATFORM_COVERED:
+        assert "maps_place_url" not in by_slug[slug]
 
 
 @pytest.mark.parametrize(("slug", "official_name"), OFFICIAL_MAPS_PLACE_NAMES.items())
@@ -79,16 +97,23 @@ def test_maps_place_url_contains_the_official_place_name(slug, official_name):
     )
 
 
-def test_validate_output_passes_on_the_committed_cinemas_without_warnings():
-    """Il cinemas.json committato è valido: nessun errore e nessun warning
-    (in particolare: nessuna maps_place_url mancante o malformata)."""
+def test_validate_output_accepts_the_committed_cinemas_except_known_platform_warnings():
+    """Il cinemas.json committato è valido: nessun errore.
+
+    Delle 30 sale, le 4 di piattaforma non hanno una place URL curata a mano: la
+    mancanza è un warning dichiarato (docs/scraper/architecture.md). Per le 26
+    manuali il warning non deve comparire.
+    """
     WARNINGS.clear()
     ERRORS.clear()
     validate_cinemas()
 
-    url_warnings = [w for w in WARNINGS if "maps_place_url" in w]
-    assert url_warnings == []
     assert ERRORS == []
+    platform_warnings = {
+        f"Cinema '{CINEMA_LOCATIONS[slug]['name']}': maps_place_url mancante" for slug in PLATFORM_COVERED
+    }
+    url_warnings = {w for w in WARNINGS if "maps_place_url" in w}
+    assert url_warnings == platform_warnings
 
 
 def test_validate_output_warns_when_maps_place_url_missing(tmp_path):
@@ -102,6 +127,7 @@ def test_validate_output_warns_when_maps_place_url_missing(tmp_path):
                 "lat": 43.0,
                 "lon": 12.0,
                 "website": "https://example.com",
+                "province": "Perugia",
             }
         ]
     }
@@ -132,6 +158,7 @@ def test_validate_output_errors_when_maps_place_url_is_malformed(tmp_path):
                 "lat": 43.0,
                 "lon": 12.0,
                 "website": "https://example.com",
+                "province": "Perugia",
                 "maps_place_url": "https://www.google.com/maps/search/?api=1&query=43.0,12.0",
             }
         ]

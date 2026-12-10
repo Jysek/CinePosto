@@ -16,7 +16,8 @@ from scraper.config import (
     UCI_BASE_URL,
     UCI_CINEMA_NAME,
     UCI_CINEMA_SLUG,
-    UCI_PROGRAMMING_URL,
+    UCI_PROGRAMMING_URL_TEMPLATE,
+    UCI_THEATRE_API_SLUG,
 )
 from scraper.connectors.base import BaseConnector
 from scraper.errors import make_error
@@ -125,27 +126,44 @@ def _extract_detail_metadata(html_text: str) -> dict:
 
 
 class UCIConnector(BaseConnector):
-    """Connettore UCI Perugia — API Cloud Run non documentata (reverse-engineered).
+    """Connettore di un cinema UCI — la stessa API Cloud Run per ogni teatro.
 
-    L'endpoint programming/{date} è stato ricavato dal traffico XHR del sito:
+    Il teatro è parametrizzato per istanza: lo slug dell'API sceglie il palinsesto
+    (`/api/theatres/{theatre}/programming/{date}`), nome e slug identificano la sala
+    nel risultato. L'endpoint programming è stato ricavato dal traffico XHR del sito:
     può cambiare senza preavviso a ogni redeploy di UCI (rischio R-01 del risk
     assessment). Niente fallback browser: il sito è dietro protezioni anti-bot
     aggressive, l'API è l'unica via praticabile.
     """
 
+    def __init__(
+        self,
+        theatre_slug: str = UCI_THEATRE_API_SLUG,
+        name: str = UCI_CINEMA_NAME,
+        slug: str = UCI_CINEMA_SLUG,
+    ) -> None:
+        """Args:
+        theatre_slug: slug del teatro nell'API Cloud Run (default: Perugia).
+        name: nome pubblico della sala, riportato sugli showings.
+        slug: slug stabile della sala, chiave in CINEMA_LOCATIONS e nel DB.
+
+        `_detail_cache` è per istanza: due teatri possono condividere lo slug di un
+        film senza riusare la pagina film dell'altro.
+        """
+        self._theatre_slug = theatre_slug
+        self._name = name
+        self._slug = slug
+        self._detail_cache: dict[str, dict] = {}
+
     @property
     def cinema_name(self) -> str:
-        """Nome pubblico del cinema (da config)."""
-        return UCI_CINEMA_NAME
+        """Nome pubblico di questa istanza."""
+        return self._name
 
     @property
     def cinema_slug(self) -> str:
-        """Slug stabile del cinema (da config)."""
-        return UCI_CINEMA_SLUG
-
-    def __init__(self) -> None:
-        """Cache dei metadati pagina film: una richiesta per slug in tutta la run."""
-        self._detail_cache: dict[str, dict] = {}
+        """Slug stabile di questa istanza."""
+        return self._slug
 
     def scrape(self, today: str, dates: list[str] | None = None) -> ScrapeResult:
         """Interroga l'API programming per ogni data richiesta."""
@@ -166,7 +184,7 @@ class UCIConnector(BaseConnector):
         session.headers.update({"User-Agent": DEFAULT_USER_AGENT, "Accept": "application/json"})
 
         for target_date in dates:
-            url = UCI_PROGRAMMING_URL.format(date=target_date)
+            url = UCI_PROGRAMMING_URL_TEMPLATE.format(theatre=self._theatre_slug, date=target_date)
             try:
                 resp = retry_request("get", url, session, label="UCI")
                 data = resp.json()
