@@ -44,10 +44,10 @@ function handleMessage(event) {
   openExternally(message.url);
 }
 
-export default function CinemaMap({ cinemas, style }) {
+export default function CinemaMap({ cinemas, style, center = null, zoom }) {
   return (
     <WebView
-      source={{ html: buildMapHtml(cinemas) }}
+      source={{ html: buildMapHtml(cinemas, { center, zoom }) }}
       style={style}
       originWhitelist={['*']}
       scrollEnabled={false}

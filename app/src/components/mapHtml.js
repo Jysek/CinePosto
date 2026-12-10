@@ -1,9 +1,14 @@
 import { cinemaInitials, cinemaMapsUrl } from '../constants/cinemas';
 import Colors from '../constants/colors';
 
-// Genera l'HTML della mappa (OpenFreeMap + MapLibre GL JS) con i marker dei cinema.
+// Genera l'HTML della mappa (OpenFreeMap + MapLibre GL JS) con i cinema.
 // Usato sia dalla WebView nativa che dall'iframe sul web: è una pagina isolata, quindi
 // tutto ciò che serve (CSS e script) deve stare dentro questa stringa.
+//
+// Due modalità:
+// - poche sale: marker DOM con logo o iniziali (belli da vedere e cliccabili);
+// - molte sale: GeoJSON con clustering nativo di MapLibre, così non si creano
+//   400 nodi DOM (rischio dichiarato nel brief). Il passaggio è automatico.
 //
 // Perché la versione è pinnata: il bundle arriva da CDN, e un aggiornamento maggiore
 // non deve cambiare la mappa sotto i piedi. La 5 è l'ultima con bundle UMD caricabile
@@ -27,12 +32,22 @@ const FIT_BOUNDS_PADDING_PX = 40;
 const UMBRIA_CENTER = [12.33, 43.105];
 const UMBRIA_ZOOM = 10;
 
+// Soglia di clustering: sotto restano i marker con logo, sopra si raggruppa.
+const CLUSTER_THRESHOLD = 60;
+const CLUSTER_RADIUS_PX = 50;
+const CLUSTER_MAX_ZOOM = 14;
+export const MAP_ZOOM_CITY = 11;
+export const MAP_ZOOM_REGION = 8;
+const CLUSTER_CIRCLE_MIN_PX = 18;
+const CLUSTER_CIRCLE_MAX_PX = 30;
+const POINT_RADIUS_PX = 8;
+
 // Testi del fallback senza WebGL: stesso tono dello stato di errore di LocationTab.
 const FALLBACK_ICON = '⚠️';
 const FALLBACK_TITLE = 'Mappa non disponibile';
 const FALLBACK_HINT = "Questo dispositivo non supporta la grafica della mappa: usa l'elenco dei cinema qui sotto.";
 
-export default function buildMapHtml(cinemas) {
+export default function buildMapHtml(cinemas, options = {}) {
   const markers = cinemas.map((c) => ({
     slug: c.slug,
     name: c.name,
@@ -46,6 +61,20 @@ export default function buildMapHtml(cinemas) {
     // cinemaMapsUrl in utils/mapsUrl.js (bersaglio della fase-19 se cambia).
     mapsUrl: cinemaMapsUrl(c),
   }));
+
+  // Inquadratura: se la schermata passa il centro della città/regione scelta
+  // la mappa parte da lì; senza contesto resta l'Umbria intera.
+  const hasCenter =
+    options.center &&
+    Number.isFinite(options.center.lat) &&
+    Number.isFinite(options.center.lon);
+  const center = hasCenter ? [options.center.lon, options.center.lat] : UMBRIA_CENTER;
+  const zoom = Number.isFinite(options.zoom) ? options.zoom : UMBRIA_ZOOM;
+  // Clustering automatico: mai centinaia di marker DOM.
+  const clustered =
+    typeof options.cluster === 'boolean'
+      ? options.cluster
+      : cinemas.length > CLUSTER_THRESHOLD;
 
   return `<!DOCTYPE html>
 <html>
@@ -108,11 +137,18 @@ export default function buildMapHtml(cinemas) {
   <script>
     (function () {
       var cinemas = ${JSON.stringify(markers)};
-
+      var CLUSTERED = ${clustered};
       var MARKER_BORDER = ${MARKER_BORDER_PX};
       var FIT_PADDING = ${FIT_BOUNDS_PADDING_PX};
-      var CENTER = ${JSON.stringify(UMBRIA_CENTER)};
-      var ZOOM = ${UMBRIA_ZOOM};
+      var CENTER = ${JSON.stringify(center)};
+      var ZOOM = ${zoom};
+      var CLUSTER_RADIUS = ${CLUSTER_RADIUS_PX};
+      var CLUSTER_MAX_ZOOM = ${CLUSTER_MAX_ZOOM};
+      var CLUSTER_MIN_PX = ${CLUSTER_CIRCLE_MIN_PX};
+      var CLUSTER_MAX_PX = ${CLUSTER_CIRCLE_MAX_PX};
+      var POINT_RADIUS = ${POINT_RADIUS_PX};
+      var PRIMARY = ${JSON.stringify(Colors.primary)};
+      var WHITE = '#ffffff';
       var FALLBACK_ICON = ${JSON.stringify(FALLBACK_ICON)};
       var FALLBACK_TITLE = ${JSON.stringify(FALLBACK_TITLE)};
       var FALLBACK_HINT = ${JSON.stringify(FALLBACK_HINT)};
@@ -166,7 +202,7 @@ export default function buildMapHtml(cinemas) {
         return el;
       }
 
-      function createPopup(cinema) {
+      function createPopupContent(cinema) {
         // Rettangolo bianco interamente cliccabile: il contenuto (nome + indirizzo)
         // è dentro un <a> che apre Google Maps. I lati restano DOM puro: i testi con
         // textContent (dati dell'API, mai markup), l'href con setAttribute.
@@ -198,8 +234,21 @@ export default function buildMapHtml(cinemas) {
           // senza bridge non preventDefault: il browser segue l'href (target=_blank)
         });
 
-        return new maplibregl.Popup({ offset: ${POPUP_OFFSET_PX} }).setDOMContent(link);
+        return link;
       }
+
+      function newPopup(cinema) {
+        return new maplibregl.Popup({ offset: ${POPUP_OFFSET_PX} }).setDOMContent(
+          createPopupContent(cinema)
+        );
+      }
+
+      // Indice per slug: il click sui punti clusterizzati torna al cinema con
+      // logo, indirizzo e URL della mappa.
+      var bySlug = {};
+      cinemas.forEach(function (cinema) {
+        bySlug[cinema.slug] = cinema;
+      });
 
       var map;
       try {
@@ -231,23 +280,120 @@ export default function buildMapHtml(cinemas) {
         console.error('Errore mappa:', event && event.error ? event.error : event);
       });
 
-      cinemas.forEach(function (cinema) {
-        // Attenzione: MapLibre vuole [longitudine, latitudine].
-        new maplibregl.Marker({ element: createMarkerElement(cinema) })
-          .setLngLat([cinema.lon, cinema.lat])
-          .setPopup(createPopup(cinema))
-          .addTo(map);
-      });
-
-      if (cinemas.length > 0) {
-        var bounds = new maplibregl.LngLatBounds();
-        cinemas.forEach(function (cinema) {
-          bounds.extend([cinema.lon, cinema.lat]);
-        });
-        // fitBounds solo a stile caricato: prima il canvas non ha dimensioni.
+      if (CLUSTERED) {
+        // Molte sale: un solo GeoJSON con clustering nativo. I punti non
+        // raggruppati restano tondini colorati, senza creare nodi DOM.
         map.on('load', function () {
-          map.fitBounds(bounds, { padding: FIT_PADDING, duration: 0 });
+          map.addSource('cinemas', {
+            type: 'geojson',
+            data: {
+              type: 'FeatureCollection',
+              features: cinemas.map(function (cinema) {
+                return {
+                  type: 'Feature',
+                  properties: { slug: cinema.slug },
+                  geometry: { type: 'Point', coordinates: [cinema.lon, cinema.lat] }
+                };
+              })
+            },
+            // Clustering nativo: i marker si fondono quando sono vicini.
+            cluster: true,
+            clusterMaxZoom: CLUSTER_MAX_ZOOM,
+            clusterRadius: CLUSTER_RADIUS
+          });
+
+          map.addLayer({
+            id: 'cinema-clusters',
+            type: 'circle',
+            source: 'cinemas',
+            filter: ['has', 'point_count'],
+            paint: {
+              'circle-color': PRIMARY,
+              'circle-radius': ['step', ['get', 'point_count'], CLUSTER_MIN_PX, 10, 24, 50, CLUSTER_MAX_PX],
+              'circle-stroke-width': 2,
+              'circle-stroke-color': WHITE
+            }
+          });
+
+          map.addLayer({
+            id: 'cinema-cluster-count',
+            type: 'symbol',
+            source: 'cinemas',
+            filter: ['has', 'point_count'],
+            layout: {
+              'text-field': ['get', 'point_count_abbreviated'],
+              'text-size': 12
+            },
+            paint: { 'text-color': WHITE }
+          });
+
+          map.addLayer({
+            id: 'cinema-points',
+            type: 'circle',
+            source: 'cinemas',
+            filter: ['!', ['has', 'point_count']],
+            paint: {
+              'circle-color': ['get', 'color'],
+              'circle-radius': POINT_RADIUS,
+              'circle-stroke-width': 2,
+              'circle-stroke-color': WHITE
+            }
+          });
+
+          map.on('click', 'cinema-points', function (event) {
+            var feature = event.features && event.features[0];
+            if (!feature) return;
+            var cinema = bySlug[feature.properties.slug];
+            if (!cinema) return;
+            newPopup(cinema).setLngLat(feature.geometry.coordinates).addTo(map);
+          });
+
+          map.on('click', 'cinema-clusters', function (event) {
+            var feature = event.features && event.features[0];
+            if (!feature) return;
+            map.getSource('cinemas').getClusterExpansionZoom(
+              feature.properties.cluster_id,
+              function (error, expansionZoom) {
+                if (error) {
+                  console.error('Zoom del gruppo non riuscito:', error);
+                  return;
+                }
+                map.easeTo({
+                  center: feature.geometry.coordinates,
+                  zoom: expansionZoom
+                });
+              }
+            );
+          });
+
+          map.on('mouseenter', 'cinema-points', function () {
+            map.getCanvas().style.cursor = 'pointer';
+          });
+          map.on('mouseleave', 'cinema-points', function () {
+            map.getCanvas().style.cursor = '';
+          });
         });
+      } else {
+        cinemas.forEach(function (cinema) {
+          // Attenzione: MapLibre vuole [longitudine, latitudine].
+          new maplibregl.Marker({ element: createMarkerElement(cinema) })
+            .setLngLat([cinema.lon, cinema.lat])
+            .setPopup(newPopup(cinema))
+            .addTo(map);
+        });
+
+        // fitBounds solo con inquadratura automatica: con una città scelta il
+        // centro passato dalla schermata vince sull'adattamento ai marker.
+        if (cinemas.length > 0 && !${hasCenter}) {
+          var bounds = new maplibregl.LngLatBounds();
+          cinemas.forEach(function (cinema) {
+            bounds.extend([cinema.lon, cinema.lat]);
+          });
+          // fitBounds solo a stile caricato: prima il canvas non ha dimensioni.
+          map.on('load', function () {
+            map.fitBounds(bounds, { padding: FIT_PADDING, duration: 0 });
+          });
+        }
       }
 
       // Se la WebView cambia dimensione (rotazione, tastiera) il canvas va riallineato.

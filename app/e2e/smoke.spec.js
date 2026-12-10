@@ -26,6 +26,9 @@ const GRID_GAP = 10;
 const TOTALE_CINEMA = 26;
 const CINEMA_CON_LOGO = 23;
 const CINEMA_CON_INIZIALI = 3;
+// Sale della fixture con citta' Perugia: sono quelle che la Localita mostra
+// quando il contesto e' la citta' (prima di allargare alla regione).
+const CINEMA_PERUGIA = 5;
 // MapLibre arriva dal CDN e crea i marker in un forEach dopo la mappa:
 // attesa massima generosa e nominata per il conteggio.
 const ATTESA_MAPPA = 15000;
@@ -273,12 +276,21 @@ test('Selezione chiude il pannello e mostra la chip in Home', async ({ page }) =
   expect(errori).toEqual([]);
 });
 
-test('Localita: 26 righe con badge e nome della sala', async ({ page }) => {
+test('Localita: le sale della citta scelta, poi tutta la regione', async ({ page }) => {
   await apriHome(page);
 
   await page.getByText('Località', { exact: true }).click();
   const righe = page.locator('[data-testid^="cinema-row-"]');
+
+  // Contesto città: la Localita mostra le 5 sale di Perugia, non il catalogo
+  // nazionale; il titolo dice sempre dove siamo.
+  await expect(righe).toHaveCount(CINEMA_PERUGIA);
+  await expect(page.getByText('Cinema a Perugia', { exact: true })).toBeVisible();
+
+  // "Tutta la regione" allarga alla regione del contesto: 26 sale.
+  await page.getByTestId('region-filter').click();
   await expect(righe).toHaveCount(TOTALE_CINEMA);
+  await expect(page.getByText('Cinema in Umbria', { exact: true })).toBeVisible();
 
   // Il badge (logo o iniziali) espone role="img" con aria-label della sala.
   // Lo stesso componente CinemaBadge copre lista, filtro e dettaglio: qui si
@@ -295,6 +307,34 @@ test('Localita: 26 righe con badge e nome della sala', async ({ page }) => {
   expect(errori).toEqual([]);
 });
 
+test('Preferiti: stella, filtro e persistenza al riavvio', async ({ page }) => {
+  await apriHome(page);
+  await page.getByText('Località', { exact: true }).click();
+
+  const stella = page.getByTestId('favorite-cinema-postmodernissimo');
+  await expect(stella).toHaveAttribute(
+    'aria-label',
+    'Aggiungi PostModernissimo ai preferiti'
+  );
+  await stella.click();
+  await expect(stella).toHaveAttribute('aria-label', 'Togli PostModernissimo dai preferiti');
+
+  // Il filtro tiene solo la sala preferita.
+  await page.getByTestId('favorites-filter').click();
+  await expect(page.locator('[data-testid^="cinema-row-"]')).toHaveCount(1);
+  await expect(page.getByTestId('cinema-row-postmodernissimo')).toBeVisible();
+
+  // La scelta vive sul dispositivo: dopo un ricaricamento la stella e' piena.
+  await page.reload();
+  await page.getByText('Località', { exact: true }).click();
+  await expect(page.getByTestId('favorite-cinema-postmodernissimo')).toHaveAttribute(
+    'aria-label',
+    'Togli PostModernissimo dai preferiti'
+  );
+
+  expect(errori).toEqual([]);
+});
+
 test('Mappa: marker da 36 px se MapLibre e partito', async ({ page }, testInfo) => {
   // La sonda della mappa e il render iniziale si sommano: il budget del test
   // deve coprirli entrambi, altrimenti un render lento seguito da CDN assente
@@ -305,6 +345,9 @@ test('Mappa: marker da 36 px se MapLibre e partito', async ({ page }, testInfo) 
 
   await page.getByText('Località', { exact: true }).click();
   await expect(page.locator('[data-testid^="cinema-row-"]').first()).toBeVisible();
+  // Tutte le sale insieme: e' il caso in cui la mappa deve mostrarle tutte.
+  await page.getByTestId('region-filter').click();
+  await expect(page.locator('[data-testid^="cinema-row-"]')).toHaveCount(TOTALE_CINEMA);
 
   const mappa = page.frameLocator('iframe[title="Mappa dei cinema"]');
   const marker = mappa.locator('.cinema-marker');
@@ -352,6 +395,58 @@ test('Mappa: marker da 36 px se MapLibre e partito', async ({ page }, testInfo) 
     testInfo.annotations.push({
       type: 'marker',
       description: 'marker N/A (MapLibre non partito)',
+    });
+  }
+
+  expect(errori).toEqual([]);
+});
+
+test('Mappa: con molte sale passa al clustering, senza marker DOM', async ({ page }, testInfo) => {
+  test.setTimeout(ATTESA_RENDER + ATTESA_MAPPA + 10000);
+
+  // La fixture ha 26 sale: per superare la soglia di clustering (60) si serve
+  // un catalogo piu' grande, costruito copiando una sala di Perugia.
+  const base = fixture.cinemas.find((cinema) => cinema.city === 'Perugia');
+  const molte = Array.from({ length: 80 }, (_, index) => ({
+    ...base,
+    slug: `sala-cluster-${index}`,
+    name: `Sala Cluster ${index}`,
+  }));
+  await page.route('**/api/v1/**', async (route) => {
+    const { pathname } = new URL(route.request().url());
+    if (pathname.endsWith('/cinema')) {
+      await route.fulfill({
+        status: 200,
+        headers: {
+          'content-type': 'application/json',
+          'access-control-allow-origin': '*',
+          'x-total-count': String(molte.length),
+        },
+        body: JSON.stringify(molte),
+      });
+      return;
+    }
+    await route.fallback();
+  });
+
+  await page.goto('/');
+  await apriHome(page);
+  await page.getByText('Località', { exact: true }).click();
+  const righe = page.locator('[data-testid^="cinema-row-"]');
+  await expect(righe).toHaveCount(80);
+
+  const mappa = page.frameLocator('iframe[title="Mappa dei cinema"]');
+  await expect(page.locator('iframe[title="Mappa dei cinema"]')).toBeAttached();
+
+  // Nessun marker DOM: con molte sale i punti vivono nel canvas di MapLibre.
+  await expect(mappa.locator('.cinema-marker')).toHaveCount(0);
+
+  const canvas = mappa.locator('canvas');
+  const mappaPartenza = (await canvas.count()) > 0;
+  if (!mappaPartenza) {
+    testInfo.annotations.push({
+      type: 'cluster',
+      description: 'clustering N/A (MapLibre non partito)',
     });
   }
 
