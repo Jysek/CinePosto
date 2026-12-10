@@ -1,6 +1,6 @@
 # App — React Native + Expo
 
-> Verificato su `feat/app-nazionale` (`dbbfdc1`) il `2026-12-10`: contesto città esplicito
+> Verificato su `feat/app-nazionale` (`87dd5c8`) il `2026-12-10`: contesto città esplicito
 > (`CityContext`, storage `@cineposto_city`, città più vicina calcolata sul dispositivo),
 > selettore città per regione, home e mappa filtrate per città/regione, elenco cinema
 > paginato (`X-Total-Count`, tetto 20 pagine), preferiti cinema in
