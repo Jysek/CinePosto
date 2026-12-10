@@ -74,6 +74,12 @@ class Settings(BaseSettings):
     http_cache_max_age_seconds: int = 60
     http_cache_stale_while_revalidate_seconds: int = 300
 
+    # Rate limit per IP (brief B8): finestra scorrevole in memoria, azzerata al
+    # riavvio del processo (accettato dal brief). 120 richieste al minuto stanno
+    # sopra il fabbisogno di una home con 20 locandine e 8 giorni di programmazione.
+    rate_limit_requests: int = 120
+    rate_limit_window_seconds: int = 60
+
     # CORS: se .env non specifica CORS_ORIGINS, usa i default dev.
     cors_origins: list[str] = Field(default_factory=lambda: list(_DEV_CORS_DEFAULTS))
 

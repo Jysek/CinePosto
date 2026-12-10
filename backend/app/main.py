@@ -10,9 +10,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.config import get_settings
 from app.database import Base, engine
+from app.middleware.ratelimit import RateLimiter, rate_limit_middleware
 
 # Import dei moduli models — necessario perche' SQLAlchemy scopra tutte le tabelle
 # prima di chiamare Base.metadata.create_all().
@@ -72,6 +74,15 @@ async def lifespan(app: FastAPI):
     seed, vedi docs/backend/architecture.md).
     """
     Base.metadata.create_all(bind=engine)
+
+    # Il limiter nasce con il processo e si azzera al riavvio (in memoria, accettato
+    # dal brief). Ricrearlo qui a ogni lifespan isola i test: il fixture `client`
+    # entra in `with TestClient(app)` una volta per test.
+    settings = get_settings()
+    app.state.rate_limiter = RateLimiter(
+        settings.rate_limit_requests,
+        settings.rate_limit_window_seconds,
+    )
     yield
     # (nessun teardown particolare per SQLite)
 
@@ -81,7 +92,8 @@ def create_app() -> FastAPI:
 
     Tenere la costruzione in una funzione (invece che a livello modulo) permette
     di creare app configurate diversamente nei test e rende esplicito l'ordine
-    di composizione: middleware (ETag → GZip → CORS) → router → route di monitoring.
+    di composizione: middleware (ETag → GZip → rate limit → CORS) → router →
+    route di monitoring.
     """
     settings = get_settings()
 
@@ -93,9 +105,10 @@ def create_app() -> FastAPI:
     )
 
     # ORDINE DEI MIDDLEWARE: con add_middleware l'ultimo aggiunto è il più esterno.
-    # Dal più interno al più esterno: ETag → GZip → CORS.
+    # Dal più interno al più esterno: ETag → GZip → rate limit → CORS.
     # - ETag deve vedere il JSON NON compresso: l'hash non cambia con o senza gzip.
-    # - CORS fuori da tutto: gli header CORS arrivano anche su 304.
+    # - Il rate limit sta fuori da GZip/ETag: un rifiuto non costa hashing/compressione.
+    # - CORS fuori da tutto: gli header CORS arrivano anche su 304 e 429.
     @app.middleware("http")
     async def http_cache_middleware(request: Request, call_next):
         """ETag debole + Cache-Control sulle sole letture pubbliche JSON."""
@@ -126,8 +139,12 @@ def create_app() -> FastAPI:
     # Sopra l'ETag: l'hash resta quello del JSON non compresso.
     app.add_middleware(GZipMiddleware, minimum_size=1024)
 
+    # Rate limit per IP: sopra GZip/ETag, sotto CORS. Il limiter vive in
+    # app.state (creato nel lifespan), così i test possono sostituirlo.
+    app.add_middleware(BaseHTTPMiddleware, dispatch=rate_limit_middleware)
+
     # CORS: le origin sono in .env (JSON array); se assente, config.py mette i default dev (localhost).
-    # Aggiunto per ultimo = middleware più esterno: gli header CORS girano anche sui 304.
+    # Aggiunto per ultimo = middleware più esterno: gli header CORS girano anche su 304 e 429.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -135,9 +152,9 @@ def create_app() -> FastAPI:
         allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],
-        # Senza questo, il browser nasconde `X-Total-Count` alle pagine: il
-        # totale arriverebbe solo a curl, non all'app web.
-        expose_headers=["X-Total-Count"],
+        # Senza questo, il browser nasconde gli header alle pagine: X-Total-Count
+        # serve alla paginazione, ETag al client che rivalida, Retry-After al 429.
+        expose_headers=["ETag", "Retry-After", "X-Total-Count"],
     )
 
     # Router principali sotto /api/v1
