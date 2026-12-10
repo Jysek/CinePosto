@@ -55,13 +55,14 @@ def test_poster_from_a_db_host_is_served_with_immutable_cache_headers(client, se
     settings = _configure(monkeypatch, tmp_path)
     seen: dict = {}
 
-    async def fake_fetch(url, *, allowlist, cache_dir, timeout, max_bytes, transport=None):
+    async def fake_fetch(url, *, allowlist, cache_dir, timeout, max_bytes, max_cache_bytes, transport=None):
         seen.update(
             url=url,
             allowlist=set(allowlist),
             cache_dir=cache_dir,
             timeout=timeout,
             max_bytes=max_bytes,
+            max_cache_bytes=max_cache_bytes,
         )
         return BODY, "image/jpeg"
 
@@ -80,12 +81,13 @@ def test_poster_from_a_db_host_is_served_with_immutable_cache_headers(client, se
     assert seen["cache_dir"] == settings.resolved_poster_cache_dir
     assert seen["timeout"] == settings.poster_timeout_seconds
     assert seen["max_bytes"] == settings.poster_max_bytes
+    assert seen["max_cache_bytes"] == settings.poster_cache_max_bytes
 
 
 def test_missing_poster_is_404_with_empty_body(client, tmp_path, monkeypatch):
     _configure(monkeypatch, tmp_path)
 
-    async def fake_fetch(url, *, allowlist, cache_dir, timeout, max_bytes, transport=None):
+    async def fake_fetch(url, *, allowlist, cache_dir, timeout, max_bytes, max_cache_bytes, transport=None):
         raise poster_proxy.PosterNotFound("non raggiungibile")
 
     monkeypatch.setattr(poster_proxy, "fetch_poster", fake_fetch)
@@ -99,7 +101,7 @@ def test_missing_poster_is_404_with_empty_body(client, tmp_path, monkeypatch):
 def test_poster_does_not_consume_the_rate_limit_and_has_no_etag(client, tmp_path, monkeypatch):
     _configure(monkeypatch, tmp_path)
 
-    async def fake_fetch(url, *, allowlist, cache_dir, timeout, max_bytes, transport=None):
+    async def fake_fetch(url, *, allowlist, cache_dir, timeout, max_bytes, max_cache_bytes, transport=None):
         return BODY, "image/png"
 
     monkeypatch.setattr(poster_proxy, "fetch_poster", fake_fetch)

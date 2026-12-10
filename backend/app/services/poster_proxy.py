@@ -16,13 +16,19 @@ Qui vivono le difese, perché un URL in ingresso è input esterno:
   fuori allowlist.
 - **Dimensione**: il corpo è letto in streaming con un tetto (`max_bytes`); al
   superamento la richiesta fallisce e nessun file finisce in cache.
-- **Timeout complessivo**: `asyncio.timeout` avvolge richiesta e stream; il
-  tetto vale sul totale, non sulla singola operazione httpx.
+- **Timeout complessivo**: `asyncio.timeout` avvolge risoluzione DNS, richiesta
+  e stream; il tetto vale sul totale, non sulla singola operazione httpx. Il DNS
+  sta dentro il timeout: un resolver lento non occupa un thread condiviso oltre
+  il tetto e diventa un poster mancante come qualunque altro errore di rete.
 - **Cache su disco**: dopo validazione e allowlist si cerca
-  `<sha256(url)>.<ext>` nella cache, **prima** di qualsiasi uscita in rete
-  (risoluzione DNS inclusa): un hit restituisce i byte senza DNS né HTTP. La
-  scrittura è atomica (file temporaneo + `os.replace`) e la directory viene
-  creata se manca.
+  `<sha256(url senza fragment)>.<ext>` nella cache, **prima** di qualsiasi
+  uscita in rete (risoluzione DNS inclusa): un hit restituisce i byte senza DNS
+  né HTTP, e due URL identici tranne il `#fragment` condividono lo stesso file.
+  La cache ha un tetto (`max_cache_bytes`): prima di scrivere si cancellano i
+  file più vecchi per mtime finché il nuovo corpo ci sta; un corpo singolo oltre
+  il tetto non viene salvato (warning). La scrittura è atomica (file temporaneo
+  + `os.replace`) e la directory viene creata se manca. Un `OSError` viene
+  loggato, mai propagato: un disco pieno non impedisce di servire il poster.
 
 Gli errori di dominio sono due: `PosterHostNotAllowed` (l'URL non è ammesso) e
 `PosterNotFound` (non è stato possibile ottenere un'immagine valida).
@@ -103,6 +109,7 @@ async def fetch_poster(
     cache_dir: Path,
     timeout: float,
     max_bytes: int,
+    max_cache_bytes: int,
     transport: httpx.AsyncBaseTransport | None = None,
 ) -> tuple[bytes, str]:
     """Restituisce `(bytes, media_type)` della locandina, dalla cache o dalla rete.
@@ -110,9 +117,10 @@ async def fetch_poster(
     Ordine deliberato: URL valido -> allowlist -> cache -> DNS -> HTTP. Un hit
     di cache non deve fare né DNS né rete: byte già scaricati non creano SSRF,
     quindi il controllo degli indirizzi serve solo prima della connessione.
-    `timeout` è il tetto complessivo della richiesta e dello stream.
-    `transport` esiste per i test: in produzione resta None e httpx usa il
-    transport reale. `cache_dir` viene creata al primo salvataggio.
+    `timeout` è il tetto complessivo di DNS, richiesta e stream; `max_bytes`
+    limita il singolo corpo, `max_cache_bytes` il totale della cache (eviction
+    per mtime). `transport` esiste per i test: in produzione resta None e httpx
+    usa il transport reale. `cache_dir` viene creata al primo salvataggio.
     """
     host = _validated_host(url)
     if host not in allowlist:
@@ -122,10 +130,11 @@ async def fetch_poster(
     if cached is not None:
         return cached
 
-    await _assert_public_host(host)
-
     try:
         async with asyncio.timeout(timeout):
+            # Il DNS sta dentro il timeout: un resolver lento non deve occupare
+            # oltre il tetto un thread condiviso con tutti gli endpoint sync.
+            await _assert_public_host(host)
             async with httpx.AsyncClient(
                 follow_redirects=False,
                 timeout=timeout,
@@ -157,7 +166,7 @@ async def fetch_poster(
         raise PosterNotFound(f"Errore HTTP nel recupero della locandina: {exc}") from exc
 
     try:
-        _write_cached(cache_dir, url, extension, bytes(content))
+        _write_cached(cache_dir, url, extension, bytes(content), max_cache_bytes)
     except OSError as exc:
         # Un disco pieno non deve impedire di servire un poster già scaricato.
         logger.warning("Cache locandine non scrivibile (%s): %s", cache_dir, exc)
@@ -245,8 +254,9 @@ def _media_type_from_header(content_type: str | None) -> tuple[str, str] | None:
 
 
 def _cache_filename(url: str, extension: str) -> str:
-    """Nome deterministico: sha256 dell'URL intero, così query string diverse restano distinte."""
-    return f"{hashlib.sha256(url.encode('utf-8')).hexdigest()}{extension}"
+    """Nome deterministico: sha256 dell'URL senza fragment, così `?v=` distingue ma `#` no."""
+    normalized = urlsplit(url)._replace(fragment="").geturl()
+    return f"{hashlib.sha256(normalized.encode('utf-8')).hexdigest()}{extension}"
 
 
 def _read_cached(cache_dir: Path, url: str) -> tuple[bytes, str] | None:
@@ -264,9 +274,54 @@ def _read_cached(cache_dir: Path, url: str) -> tuple[bytes, str] | None:
     return None
 
 
-def _write_cached(cache_dir: Path, url: str, extension: str, content: bytes) -> None:
-    """Scrittura atomica: un lettore concorrente vede il file vecchio o quello nuovo, mai metà."""
+def _cache_entries(cache_dir: Path) -> list[tuple[float, Path, int]]:
+    """`(mtime, path, size)` dei file in cache, esclusi i temporanei che iniziano con "."."""
+    entries: list[tuple[float, Path, int]] = []
+    for path in cache_dir.iterdir():
+        if path.name.startswith(".") or not path.is_file():
+            continue
+        try:
+            info = path.stat()
+        except OSError as exc:
+            logger.warning("Cache locandine: impossibile leggere %s: %s", path, exc)
+            continue
+        entries.append((info.st_mtime, path, info.st_size))
+    return entries
+
+
+def _evict_for_space(cache_dir: Path, incoming: int, max_cache_bytes: int) -> None:
+    """Cancella i file meno recenti (mtime) finché `incoming` byte entrano nel tetto."""
+    entries = _cache_entries(cache_dir)
+    total = sum(size for _, _, size in entries)
+    if total + incoming <= max_cache_bytes:
+        return
+    for _, path, size in sorted(entries, key=lambda entry: entry[0]):
+        if total + incoming <= max_cache_bytes:
+            break
+        try:
+            path.unlink()
+        except FileNotFoundError:
+            # Un'altra richiesta l'ha già rimosso: il file è comunque sparito.
+            pass
+        except OSError as exc:
+            # Non si insiste su un file che non si riesce a rimuovere: la scrittura
+            # va avanti, il tetto resta best-effort nello scenario concorrente.
+            logger.warning("Cache locandine: impossibile rimuovere %s: %s", path, exc)
+            continue
+        total -= size
+
+
+def _write_cached(cache_dir: Path, url: str, extension: str, content: bytes, max_cache_bytes: int) -> None:
+    """Scrittura atomica con tetto: la temp+replace non mostra mai un file a metà; prima si libera spazio."""
+    if len(content) > max_cache_bytes:
+        logger.warning(
+            "Locandina oltre il tetto della cache (%d > %d byte): non salvata",
+            len(content),
+            max_cache_bytes,
+        )
+        return
     cache_dir.mkdir(parents=True, exist_ok=True)
+    _evict_for_space(cache_dir, len(content), max_cache_bytes)
     target = cache_dir / _cache_filename(url, extension)
     file_descriptor, temp_name = tempfile.mkstemp(prefix=f".{target.name}.", suffix=".tmp", dir=cache_dir)
     try:

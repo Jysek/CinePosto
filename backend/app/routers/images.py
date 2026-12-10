@@ -9,9 +9,10 @@ Contratto:
   immutable` (30 giorni: una locandina non cambia), `X-Content-Type-Options:
   nosniff` e una CSP che neutralizza qualsiasi contenuto attivo (es. SVG).
 
-Il prefisso `/api/v1/img/` è escluso da ETag e rate limit in `app/main.py` e
-`app/middleware/ratelimit.py`: queste risposte hanno già una cache propria e
-una pagina con 20 poster non deve consumare il budget delle API.
+Il prefisso `/api/v1/img/` è escluso da ETag e dal budget API in `app/main.py`
+e `app/middleware/ratelimit.py`; ha un budget proprio: queste risposte hanno già
+una cache propria e una pagina con 20 poster non deve consumare le 120 richieste
+delle API.
 """
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
@@ -52,6 +53,7 @@ async def get_poster(
             cache_dir=settings.resolved_poster_cache_dir,
             timeout=settings.poster_timeout_seconds,
             max_bytes=settings.poster_max_bytes,
+            max_cache_bytes=settings.poster_cache_max_bytes,
         )
     except poster_proxy.PosterHostNotAllowed as exc:
         raise HTTPException(status_code=403, detail=f"Locandina non ammessa: {exc}") from exc
