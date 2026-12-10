@@ -39,6 +39,18 @@ def test_home_page_has_site_title_and_website_json_ld(session, base_url_env):
     assert page.json_ld["url"] == f"{BASE_URL}/"
 
 
+def test_head_declares_the_social_size_only_for_the_site_preview(session, sample_film, base_url_env):
+    home_head = seo_service.render_head(seo_service.home_page(session), BASE_URL, "")
+
+    assert 'property="og:image:width" content="1200"' in home_head
+    assert 'property="og:image:height" content="630"' in home_head
+
+    # Il poster di un film puo' avere altre proporzioni: non si dichiara 1200x630.
+    film_head = seo_service.render_head(seo_service.film_page(session, sample_film.id), BASE_URL, "")
+
+    assert 'property="og:image:width"' not in film_head
+
+
 def test_film_page_has_film_title_and_movie_json_ld(session, sample_film, base_url_env):
     page = seo_service.film_page(session, sample_film.id)
 

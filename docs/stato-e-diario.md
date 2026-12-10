@@ -1,6 +1,6 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`6b1648a`, 2026-12-10): 286 test backend, 728 scraper, 161 app (21 suite),
+> Verificato su `main` (`6b1648a`, 2026-12-10): 287 test backend, 728 scraper, 161 app (21 suite),
 > 13 deploy; Playwright 40 (39 eseguiti + 1 skip previsto), `expo-doctor` 20/20.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
@@ -18,7 +18,7 @@ app (Jest e Playwright), export web e deploy a ogni push.
 | Area | Stato | Dove |
 |---|---|---|
 | Scraper | 30 sale coperte dal registro, 728 test | `scraper/copertura.md` |
-| Backend | 12 endpoint REST + 4 rotte web (SEO/PWA), 286 test | `backend/api.md` |
+| Backend | 12 endpoint REST + 4 rotte web (SEO/PWA), 287 test | `backend/api.md` |
 | App | web + iOS + Android, 161 test Jest, 40 Playwright (39+1), PWA e offline | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), immagini con gli asset PWA, job con retry e sentinella | `deploy.md` |
 | Misura | spenta: `ANALYTICS_SRC` vuota, sink inerte, nessun cookie; privacy 1.2 | `app/overview.md` |
@@ -919,7 +919,7 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   nominato (per decisione utente; il criterio del passo 10 resta annotato nel piano); la schermata
   legale mostra `PRIVACY_VERSION` anche per le note. Dominio N/A: non si compra nulla. I test
   degli asset PWA sono in `deploy/tests` perché il container backend non vede `deploy/`. Numeri:
-  286 test backend, 13 deploy (8 entrypoint + 5 asset web), 161 app (21 suite), 40 Playwright (39
+  287 test backend, 13 deploy (8 entrypoint + 5 asset web), 161 app (21 suite), 40 Playwright (39
   eseguiti + 1 skip previsto), 728 scraper, `expo-doctor` 20/20; gate verdi. Limiti dichiarati: il
   testo dei film non è nel DOM iniziale (Google esegue il JS; la copertura piena richiederebbe
   SSR); l'iniezione SEO vive solo dove FastAPI serve il web (deploy Fly), non nello stack Caddy;

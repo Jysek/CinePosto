@@ -8,7 +8,7 @@
 1. **Ciclo chiuso**: tutti i passi sono `DONE` o `N/A`; non esiste nessun `Stato: TODO`.
 2. **Registro**: questo piano resta come traccia delle decisioni e dei file toccati, non è più un
    ingresso operativo. Il prossimo ciclo è `docs/briefs/v1-qualita-lancio/plan.md`.
-3. **Gate del ciclo**: `make lint`, `make test` (286 backend), `make deploy-test` (13),
+3. **Gate del ciclo**: `make lint`, `make test` (287 backend), `make deploy-test` (13),
    `cd app; npm test` (161), `npx expo export --platform web`, `npx playwright test` (40: 39
    eseguiti + 1 skip previsto), `npx expo-doctor` (20/20), `make test-scraper` (728).
 4. **Trappole**: il `spa_fallback` di `backend/app/main.py` esiste solo se `WEB_DIST` è impostata;

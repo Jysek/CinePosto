@@ -275,6 +275,16 @@ def render_head(page: SeoPage, base_url: str, analytics_src: str) -> str:
         f'<meta name="twitter:description" content="{escape(page.description)}">',
         f'<meta name="twitter:image" content="{escape(page.image_url)}">',
     ]
+    # L'immagine social di ripiego e' sempre 1200x630: dichiararne le dimensioni
+    # aiuta l'anteprima. Un poster di film puo' avere proporzioni diverse, quindi
+    # non si dichiara una misura che potrebbe essere falsa.
+    if page.image_url == _default_image(base_url):
+        lines.extend(
+            [
+                '<meta property="og:image:width" content="1200">',
+                '<meta property="og:image:height" content="630">',
+            ]
+        )
     if page.json_ld is not None:
         lines.append(_json_ld_tag(page.json_ld))
 
