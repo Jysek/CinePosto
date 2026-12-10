@@ -30,7 +30,7 @@ automatico: senza test il passo è rosso. Regole complete e tabella per area: `A
 ## Passi
 
 - 0. Committare brief e piano | files: `docs/briefs/v1-app-nazionale/plan-brief.md`, `docs/briefs/v1-app-nazionale/plan.md` | done: `git log -1 --name-only` elenca i due file | Stato: DONE
-- 1. Installare `expo-location`, `expo-file-system`, `expo-sharing` e dichiarare la stringa di permesso in `app.json` | files: `app/package.json`, `app/package-lock.json`, `app/app.json` | done: `npx expo-doctor` verde e `grep -c "expo-location\|expo-sharing" app/package.json` = 2 | Stato: TODO
+- 1. Installare `expo-location`, `expo-file-system`, `expo-sharing` e dichiarare la stringa di permesso in `app.json` | files: `app/package.json`, `app/package-lock.json`, `app/app.json` | done: `npx expo-doctor` verde e `grep -c "expo-location\|expo-sharing" app/package.json` = 2 | Stato: DONE
 - 2. Creare `CityContext`: città corrente, caricamento da `AsyncStorage` (`@cineposto_city`), setter, stato "non scelta" | files: `app/src/context/CityContext.js` (nuovo), `app/App.js` | done: un test monta il provider, setta la città, la rilegge da storage | Stato: TODO
 - 3. Creare `CityPickerSheet` sul modello di `CinemaFilterSheet`: elenco città raggruppate per regione, ricerca senza accenti, riga "Tutta la regione", riga "Usa la mia posizione" | files: `app/src/components/CityPickerSheet.js` (nuovo), `app/src/utils/search.js` | done: test con tre città e una ricerca "perug" trova Perugia | Stato: TODO
 - 4. Home: la chip della città apre il picker, la query usa `city` e la griglia non chiede più il dataset nazionale | files: `app/src/screens/FilmsTab.js`, `app/src/api/api.js` | done: con città impostata la richiesta contiene `city=` e il test verifica il parametro | Stato: TODO
