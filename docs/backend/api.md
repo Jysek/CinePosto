@@ -1,8 +1,9 @@
 # CinePosto — Contratto API (v1)
 
-> Verificato su `feat/backend-nazionale` (`291882a`) il `2026-12-10`: misura del payload del
-> palinsesto nazionale, con il limite di default, su un DB seedato dalla run del `2026-12-10`
-> (§4.11).
+> Verificato su `feat/backend-nazionale` (`291882a`) il `2026-12-10`: filtri nazionali
+> (`region`, `province`, `q`, `city`, `cinema_slug`), paginazione con `X-Total-Count`, cache HTTP
+> con ETag/304, rate limit con `429` e proxy locandine con allowlist (§2, §4.1, §4.8, §4.11,
+> §4.12). Misura del payload del palinsesto nazionale (§4.12).
 > Precedente `main` (`a31ee4d`) il `2026-12-03`: gli spettacoli espongono `display_title`
 > (forma del titolo pubblicata dalla sala, `null` quando coincide col canonico), ereditato da
 > `ShowingDetail` e `ShowingWithCinema` (§3, §4.6, §4.8).
@@ -59,10 +60,15 @@ Su Android, se il backend gira sul PC (non sull'emulatore), invece di `localhost
 | **Formato date** | `YYYY-MM-DD` (ISO 8601), es. `"2026-07-02"` |
 | **Formato orari** | Array di stringhe `"HH:MM"`, es. `["18:30", "21:00"]` |
 | **Encoding** | UTF-8 (accenti, caratteri speciali gestiti) |
-| **Timezone** | Europe/Rome (dati sono locali umbri) |
-| **Paginazione** | Nessuna nella v1 (dataset piccolo: max ~500 record) |
+| **Timezone** | Europe/Rome (orari locali delle sale) |
+| **Paginazione** | `limit`/`offset` su `/cinema` (default 200, max 500) e `/showings` (default 500, max 1000). Fuori range → `422` |
+| **Totale** | Header `X-Total-Count` sulle liste: quante righe soddisfano i filtri, **indipendente** da `limit`/`offset`. C'è anche quando la lista è vuota (`0`) |
+| **Cache HTTP** | ETag debole (hash del corpo) + `Cache-Control: public, max-age=60, stale-while-revalidate=300` sulle letture pubbliche JSON |
+| **Rivalidazione** | Se `If-None-Match` coincide con l'ETag, la risposta è `304` a corpo vuoto con ETag e Cache-Control |
+| **Rate limit** | 120 richieste al minuto per IP, in memoria. Oltre → `429` con header `Retry-After` (secondi interi). Esenti `/health` e `/api/v1/img/*` |
+| **Proxy locandine** | `GET /api/v1/img/poster`: `Cache-Control: public, max-age=2592000, immutable` (30 giorni), ETag e rate limit esenti (ha una cache propria su disco) |
 | **Cosa torna agli endpoint** | Solo film e spettacoli **in programmazione**: le righe fuori dai JSON dell'ultima importazione sono archiviate nel DB (`removed_at`) e non compaiono — nemmeno i loro spettacoli. `removed_at` **non è esposto**: la forma delle risposte non cambia |
-| **CORS** | Backend accetta origini configurate in `.env`; per dev locale già configurato per `localhost:*` ed Expo Go |
+| **CORS** | Backend accetta origini configurate in `.env`; per dev locale già configurato per `localhost:*` ed Expo Go. Espone a JavaScript `X-Total-Count`, `ETag` e `Retry-After` (§6) |
 
 ---
 
@@ -85,6 +91,8 @@ Il progetto è **JavaScript** (`.js`), non TypeScript. Per avere comunque **auto
  * @property {string} city           - es. "Perugia"
  * @property {string} address
  * @property {string} region         - es. "Umbria"
+ * @property {string|null} province  - provincia estesa del registro, es. "Perugia"; oggi valorizzata
+ *   per tutte le 30 sale. Nullable by design per un DB legacy non ancora ri-seedato
  * @property {number} lat
  * @property {number} lon
  * @property {string|null} website
@@ -182,46 +190,94 @@ VS Code darà autocomplete su `f.title`, `f.poster_url`, ecc., e ti avvisa se sc
 
 ## 4. Endpoint disponibili
 
-### 4.1 `GET /cinema` — Lista tutti i cinema
+### 4.1 `GET /cinema` — Lista cinema, filtrata e paginata
 
 **URL**: `GET /api/v1/cinema`
-**Query params**: nessuno
-**Response**: `Cinema[]` (ordinati per name)
+**Response**: `Cinema[]` ordinati per `name`, poi `slug` (ordinamento stabile tra pagine)
+
+| Parametro | Tipo | Default | Significato |
+|---|---|---|---|
+| `region` | string | — | regione della sala, case-insensitive (es. `Umbria`, `Lazio`) |
+| `province` | string | — | provincia estesa del registro, case-insensitive (es. `Perugia`) |
+| `q` | string | — | ricerca testuale in **nome o città**, case-insensitive; lunghezza 2..80, fuori range → `422` |
+| `limit` | int | `200` | righe nella pagina; massimo `500` |
+| `offset` | int | `0` | righe da saltare prima della pagina |
+
+I filtri si combinano in AND. Il totale che li soddisfa arriva nell'header
+**`X-Total-Count`** ed è **indipendente** da `limit`/`offset`: cambiare pagina non cambia il
+totale. Senza filtri il totale è 30 (misura del `2026-12-10`).
 
 **Esempio richiesta**:
 ```bash
-curl http://localhost:8000/api/v1/cinema
+curl -i "http://localhost:8000/api/v1/cinema?province=Perugia"
 ```
 
-**Esempio risposta** (200 OK):
+**Esempio risposta reale** (`2026-12-10`, header inclusi):
+```http
+HTTP/1.1 200 OK
+content-type: application/json
+x-total-count: 22
+etag: W/"cbbf175d0d78898467d7f7f08a0ec628186414da132463bc15b0411de1846ae7"
+cache-control: public, max-age=60, stale-while-revalidate=300
+```
 ```json
 [
+  { "...": "..." },
+  {
+    "slug": "cinema-zenith",
+    "name": "Cinema Zenith",
+    "city": "Perugia",
+    "address": "Via Benedetto Bonfigli, 5, 06126 Perugia PG",
+    "region": "Umbria",
+    "province": "Perugia",
+    "lat": 43.10421,
+    "lon": 12.39403,
+    "website": "https://cinemazenith.it",
+    "phone": null,
+    "maps_place_url": "https://www.google.com/maps/place/Cinema+Zenith/@43.1041966,12.3941355,17z/data=!3m1!4b1!4m6!3m5!1s0x132ea0628a88a375:0xc2531e10ebbcd02b!8m2!3d43.1041966!4d12.3941355!16s%2Fg%2F1tj357f8"
+  },
+  { "...": "..." },
   {
     "slug": "postmodernissimo",
     "name": "PostModernissimo",
     "city": "Perugia",
     "address": "Via del Carmine 4, 06121 Perugia PG",
     "region": "Umbria",
+    "province": "Perugia",
     "lat": 43.1129,
     "lon": 12.3933,
     "website": "https://www.postmodernissimo.com",
     "phone": null,
     "maps_place_url": "https://www.google.com/maps/place/PostModernissimo/@43.112795,12.3933012,17z/data=!3m1!4b1!4m6!3m5!1s0x132ea07e158767a5:0xf07683069b4f710c!8m2!3d43.112795!4d12.3933012!16s%2Fg%2F11bbw_zg66"
   },
-  { "slug": "the-space-corciano", "...": "..." },
-  { "slug": "uci-perugia", "...": "..." }
+  { "slug": "the-space-corciano", "...": "..." }
 ]
 ```
+
+`province` è valorizzata per **tutte le 30 sale** del DB seedato il `2026-12-10`; nel contratto
+resta `string | null` perché un DB legacy non ancora ri-seedato può avere la colonna vuota.
+
+**Città senza cinema**: `GET /api/v1/cinema?q=Roma` (o `?province=Roma`) risponde `200` con
+`[]` e `X-Total-Count: 0`. Non è un `404`: una zona senza sale è uno stato legittimo, non una
+risorsa mancante.
 
 **Snippet illustrativo** (RN/Expo — il client reale usa le funzioni di `app/src/api/api.js`):
 ```js
 /**
- * @returns {Promise<import('./schemas').Cinema[]>}
+ * @returns {Promise<{ items: import('./schemas').Cinema[], total: number }>}
  */
-async function fetchCinemas() {
-  const res = await fetch(`${API_BASE_URL}/cinema`);
+async function fetchCinemas({ region, province, q, limit = 200, offset = 0 } = {}) {
+  const params = new URLSearchParams();
+  if (region) params.set('region', region);
+  if (province) params.set('province', province);
+  if (q) params.set('q', q);
+  params.set('limit', String(limit));
+  params.set('offset', String(offset));
+
+  const res = await fetch(`${API_BASE_URL}/cinema?${params}`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+  const total = Number(res.headers.get('X-Total-Count'));
+  return { items: await res.json(), total };
 }
 ```
 
@@ -241,12 +297,13 @@ async function fetchCinemas() {
   "city": "Perugia",
   "address": "Via del Carmine 4, 06121 Perugia PG",
   "region": "Umbria",
+  "province": "Perugia",
   "lat": 43.1129,
   "lon": 12.3933,
   "website": "...",
   "phone": null,
   "maps_place_url": "...",
-  "showings_count": 42
+  "showings_count": 40
 }
 ```
 
@@ -400,7 +457,7 @@ Uso principale: **barra ricerca** con debounce lato app (300ms) per non spammare
 
 ---
 
-### 4.8 `GET /showings` — Spettacoli di una data o di un range
+### 4.8 `GET /showings` — Spettacoli di una data o di un range, filtrati e paginati
 
 **URL**: `GET /api/v1/showings?date=YYYY-MM-DD` oppure
 `GET /api/v1/showings?date_from=YYYY-MM-DD&date_to=YYYY-MM-DD`
@@ -412,6 +469,11 @@ Uso principale: **barra ricerca** con debounce lato app (300ms) per non spammare
 | `date` | `YYYY-MM-DD` | — | una sola data; se presente **vince** su `date_from`/`date_to` |
 | `date_from` | `YYYY-MM-DD` | oggi | inizio del range (incluso) |
 | `date_to` | `YYYY-MM-DD` | `date_from` + 7 giorni | fine del range (inclusa): 8 giorni in totale |
+| `city` | string | — | città della sala, case-insensitive (es. `Perugia`) |
+| `region` | string | — | regione della sala, case-insensitive (es. `Umbria`) |
+| `cinema_slug` | string | — | slug **esatto** della sala (es. `postmodernissimo`) |
+| `limit` | int | `500` | righe nella pagina; massimo `1000` |
+| `offset` | int | `0` | righe da saltare prima della pagina |
 
 Regole:
 - con `date` la risposta è quella della data singola, identica a prima che il range esistesse.
@@ -421,19 +483,74 @@ Regole:
   non a «oggi»: una finestra che parte nel futuro resta di 8 giorni.
 - `date_from > date_to` → **422** con un `detail` esplicito (`date_from non può essere successiva a
   date_to`). Un range invertito è un errore della richiesta, non una lista vuota.
+- i filtri `city`, `region` e `cinema_slug` si combinano in AND e valgono in entrambe le modalità
+  (data singola o range).
 
-**Response**: `ShowingDetail[]` — include cinema e film annidati per ogni showing, in una sola
-chiamata per tutti i cinema. Il campo `display_title` di ogni showing è la forma della sala
-(`null` quando coincide col canonico): con il filtro cinema attivo la card mostra quella, senza
-filtro il titolo canonico del film.
+**Response**: `ShowingDetail[]` — include cinema e film annidati per ogni showing. L'ordine è
+stabile (`date`, nome cinema, `id`) per non saltare o duplicare righe cambiando pagina. Il campo
+`display_title` di ogni showing è la forma della sala (`null` quando coincide col canonico).
+
+**Totale e paginazione**: l'header **`X-Total-Count`** conta le righe che soddisfano i filtri ed è
+**indipendente** da `limit`/`offset`: la seconda pagina ha lo stesso totale della prima. Il dump
+globale senza filtri, con il default `limit=500`, restituisce 500 righe su 1040 totali (misura del
+`2026-12-10`, §4.12): il client che vuole tutto il dump pagina con `offset` leggendo
+`X-Total-Count`.
+
+**Città senza cinema**: `GET /api/v1/showings?city=Roma&date_from=2026-12-10&date_to=2026-12-17`
+risponde `200` con `[]` e `X-Total-Count: 0`. Non è un `404`.
 
 **Esempio richiesta**:
 ```bash
-curl "http://localhost:8000/api/v1/showings?date_from=2026-07-02&date_to=2026-07-09"
+curl -i "http://localhost:8000/api/v1/showings?city=Corciano&date=2026-12-10&limit=100"
 ```
 
-**Uso**: la Home chiede gli spettacoli di una data (`date=`); la ricerca chiede la settimana
-(`date_from`/`date_to`). È una sola richiesta al posto di una per cinema (vedi §8).
+**Esempio risposta reale** (`2026-12-10`: 16 righe per Corciano, qui una di esse):
+```http
+HTTP/1.1 200 OK
+content-type: application/json
+x-total-count: 16
+etag: W/"fe2c35c953ec764193862c3cc8e035591a2afc7505840b455307991d07f4f4d9"
+cache-control: public, max-age=60, stale-while-revalidate=300
+```
+```json
+[
+  { "...": "..." },
+  {
+    "id": 2489,
+    "date": "2026-12-10",
+    "times": ["22:20"],
+    "display_title": "EXIT 8",
+    "language": "ITALIANO",
+    "screen": "Sala 6",
+    "buy_url": "https://www.thespacecinema.it/film/exit-8",
+    "cinema": {
+      "slug": "the-space-corciano",
+      "name": "The Space Cinema Corciano",
+      "city": "Corciano",
+      "address": "Via Pierluigi Nervi, 06073 Corciano PG",
+      "region": "Umbria",
+      "province": "Perugia",
+      "lat": 43.099,
+      "lon": 12.3144,
+      "website": "https://www.thespacecinema.it",
+      "phone": null,
+      "maps_place_url": "https://www.google.com/maps/place/The+Space+Cinema+Crociano-Perugia/@43.099009,12.314361,17z/data=!3m1!4b1!4m6!3m5!1s0x132ea711b9c24fdb:0xe2c0ffd36eaeceec!8m2!3d43.099009!4d12.314361!16s%2Fg%2F11b7ln0zcy"
+    },
+    "film": {
+      "id": 147,
+      "title": "Exit 8",
+      "year": null,
+      "runtime_minutes": 95,
+      "genres": "thriller",
+      "poster_url": "https://www.thespacecinema.it/-/media/the-space-cinema/schede-film/2026/12/exit-8/locandina_exit8.jpg?rev=da35cba8b28e414b94850f88a89d980c"
+    }
+  }
+]
+```
+
+**Uso**: la Home chiede gli spettacoli di una data (`date=`) e può aggiungere `city=` per la
+propria zona; la ricerca chiede la settimana (`date_from`/`date_to`). È una sola richiesta al posto
+di una per cinema (vedi §8).
 
 ---
 
@@ -556,7 +673,58 @@ del mattino delle 09:00 (timer systemd: scraper e poi seed).
 
 ---
 
-### 4.11 Misura del payload del palinsesto nazionale
+### 4.11 `GET /img/poster` — Proxy delle locandine
+
+**URL**: `GET /api/v1/img/poster?u=<url>`
+**Query params**: `u` (obbligatorio) — URL `https` della locandina.
+**Response**: i byte dell'immagine, con il `Content-Type` originale.
+
+Il proxy non ridistribuisce le locandine: le inoltra al posto del client, che ha già il proprio
+fallback quando un poster non arriva. L'allowlist degli host è la somma di:
+
+- gli host presenti nei `poster_url` dei film nel DB;
+- gli host elencati in `POSTER_ALLOWED_HOSTS` (CSV, opzionale).
+
+Regole:
+- solo URL `https`, senza credenziali e sulla porta 443 (o senza porta);
+- nessun redirect seguito: un `3xx` è trattato come poster mancante;
+- gli indirizzi risolti devono essere pubblici (privati, loopback, link-local, reserved,
+  multicast e unspecified rifiutati);
+- timeout complessivo 5 s, tetto del corpo 5 MB, `Content-Type` deve essere un'immagine ammessa
+  (`image/jpeg`, `image/png`, `image/webp`, `image/gif`, `image/avif`, `image/svg+xml`);
+- cache su disco con nome `sha256(url).<ext>`: un hit non fa né DNS né rete. La cartella è
+  derivata dal DB (`/data/poster_cache` in produzione, `backend/data/poster_cache` in dev) o da
+  `POSTER_CACHE_DIR` se valorizzata.
+
+**Errori**:
+- **`403`** se l'host non è in allowlist o l'URL non rispetta le regole (schema, credenziali,
+  porta, IP non pubblico). Il corpo è un JSON con `detail`.
+- **`404` con corpo vuoto** se la locandina non è recuperabile: rete, status diverso da 200,
+  `Content-Type` non ammesso, corpo oltre 5 MB, timeout. Mai un `500`: il client ha già il suo
+  fallback.
+
+**Header di successo**: `Cache-Control: public, max-age=2592000, immutable` (30 giorni: una
+locandina non cambia), `X-Content-Type-Options: nosniff` e una CSP che neutralizza contenuti
+attivi. Il proxy è **esente** da ETag e rate limit (`/api/v1/img/*`): ha una cache propria e una
+pagina con 20 poster non deve consumare 20 richieste del budget API.
+
+**Esempio reale** (host non in allowlist, nessuna richiesta di rete):
+```bash
+curl -i "http://localhost:8000/api/v1/img/poster?u=https://example.org/x.jpg"
+```
+```http
+HTTP/1.1 403 Forbidden
+content-type: application/json
+
+{"detail":"Locandina non ammessa: Host non in allowlist: example.org"}
+```
+
+Con un host in allowlist la risposta è `200` con i byte dell'immagine e il `Content-Type`
+originale; la seconda chiamata allo stesso URL viene servita dalla cache su disco.
+
+---
+
+### 4.12 Misura del payload del palinsesto nazionale
 
 Misura del `2026-12-10` sulla `feat/backend-nazionale` (`291882a`), su un DB locale seedato
 dalla run del `2026-12-10`: 30 sale, 1040 spettacoli attivi nella finestra
@@ -601,8 +769,11 @@ loro connettori. Se una città supererà il tetto, si pagina **per data**, non p
 | Codice | Significato | Cosa fai nell'app |
 |---|---|---|
 | **200** | OK | Mostra dati |
-| **404** | Risorsa non esiste (film_id o cinema_slug errato) oppure film archiviato | Mostra schermata "non trovato" |
+| **304** | Non modificato: `If-None-Match` coincide con l'ETag della copia in cache | Usa la copia locale, non scaricare di nuovo il corpo |
+| **403** | Host della locandina non in allowlist o URL del proxy non ammesso | Mostra il fallback immagine; non è un errore di rete |
+| **404** | Risorsa non esiste (film_id o cinema_slug errato) oppure film archiviato; sul proxy, locandina non recuperabile con corpo vuoto | Mostra schermata "non trovato" o il fallback immagine |
 | **422** | Query param malformato (es. `date=pippo`) oppure range invertito (`date_from` successiva a `date_to`, sia su `/showings` sia su `/cinema/{slug}/showings`) | Mostra errore "parametri non validi" — bug tuo, non del backend |
+| **429** | Troppe richieste dallo stesso IP nella finestra del rate limit | Rispetta `Retry-After` (secondi interi) e riprova dopo; **non** fare retry immediato |
 | **500** | Errore server | Mostra "riprova più tardi" |
 | **Network error** | Backend giù o offline | Cache locale se disponibile, altrimenti "offline" |
 
@@ -619,6 +790,11 @@ sovrascrivibile in `.env`, variabile `CORS_ORIGINS`, formato JSON array):
 
 In produzione l'origin dell'app web va aggiunto a `CORS_ORIGINS` nel `.env` del server (vedi
 [docs/deploy.md](../deploy.md) quando il deploy sarà fatto).
+
+Il backend espone a JavaScript gli header **`X-Total-Count`**, **`ETag`** e **`Retry-After`**
+(`Access-Control-Expose-Headers`). Senza questa esposizione il browser nasconde gli header alle
+pagine web: la paginazione non leggerebbe il totale, il client non potrebbe rivalidare con
+`If-None-Match` e un `429` non mostrerebbe l'attesa.
 
 ---
 
@@ -673,6 +849,43 @@ import { getFilmsToday } from '../api/api';
 const films = await getFilmsToday();
 ```
 
+### Paginazione, `X-Total-Count` e cache ETag
+
+Il client che consuma i filtri (§13) deve leggere gli header, non solo il JSON:
+
+```js
+const cache = new Map(); // url -> { etag, body }
+
+async function apiGetCached(url, retried = false) {
+  const hit = cache.get(url);
+  const headers = hit?.etag ? { 'If-None-Match': hit.etag } : {};
+
+  const res = await fetch(url, { headers });
+
+  if (res.status === 304 && hit) return hit.body;
+  if (res.status === 429) {
+    // Un solo retry, dopo l'attesa dichiarata dal server.
+    if (retried) throw new Error('HTTP 429');
+    const retryAfter = Number(res.headers.get('Retry-After') ?? 1);
+    await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000));
+    return apiGetCached(url, true);
+  }
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+  const body = await res.json();
+  cache.set(url, { etag: res.headers.get('ETag'), body });
+  return body;
+}
+```
+
+Per una lista paginata: `limit` è la pagina richiesta, `offset` parte da `0` e avanza di
+`items.length` finché `offset < Number(X-Total-Count)`. Il totale non cambia tra le pagine; non
+dedurlo da `items.length` (l'ultima pagina è più corta del limite).
+
+Un `429` non si ritenta subito: il server dichiara `Retry-After` in secondi interi e il client
+aspetta quel tempo. Un `304` non ha corpo: si riusa la copia locale e si aggiornano solo gli
+header se serve.
+
 ---
 
 ## 8. Suggerimenti operativi per l'app
@@ -691,6 +904,16 @@ tutti i cinema della finestra, quindi non serve più una chiamata per sala. `GET
 `GET /film/settimana` restano disponibili ma l'app integrata non li chiama: il cartellone della Home
 si costruisce dagli spettacoli della data scelta (ogni `ShowingDetail` porta il film annidato).
 
+Il contratto nazionale aggiunge due possibilità che la Home può usare quando il client sarà
+aggiornato (l'app non è stata toccata in questo ciclo):
+
+- restringere gli spettacoli alla città scelta: `GET /showings?city=Perugia&date=2026-12-10`;
+- aprire il modal filtro per regione: `GET /cinema?region=Umbria`.
+
+Con `city` il payload scende (Perugia: 197 righe, 174.466 byte il `2026-12-10`, §4.12) e il
+`X-Total-Count` dice quante righe esistono oltre la pagina. Oggi il client chiama ancora
+`/showings?date=` senza filtri e non usa il proxy locandine.
+
 **Sala senza spettacoli nella data scelta**: nel modal filtro della Home la sala compare lo stesso,
 etichettata `(nessun orario)` e ancora selezionabile. È una scelta di prodotto — una sala che oggi
 non proietta nulla non deve sparire dal filtro né sembrare rotta — quindi selezionandola la griglia
@@ -698,14 +921,22 @@ resta vuota (`Nessun film trovato`) e non è un errore da gestire.
 
 ### Cache lato client
 
-Il dataset è piccolo (~500 record totali) e cambia ogni 24h. Puoi:
-- Fare cache in memoria durante la sessione (state React)
-- Usare `AsyncStorage` per persistere la lista cinema (raramente cambia)
+Il dataset nazionale non è più quello dell'Umbria: la misura del `2026-12-10` dà 30 sale, 59 film
+attivi e 1040 spettacoli attivi nella finestra di 8 giorni. Il payload di una città resta piccolo
+(§4.12), il dump globale no: non scaricarlo intero. Puoi:
+- Fare cache in memoria durante la sessione (state React) e riusarla con l'ETag (`If-None-Match`):
+  una risposta `304` costa un corpo vuoto (§7)
+- Persistere la lista cinema in `AsyncStorage` (raramente cambia, 30 righe)
+- Paginare con `limit`/`offset` e leggere `X-Total-Count` quando ti serve più di una pagina
 - **Non** serve react-query in v1; se in futuro serve refetch complesso, si valuterà
 
 ### Poster mancanti
 
 `poster_url` può essere `null` per film di nicchia. Preparate un placeholder image nell'app.
+
+Il backend offre `GET /api/v1/img/poster?u=...` (§4.11) per servire le locandine senza mandare
+l'IP dell'utente ai CDN dei cinema, ma **l'app attuale non lo usa ancora**: è un contratto pronto
+per il client, non un'integrazione fatta in questo ciclo.
 
 ### Buy URL
 
@@ -719,6 +950,11 @@ Il dataset è piccolo (~500 record totali) e cambia ogni 24h. Puoi:
 
 Le percentuali qui sotto sono una **misura storica al 2026-07-02** sul dataset di allora (**19 film, 241 spettacoli, 3 cinema**): da rimisurare man mano che il dataset cambia. Restano valide come ordine di grandezza e per capire quali campi sono fragili.
 
+Il dataset attuale (misura del `2026-12-10`, DB seedato dalla run del `2026-12-10`) è **30 sale,
+59 film attivi e 1040 spettacoli attivi** nella finestra `2026-12-10..2026-12-17`; `province` è
+valorizzata per tutte le 30 sale. Le percentuali sotto non sono state ricalcolate su questo
+dataset: valgono come indicazione storica, non come copertura attuale.
+
 ### 🟢 SEMPRE presenti (100%) — usa senza `if`
 
 | Campo | Dove | Uso tipico UI |
@@ -726,7 +962,7 @@ Le percentuali qui sotto sono una **misura storica al 2026-07-02** sul dataset d
 | `title` | `Film` | Titolo mostrato |
 | `poster_url` | `Film` | Locandina in card e dettaglio |
 | `synopsis` | `Film` | Testo descrittivo |
-| `cinema.slug` `name` `city` `address` `region` `lat` `lon` `website` `maps_place_url` | `Cinema` | Card cinema, marker mappa, link sito, apertura in Maps |
+| `cinema.slug` `name` `city` `address` `region` `province` `lat` `lon` `website` `maps_place_url` | `Cinema` | Card cinema, marker mappa, link sito, apertura in Maps |
 | `date` `times` | `Showing` | Data + array orari |
 | `buy_url` | `Showing` | Bottone "Acquista biglietto" |
 
@@ -768,7 +1004,7 @@ Le percentuali qui sotto sono una **misura storica al 2026-07-02** sul dataset d
 4. **`times` invece è già array**: `showing.times[0]` funziona direttamente, no parse
 5. **`date` è stringa ISO** `"2026-07-02"`: parsa con `new Date(showing.date)` per formattare
 6. **`year`, `original_title`, `phone`** → considerali sempre null di default, mostra solo se presenti
-7. **`maps_place_url`** → oggi è valorizzata per tutti i 26 cinema (URL raccolte a mano il 2026-09-25), ma resta **nullable by design**: se è null apri la ricerca a coordinate (vedi `app/src/utils/mapsUrl.js`)
+7. **`maps_place_url`** → oggi è valorizzata per tutti i 30 cinema (URL raccolte a mano il 2026-09-25), ma resta **nullable by design**: se è null apri la ricerca a coordinate (vedi `app/src/utils/mapsUrl.js`)
 
 ### Esempio pattern React Native
 
@@ -842,3 +1078,11 @@ function FilmCard({ film }) {
 ## 13. Stato dell'integrazione
 
 L'integrazione dell'app con questa API è **completata**: il client sta in `app/src/api/api.js`, la base URL è configurabile via `EXPO_PUBLIC_API_BASE`, tutte le schermate leggono dal backend (niente più dati finti), con gestione di loading ed errori, e la mappa dei cinema usa OpenFreeMap con MapLibre GL JS. La home chiama anche `GET /dataset` e mostra il banner «Programmazione non aggiornata» quando `is_stale` è vero (§4.10). Il dettaglio del client è in [app/overview.md](../app/overview.md).
+
+Il backend `feat/backend-nazionale` (`291882a`) espone in più: filtri `region`, `province`, `q`,
+`city`, `cinema_slug`; paginazione con `X-Total-Count`; cache HTTP con ETag/`304`; rate limit con
+`429` e `Retry-After`; proxy locandine `/api/v1/img/poster`. **L'app non è stata toccata in questo
+ciclo**: non passa ancora i nuovi filtri, non legge `X-Total-Count`, non invia `If-None-Match` e
+non usa il proxy. L'integrazione lato client è il passo successivo; fino ad allora il client
+continua a funzionare con il comportamento precedente (`/showings?date=` senza filtri), perché i
+parametri nuovi sono additivi e i default non cambiano la forma delle risposte.

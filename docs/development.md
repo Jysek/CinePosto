@@ -201,6 +201,8 @@ Setup dei test:
 | `SEED_ARCHIVE_ENABLED` | `true` | Il seed archivia i residui non più nei JSON (`removed_at`), mai cancellati. `false` = solo upsert |
 | `SEED_ARCHIVE_MIN_RATIO` | `0.5` | Guardia anti-fonte-rotta: sotto questo ratio importati/già nel DB l'archiviazione per quel cinema si salta |
 | `ADMIN_TOKEN` | *(auto-generato)* | Se vuoto o `"change-me-before-deploy"`, il backend genera un token random e lo stampa una volta al boot |
+| `POSTER_ALLOWED_HOSTS` | *(vuoto)* | CSV di host extra ammessi dal proxy locandine, oltre a quelli dei `poster_url` nel DB. Opzionale; vuoto = solo host del DB |
+| `POSTER_CACHE_DIR` | *(derivata dal DB)* | Cartella della cache locandine. Opzionale; se assente è `poster_cache` accanto al file SQLite (`/data/poster_cache` in Docker, `backend/data/poster_cache` in dev) |
 
 ---
 

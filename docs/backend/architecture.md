@@ -1,6 +1,11 @@
 # Backend — Architettura tecnica
 
-> Verificato su `feat/backend-nazionale` (`f7742f7`) il `2026-12-10`: `cinemas.province` dal
+> Verificato su `feat/backend-nazionale` (`291882a`) il `2026-12-10`: filtri nazionali con
+> `X-Total-Count`, cache HTTP con ETag/`304`, rate limit per IP con `429`, proxy locandine con
+> allowlist e cache su disco. Modello con `province` e indici su regione, città, provincia e
+> `showings(date, cinema_slug)`; migrazioni idempotenti `migrate_cinema_province.py` e
+> `migrate_indexes.py` chiamate dal seed.
+> Precedente `feat/backend-nazionale` (`f7742f7`) il `2026-12-10`: `cinemas.province` dal
 > registro e indici dei filtri nazionali su regione, città, provincia e `showings(date,
 > cinema_slug)`, con migrazione idempotente `migrate_indexes.py` chiamata dal seed.
 > Precedente `a31ee4d` (2026-12-03): `showings` porta `display_title` e
@@ -54,6 +59,13 @@ maps_place_url string nullable             -- place URL di Google Maps, vedi «S
 
 INDEX  ix_cinemas_region, ix_cinemas_city, ix_cinemas_province
 ```
+
+> **Filtri e ordinamento**: `cinema_repo.list_filtered` filtra per `region` e `province`
+> (confronto `lower(trim(...))`) e per `q` come sottostringa in **nome o città**; l'ordine è
+> `name, slug`, stabile tra le pagine. `count_filtered` condivide le stesse condizioni: il totale
+> di `X-Total-Count` non può divergere dagli items. Gli indici su `region`, `city` e `province`
+> sostengono i tre filtri; `province` è nullable nel modello (DB legacy) ma il contratto nuovo la
+> porta per tutte le 30 sale.
 
 ### Film (`films`)
 PK = **`id` intera autoincrement**. Dedup tramite `UNIQUE(title_normalized, year)`.
@@ -118,6 +130,12 @@ UNIQUE(film_id, cinema_slug, date)
 INDEX  ix_showings_date, ix_showings_film, ix_showings_cinema, ix_showings_date_cinema
 ```
 
+> **Indice composto** `ix_showings_date_cinema = (date, cinema_slug)`: copre la finestra per data
+> e il filtro per sala, che sono il caso d'uso di `GET /showings` e
+> `GET /cinema/{slug}/showings`. I filtri per città e regione passano dal `JOIN` con `cinemas` e
+> dai suoi indici. L'ordine di pagina è `date, cinema.name, showing.id`: stabile, così
+> `limit`/`offset` non duplica né salta righe.
+
 > **Titolo per sala** (decisione 4): la forma pubblicata da una sala vive sullo spettacolo, non
 > sulla scheda film, che resta canonica. Nel JSON `display_title` è opzionale e c'è solo se diverso
 > dal canonico; il seed lo aggrega per `(film, cinema, data)` scegliendo la forma **più frequente**
@@ -146,6 +164,20 @@ seeded_at     datetime default now  -- aggiornato a ogni seed: quando il seed ha
 > distingue «run vecchia riletta dopo giorni» da «seed appena eseguito»: per questo si valorizza a
 > ogni scrittura, non solo all'insert.
 
+### Migrazioni idempotenti (`app/maintenance/`)
+
+Il DB contiene storico e non si ricrea dal seed, quindi niente Alembic: le modifiche di schema
+sono script idempotenti eseguiti dal seed **prima** di importare i JSON.
+
+| Migrazione | Cosa fa | Idempotenza |
+|---|---|---|
+| `migrate_cinema_province.py` | aggiunge `cinemas.province VARCHAR` se manca (`ALTER TABLE`), nullable | legge `PRAGMA table_info(cinemas)`; se la colonna c'è non tocca nulla; se la tabella non esiste la salta (la crea `Base.metadata.create_all`) |
+| `migrate_indexes.py` | crea `ix_cinemas_region`, `ix_cinemas_city`, `ix_cinemas_province` e `ix_showings_date_cinema` | `CREATE INDEX IF NOT EXISTS`, con controllo `PRAGMA index_list`; la seconda esecuzione ritorna una lista vuota |
+
+Entrambe girano anche da sole (`python -m app.maintenance.<nome>`) e sono chiamate da
+`seed_from_json.main` insieme alle migrazioni di `removed_at`, `maps_place_url` e
+`display_title`.
+
 ---
 
 ## Endpoint
@@ -153,20 +185,89 @@ seeded_at     datetime default now  -- aggiornato a ogni seed: quando il seed ha
 | Metodo | Path | Descrizione |
 |--------|------|-------------|
 | `GET`  | `/health` | Liveness probe (fuori dal prefisso `/api/v1`) |
-| `GET`  | `/api/v1/cinema` | Lista cinema |
+| `GET`  | `/api/v1/cinema?region&province&q&limit&offset` | Lista cinema filtrata (regione, provincia, nome/città) e paginata; `X-Total-Count` |
 | `GET`  | `/api/v1/cinema/{slug}` | Dettaglio cinema + conteggio showings |
 | `GET`  | `/api/v1/cinema/{slug}/showings?date_from&date_to` | Programmazione del cinema |
 | `GET`  | `/api/v1/film/oggi` | Film con almeno uno showing oggi |
 | `GET`  | `/api/v1/film/settimana` | Film in programmazione oggi → +7 giorni |
 | `GET`  | `/api/v1/film/search?q=...&limit=...` | Ricerca per titolo (min 2 caratteri) |
 | `GET`  | `/api/v1/film/{film_id}` | Dettaglio film + prossimi showings |
-| `GET`  | `/api/v1/showings?date` o `?date_from&date_to` | Spettacoli di tutti i cinema in una data o in un range (default: oggi → +7 giorni) |
+| `GET`  | `/api/v1/showings?date` o `?date_from&date_to` + `city&region&cinema_slug&limit&offset` | Spettacoli filtrati e paginati (default: oggi → +7 giorni, 500 righe); `X-Total-Count` |
+| `GET`  | `/api/v1/img/poster?u=...` | Proxy locandine con allowlist, cache su disco, `Cache-Control` immutable |
 | `GET`  | `/api/v1/dataset` | Riepilogo pubblico del dataset: conteggi e freschezza dei dati |
 | `POST` | `/api/v1/admin/reimport` | Rilegge JSON scraper (header `X-Admin-Token` richiesto) |
 | `GET`  | `/api/v1/admin/dataset-info` | Conteggi e ultima data dataset (protetto) |
 
 Tutti gli endpoint sono **sola lettura** salvo `/admin/reimport`. I dati arrivano dallo scraper, non da utenti.
+Le letture pubbliche JSON sotto `/api/v1/` (escluse `/img/` e `/admin/`) portano ETag debole,
+`Cache-Control` 60/300 e `304` su `If-None-Match`; le liste paginate portano `X-Total-Count`.
 Il contratto autorevole (URL, query params, forma delle risposte, codici HTTP) è [api.md](api.md).
+
+---
+
+## Middleware: cache HTTP e rate limit
+
+La composizione vive in `app/main.py` (`create_app`). Con `add_middleware` **l'ultimo aggiunto è
+il più esterno**; dal più interno al più esterno l'ordine è:
+
+```
+ETag (http_cache_middleware) → GZip → rate limit → CORS
+```
+
+- **ETag** (`http_cache_middleware`): consuma il body solo per le risposte marcabili — `GET`
+  pubblico sotto `/api/v1/`, status `200`, `Content-Type` JSON, prefissi `/api/v1/img/` e
+  `/api/v1/admin/` esclusi. L'ETag è **debole** (`W/"<sha256 del corpo>"`); `Cache-Control` è
+  `public, max-age=60, stale-while-revalidate=300`. Se `If-None-Match` coincide (confronto debole,
+  lista separata da virgole o `*`), risponde `304` con ETag e Cache-Control e senza
+  `Content-Length`. L'hash è calcolato sul JSON **non compresso**, perché l'ETag sta dentro GZip.
+- **GZip**: compressione sopra i 1024 byte. Non altera l'ETag: l'hash è del corpo originale.
+- **Rate limit** (`app/middleware/ratelimit.py`): finestra scorrevole in memoria per IP, chiave
+  `request.client.host` (nessun `X-Forwarded-For` di default: è spoofabile dal client, si abilita
+  solo dietro un proxy nostro che sovrascrive l'header). Esenti `/health`, `/api/v1/img/*` e i
+  preflight `OPTIONS`. Oltre il limite risponde `429` JSON con `Retry-After` in secondi interi
+  (`>= 1`); il limiter si azzera al riavvio e vive per processo (accettato dal brief B8).
+- **CORS**: il più esterno, così gli header CORS arrivano anche su `304` e `429`. Espone a
+  JavaScript `ETag`, `Retry-After` e `X-Total-Count`.
+
+Configurazione (`app/config.py`, `Settings`): `http_cache_max_age_seconds=60`,
+`http_cache_stale_while_revalidate_seconds=300`, `rate_limit_requests=120`,
+`rate_limit_window_seconds=60`. Le costanti di pagina sono di modulo, non `Settings`, perché
+fanno da default nei `Query()` valutati all'import: `CINEMAS_DEFAULT_LIMIT=200`,
+`CINEMAS_MAX_LIMIT=500`, `SHOWINGS_DEFAULT_LIMIT=500`, `SHOWINGS_MAX_LIMIT=1000`.
+
+---
+
+## Proxy locandine
+
+`GET /api/v1/img/poster?u=<url>` (`app/routers/images.py` + `app/services/poster_proxy.py`)
+restituisce i byte dell'immagine, non un redirect. L'URL in ingresso è input esterno: le difese
+sono nel service.
+
+- **Allowlist**: gli host dei `Film.poster_url` non nulli nel DB (`allowed_hosts_from_db`, una
+  query sola) più gli host in `POSTER_ALLOWED_HOSTS` (CSV, minuscolo). Host fuori allowlist o URL
+  fuori regola → `403`.
+- **SSRF**: solo `https`, senza credenziali, porta 443 o assente. Prima della connessione si
+  risolvono tutti gli indirizzi dell'host e si rifiuta se **uno** è privato, loopback, link-local,
+  reserved, multicast o unspecified. Resta un limite noto il **DNS rebinding**: la risoluzione e
+  il connect sono due passi distinti; servirebbe un transport con IP fissato.
+- **Redirect**: mai seguiti (`follow_redirects=False`); un `3xx` è un poster mancante, così una
+  risposta malevola non porta il backend su un host fuori allowlist.
+- **Timeout e dimensione**: `asyncio.timeout` avvolge richiesta e stream, tetto complessivo
+  `poster_timeout_seconds=5`; lettura in streaming con tetto `poster_max_bytes=5 MB`, oltre il
+  quale la richiesta fallisce e nulla viene salvato.
+- **Media type**: solo `image/jpeg`, `image/png`, `image/webp`, `image/gif`, `image/avif`,
+  `image/svg+xml`; l'estensione del file di cache è accoppiata al tipo.
+- **Cache su disco**: nome `sha256(url).<ext>`, scrittura atomica (file temporaneo +
+  `os.replace`). Un hit viene letto **prima** di DNS e HTTP: un poster già scaricato non esce in
+  rete. La cartella è `poster_cache_dir` se valorizzata, altrimenti derivata dal DB SQLite:
+  `/data/poster_cache` in produzione (`sqlite:////data/cineposto.db`) e `backend/data/poster_cache`
+  in dev (`sqlite:///./cineposto.db`).
+- **Errori**: `PosterHostNotAllowed` → `403` con `detail`; `PosterNotFound` → `404` con corpo
+  vuoto, mai `500` (l'app ha già il fallback). Successo → `Cache-Control: public,
+  max-age=2592000, immutable`, `X-Content-Type-Options: nosniff`, CSP `default-src 'none';
+  sandbox`.
+- **Esente da ETag e rate limit**: `/api/v1/img/*` ha una cache propria e una pagina con 20 poster
+  non deve consumare 20 richieste del budget API.
 
 ---
 
@@ -269,7 +370,7 @@ perché sono film che l'app mostra due volte.
 | Framework | FastAPI | Async, Pydantic integrato, Swagger auto |
 | ORM | SQLAlchemy 2.0 sync | Sufficiente per la scala, più semplice di async |
 | DB dev + prod | **SQLite** (D4) | Bassa concorrenza, lettura-pesante, zero ops |
-| Migrations | **nessun tool (niente Alembic)** | Le tabelle nascono con `Base.metadata.create_all` nel lifespan; le colonne e gli indici nuovi arrivano con migrazioni idempotenti (`app/maintenance/migrate_removed_at.py`, `migrate_maps_place_url.py`, `migrate_cinema_province.py`, `migrate_display_title.py`, `migrate_indexes.py`) eseguite dal seed, perché il DB contiene storico e non si ricrea dal seed. Alembic va introdotto solo quando il DB non sarà più ricreabile (regola di `AGENTS.md`) |
+| Migrations | **nessun tool (niente Alembic)** | Le tabelle nascono con `Base.metadata.create_all` nel lifespan; le colonne e gli indici nuovi arrivano con migrazioni idempotenti (`app/maintenance/migrate_removed_at.py`, `migrate_maps_place_url.py`, `migrate_cinema_province.py`, `migrate_display_title.py`, `migrate_indexes.py`) eseguite dal seed, perché il DB contiene storico e non si ricrea dal seed. In questo ciclo `migrate_cinema_province.py` aggiunge `cinemas.province` (nullable) e `migrate_indexes.py` crea gli indici dei filtri (`ix_cinemas_region`, `ix_cinemas_city`, `ix_cinemas_province`, `ix_showings_date_cinema`). Alembic va introdotto solo quando il DB non sarà più ricreabile (regola di `AGENTS.md`) |
 | Arricchimento dati | **Wikidata via scraper** (D1) | Già fatto a monte, gratis, niente API key |
 | Scheduling | **Esterno** (systemd timer + `--once`) (D2/L3) | Backend resta stateless rispetto allo scraping |
 | Identità Cinema | **PK slug stringa** (D3) | Allineato JSON, URL parlanti |

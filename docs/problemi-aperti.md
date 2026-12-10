@@ -197,7 +197,7 @@ Il parametro `page` è rispettato: il connettore legge fino a `ED_LEWIS_MAX_PAGE
 
 ### P2 del ciclo backend nazionale (2026-12-10)
 
-- **Tetto di 500 KB non verificabile su Roma e Milano** — `docs/backend/api.md` §4.11.
+- **Tetto di 500 KB non verificabile su Roma e Milano** — `docs/backend/api.md` §4.12.
   **Prova**: `scraper/data/cinemas_master.json` → Roma 53 sale e Milano 29, tutte `status:
   "pending"`, zero `covered`; `GET /api/v1/showings?city=Roma&date_from=2026-12-10&date_to=2026-12-17`
   → `200`, corpo `[]`, `X-Total-Count: 0` (2 byte). **Data**: `2026-12-10`. La decisione B3

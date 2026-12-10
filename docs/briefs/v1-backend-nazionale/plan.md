@@ -39,7 +39,7 @@ automatico: senza test il passo è rosso. Regole complete e tabella per area: `A
 - 8. Modulo del proxy immagini: allowlist, blocco IP privati, niente redirect fuori allowlist, timeout, limite dimensione, cache su disco | files: `backend/app/services/poster_proxy.py` (nuovo), `backend/tests/test_poster_proxy.py` | done: test con transport finto: host ammesso → bytes, host non ammesso → 403, seconda chiamata → cache | Stato: DONE
 - 9. Router `GET /api/v1/img/poster` con allowlist costruita dai `poster_url` del DB più `POSTER_ALLOWED_HOSTS` | files: `backend/app/routers/images.py` (nuovo), `backend/app/main.py`, `backend/app/config.py` | done: `curl "/api/v1/img/poster?u=https://example.org/x.jpg"` risponde `403` con l'allowlist vuota | Stato: DONE
 - 10. Misura del payload: Roma e Milano, 8 giorni, con il limite di default | files: `docs/backend/api.md` | done: il documento riporta dimensione misurata e numero di righe per città | Stato: DONE
-- 11. Aggiornare `docs/backend/api.md` e `docs/backend/architecture.md` con filtri, header, proxy, rate limit | files: `docs/backend/api.md`, `docs/backend/architecture.md` | done: ogni parametro nuovo è documentato con esempio di risposta | Stato: TODO
+- 11. Aggiornare `docs/backend/api.md` e `docs/backend/architecture.md` con filtri, header, proxy, rate limit | files: `docs/backend/api.md`, `docs/backend/architecture.md` | done: ogni parametro nuovo è documentato con esempio di risposta | Stato: DONE
 - 12. Diario e gate finale | files: `docs/stato-e-diario.md` | done: `make lint` e `make test` verdi, diario aggiornato | Stato: TODO
 
 ## Criteri di giudizio
