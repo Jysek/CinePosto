@@ -73,6 +73,7 @@ def test_lifespan_builds_the_poster_limiter_and_trusted_proxies_from_settings(mo
         rate_limit_window_seconds = 11
         poster_rate_limit_requests = 3
         trusted_proxies_networks = (ipaddress.ip_network("10.0.0.0/8"),)
+        client_ip_header = "fly-client-ip"
 
     monkeypatch.setattr("app.main.get_settings", lambda: _StubSettings())
 
@@ -83,3 +84,4 @@ def test_lifespan_builds_the_poster_limiter_and_trusted_proxies_from_settings(mo
     assert app.state.poster_rate_limiter.limit == 3
     assert app.state.poster_rate_limiter.window_seconds == 11
     assert app.state.trusted_proxies == (ipaddress.ip_network("10.0.0.0/8"),)
+    assert app.state.client_ip_header == "fly-client-ip"

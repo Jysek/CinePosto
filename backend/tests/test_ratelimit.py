@@ -31,10 +31,20 @@ def _exhaust(client, limit: int) -> None:
         assert client.get("/api/v1/cinema").status_code == 200
 
 
-def _stub_request(peer: str, forwarded_for: str | None = None) -> SimpleNamespace:
-    """Richiesta minima: solo i due attributi letti da `_client_key`."""
-    headers = {} if forwarded_for is None else {"x-forwarded-for": forwarded_for}
-    return SimpleNamespace(client=SimpleNamespace(host=peer), headers=headers)
+def _stub_request(
+    peer: str,
+    forwarded_for: str | None = None,
+    headers: dict[str, str] | None = None,
+) -> SimpleNamespace:
+    """Richiesta minima: solo gli attributi letti da `_client_key`.
+
+    I nomi degli header sono normalizzati in minuscolo, come fa Starlette: la
+    ricerca dell'header esplicito non deve dipendere dal caso del nome.
+    """
+    merged = {name.lower(): value for name, value in (headers or {}).items()}
+    if forwarded_for is not None:
+        merged["x-forwarded-for"] = forwarded_for
+    return SimpleNamespace(client=SimpleNamespace(host=peer), headers=merged)
 
 
 _LOOPBACK = (ipaddress.ip_network("127.0.0.1/32"),)
@@ -88,6 +98,63 @@ def test_trusted_peer_with_all_hops_trusted_keeps_the_peer():
 
 def test_trusted_peer_without_forwarded_header_keeps_the_peer():
     assert _client_key(_stub_request("127.0.0.1"), _LOOPBACK) == "127.0.0.1"
+
+
+# ============ Unit: header esplicito del deployment (Fly) ============
+# Su Fly il peer è 172.16.26.18 (IPv4 privato) e l'ultimo X-Forwarded-For è
+# l'IP pubblico del proxy, uguale per tutti: serve `Fly-Client-IP`, che il
+# proxy sovrascrive e che il client non può scegliere.
+
+
+def test_trusted_peer_uses_the_explicit_client_ip_header():
+    request = _stub_request("172.16.26.18", headers={"fly-client-ip": "203.0.113.9"})
+
+    assert _client_key(request, _BRIDGE_AND_LOOPBACK, "fly-client-ip") == "203.0.113.9"
+
+
+def test_explicit_client_ip_header_gives_different_keys_for_different_clients():
+    first = _stub_request("172.16.26.18", headers={"fly-client-ip": "203.0.113.9"})
+    second = _stub_request("172.16.26.18", headers={"fly-client-ip": "203.0.113.10"})
+
+    assert _client_key(first, _BRIDGE_AND_LOOPBACK, "fly-client-ip") == "203.0.113.9"
+    assert _client_key(second, _BRIDGE_AND_LOOPBACK, "fly-client-ip") == "203.0.113.10"
+
+
+def test_invalid_explicit_client_ip_header_falls_back_to_the_forwarded_chain():
+    request = _stub_request(
+        "172.16.26.18",
+        "198.51.100.7",
+        {"fly-client-ip": "non-un-indirizzo"},
+    )
+
+    assert _client_key(request, _BRIDGE_AND_LOOPBACK, "fly-client-ip") == "198.51.100.7"
+
+
+def test_missing_explicit_client_ip_header_falls_back_to_the_forwarded_chain():
+    request = _stub_request("172.16.26.18", "198.51.100.7")
+
+    assert _client_key(request, _BRIDGE_AND_LOOPBACK, "fly-client-ip") == "198.51.100.7"
+
+
+def test_untrusted_peer_ignores_the_explicit_client_ip_header():
+    request = _stub_request("198.51.100.7", headers={"fly-client-ip": "203.0.113.9"})
+
+    assert _client_key(request, _BRIDGE_AND_LOOPBACK, "fly-client-ip") == "198.51.100.7"
+
+
+def test_explicit_client_ip_header_name_is_case_insensitive():
+    request = _stub_request("172.16.26.18", headers={"FLY-CLIENT-IP": "203.0.113.9"})
+
+    assert _client_key(request, _BRIDGE_AND_LOOPBACK, "Fly-Client-IP") == "203.0.113.9"
+
+
+def test_explicit_client_ip_header_value_is_normalized():
+    request = _stub_request(
+        "172.16.26.18",
+        headers={"fly-client-ip": " 2001:0db8:0000::0001 "},
+    )
+
+    assert _client_key(request, _BRIDGE_AND_LOOPBACK, "fly-client-ip") == "2001:db8::1"
 
 
 # ============ Unit: RateLimiter ============

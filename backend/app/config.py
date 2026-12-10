@@ -83,10 +83,17 @@ class Settings(BaseSettings):
 
     # Indirizzi dei proxy nostri, in CSV di IP/CIDR. Vuoto = nessuno fidato: la chiave
     # del rate limit resta il peer diretto. Quando il peer e' in elenco la chiave viene
-    # dall'ultimo hop non fidato di `X-Forwarded-For`: Caddy e il proxy di Fly lo
-    # impostano, un client esterno non puo' sceglierlo. In produzione: `172.16.0.0/12`
-    # dietro Caddy (rete bridge Docker) e `fdaa::/16` su Fly (rete 6PN).
+    # da `client_ip_header` se impostato, altrimenti dall'ultimo hop non fidato di
+    # `X-Forwarded-For`. In produzione: `172.16.0.0/12`, sia dietro Caddy (rete bridge
+    # Docker) sia su Fly (il proxy raggiunge la VM su IPv4 privato, non 6PN).
     trusted_proxies: str = ""
+
+    # Nome dell'header che il proxy di QUESTO deployment imposta e che il client non
+    # puo' scegliere (es. `fly-client-ip`). Serve dove l'ultimo hop di
+    # `X-Forwarded-For` non e' l'IP del client: su Fly il proxy raggiunge la VM via
+    # IPv4 privato e quell'ultimo hop e' l'IP pubblico dell'app. Letto solo se il
+    # peer e' fidato; vuoto = scan di `X-Forwarded-For` come prima.
+    client_ip_header: str = ""
 
     # Budget separato del proxy locandine: una pagina con 20 poster non consuma le 120
     # richieste delle API, ma il proxy e' l'unico endpoint che esce in rete e non puo'

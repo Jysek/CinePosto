@@ -100,6 +100,9 @@ async def lifespan(app: FastAPI):
     # Reti dei proxy nostri (default: nessuna): il middleware legge il peer reale
     # così il rate limit non mette tutti gli utenti nello stesso secchio.
     app.state.trusted_proxies = settings.trusted_proxies_networks
+    # Header esplicito del deployment (es. `fly-client-ip`), letto dal middleware
+    # solo se il peer e' fidato; vuoto = scan di `X-Forwarded-For`.
+    app.state.client_ip_header = settings.client_ip_header
     yield
     # (nessun teardown particolare per SQLite)
 

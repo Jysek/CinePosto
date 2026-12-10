@@ -75,3 +75,8 @@ def test_invalid_trusted_proxy_fails_fast():
 
     with pytest.raises(ValueError, match="TRUSTED_PROXIES: voce non valida 'non-un-indirizzo'"):
         _ = settings.trusted_proxies_networks
+
+
+def test_client_ip_header_is_empty_by_default():
+    """Senza un header esplicito del deployment la chiave resta sullo scan XFF."""
+    assert _settings().client_ip_header == ""

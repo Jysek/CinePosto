@@ -5,10 +5,14 @@ Limiti accettati dal brief (B8):
 - la chiave è l'IP del peer diretto. Dietro un proxy nostro il peer sarebbe il
   proxy e tutti gli utenti finirebbero nello stesso secchio: per questo
   `app.state.trusted_proxies` elenca esplicitamente le reti dei proxy fidati
-  (default vuoto = nessuno fidato). Solo se il peer è in elenco si legge
-  `X-Forwarded-For` e si prende da destra il primo hop non fidato, cioè l'IP
-  che il proxy ha visto. Con peer non fidato l'header è spoofabile e viene
-  ignorato. Senza client la chiave è "unknown".
+  (default vuoto = nessuno fidato). Solo se il peer è in elenco si guardano gli
+  header del proxy. Se il deployment ha un header esplicito
+  (`app.state.client_ip_header`, es. `fly-client-ip`), si legge quello: il client
+  non può sceglierlo e vale anche dove l'ultimo `X-Forwarded-For` è l'IP
+  condiviso del proxy (Fly). Se quell'header manca o non è un IP si ricade su
+  `X-Forwarded-For` e si prende da destra il primo hop non fidato, cioè l'IP che
+  il proxy ha visto. Con peer non fidato gli header sono spoofabili e vengono
+  ignorati. Senza client la chiave è "unknown".
 
 I budget sono due, entrambi in `app.state`: `rate_limiter` per le API e
 `poster_rate_limiter` per il proxy locandine, così una pagina con molte
@@ -106,17 +110,34 @@ def _is_trusted(host: str, networks: Iterable[_IPNetwork]) -> bool:
     return any(address in network for network in networks)
 
 
-def _client_key(request: Request, trusted_networks: Iterable[_IPNetwork] = ()) -> str:
+def _client_key(
+    request: Request,
+    trusted_networks: Iterable[_IPNetwork] = (),
+    client_ip_header: str = "",
+) -> str:
     """Chiave del limiter: IP del client, "unknown" se assente.
 
-    Il peer diretto conta da solo finché non è un proxy fidato: lì
-    `X-Forwarded-For` è scritto da noi e si prende da destra il primo hop non
-    fidato (l'IP che il proxy ha visto). Se sono tutti fidati o l'header manca,
-    resta il peer.
+    Il peer diretto conta da solo finché non è un proxy fidato: lì gli header
+    sono scritti da noi. Con `client_ip_header` valorizzato si legge quell'header
+    (case-insensitive) e, se contiene un IP valido, quello è la chiave: è il caso
+    di Fly, dove l'ultimo `X-Forwarded-For` è l'IP condiviso del proxy. Se
+    l'header manca o non è un IP si ricade sullo scan di `X-Forwarded-For`, da
+    destra fino al primo hop non fidato (l'IP che il proxy ha visto). Se sono
+    tutti fidati o l'header manca, resta il peer.
     """
     peer = request.client.host if request.client else "unknown"
     if not _is_trusted(peer, trusted_networks):
         return peer
+
+    if client_ip_header:
+        declared = request.headers.get(client_ip_header.lower())
+        if declared:
+            try:
+                return str(ipaddress.ip_address(declared.strip()))
+            except ValueError:
+                # Header sporco: si ricade sullo scan XFF, mai un'eccezione nel
+                # middleware per un valore che il client non dovrebbe controllare.
+                pass
 
     forwarded_for = request.headers.get("x-forwarded-for")
     if not forwarded_for:
@@ -150,7 +171,8 @@ async def rate_limit_middleware(request: Request, call_next):
         return await call_next(request)
 
     trusted_networks = getattr(request.app.state, "trusted_proxies", ())
-    allowed, retry_after = limiter.check(_client_key(request, trusted_networks))
+    client_ip_header = getattr(request.app.state, "client_ip_header", "")
+    allowed, retry_after = limiter.check(_client_key(request, trusted_networks, client_ip_header))
     if allowed:
         return await call_next(request)
 
