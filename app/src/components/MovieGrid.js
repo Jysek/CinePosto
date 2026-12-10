@@ -2,10 +2,13 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import PosterImage from './PosterImage';
 import Colors from '../constants/colors';
+import { RADIUS, SPACE, TYPE, LEADING } from '../constants/theme';
 import { gridColumns } from '../utils/grid';
 
-const H_PADDING = 16;
-const GAP = 10;
+// Un solo gutter tra le card, come da direzione visiva; il margine orizzontale
+// della pagina resta di 16 px.
+const H_PADDING = SPACE.lg;
+const GAP = SPACE.md;
 
 // Griglia di locandine adattiva: misura il proprio contenitore con
 // onLayout (sul web l'app vive in una colonna centrata più stretta
@@ -20,6 +23,7 @@ export default function MovieGrid({ movies, onMoviePress }) {
 
   return (
     <View
+      testID="movie-grid"
       style={styles.grid}
       onLayout={(e) => setGridWidth(e.nativeEvent.layout.width)}
     >
@@ -34,6 +38,8 @@ export default function MovieGrid({ movies, onMoviePress }) {
             style={{ width: cardWidth }}
             onPress={() => onMoviePress(movie)}
             activeOpacity={0.75}
+            accessibilityRole="button"
+            accessibilityLabel={displayedTitle}
           >
             {movie.poster_url ? (
               <PosterImage
@@ -61,26 +67,27 @@ const styles = StyleSheet.create({
     gap: GAP,
   },
   poster: {
-    borderRadius: 8,
+    borderRadius: RADIUS.poster,
   },
   posterPlaceholder: {
     backgroundColor: Colors.card,
-    borderRadius: 8,
+    borderRadius: RADIUS.poster,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 8,
+    padding: SPACE.sm,
   },
   placeholderText: {
     color: Colors.lightGray,
-    fontSize: 12,
+    fontSize: TYPE.label,
+    lineHeight: LEADING.label,
     textAlign: 'center',
   },
   title: {
     color: Colors.white,
-    fontSize: 12,
+    fontSize: TYPE.label,
+    lineHeight: LEADING.label,
     fontWeight: '600',
-    marginTop: 6,
-    marginBottom: 12,
-    lineHeight: 15,
+    marginTop: SPACE.sm,
+    marginBottom: SPACE.md,
   },
 });

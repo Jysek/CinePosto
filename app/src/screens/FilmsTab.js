@@ -2,12 +2,15 @@
 // selezionata, con hero in evidenza, barra date, griglia di locandine e filtro
 // per cinema. La città è un contesto esplicito: senza, la home invita a
 // sceglierla invece di mostrare un elenco nazionale silenzioso.
+//
+// Direzione visiva (docs/app/design.md): il caricamento ha la forma del
+// contenuto (Skeleton), il vuoto e l'errore sono stati espliciti con una via
+// d'uscita, l'offline avvisa in cima senza nascondere i dati già presenti.
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   View,
   ScrollView,
   StyleSheet,
-  ActivityIndicator,
   Text,
   RefreshControl,
   StatusBar,
@@ -23,9 +26,15 @@ import StaleDataBanner from '../components/StaleDataBanner';
 import CinemaFilterSheet from '../components/CinemaFilterSheet';
 import CityPickerSheet from '../components/CityPickerSheet';
 import AppFooter from '../components/AppFooter';
+import Skeleton from '../components/Skeleton';
+import EmptyState from '../components/EmptyState';
+import ErrorState from '../components/ErrorState';
+import OfflineNotice from '../components/OfflineNotice';
 import Colors from '../constants/colors';
+import { RADIUS, SPACE, TYPE, LEADING, TOUCH } from '../constants/theme';
 import { getToday } from '../utils/dates';
 import { cinemasInScope, hasScope, scopeFilters, scopeLabel } from '../utils/cities';
+import { useNetworkStatus } from '../utils/network';
 import { useCity } from '../context/CityContext';
 import { getDatasetInfo, getShowings } from '../api/api';
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
@@ -83,7 +92,7 @@ export default function FilmsTab({ navigation, route }) {
   // arriva già calcolato: l'app non duplica la regola della soglia.
   const [dataset, setDataset] = useState(null);
   // true mentre si ricaricano i dati dopo un cambio data (loading resta
-  // per il primo caricamento a schermo intero)
+  // per il primo caricamento, che mostra lo skeleton a schermo intero)
   const [updating, setUpdating] = useState(false);
   const [selectedDate, setSelectedDate] = useState(() => {
     const linked = route?.params?.date;
@@ -113,6 +122,7 @@ export default function FilmsTab({ navigation, route }) {
     refreshCatalog,
   } = useCity();
   const scopeChosen = hasScope(scope);
+  const offline = useNetworkStatus();
 
   const loadData = useCallback(async () => {
     // Senza città non si chiede nulla al backend: la home mostra l'invito.
@@ -124,7 +134,7 @@ export default function FilmsTab({ navigation, route }) {
     }
     // Cambiando data due volte in fretta partono due caricamenti: solo
     // l'ultimo può scrivere nello stato, altrimenti la griglia può mostrare
-    // la data A con la pill della data B (e spegnere lo spinner sbagliato).
+    // la data A con la pill della data B (e spegnere lo skeleton sbagliato).
     const loadId = ++lastLoadId.current;
     const isCurrent = () => loadId === lastLoadId.current;
     try {
@@ -178,6 +188,13 @@ export default function FilmsTab({ navigation, route }) {
     loadData();
   }, [loadData]);
 
+  // «Riprova» dall'errore: si torna allo skeleton finché la richiesta non
+  // finisce, così lo stato di caricamento è esplicito e non un vuoto.
+  const handleRetry = useCallback(() => {
+    setLoading(true);
+    loadData();
+  }, [loadData]);
+
   const handleMoviePress = (movie) => {
     navigation.navigate('MovieDetail', { id: movie.id, date: selectedDate });
   };
@@ -228,53 +245,49 @@ export default function FilmsTab({ navigation, route }) {
     />
   );
 
-  if (!ready) {
-    return (
-      <View style={styles.centered}>
-        <ActivityIndicator size="large" color={Colors.primary} />
-      </View>
-    );
-  }
+  // Avviso non bloccante: i dati già caricati restano visibili e marcati.
+  const offlineNotice = offline ? <OfflineNotice onRetry={onRefresh} /> : null;
 
-  if (loading) {
+  if (!ready || loading) {
     return (
-      <View style={styles.centered}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+      <View style={styles.container}>
+        <StatusBar barStyle="light-content" />
+        {offlineNotice}
+        <View style={styles.loading} testID="home-loading">
+          <Skeleton variant="grid" count={6} />
+        </View>
       </View>
     );
   }
 
   if (error) {
     return (
-      <View style={styles.centered}>
-        <Text style={styles.errorIcon}>⚠️</Text>
-        <Text style={styles.errorTitle}>Errore di connessione</Text>
-        <Text style={styles.errorText}>{error}</Text>
-        <Text style={styles.errorHint}>Verifica la connessione e riprova</Text>
-        <TouchableOpacity
-          style={styles.retryButton}
-          onPress={() => {
-            setLoading(true);
-            loadData();
-          }}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="refresh" size={18} color={Colors.white} />
-          <Text style={styles.retryText}>Riprova</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={styles.secondaryButton}
-          onPress={() => setCityPickerVisible(true)}
-          activeOpacity={0.7}
-        >
-          <Text style={styles.secondaryText}>
-            {scopeChosen ? `Cambia città (${scopeLabel(scope)})` : 'Scegli la città'}
-          </Text>
-        </TouchableOpacity>
+      <View style={styles.container}>
+        <StatusBar barStyle="light-content" />
+        {offlineNotice}
+        <View style={styles.centered}>
+          <ErrorState
+            testID="home-error"
+            title="Errore di connessione"
+            message={error}
+            onRetry={handleRetry}
+            secondaryLabel={
+              scopeChosen ? `Cambia città (${scopeLabel(scope)})` : 'Scegli la città'
+            }
+            onSecondary={() => setCityPickerVisible(true)}
+          />
+        </View>
         {cityPicker}
       </View>
     );
   }
+
+  const emptyTitle = selectedCinema
+    ? 'Nessun film per questo cinema'
+    : 'Nessun film in questa data';
+  const emptyMessage = selectedCinema
+    ? `Nessuno spettacolo di ${cinemaName(selectedCinema)} per il giorno scelto. Prova un'altra data.`
+    : `Non risultano spettacoli a ${scopeLabel(scope)} per il giorno scelto. Prova un'altra data.`;
 
   return (
     <View style={styles.container}>
@@ -289,6 +302,9 @@ export default function FilmsTab({ navigation, route }) {
           />
         }
       >
+        {/* Avviso offline in cima: non sostituisce i dati presenti */}
+        {offlineNotice}
+
         {/* Header con logo centrato */}
         <View style={styles.header}>
           {/* Versione senza tagline: a questa dimensione non sarebbe leggibile */}
@@ -302,27 +318,31 @@ export default function FilmsTab({ navigation, route }) {
             style={styles.cityChip}
             onPress={() => setCityPickerVisible(true)}
             accessibilityRole="button"
-            accessibilityLabel="Cambia città"
+            accessibilityLabel={`Cambia città. Città attuale: ${
+              scopeChosen ? scopeLabel(scope) : 'nessuna'
+            }`}
+            activeOpacity={0.7}
           >
-            <Ionicons name="location" size={14} color={Colors.white} />
+            <Ionicons name="location" size={16} color={Colors.white} accessible={false} />
             <Text style={styles.cityChipText}>
               {scopeChosen ? scopeLabel(scope) : 'Scegli la città'}
             </Text>
-            <Ionicons name="chevron-down" size={14} color={Colors.white} />
+            <Ionicons name="chevron-down" size={16} color={Colors.white} accessible={false} />
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => setFilterModalVisible(true)}
             style={styles.iconButton}
             accessibilityRole="button"
             accessibilityLabel="Filtra per cinema"
+            activeOpacity={0.7}
           >
-            <Ionicons name="options" size={22} color={Colors.white} />
+            <Ionicons name="options" size={22} color={Colors.white} accessible={false} />
           </TouchableOpacity>
         </View>
 
         {!scopeChosen ? (
           <View style={styles.invite} testID="home-city-invite">
-            <Ionicons name="location-outline" size={48} color={Colors.primary} />
+            <Ionicons name="location-outline" size={48} color={Colors.gray} accessible={false} />
             <Text style={styles.inviteTitle}>Scegli la città</Text>
             <Text style={styles.inviteText}>
               Ti mostro i film in programmazione nei cinema vicino a te. La
@@ -330,12 +350,14 @@ export default function FilmsTab({ navigation, route }) {
             </Text>
             <TouchableOpacity
               testID="home-city-invite-button"
-              style={styles.retryButton}
+              style={styles.primaryButton}
               onPress={() => setCityPickerVisible(true)}
               activeOpacity={0.7}
+              accessibilityRole="button"
+              accessibilityLabel="Scegli la città"
             >
-              <Ionicons name="location" size={18} color={Colors.white} />
-              <Text style={styles.retryText}>Scegli la città</Text>
+              <Ionicons name="location" size={18} color={Colors.dark} accessible={false} />
+              <Text style={styles.primaryButtonText}>Scegli la città</Text>
             </TouchableOpacity>
           </View>
         ) : (
@@ -352,9 +374,12 @@ export default function FilmsTab({ navigation, route }) {
                   testID="home-cinema-filter-chip"
                   style={styles.filterChip}
                   onPress={() => setSelectedCinema(null)}
+                  activeOpacity={0.7}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Rimuovi il filtro cinema ${cinemaName(selectedCinema)}`}
                 >
                   <Text style={styles.filterChipText}>{cinemaName(selectedCinema)}</Text>
-                  <Ionicons name="close" size={14} color={Colors.white} />
+                  <Ionicons name="close" size={16} color={Colors.dark} accessible={false} />
                 </TouchableOpacity>
               </View>
             )}
@@ -363,35 +388,24 @@ export default function FilmsTab({ navigation, route }) {
 
             <DateBar selectedDate={selectedDate} onDateSelect={setSelectedDate} />
 
-            {/* Spinner + griglia attenuata mentre si caricano gli orari
-                della nuova data selezionata */}
-            {updating && !refreshing && (
-              <ActivityIndicator size="small" color={Colors.primary} style={styles.updatingSpinner} />
-            )}
-
-            {/* Tutti i film, ognuno una sola volta: i pallini colorati
-                indicano in quali cinema è programmato */}
-            <View
-              style={[
-                styles.rows,
-                updating && styles.rowsUpdating,
-                // react-native-web 0.21 depreca la prop `pointerEvents` in favore dello stile.
-                updating && { pointerEvents: 'none' },
-              ]}
-            >
-              {updating && films.length === 0 ? (
-                <ActivityIndicator
-                  size="large"
-                  color={Colors.primary}
-                  style={styles.firstLoadSpinner}
-                />
+            {/* Skeleton con la forma della griglia mentre si caricano gli
+                orari della nuova data selezionata; il pull-to-refresh invece
+                lascia visibili i dati correnti. */}
+            <View style={styles.rows}>
+              {updating && !refreshing ? (
+                <Skeleton variant="grid" count={6} />
               ) : filteredFilms.length === 0 ? (
-                <Text style={styles.noResults}>
-                  {`Nessun film in questa data a ${scopeLabel(scope)}`}
-                </Text>
+                <EmptyState
+                  testID="home-empty"
+                  icon="film-outline"
+                  title={emptyTitle}
+                  message={emptyMessage}
+                  actionLabel={selectedCinema ? 'Mostra tutti i cinema' : undefined}
+                  onAction={selectedCinema ? () => setSelectedCinema(null) : undefined}
+                />
               ) : (
                 <>
-                  <Text style={styles.gridTitle}>
+                  <Text style={styles.gridTitle} accessibilityRole="header">
                     {selectedCinema ? cinemaName(selectedCinema) : `Film a ${scopeLabel(scope)}`}
                   </Text>
                   <MovieGrid movies={filteredFilms} onMoviePress={handleMoviePress} />
@@ -433,16 +447,20 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 24,
+    padding: SPACE.xl,
+  },
+  loading: {
+    flex: 1,
+    paddingTop: SPACE.xxxl,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     // Sul telefono i 32px bastano per il notch; sul web ne servono meno.
-    marginTop: Platform.OS === 'web' ? 12 : 32,
-    marginBottom: 8,
-    paddingHorizontal: 16,
+    marginTop: Platform.OS === 'web' ? SPACE.md : SPACE.xxl,
+    marginBottom: SPACE.sm,
+    paddingHorizontal: SPACE.lg,
   },
   // Logo compatto: lascia spazio al cartellone senza dominare la piega
   logo: {
@@ -453,137 +471,96 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    marginBottom: 12,
+    paddingHorizontal: SPACE.lg,
+    marginBottom: SPACE.md,
   },
   cityChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.surface,
-    borderWidth: 1,
-    borderColor: Colors.card,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 18,
-    gap: 6,
+    justifyContent: 'center',
+    minHeight: TOUCH.mobile,
+    backgroundColor: Colors.card,
+    paddingHorizontal: SPACE.md,
+    borderRadius: RADIUS.chip,
+    gap: SPACE.xs,
   },
   cityChipText: {
     color: Colors.white,
-    fontSize: 13,
+    fontSize: TYPE.label,
     fontWeight: '600',
   },
   iconButton: {
-    padding: 8,
+    minWidth: TOUCH.mobile,
+    minHeight: TOUCH.mobile,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   invite: {
     alignItems: 'center',
-    paddingHorizontal: 24,
-    paddingTop: 32,
-    paddingBottom: 16,
-    gap: 12,
+    paddingHorizontal: SPACE.xl,
+    paddingTop: SPACE.xxl,
+    paddingBottom: SPACE.lg,
+    gap: SPACE.md,
   },
   inviteTitle: {
     color: Colors.white,
-    fontSize: 22,
-    fontWeight: 'bold',
+    fontSize: TYPE.title,
+    lineHeight: LEADING.title,
+    fontWeight: '800',
+    textAlign: 'center',
   },
   inviteText: {
     color: Colors.lightGray,
-    fontSize: 14,
+    fontSize: TYPE.body,
+    lineHeight: LEADING.body,
     textAlign: 'center',
-    lineHeight: 20,
+  },
+  primaryButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: TOUCH.mobile,
+    backgroundColor: Colors.white,
+    paddingHorizontal: SPACE.xl,
+    borderRadius: RADIUS.button,
+    marginTop: SPACE.sm,
+    gap: SPACE.sm,
+  },
+  primaryButtonText: {
+    color: Colors.dark,
+    fontSize: TYPE.body,
+    fontWeight: '700',
   },
   activeFilters: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginHorizontal: 16,
-    marginBottom: 12,
+    marginHorizontal: SPACE.lg,
+    marginBottom: SPACE.md,
   },
   filterChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.primary,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 16,
-    gap: 6,
+    justifyContent: 'center',
+    minHeight: TOUCH.mobile,
+    backgroundColor: Colors.white,
+    paddingHorizontal: SPACE.lg,
+    borderRadius: RADIUS.chip,
+    gap: SPACE.xs,
   },
   filterChipText: {
-    color: Colors.white,
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  errorIcon: {
-    fontSize: 48,
-    marginBottom: 12,
-  },
-  errorTitle: {
-    color: Colors.white,
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 8,
-  },
-  errorText: {
-    color: Colors.lightGray,
-    fontSize: 14,
-    textAlign: 'center',
-    marginBottom: 16,
-  },
-  errorHint: {
-    color: Colors.primary,
-    fontSize: 13,
-    textAlign: 'center',
-    backgroundColor: Colors.surface,
-    padding: 12,
-    borderRadius: 8,
+    color: Colors.dark,
+    fontSize: TYPE.label,
+    fontWeight: '700',
   },
   rows: {
-    paddingTop: 16,
-  },
-  rowsUpdating: {
-    opacity: 0.4,
-  },
-  updatingSpinner: {
-    marginTop: 16,
-  },
-  firstLoadSpinner: {
-    marginTop: 32,
-  },
-  retryButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: Colors.primary,
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 8,
-    marginTop: 16,
-    gap: 8,
-  },
-  retryText: {
-    color: Colors.white,
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  secondaryButton: {
-    marginTop: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-  },
-  secondaryText: {
-    color: Colors.primary,
-    fontSize: 14,
-    fontWeight: '600',
+    paddingTop: SPACE.lg,
   },
   gridTitle: {
     color: Colors.white,
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginLeft: 16,
-    marginBottom: 12,
-  },
-  noResults: {
-    color: Colors.gray,
-    textAlign: 'center',
-    padding: 24,
+    fontSize: TYPE.heading,
+    lineHeight: LEADING.heading,
+    fontWeight: '700',
+    marginLeft: SPACE.lg,
+    marginBottom: SPACE.md,
   },
 });

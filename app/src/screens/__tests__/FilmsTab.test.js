@@ -1,12 +1,15 @@
 // Home con città già scelta in memoria: il cambio città dal selettore deve
 // emettere un solo evento `city_change`, con la città e la regione scelte.
 // API, posizione e selettore sono mock minimi: il test riguarda l'evento.
+// Gli altri test coprono i quattro stati della schermata (caricamento, vuoto,
+// errore, offline) e la card film con la sua etichetta accessibile.
 import React from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import FilmsTab from '../FilmsTab';
 import { CityProvider, CITY_STORAGE_KEY } from '../../context/CityContext';
 import { getCinemas, getDatasetInfo, getShowings } from '../../api/api';
+import { getToday } from '../../utils/dates';
 
 jest.mock('../../api/api', () => ({
   getDatasetInfo: jest.fn(),
@@ -40,7 +43,24 @@ jest.mock('../../components/CityPickerSheet', () => {
 
 const sink = { track: jest.fn() };
 
+const SHOWING = {
+  film: {
+    id: 7,
+    title: 'Il cinema ritrovato',
+    poster_url: 'https://example.com/poster.jpg',
+    genres: 'Documentario',
+  },
+  cinema: {
+    slug: 'postmodernissimo',
+    name: 'PostModernissimo',
+    city: 'Perugia',
+    region: 'Umbria',
+  },
+  display_title: null,
+};
+
 beforeEach(async () => {
+  jest.clearAllMocks();
   await AsyncStorage.clear();
   await AsyncStorage.setItem(
     CITY_STORAGE_KEY,
@@ -72,12 +92,18 @@ afterEach(() => {
   delete globalThis.cinepostoAnalytics;
 });
 
-test('il cambio città emette city_change con città e regione', async () => {
+async function renderHome() {
+  const navigation = { navigate: jest.fn() };
   await render(
     <CityProvider>
-      <FilmsTab navigation={{ navigate: jest.fn() }} route={{ params: {} }} />
+      <FilmsTab navigation={navigation} route={{ params: {} }} />
     </CityProvider>
   );
+  return navigation;
+}
+
+test('il cambio città emette city_change con città e regione', async () => {
+  await renderHome();
 
   await waitFor(() => expect(screen.getByTestId('home-city-chip')).toBeTruthy());
 
@@ -89,4 +115,69 @@ test('il cambio città emette city_change con città e regione', async () => {
       region: 'Umbria',
     })
   );
+});
+
+test('senza spettacoli la home mostra lo stato vuoto, non un errore', async () => {
+  await renderHome();
+
+  await waitFor(() => expect(screen.getByTestId('home-empty')).toBeTruthy());
+  expect(screen.getByText('Nessun film in questa data')).toBeTruthy();
+  expect(screen.getByText(/Non risultano spettacoli a Perugia/)).toBeTruthy();
+});
+
+test('con un errore di rete la home mostra Riprova e Cambia città', async () => {
+  getShowings.mockRejectedValueOnce(new Error('Server non raggiungibile'));
+  getShowings.mockResolvedValueOnce([]);
+
+  await renderHome();
+
+  await waitFor(() => expect(screen.getByTestId('home-error')).toBeTruthy());
+  expect(screen.getByText('Server non raggiungibile')).toBeTruthy();
+  expect(screen.getByText('Riprova')).toBeTruthy();
+  expect(screen.getByText(/Cambia città \(Perugia\)/)).toBeTruthy();
+
+  await fireEvent.press(screen.getByLabelText('Riprova'));
+
+  // La seconda chiamata riesce: l'errore lascia il posto allo stato vuoto.
+  await waitFor(() => expect(screen.getByTestId('home-empty')).toBeTruthy());
+  expect(getShowings).toHaveBeenCalledTimes(2);
+});
+
+test('la card film ha un’etichetta accessibile e apre il dettaglio', async () => {
+  getShowings.mockResolvedValue([SHOWING]);
+  const navigation = await renderHome();
+
+  await waitFor(() => expect(screen.getByTestId('movie-grid')).toBeTruthy());
+  // In Jest onLayout non scatta da solo: si simula la misura reale della
+  // griglia (telefono a 390 px) per far comparire le card.
+  await fireEvent.layout(screen.getByTestId('movie-grid'), { width: 390, height: 400 });
+
+  const card = await waitFor(() => screen.getByLabelText('Il cinema ritrovato'));
+  await fireEvent.press(card);
+
+  expect(navigation.navigate).toHaveBeenCalledWith('MovieDetail', {
+    id: 7,
+    date: getToday(),
+  });
+});
+
+test('offline la home avvisa in cima senza nascondere i dati', async () => {
+  const originalNavigator = globalThis.navigator;
+  Object.defineProperty(globalThis, 'navigator', {
+    configurable: true,
+    value: { onLine: false },
+  });
+
+  try {
+    await renderHome();
+
+    await waitFor(() => expect(screen.getByTestId('offline-notice')).toBeTruthy());
+    expect(screen.getByText(/Sei offline/)).toBeTruthy();
+    expect(screen.getByText('Nessun film in questa data')).toBeTruthy();
+  } finally {
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: originalNavigator,
+    });
+  }
 });

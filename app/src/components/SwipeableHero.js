@@ -1,5 +1,10 @@
 // Carosello "hero" in cima alla Home: per ogni film in evidenza mostra
-// locandina, titolo e azioni. Scorrimento manuale con indicatore a pallini.
+// locandina nitida, titolo, metadati e azioni. Scorrimento manuale con
+// indicatore a pallini.
+//
+// Direzione visiva (docs/app/design.md §Home): niente poster sfocato a tutto
+// campo, che pesa e ritarda l'LCP. Il fondo è `surface`, il poster è nitido e
+// l'azione primaria è invertita (bianco pieno, testo scuro).
 import React, { useRef, useState } from 'react';
 import {
   View,
@@ -10,23 +15,28 @@ import {
   StyleSheet,
   Dimensions,
   Linking,
-  Platform,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import Colors from '../constants/colors';
+import { RADIUS, SPACE, TYPE, LEADING, TOUCH } from '../constants/theme';
 
-const { width: windowWidth, height } = Dimensions.get('window');
-// Sul telefono il carosello occupa il 38% dello schermo con un tetto di 420 px:
-// cosi' su un telefono 390x844 (hero 320 px) resta almeno una riga di griglia
-// sopra la piega. Sul browser desktop l'altezza della finestra e' molto
-// maggiore, quindi la limitiamo con lo stesso tetto.
-const HERO_HEIGHT = Math.min(height * 0.38, 420);
+// Misure fissate dal design: poster 112×168, hero al massimo 420 px e 320 px
+// sul telefono (così a 390×844 resta visibile almeno una riga di griglia).
+export const POSTER_WIDTH = 112;
+export const POSTER_HEIGHT = 168;
+export const HERO_MAX_HEIGHT = 420;
+export const HERO_PHONE_HEIGHT = 320;
+const PHONE_MAX_WIDTH = 600;
 
-// blurRadius (prop nativa) non funziona su react-native-web: sul web la
-// sfocatura va fatta con la CSS filter. Il bordo sfocato ricade sul colore di
-// fondo del banner (Colors.card), quindi non serve altro accorgimento.
-const WEB_BLUR = Platform.OS === 'web' ? { filter: 'blur(22px)' } : null;
+const { width: windowWidth, height: windowHeight } = Dimensions.get('window');
+
+// Funzione pura per poter verificare i due tetti senza montare il carosello.
+export function heroHeight(width, height) {
+  if (width < PHONE_MAX_WIDTH) return HERO_PHONE_HEIGHT;
+  return Math.min(height * 0.38, HERO_MAX_HEIGHT);
+}
+
+const HERO_HEIGHT = heroHeight(windowWidth, windowHeight);
 
 export default function SwipeableHero({ movies, onPress }) {
   const flatListRef = useRef(null);
@@ -56,69 +66,72 @@ export default function SwipeableHero({ movies, onPress }) {
 
     return (
       <TouchableOpacity
+        testID={`hero-slide-${item.id}`}
         activeOpacity={0.9}
         onPress={() => onPress(item)}
+        // Il contenitore è una superficie di tocco per chi vede; per lo screen
+        // reader l'azione esplicita è il bottone «Orari», così i due bottoni
+        // interni restano raggiungibili.
+        accessible={false}
         style={[styles.slide, { width: slideWidth }]}
       >
-        <View style={[styles.hero, { width: slideWidth, backgroundColor: Colors.card }]}>
-          {/* Fondale = stesso poster in versione sfocata a tutto campo.
-              blurRadius per nativo, CSS filter per web (blurRadius non esiste su web). */}
-          {posterUrl && (
-            <Image
-              source={{ uri: posterUrl }}
-              style={[StyleSheet.absoluteFill, WEB_BLUR]}
-              resizeMode="cover"
-              blurRadius={22}
-            />
-          )}
-          <LinearGradient
-            colors={['transparent', 'rgba(20,20,20,0.75)', Colors.background]}
-            locations={[0.2, 0.65, 1]}
-            style={styles.gradient}
-          >
-            <View style={styles.content}>
-              {/* Locandina piccola e NITIDA: a questa dimensione il poster a bassa
-                  risoluzione non si sgrana, e la card è uguale per ogni film. */}
-              {posterUrl ? (
-                <Image source={{ uri: posterUrl }} style={styles.posterCard} resizeMode="cover" />
-              ) : (
-                <View style={[styles.posterCard, styles.posterPlaceholder]}>
-                  <Text style={styles.posterPlaceholderText} numberOfLines={4}>{item.title}</Text>
-                </View>
-              )}
+        <View style={[styles.hero, { width: slideWidth }]}>
+          <View style={styles.content}>
+            {/* Locandina NITIDA e di dimensione fissa: nessun fondale sfocato
+                a tutto campo, che duplicherebbe il peso dell'immagine. */}
+            {posterUrl ? (
+              <Image
+                testID="hero-poster"
+                source={{ uri: posterUrl }}
+                style={styles.posterCard}
+                resizeMode="cover"
+              />
+            ) : (
+              <View style={[styles.posterCard, styles.posterPlaceholder]}>
+                <Text style={styles.posterPlaceholderText} numberOfLines={4}>{item.title}</Text>
+              </View>
+            )}
 
-              <View style={styles.info}>
-                <View style={styles.badges}>
-                  <View style={styles.nowPlayingBadge}>
-                    <Text style={styles.nowPlayingText}>AL CINEMA ORA</Text>
-                  </View>
-                </View>
-                <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
-                {genres ? <Text style={styles.genres} numberOfLines={1}>{genres}</Text> : null}
-                {item.cinemaNames?.length > 0 && (
-                  <Text style={styles.cinemaInfo} numberOfLines={1}>
-                    {item.cinemaNames.join(' · ')}
-                  </Text>
-                )}
-                <View style={styles.buttons}>
-                  <TouchableOpacity style={styles.playButton} onPress={() => onPress(item)}>
-                    <Ionicons name="time-outline" size={16} color={Colors.dark} />
-                    <Text style={styles.playText}>Orari</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    style={styles.trailerButton}
-                    onPress={() => {
-                      const q = encodeURIComponent(`${item.title} trailer`);
-                      Linking.openURL(`https://www.youtube.com/results?search_query=${q}`);
-                    }}
-                  >
-                    <Ionicons name="logo-youtube" size={16} color="#FF0000" />
-                    <Text style={styles.trailerText}>Trailer</Text>
-                  </TouchableOpacity>
+            <View style={styles.info}>
+              <View style={styles.badges}>
+                <View style={styles.nowPlayingBadge}>
+                  <Text style={styles.nowPlayingText}>AL CINEMA ORA</Text>
                 </View>
               </View>
+              <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
+              {genres ? <Text style={styles.genres} numberOfLines={1}>{genres}</Text> : null}
+              {item.cinemaNames?.length > 0 && (
+                <Text style={styles.cinemaInfo} numberOfLines={1}>
+                  {item.cinemaNames.join(' · ')}
+                </Text>
+              )}
+              <View style={styles.buttons}>
+                <TouchableOpacity
+                  style={styles.playButton}
+                  onPress={() => onPress(item)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Orari di ${item.title}`}
+                  activeOpacity={0.7}
+                >
+                  <Ionicons name="time-outline" size={16} color={Colors.dark} accessible={false} />
+                  <Text style={styles.playText}>Orari</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.trailerButton}
+                  onPress={() => {
+                    const q = encodeURIComponent(`${item.title} trailer`);
+                    Linking.openURL(`https://www.youtube.com/results?search_query=${q}`);
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Trailer di ${item.title}`}
+                  activeOpacity={0.7}
+                >
+                  <Ionicons name="logo-youtube" size={16} color={Colors.white} accessible={false} />
+                  <Text style={styles.trailerText}>Trailer</Text>
+                </TouchableOpacity>
+              </View>
             </View>
-          </LinearGradient>
+          </View>
         </View>
       </TouchableOpacity>
     );
@@ -169,135 +182,129 @@ const styles = StyleSheet.create({
   },
   hero: {
     height: HERO_HEIGHT,
-    overflow: 'hidden',
-  },
-  gradient: {
-    flex: 1,
-    justifyContent: 'flex-end',
+    backgroundColor: Colors.surface,
+    justifyContent: 'center',
   },
   content: {
     flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: 14,
-    paddingHorizontal: 16,
-    paddingBottom: 28,
+    alignItems: 'center',
+    gap: SPACE.md,
+    paddingHorizontal: SPACE.lg,
+    paddingBottom: SPACE.xl,
   },
   posterCard: {
-    width: 112,
-    height: 168,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.15)',
+    width: POSTER_WIDTH,
+    height: POSTER_HEIGHT,
+    borderRadius: RADIUS.poster,
     backgroundColor: Colors.card,
   },
   posterPlaceholder: {
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 6,
+    padding: SPACE.sm,
   },
   posterPlaceholderText: {
     color: Colors.lightGray,
-    fontSize: 11,
+    fontSize: TYPE.caption,
+    lineHeight: LEADING.caption,
     textAlign: 'center',
   },
   info: {
     flex: 1,
-    justifyContent: 'flex-end',
-    paddingBottom: 4,
+    justifyContent: 'center',
   },
   badges: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
-    gap: 8,
+    marginBottom: SPACE.sm,
+    gap: SPACE.sm,
     flexWrap: 'wrap',
   },
   nowPlayingBadge: {
     backgroundColor: Colors.primary,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 4,
+    paddingHorizontal: SPACE.sm,
+    paddingVertical: SPACE.xxs,
+    borderRadius: RADIUS.chip,
   },
   nowPlayingText: {
     color: Colors.white,
-    fontSize: 10,
-    fontWeight: 'bold',
-    letterSpacing: 1,
+    fontSize: TYPE.micro,
+    fontWeight: '700',
   },
   title: {
     color: Colors.white,
-    fontSize: 22,
-    fontWeight: 'bold',
-    marginBottom: 4,
-    // RN 0.86: la shorthand sostituisce textShadowColor/Offset/Radius (deprecate).
-    // Valori identici a prima: offset 0/1, blur 4.
-    textShadow: '0 1px 4px rgba(0, 0, 0, 0.8)',
+    fontSize: TYPE.display,
+    lineHeight: LEADING.display,
+    fontWeight: '800',
+    marginBottom: SPACE.xs,
   },
   genres: {
-    color: Colors.primary,
-    fontSize: 12,
+    color: Colors.lightGray,
+    fontSize: TYPE.label,
+    lineHeight: LEADING.label,
     fontWeight: '600',
-    marginBottom: 6,
+    marginBottom: SPACE.xxs,
   },
   cinemaInfo: {
-    color: Colors.lightGray,
-    fontSize: 11,
-    marginBottom: 10,
-    opacity: 0.85,
+    color: Colors.gray,
+    fontSize: TYPE.caption,
+    lineHeight: LEADING.caption,
+    marginBottom: SPACE.sm,
   },
   buttons: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: SPACE.sm,
     flexWrap: 'wrap',
   },
   playButton: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: TOUCH.mobile,
     backgroundColor: Colors.white,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 4,
-    gap: 4,
+    paddingHorizontal: SPACE.lg,
+    borderRadius: RADIUS.button,
+    gap: SPACE.xs,
   },
   playText: {
     color: Colors.dark,
-    fontWeight: 'bold',
-    fontSize: 12,
+    fontWeight: '700',
+    fontSize: TYPE.label,
   },
   trailerButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(40,40,40,0.85)',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 4,
-    gap: 4,
+    justifyContent: 'center',
+    minHeight: TOUCH.mobile,
+    paddingHorizontal: SPACE.lg,
+    borderRadius: RADIUS.button,
+    gap: SPACE.xs,
     borderWidth: 1,
-    borderColor: '#FF0000',
+    borderColor: Colors.border,
   },
   trailerText: {
     color: Colors.white,
     fontWeight: '600',
-    fontSize: 12,
+    fontSize: TYPE.label,
   },
   dots: {
     flexDirection: 'row',
     justifyContent: 'center',
     position: 'absolute',
-    bottom: 16,
+    bottom: SPACE.sm,
     left: 0,
     right: 0,
-    gap: 6,
+    gap: SPACE.sm,
   },
   dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: 'rgba(255,255,255,0.3)',
+    width: SPACE.sm,
+    height: SPACE.sm,
+    borderRadius: SPACE.xs,
+    backgroundColor: Colors.border,
   },
   dotActive: {
-    backgroundColor: Colors.primary,
-    width: 20,
+    backgroundColor: Colors.white,
+    width: SPACE.xl,
   },
 });

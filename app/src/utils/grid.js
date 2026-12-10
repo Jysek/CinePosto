@@ -6,9 +6,9 @@
 // poster si stringe troppo: meglio una colonna in meno.
 export const MIN_CARD_WIDTH = 160;
 
-// Estremi: su un telefono non si scende sotto 3 colonne, su desktop non si
+// Estremi: a 390 px la griglia mostra 2 colonne (design.md), su desktop non si
 // sale oltre 6 per non rendere le locandine francobolli.
-export const MIN_COLUMNS = 3;
+export const MIN_COLUMNS = 2;
 export const MAX_COLUMNS = 6;
 
 // Colonne in base alla larghezza disponibile del contenitore.
