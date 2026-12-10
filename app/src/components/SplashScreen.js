@@ -9,39 +9,52 @@ import Colors from '../constants/colors';
 // ATTENZIONE: tutte le animazioni qui sotto devono usare questa stessa costante;
 // mescolare driver JS e nativo sulla stessa Animated.Value rompe a runtime.
 const USE_NATIVE_DRIVER = Platform.OS !== 'web';
+// Sul web lo splash non deve ritardare il primo contenuto: 550 ms in tutto.
+// Su telefono resta l'animazione piena, che fa parte dell'esperienza nativa.
+const IS_WEB = Platform.OS === 'web';
+const FADE_MS = IS_WEB ? 200 : 500;
+const HOLD_MS = IS_WEB ? 150 : 1200;
 
 export default function SplashScreen({ onAnimationEnd }) {
   const scale = useRef(new Animated.Value(0.3)).current;
   const opacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    Animated.sequence([
-      // Zoom in
-      Animated.parallel([
-        Animated.spring(scale, {
+    const zoomIn = IS_WEB
+      ? Animated.timing(scale, {
+          toValue: 1,
+          duration: FADE_MS,
+          useNativeDriver: USE_NATIVE_DRIVER,
+        })
+      : Animated.spring(scale, {
           toValue: 1,
           tension: 40,
           friction: 7,
           useNativeDriver: USE_NATIVE_DRIVER,
-        }),
+        });
+
+    Animated.sequence([
+      // Zoom in
+      Animated.parallel([
+        zoomIn,
         Animated.timing(opacity, {
           toValue: 1,
-          duration: 500,
+          duration: FADE_MS,
           useNativeDriver: USE_NATIVE_DRIVER,
         }),
       ]),
       // Pausa
-      Animated.delay(1200),
+      Animated.delay(HOLD_MS),
       // Zoom out + fade out
       Animated.parallel([
         Animated.timing(scale, {
           toValue: 1.5,
-          duration: 500,
+          duration: FADE_MS,
           useNativeDriver: USE_NATIVE_DRIVER,
         }),
         Animated.timing(opacity, {
           toValue: 0,
-          duration: 500,
+          duration: FADE_MS,
           useNativeDriver: USE_NATIVE_DRIVER,
         }),
       ]),

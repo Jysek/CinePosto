@@ -74,15 +74,15 @@ const styles = StyleSheet.create({
     paddingVertical: 24,
     paddingHorizontal: 16,
     backgroundColor: Colors.surface,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: Colors.card,
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
     alignItems: 'center',
     gap: 6,
   },
   brand: {
     color: Colors.white,
-    fontSize: 14,
-    fontWeight: 'bold',
+    fontSize: 15,
+    fontWeight: '800',
   },
   tagline: {
     color: Colors.lightGray,
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   linkText: {
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontSize: 14,
     fontWeight: '600',
   },

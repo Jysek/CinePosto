@@ -1,7 +1,8 @@
 // Root dell'app: splash iniziale + navigazione. Bottom-tab (Films, Cerca,
 // Località) con stack annidati per Films e Cerca, così il dettaglio film si
 // apre mantenendo la barra di navigazione visibile.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Platform, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -15,6 +16,7 @@ import MovieDetailScreen from './src/screens/MovieDetailScreen';
 import LegalScreen from './src/screens/LegalScreen';
 import { CityProvider } from './src/context/CityContext';
 import { WEB_BASE } from './src/utils/share';
+import { installFocusStyles } from './src/utils/focusStyles';
 import Colors from './src/constants/colors';
 
 const Stack = createNativeStackNavigator();
@@ -81,16 +83,20 @@ function HomeTabs() {
         tabBarStyle: {
           backgroundColor: Colors.surface,
           borderTopColor: Colors.card,
+          borderTopWidth: 1,
           paddingBottom: 8,
           paddingTop: 6,
-          height: 70,
+          height: 68,
         },
         tabBarLabelStyle: {
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: '600',
         },
-        tabBarActiveTintColor: Colors.primary,
+        tabBarActiveTintColor: Colors.white,
         tabBarInactiveTintColor: Colors.gray,
+        tabBarIconStyle: {
+          marginBottom: 2,
+        },
         tabBarIcon: ({ focused, color, size }) => {
           let iconName;
           if (route.name === 'Films') {
@@ -126,6 +132,13 @@ function HomeTabs() {
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
 
+  // Sul web il focus da tastiera non esiste di default in react-native-web:
+  // il foglio di stile lo rende visibile su ogni controllo.
+  useEffect(() => {
+    if (Platform.OS !== 'web') return undefined;
+    return installFocusStyles();
+  }, []);
+
   if (showSplash) {
     return <SplashScreen onAnimationEnd={() => setShowSplash(false)} />;
   }
@@ -136,9 +149,11 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <CityProvider>
-        <NavigationContainer linking={linking} documentTitle={{ enabled: false }}>
-          <HomeTabs />
-        </NavigationContainer>
+        <View style={{ flex: 1 }} {...(Platform.OS === 'web' ? { role: 'main' } : null)}>
+          <NavigationContainer linking={linking} documentTitle={{ enabled: false }}>
+            <HomeTabs />
+          </NavigationContainer>
+        </View>
       </CityProvider>
     </SafeAreaProvider>
   );
