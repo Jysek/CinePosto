@@ -45,7 +45,7 @@ La data in vigore diventa il 10 dicembre 2026 e la versione la 1.1; la copia
 - 5. Gate completo e conteggi reali: `npm test -- --ci`, `npx expo export --platform web`, `npx expo-doctor@latest`, `npx playwright test` | files: nessuno | done: quattro comandi verdi; annotare test/suite/smoke | Stato: DONE
 - 6. Documentazione: aggiornare `overview.md` (chip nel dettaglio, scelta manuale che vince, privacy 1.1, conteggi, intestazione di verifica) e aggiungere la riga di diario; commit docs | files: docs/app/overview.md,docs/stato-e-diario.md | done: i conteggi coincidono con il gate e il diario cita i tre finding chiusi | Stato: DONE
 - 7. Review a contesto fresco: un `reviewer` (correttezza e sicurezza) e un `reviewer-contract` (coerenza col brief) sul diff del ciclo; i P0/P1 nuovi si correggono con un worker e si rifà il gate, i P2 si annotano | files: docs/briefs/fix-app-nazionale-20261210/plan.md | done: nessun P0/P1 aperto; stato del piano aggiornato nello stesso commit | Stato: DONE
-- 8. Push del branch di lavoro su `origin` (mai `--force`, mai sul branch di default) | files: nessuno | done: `git status -sb` mostra il branch allineato al remoto | Stato: TODO
+- 8. Push del branch di lavoro su `origin` (mai `--force`, mai sul branch di default) | files: nessuno | done: `git status -sb` mostra il branch allineato al remoto | Stato: DONE
 
 ## Lanes
 
