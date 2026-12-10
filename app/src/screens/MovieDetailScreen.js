@@ -22,7 +22,7 @@ import { cinemaColor } from '../constants/cinemas';
 import { getToday, getNext7Days, formatShortDate, isToday } from '../utils/dates';
 import { getFilmById } from '../api/api';
 import { useCity } from '../context/CityContext';
-import { hasScope } from '../utils/cities';
+import { hasScope, scopeLabel } from '../utils/cities';
 import { shareFilm } from '../utils/share';
 import { buildIcs, downloadIcsWeb, icsFileName, shareIcsFile } from '../utils/ics';
 
@@ -336,6 +336,14 @@ export default function MovieDetailScreen({ route, navigation }) {
           {/* Date selector */}
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Orari per data</Text>
+            {/* Contesto A7/D3: la città o regione si legge sempre accanto agli
+                orari, anche quando la data scelta non ha spettacoli. */}
+            {hasScope(scope) && (
+              <View style={styles.scopeRow} testID="movie-scope-label">
+                <Ionicons name="location-outline" size={14} color={Colors.primary} />
+                <Text style={styles.scopeText}>Orari a {scopeLabel(scope)}</Text>
+              </View>
+            )}
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.dateScroll}>
               {dates.map((date) => (
                 <TouchableOpacity
@@ -554,6 +562,18 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 10,
+  },
+  scopeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: -4,
+    marginBottom: 10,
+  },
+  scopeText: {
+    color: Colors.primary,
+    fontSize: 13,
+    fontWeight: '600',
   },
   overview: {
     color: Colors.lightGray,
