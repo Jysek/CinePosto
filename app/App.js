@@ -13,6 +13,7 @@ import SearchTab from './src/screens/SearchTab';
 import LocationTab from './src/screens/LocationTab';
 import MovieDetailScreen from './src/screens/MovieDetailScreen';
 import LegalScreen from './src/screens/LegalScreen';
+import { CityProvider } from './src/context/CityContext';
 import Colors from './src/constants/colors';
 
 const Stack = createNativeStackNavigator();
@@ -104,9 +105,11 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <NavigationContainer>
-        <HomeTabs />
-      </NavigationContainer>
+      <CityProvider>
+        <NavigationContainer>
+          <HomeTabs />
+        </NavigationContainer>
+      </CityProvider>
     </SafeAreaProvider>
   );
 }
