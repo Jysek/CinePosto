@@ -100,11 +100,11 @@ describe('LocationTab', () => {
 
     await fireEvent.press(screen.getByTestId('favorites-filter'));
 
-    await waitFor(() =>
-      expect(
-        screen.getByText('Nessun cinema preferito. Tocca la stella accanto a una sala.')
-      ).toBeVisible()
-    );
+    await waitFor(() => expect(screen.getByTestId('location-empty')).toBeTruthy());
+    expect(screen.getByText('Nessun cinema preferito')).toBeVisible();
+    expect(
+      screen.getByText('Tocca la stella accanto a una sala per ritrovarla qui.')
+    ).toBeVisible();
   });
 
   test('la mappa e la lista restano nella città scelta', async () => {
@@ -123,5 +123,33 @@ describe('LocationTab', () => {
 
     await waitFor(() => expect(screen.getByTestId('cinema-row-cinema-c')).toBeTruthy());
     expect(screen.getByText('Cinema in Umbria')).toBeVisible();
+  });
+
+  test('un errore del catalogo mostra Riprova e richiama il caricamento', async () => {
+    getCinemas.mockRejectedValue(new Error('Errore nel caricamento cinema'));
+    await mountLocation();
+
+    await waitFor(() => expect(screen.getByTestId('location-error')).toBeTruthy());
+    expect(screen.getByText('Errore di connessione')).toBeVisible();
+
+    await fireEvent.press(screen.getByLabelText('Riprova'));
+    await waitFor(() => expect(getCinemas.mock.calls.length).toBeGreaterThan(1));
+  });
+
+  test('offline mostra l’avviso senza nascondere la mappa e l’elenco', async () => {
+    const original = globalThis.navigator;
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: { onLine: false },
+    });
+
+    await mountLocation();
+    await waitFor(() => expect(screen.getByTestId('offline-notice')).toBeTruthy());
+    expect(screen.getByTestId('cinema-row-cinema-a')).toBeTruthy();
+
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: original,
+    });
   });
 });

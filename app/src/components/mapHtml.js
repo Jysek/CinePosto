@@ -17,13 +17,14 @@ import Colors from '../constants/colors';
 const MAPLIBRE_VERSION = '5.24.0';
 const MAPLIBRE_CDN = `https://unpkg.com/maplibre-gl@${MAPLIBRE_VERSION}/dist`;
 
-// Stile "liberty": chiaro e colorato, il più vicino al Voyager di CARTO che sostituisce.
-// L'attribuzione obbligatoria (OpenFreeMap / OpenMapTiles / OpenStreetMap) arriva da qui.
-const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
+// Stile "dark": la mappa sta dentro un'app nera e non deve staccare.
+// L'attribuzione obbligatoria (OpenFreeMap / OpenMapTiles / OpenStreetMap)
+// arriva dal foglio di stile.
+const STYLE_URL = 'https://tiles.openfreemap.org/styles/dark';
 
 // Geometria e inquadratura: valori nominati, niente numeri sparsi nell'HTML.
-const MARKER_SIZE_PX = 36;
-const MARKER_INITIALS_PX = 12;
+const MARKER_SIZE_PX = 40;
+const MARKER_INITIALS_PX = 13;
 const MARKER_BORDER_PX = 3;
 const POPUP_PADDING_PX = 10;
 const POPUP_OFFSET_PX = 20;
@@ -43,7 +44,7 @@ const CLUSTER_CIRCLE_MAX_PX = 30;
 const POINT_RADIUS_PX = 8;
 
 // Testi del fallback senza WebGL: stesso tono dello stato di errore di LocationTab.
-const FALLBACK_ICON = '⚠️';
+const FALLBACK_ICON = '!';
 const FALLBACK_TITLE = 'Mappa non disponibile';
 const FALLBACK_HINT = "Questo dispositivo non supporta la grafica della mappa: usa l'elenco dei cinema qui sotto.";
 
@@ -87,9 +88,9 @@ export default function buildMapHtml(cinemas, options = {}) {
     html, body { margin: 0; padding: 0; height: 100%; }
     #map { width: 100%; height: 100vh; }
 
-    /* Marker: cerchio con bordo del colore del cinema, dentro il logo (o le iniziali).
-       I marker sono elementi DOM sopra il canvas, quindi i data URI dei loghi si
-       vedono senza passare per le texture WebGL. */
+    /* Marker: cerchio bianco con bordo del colore del cinema, dentro il logo
+       (o le iniziali scure). I marker sono elementi DOM sopra il canvas, quindi
+       i data URI dei loghi si vedono senza passare per le texture WebGL. */
     .cinema-marker {
       width: ${MARKER_SIZE_PX}px;
       height: ${MARKER_SIZE_PX}px;
@@ -108,6 +109,7 @@ export default function buildMapHtml(cinemas, options = {}) {
       font-family: sans-serif;
       font-weight: 700;
       font-size: ${MARKER_INITIALS_PX}px;
+      color: #0B0B0D;
     }
 
     /* Fallback senza WebGL: stesso tema scuro dell'app (constants/colors.js). */
@@ -122,9 +124,31 @@ export default function buildMapHtml(cinemas, options = {}) {
       text-align: center;
       background: ${Colors.background};
     }
-    .map-fallback-icon { font-size: 48px; }
+    .map-fallback-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: ${Colors.card};
+      color: ${Colors.primaryText};
+      font: 700 22px sans-serif;
+    }
     .map-fallback-title { color: ${Colors.white}; font: 700 16px sans-serif; }
     .map-fallback-hint { color: ${Colors.lightGray}; font: 400 14px sans-serif; }
+
+    /* Popup scuro: il contenuto è un link a Google Maps. */
+    .maplibregl-popup-content {
+      background: ${Colors.surface};
+      color: ${Colors.white};
+      border-radius: 10px;
+      padding: 0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .maplibregl-popup-content strong { color: ${Colors.white}; }
+    .maplibregl-popup-content div { color: ${Colors.lightGray}; }
+    .maplibregl-popup-tip { border-top-color: ${Colors.surface}; }
 
     /* Popup cliccabile: tutta l'area del contenuto è un link a Google Maps.
       I margini negativi compensano il padding dell'HTML di default di MapLibre

@@ -68,7 +68,7 @@ export default function CinemaFilterSheet({
       <View style={styles.overlay}>
         <View style={styles.panel}>
           <View style={styles.header}>
-            <Text style={styles.title}>Filtra per cinema</Text>
+            <Text style={styles.title} accessibilityRole="header">Filtra per cinema</Text>
             <TouchableOpacity
               style={styles.closeButton}
               onPress={onClose}
@@ -111,7 +111,7 @@ export default function CinemaFilterSheet({
               </Text>
             </View>
             {selectedSlug === null && (
-              <Ionicons name="checkmark" size={20} color={Colors.primary} />
+              <Ionicons name="checkmark" size={20} color={Colors.primaryText} />
             )}
           </TouchableOpacity>
 
@@ -158,7 +158,7 @@ export default function CinemaFilterSheet({
                     <Ionicons
                       name="checkmark"
                       size={20}
-                      color={Colors.primary}
+                      color={Colors.primaryText}
                     />
                   )}
                 </TouchableOpacity>
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.card,
+    borderBottomColor: Colors.border,
   },
   title: {
     color: Colors.white,
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     gap: 12,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.card,
+    borderBottomColor: Colors.border,
   },
   rowActive: {
     backgroundColor: Colors.card,
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   rowNameActive: {
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontWeight: '600',
   },
   rowCity: {
@@ -265,3 +265,4 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
 });
+

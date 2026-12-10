@@ -1,27 +1,32 @@
 // Schermata "Località": mappa e elenco dei cinema del contesto scelto.
 // Le sale arrivano dal catalogo di CityContext (una sola richiesta paginata),
 // filtrate per città o regione; i preferiti sono locali e filtrano mappa ed
-// elenco. La mappa si centra sulla città scelta e raggruppa i marker quando
-// le sale sono troppe (mapHtml.js).
+// elenco. La mappa scura si centra sullo scope e raggruppa i marker quando le
+// sale sono troppe (mapHtml.js).
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, Image, StyleSheet, StatusBar, TouchableOpacity, Platform, ActivityIndicator, ScrollView } from 'react-native';
+import { View, Text, Image, StyleSheet, StatusBar, TouchableOpacity, Platform, ScrollView } from 'react-native';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { Asset } from 'expo-asset';
 import CinemaMap from '../components/CinemaMap';
 import CinemaBadge from '../components/CinemaBadge';
 import CityPickerSheet from '../components/CityPickerSheet';
+import Skeleton from '../components/Skeleton';
+import EmptyState from '../components/EmptyState';
+import ErrorState from '../components/ErrorState';
+import OfflineNotice from '../components/OfflineNotice';
 import { MAP_ZOOM_CITY, MAP_ZOOM_REGION } from '../components/mapHtml';
 import Colors from '../constants/colors';
+import { RADIUS, SPACE, TYPE } from '../constants/theme';
 import { CINEMA_LOGOS, cinemaColor } from '../constants/cinemas';
 import { getFavoriteCinemas, toggleFavoriteCinema } from '../api/api';
 import { EMPTY_SCOPE, cinemasInScope, hasScope, scopeCenter, scopeLabel } from '../utils/cities';
+import { useNetworkStatus } from '../utils/network';
 import { useCity } from '../context/CityContext';
 import { openCinemaInMaps } from '../utils/mapsUrl';
 
 // Converte il logo in data URI per incorporarlo nell'HTML della mappa.
 // Usa fetch + FileReader (funzionano su iOS, Android e web) invece di
 // expo-file-system, le cui funzioni legacy non esistono più in SDK 54.
-// Il FileReader imposta da solo il MIME type corretto.
 async function assetToDataUri(assetModule) {
   const asset = Asset.fromModule(assetModule);
   await asset.downloadAsync().catch(() => {});
@@ -52,13 +57,13 @@ export default function LocationTab({ route }) {
     locate,
     refreshCatalog,
   } = useCity();
+  const offline = useNetworkStatus();
 
   const [enriched, setEnriched] = useState([]);
   const [favorites, setFavorites] = useState([]);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [favoritesReady, setFavoritesReady] = useState(false);
   const [pickerVisible, setPickerVisible] = useState(false);
-  // Sala arrivata da un deep link (/cinema/:slug).
   const highlightedSlug = route?.params?.slug || null;
 
   // Arricchisce le sale con la presentazione (colore/logo) e con il logo in
@@ -108,13 +113,10 @@ export default function LocationTab({ route }) {
   const scopeChosen = hasScope(effectiveScope);
 
   const scopeCinemas = cinemasInScope(enriched, effectiveScope);
-  // "Solo preferiti" filtra insieme mappa ed elenco: una sala fuori dal
-  // filtro non deve restare sulla mappa.
   const visibleCinemas = onlyFavorites
     ? scopeCinemas.filter((cinema) => favorites.includes(cinema.slug))
     : scopeCinemas;
 
-  // La mappa si aspetta `coords.latitude/longitude`: l'API fornisce lat/lon.
   const mapCinemas = visibleCinemas.map((c) => ({
     ...c,
     coords: { latitude: c.lat, longitude: c.lon },
@@ -158,30 +160,31 @@ export default function LocationTab({ route }) {
     />
   );
 
+  const offlineNotice = offline ? <OfflineNotice onRetry={refreshCatalog} /> : null;
   const loading = !favoritesReady || (catalogStatus === 'loading' && enriched.length === 0);
+
   if (loading) {
     return (
-      <View style={styles.centered}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+      <View style={styles.container}>
+        <StatusBar barStyle="light-content" />
+        {offlineNotice}
+        <Skeleton variant="list" count={5} testID="location-loading" />
       </View>
     );
   }
 
   if (catalogStatus === 'error' && enriched.length === 0) {
     return (
-      <View style={styles.centered}>
-        <Text style={styles.errorIcon}>⚠️</Text>
-        <Text style={styles.errorTitle}>Errore di connessione</Text>
-        <Text style={styles.errorText}>{catalogError}</Text>
-        <TouchableOpacity
-          style={styles.retryButton}
-          onPress={refreshCatalog}
-          accessibilityRole="button"
-          activeOpacity={0.7}
-        >
-          <Ionicons name="refresh" size={18} color={Colors.white} />
-          <Text style={styles.retryText}>Riprova</Text>
-        </TouchableOpacity>
+      <View style={styles.container}>
+        <StatusBar barStyle="light-content" />
+        {offlineNotice}
+        <ErrorState
+          testID="location-error"
+          title="Errore di connessione"
+          message={catalogError || 'Non riesco a caricare i cinema.'}
+          onRetry={refreshCatalog}
+        />
+        {picker}
       </View>
     );
   }
@@ -193,13 +196,15 @@ export default function LocationTab({ route }) {
         <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
       </View>
 
+      {offlineNotice}
+
       {scopeChosen && mapCinemas.length > 0 && (
         <CinemaMap cinemas={mapCinemas} style={styles.map} center={center} zoom={zoom} />
       )}
 
       <View style={styles.listPanel}>
         <View style={styles.panelHeader}>
-          <Text style={styles.panelTitle}>{panelTitle}</Text>
+          <Text style={styles.panelTitle} accessibilityRole="header">{panelTitle}</Text>
           <TouchableOpacity
             testID="favorites-filter"
             style={[styles.favoritesFilter, onlyFavorites && styles.favoritesFilterActive]}
@@ -207,11 +212,13 @@ export default function LocationTab({ route }) {
             accessibilityRole="button"
             accessibilityLabel="Solo preferiti"
             accessibilityState={{ selected: onlyFavorites }}
+            activeOpacity={0.7}
           >
             <Ionicons
               name={onlyFavorites ? 'star' : 'star-outline'}
               size={16}
-              color={onlyFavorites ? Colors.white : Colors.primary}
+              color={onlyFavorites ? Colors.dark : Colors.primaryText}
+              accessible={false}
             />
             <Text
               style={[
@@ -224,20 +231,20 @@ export default function LocationTab({ route }) {
           </TouchableOpacity>
         </View>
 
-        {/* Contesto sempre visibile e modificabile (decisione A7) */}
         <View style={styles.scopeRow}>
           <TouchableOpacity
             testID="location-scope-chip"
             style={styles.scopeChip}
             onPress={() => setPickerVisible(true)}
             accessibilityRole="button"
-            accessibilityLabel="Cambia città"
+            accessibilityLabel={`Cambia città. Città attuale: ${scopeChosen ? scopeLabel(effectiveScope) : 'nessuna'}`}
+            activeOpacity={0.7}
           >
-            <Ionicons name="location" size={14} color={Colors.primary} />
+            <Ionicons name="location" size={16} color={Colors.primaryText} accessible={false} />
             <Text style={styles.scopeChipText}>
               {scopeChosen ? scopeLabel(effectiveScope) : 'Scegli la città'}
             </Text>
-            <Ionicons name="chevron-down" size={14} color={Colors.primary} />
+            <Ionicons name="chevron-down" size={16} color={Colors.primaryText} accessible={false} />
           </TouchableOpacity>
           {scope.city && scope.region && (
             <TouchableOpacity
@@ -246,8 +253,9 @@ export default function LocationTab({ route }) {
               onPress={() => chooseRegion(scope.region)}
               accessibilityRole="button"
               accessibilityLabel={`Mostra tutta la regione ${scope.region}`}
+              activeOpacity={0.7}
             >
-              <Ionicons name="map-outline" size={14} color={Colors.lightGray} />
+              <Ionicons name="map-outline" size={16} color={Colors.lightGray} accessible={false} />
               <Text style={styles.regionFilterText}>Tutta la regione</Text>
             </TouchableOpacity>
           )}
@@ -260,57 +268,65 @@ export default function LocationTab({ route }) {
         )}
 
         {!scopeChosen ? (
-          <View style={styles.invite}>
-            <Ionicons name="location-outline" size={40} color={Colors.primary} />
-            <Text style={styles.emptyText}>
-              Scegli la città per vedere i cinema e la mappa della tua zona.
-            </Text>
-            <TouchableOpacity
-              testID="location-city-invite"
-              style={styles.retryButton}
-              onPress={() => setPickerVisible(true)}
-              accessibilityRole="button"
-              activeOpacity={0.7}
-            >
-              <Ionicons name="location" size={18} color={Colors.white} />
-              <Text style={styles.retryText}>Scegli la città</Text>
-            </TouchableOpacity>
-          </View>
+          <EmptyState
+            testID="location-empty-scope"
+            icon="location-outline"
+            title="Scegli la città"
+            message="Per vedere i cinema e la mappa della tua zona scegli una città."
+            actionLabel="Scegli la città"
+            onAction={() => setPickerVisible(true)}
+          />
         ) : visibleCinemas.length === 0 ? (
-          <Text style={styles.emptyText}>
-            {onlyFavorites
-              ? 'Nessun cinema preferito. Tocca la stella accanto a una sala.'
-              : 'Nessun cinema disponibile'}
-          </Text>
+          <EmptyState
+            testID="location-empty"
+            icon="star-outline"
+            title={onlyFavorites ? 'Nessun cinema preferito' : 'Nessun cinema disponibile'}
+            message={
+              onlyFavorites
+                ? 'Tocca la stella accanto a una sala per ritrovarla qui.'
+                : 'In questa zona non risultano sale.'
+            }
+            actionLabel={onlyFavorites ? 'Mostra tutti i cinema' : undefined}
+            onAction={onlyFavorites ? () => setOnlyFavorites(false) : undefined}
+          />
         ) : (
-          // Con 8 cinema l'elenco non entra tutto: scorre, così la mappa resta
-          // visibile invece di essere schiacciata a zero.
           <ScrollView showsVerticalScrollIndicator={false}>
             {visibleCinemas.map((cinema) => {
               const isFavorite = favorites.includes(cinema.slug);
               return (
-                <TouchableOpacity
+                <View
                   key={cinema.slug}
-                  testID={`cinema-row-${cinema.slug}`}
                   style={[
                     styles.cinemaRow,
                     highlightedSlug === cinema.slug && styles.cinemaRowHighlighted,
                   ]}
-                  onPress={() => openInMaps(cinema)}
-                  activeOpacity={0.7}
-                  accessibilityState={{ selected: highlightedSlug === cinema.slug }}
                 >
-                  <CinemaBadge
-                    slug={cinema.slug}
-                    name={cinema.name}
-                    size={40}
-                    accessibilityLabel={cinema.name}
-                    style={styles.cinemaBadge}
-                  />
-                  <View style={styles.cinemaDetails}>
-                    <Text style={styles.cinemaName}>{cinema.name}</Text>
-                    <Text style={styles.cinemaAddress}>{cinema.address}</Text>
-                  </View>
+                  <TouchableOpacity
+                    testID={`cinema-row-${cinema.slug}`}
+                    style={styles.cinemaMain}
+                    onPress={() => openInMaps(cinema)}
+                    activeOpacity={0.7}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Apri ${cinema.name} su Google Maps`}
+                    accessibilityState={{ selected: highlightedSlug === cinema.slug }}
+                  >
+                    <CinemaBadge
+                      slug={cinema.slug}
+                      name={cinema.name}
+                      size={40}
+                      style={styles.cinemaBadge}
+                    />
+                    <View style={styles.cinemaDetails}>
+                      <Text style={styles.cinemaName}>{cinema.name}</Text>
+                      <Text style={styles.cinemaAddress}>{cinema.address}</Text>
+                    </View>
+                    <Ionicons
+                      name="navigate-outline"
+                      size={20}
+                      color={Colors.primaryText}
+                      accessible={false}
+                    />
+                  </TouchableOpacity>
                   <TouchableOpacity
                     testID={`favorite-cinema-${cinema.slug}`}
                     onPress={() => toggleFavorite(cinema.slug)}
@@ -322,15 +338,16 @@ export default function LocationTab({ route }) {
                         : `Aggiungi ${cinema.name} ai preferiti`
                     }
                     accessibilityState={{ selected: isFavorite }}
+                    activeOpacity={0.7}
                   >
                     <Ionicons
                       name={isFavorite ? 'star' : 'star-outline'}
                       size={20}
                       color={isFavorite ? Colors.primary : Colors.gray}
+                      accessible={false}
                     />
                   </TouchableOpacity>
-                  <Ionicons name="navigate-outline" size={20} color={Colors.primary} />
-                </TouchableOpacity>
+                </View>
               );
             })}
           </ScrollView>
@@ -346,49 +363,11 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.background,
   },
-  centered: {
-    flex: 1,
-    backgroundColor: Colors.background,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
-  },
-  errorIcon: {
-    fontSize: 48,
-    marginBottom: 12,
-  },
-  errorTitle: {
-    color: Colors.white,
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 8,
-  },
-  errorText: {
-    color: Colors.lightGray,
-    fontSize: 14,
-    textAlign: 'center',
-  },
-  retryButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: Colors.primary,
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 8,
-    marginTop: 16,
-    gap: 8,
-  },
-  retryText: {
-    color: Colors.white,
-    fontSize: 15,
-    fontWeight: '600',
-  },
   header: {
     alignItems: 'center',
     justifyContent: 'center',
-    // Sul telefono i 50px evitano il notch; sul web non servono.
-    marginTop: Platform.OS === 'web' ? 16 : 50,
-    marginBottom: 8,
+    marginTop: Platform.OS === 'web' ? SPACE.lg : SPACE.xxl,
+    marginBottom: SPACE.sm,
   },
   logo: {
     width: 230,
@@ -399,132 +378,127 @@ const styles = StyleSheet.create({
   },
   listPanel: {
     backgroundColor: Colors.surface,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    padding: 20,
-    paddingBottom: 32,
-    // L'elenco dei cinema non copre mai la mappa: oltre questa quota scorre.
+    borderTopLeftRadius: RADIUS.sheet,
+    borderTopRightRadius: RADIUS.sheet,
+    padding: SPACE.lg,
+    paddingBottom: SPACE.xxl,
     maxHeight: '55%',
   },
   panelTitle: {
     color: Colors.white,
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: TYPE.heading,
+    fontWeight: '700',
   },
   panelHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 10,
-    gap: 12,
+    marginBottom: SPACE.sm,
+    gap: SPACE.md,
   },
   favoritesFilter: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 14,
+    justifyContent: 'center',
+    gap: SPACE.xs,
+    minHeight: 44,
+    paddingHorizontal: SPACE.md,
+    borderRadius: RADIUS.chip,
     borderWidth: 1,
-    borderColor: Colors.primary,
+    borderColor: Colors.primaryText,
   },
   favoritesFilterActive: {
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.white,
+    borderColor: Colors.white,
   },
   favoritesFilterText: {
-    color: Colors.primary,
-    fontSize: 12,
-    fontWeight: '600',
+    color: Colors.primaryText,
+    fontSize: TYPE.caption,
+    fontWeight: '700',
   },
   favoritesFilterTextActive: {
-    color: Colors.white,
+    color: Colors.dark,
   },
   scopeRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    marginBottom: 12,
+    gap: SPACE.sm,
+    marginBottom: SPACE.md,
     flexWrap: 'wrap',
   },
   scopeChip: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 44,
     backgroundColor: Colors.card,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 14,
-    gap: 6,
+    paddingHorizontal: SPACE.md,
+    borderRadius: RADIUS.chip,
+    gap: SPACE.xs,
   },
   scopeChipText: {
-    color: Colors.primary,
-    fontSize: 12,
-    fontWeight: '600',
+    color: Colors.primaryText,
+    fontSize: TYPE.caption,
+    fontWeight: '700',
   },
   regionFilter: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 14,
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingHorizontal: SPACE.md,
+    borderRadius: RADIUS.chip,
     borderWidth: 1,
-    borderColor: Colors.card,
-    gap: 6,
+    borderColor: Colors.border,
+    gap: SPACE.xs,
   },
   regionFilterText: {
     color: Colors.lightGray,
-    fontSize: 12,
+    fontSize: TYPE.caption,
     fontWeight: '600',
   },
   linkNotice: {
-    color: Colors.primary,
-    fontSize: 13,
+    color: Colors.primaryText,
+    fontSize: TYPE.label,
     fontWeight: '600',
-    marginBottom: 12,
-  },
-  invite: {
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 8,
+    marginBottom: SPACE.md,
   },
   cinemaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.card,
+    borderBottomColor: Colors.border,
   },
   cinemaRowHighlighted: {
-    borderLeftWidth: 3,
-    borderLeftColor: Colors.primary,
-    paddingLeft: 9,
     backgroundColor: Colors.card,
   },
+  cinemaMain: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 64,
+    paddingVertical: SPACE.md,
+  },
   cinemaBadge: {
-    marginRight: 12,
+    marginRight: SPACE.md,
   },
   cinemaDetails: {
     flex: 1,
   },
   cinemaName: {
     color: Colors.white,
-    fontSize: 15,
+    fontSize: TYPE.body,
     fontWeight: '600',
     marginBottom: 2,
   },
   cinemaAddress: {
     color: Colors.gray,
-    fontSize: 12,
+    fontSize: TYPE.caption,
   },
   favoriteButton: {
-    minWidth: 44,
-    minHeight: 44,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  emptyText: {
-    color: Colors.gray,
-    fontSize: 14,
-    textAlign: 'center',
-    paddingVertical: 12,
   },
 });

@@ -53,6 +53,7 @@ export default function CinemaMap({ cinemas, style, center = null, zoom }) {
       scrollEnabled={false}
       javaScriptEnabled={true}
       onMessage={handleMessage}
+      accessibilityLabel="Mappa dei cinema"
     />
   );
 }

@@ -27,7 +27,10 @@ export default function CinemaBadge({
     return (
       <Image
         source={logo}
-        style={[{ width: size, height: size, borderRadius: radius }, style]}
+        style={[
+          { width: size, height: size, borderRadius: radius, borderWidth: 1, borderColor: Colors.border },
+          style,
+        ]}
         resizeMode="cover"
         accessibilityRole="image"
         accessibilityLabel={label}
@@ -43,7 +46,8 @@ export default function CinemaBadge({
           width: size,
           height: size,
           borderRadius: radius,
-          backgroundColor: cinemaColor(slug),
+          backgroundColor: Colors.white,
+          borderColor: cinemaColor(slug),
         },
         style,
       ]}
@@ -62,9 +66,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
+    borderWidth: 2,
   },
   initials: {
-    color: Colors.white,
-    fontWeight: 'bold',
+    color: Colors.dark,
+    fontWeight: '800',
   },
 });

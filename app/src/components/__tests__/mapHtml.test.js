@@ -37,9 +37,14 @@ const CINEMA_WITH_LOGO = {
 describe('buildMapHtml', () => {
   const html = buildMapHtml(CINEMAS);
 
-  test('disegna i marker a 36 px con le iniziali a 12 px', () => {
-    expect(html).toContain('width: 36px');
-    expect(html).toContain('font-size: 12px');
+  test('disegna i marker a 40 px con le iniziali a 13 px', () => {
+    expect(html).toContain('width: 40px');
+    expect(html).toContain('font-size: 13px');
+  });
+
+  test('usa lo stile scuro della mappa, coerente col tema', () => {
+    expect(html).toContain('https://tiles.openfreemap.org/styles/dark');
+    expect(html).not.toContain('styles/liberty');
   });
 
   test('compatta il popup a 10 px e lo avvicina al marker con offset 20', () => {
@@ -49,6 +54,13 @@ describe('buildMapHtml', () => {
 
   test('mantiene il fallback quando WebGL non e\' disponibile', () => {
     expect(html).toContain('Mappa non disponibile');
+    expect(html).toContain('.map-fallback-icon');
+    expect(html).not.toContain('⚠');
+  });
+
+  test('le iniziali dei marker sono scure su fondo bianco', () => {
+    expect(html).toContain('background: #ffffff');
+    expect(html).toContain('color: #0B0B0D');
   });
 
   test('mantiene la versione pinnata di MapLibre', () => {
