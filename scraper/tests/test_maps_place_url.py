@@ -97,16 +97,23 @@ def test_maps_place_url_contains_the_official_place_name(slug, official_name):
     )
 
 
-def test_validate_output_passes_on_the_committed_cinemas_without_warnings():
-    """Il cinemas.json committato è valido: nessun errore e nessun warning
-    (in particolare: nessuna maps_place_url mancante o malformata)."""
+def test_validate_output_accepts_the_committed_cinemas_except_known_platform_warnings():
+    """Il cinemas.json committato è valido: nessun errore.
+
+    Delle 30 sale, le 4 di piattaforma non hanno una place URL curata a mano: la
+    mancanza è un warning dichiarato (docs/scraper/architecture.md). Per le 26
+    manuali il warning non deve comparire.
+    """
     WARNINGS.clear()
     ERRORS.clear()
     validate_cinemas()
 
-    url_warnings = [w for w in WARNINGS if "maps_place_url" in w]
-    assert url_warnings == []
     assert ERRORS == []
+    platform_warnings = {
+        f"Cinema '{CINEMA_LOCATIONS[slug]['name']}': maps_place_url mancante" for slug in PLATFORM_COVERED
+    }
+    url_warnings = {w for w in WARNINGS if "maps_place_url" in w}
+    assert url_warnings == platform_warnings
 
 
 def test_validate_output_warns_when_maps_place_url_missing(tmp_path):
@@ -120,6 +127,7 @@ def test_validate_output_warns_when_maps_place_url_missing(tmp_path):
                 "lat": 43.0,
                 "lon": 12.0,
                 "website": "https://example.com",
+                "province": "Perugia",
             }
         ]
     }
@@ -150,6 +158,7 @@ def test_validate_output_errors_when_maps_place_url_is_malformed(tmp_path):
                 "lat": 43.0,
                 "lon": 12.0,
                 "website": "https://example.com",
+                "province": "Perugia",
                 "maps_place_url": "https://www.google.com/maps/search/?api=1&query=43.0,12.0",
             }
         ]

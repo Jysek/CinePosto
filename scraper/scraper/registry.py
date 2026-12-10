@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 REGISTRY_PATH = Path(__file__).resolve().parent.parent / "data" / "cinemas_master.json"
 
 # Campi dell'anagrafica che il registro può prestare a `CINEMA_LOCATIONS`.
-_LOCATION_FIELDS = ("name", "address", "city", "region", "lat", "lon", "website")
+_LOCATION_FIELDS = ("name", "address", "city", "region", "province", "lat", "lon", "website")
 
 
 class _ConnectorSpec(NamedTuple):

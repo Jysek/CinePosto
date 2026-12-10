@@ -10,6 +10,7 @@ import sys
 import pytest
 
 from scraper.config import MANUAL_CINEMA_LOCATIONS
+from scraper.registry import registry_locations
 from scraper.tools import ingest_cinemas as ingest
 from scraper.tools.registry_data import MATCH_SCORE_UNIQUE_MIN, PLATFORM_COVERED, _chain_from_name
 
@@ -160,6 +161,14 @@ def test_platform_covered_sales_are_covered_with_the_verified_connector_note():
         assert f"connettore {info['connector']} verificato il {info['verified_at']}" in entry["note"]
 
 
+def test_registry_locations_lend_province_to_the_platform_cinemas():
+    """`province` e' in `_LOCATION_FIELDS`: le sale di piattaforma la prendono dal registro."""
+    locations = registry_locations()
+
+    for slug in PLATFORM_COVERED:
+        assert locations[slug].get("province"), f"{slug}: province assente dal registro"
+
+
 def test_chain_detection_matches_whole_words_only():
     assert _chain_from_name("UCI Cinemas Perugia") == "UCI Cinemas"
     assert _chain_from_name("The Space Cinema Terni") == "The Space Cinema"
@@ -210,6 +219,12 @@ def test_manual_cinemas_keep_slug_name_city_and_coordinates(slug):
     assert entry["source"] == "manual"
     distance = ingest.haversine_m(entry["lat"], entry["lon"], info["lat"], info["lon"])
     assert distance <= 50
+
+
+@pytest.mark.parametrize("slug", sorted(MANUAL_CINEMA_LOCATIONS))
+def test_manual_cinemas_declare_their_province(slug):
+    """Ogni sala manuale porta la provincia nel contratto con il backend."""
+    assert MANUAL_CINEMA_LOCATIONS[slug].get("province"), f"{slug}: province mancante"
 
 
 def test_no_same_name_same_city_pairs_within_150_metres():

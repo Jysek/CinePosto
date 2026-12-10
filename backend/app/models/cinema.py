@@ -28,6 +28,9 @@ class Cinema(Base):
     city: Mapped[str] = mapped_column(String, nullable=False)
     address: Mapped[str] = mapped_column(String, nullable=False)
     region: Mapped[str] = mapped_column(String, nullable=False, default="Umbria")
+    # Provincia del registro (valore esteso, es. "Perugia"): nullable finche' un
+    # cinema legacy non e' stato ri-seedato, il contratto nuovo la porta sempre.
+    province: Mapped[str | None] = mapped_column(String, nullable=True)
     lat: Mapped[float] = mapped_column(Float, nullable=False)
     lon: Mapped[float] = mapped_column(Float, nullable=False)
     website: Mapped[str | None] = mapped_column(String, nullable=True)

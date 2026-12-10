@@ -15,6 +15,7 @@ class CinemaOut(BaseModel):
     city: str
     address: str
     region: str
+    province: str | None = None
     lat: float
     lon: float
     website: str | None = None
