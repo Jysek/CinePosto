@@ -20,6 +20,8 @@ primary_region = "fra"
   ENV = "production"
   # Aggiornare quando si aggancia un dominio personalizzato.
   CORS_ORIGINS = '["https://cineposto.fly.dev"]'
+  # Rete privata 6PN: il proxy di Fly è l'unico peer che può dichiarare l'IP del client.
+  TRUSTED_PROXIES = "fdaa::/16"
 
 [[mounts]]
   source = "cineposto_data"

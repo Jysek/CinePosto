@@ -32,6 +32,8 @@ services:
       ENV: production
       ADMIN_TOKEN: ${ADMIN_TOKEN:?ADMIN_TOKEN è obbligatorio in produzione}
       CORS_ORIGINS: ${CORS_ORIGINS:?CORS_ORIGINS è obbligatorio in produzione (JSON array)}
+      # Il backend sta dietro Caddy sulla rete bridge Docker: senza questo tutti gli utenti condividono il secchio del limiter.
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-172.16.0.0/12}
     volumes:
       - ${DATA_DIR:-./data}/db:/data
       # Lo scraper scrive qui: sola lettura per il backend.
