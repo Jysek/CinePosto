@@ -1,6 +1,6 @@
 # Sviluppo su Windows
 
-> Verificato su `main` (`f44cf05`, `2026-12-10`): conteggi allineati (243 backend, 75 app, 728
+> Verificato su `main` (`a9a0425`, `2026-12-10`): conteggi allineati (254 backend, 75 app, 728
 > scraper di cui 1 `xfail`).
 > Precedente: `8d8323a` (`2026-12-02`): 114 backend, 471 scraper.
 > Precedente: `c42a931` (`2026-11-30`): 25 sale, 415 scraper.
@@ -102,7 +102,7 @@ Con `make` (scorciatoia) o con il comando `docker compose` equivalente: sono la 
 | Avvia il backend | `make up` | `docker compose up -d --build backend` |
 | Log del backend | `make logs` | `docker compose logs -f backend` |
 | Stato container | `make ps` | `docker compose ps` |
-| Test backend (243) | `make test` | `docker compose run --rm backend python -m pytest tests/ -q` |
+| Test backend (254) | `make test` | `docker compose run --rm backend python -m pytest tests/ -q` |
 | Test scraper (728) | `make test-scraper` | `docker compose run --rm scraper python -m pytest tests/ -q` |
 | Test entrypoint job (8) | `make deploy-test` | `docker compose run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q` |
 | Lint (ruff check + format) | `make lint` | `ruff check` e `ruff format --check` su backend, scraper e deploy (6 comandi, vedi il target `lint` nel `Makefile`) |

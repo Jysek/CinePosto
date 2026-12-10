@@ -1,6 +1,6 @@
 # App — React Native + Expo
 
-> Verificato su `main` (`f44cf05`) il `2026-12-10`: il client pagina `getShowings` leggendo
+> Verificato su `main` (`a9a0425`) il `2026-12-10`: il client pagina `getShowings` leggendo
 > `X-Total-Count` (tetto 20 pagine, header assente = prima pagina); 26 sale, di cui 23 con logo e
 > 3 a iniziali; filtro cinema a bottom sheet, hero al 38% (tetto 420 px), marker della mappa da
 > 36 px con `object-fit: cover`; pagine legali (privacy, termini, note) raggiungibili dal footer

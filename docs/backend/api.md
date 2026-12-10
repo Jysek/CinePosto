@@ -1,6 +1,6 @@
 # CinePosto — Contratto API (v1)
 
-> Verificato su `feat/backend-nazionale` (`22cc7ba`) il `2026-12-10`: proxy fidati nel rate limit
+> Verificato su `feat/backend-nazionale` (`a9a0425`) il `2026-12-10`: proxy fidati nel rate limit
 > (`TRUSTED_PROXIES`) con budget separato di 60/min per le locandine, cache del proxy normalizzata
 > e con tetto su disco. Filtri nazionali (`region`, `province`, `q`, `city`, `cinema_slug`),
 > paginazione con `X-Total-Count`, cache HTTP con ETag/304, rate limit con `429` e proxy locandine
@@ -70,7 +70,7 @@ Su Android, se il backend gira sul PC (non sull'emulatore), invece di `localhost
 | **Totale** | Header `X-Total-Count` sulle liste: quante righe soddisfano i filtri, **indipendente** da `limit`/`offset`. C'è anche quando la lista è vuota (`0`) |
 | **Cache HTTP** | ETag debole (hash del corpo) + `Cache-Control: public, max-age=60, stale-while-revalidate=300` sulle letture pubbliche JSON |
 | **Rivalidazione** | Se `If-None-Match` coincide con l'ETag, la risposta è `304` a corpo vuoto con ETag e Cache-Control |
-| **Rate limit** | API: 120 richieste al minuto per IP, in memoria; il proxy locandine ha un budget proprio di 60/min (§4.11). Oltre → `429` con header `Retry-After` (secondi interi). Esenti solo `/health` e i preflight `OPTIONS`. L'IP è il peer diretto, oppure l'ultimo hop non fidato di `X-Forwarded-For` quando il peer è elencato in `TRUSTED_PROXIES` (default vuoto = nessuno fidato) |
+| **Rate limit** | API: 120 richieste al minuto per IP, in memoria; il proxy locandine ha un budget proprio di 60/min (§4.11). Oltre → `429` con header `Retry-After` (secondi interi). Esenti solo `/health` e i preflight `OPTIONS`. L'IP è il peer diretto; se il peer è elencato in `TRUSTED_PROXIES` (default vuoto = nessuno fidato) diventa l'ultimo hop non fidato di `X-Forwarded-For`, oppure il valore di `CLIENT_IP_HEADER` quando è impostato (su Fly: `fly-client-ip`) |
 | **Proxy locandine** | `GET /api/v1/img/poster`: `Cache-Control: public, max-age=2592000, immutable` (30 giorni), escluso dall'ETag; consuma il budget rate limit proprio di 60/min per IP |
 | **Cosa torna agli endpoint** | Solo film e spettacoli **in programmazione**: le righe fuori dai JSON dell'ultima importazione sono archiviate nel DB (`removed_at`) e non compaiono — nemmeno i loro spettacoli. `removed_at` **non è esposto**: la forma delle risposte non cambia |
 | **CORS** | Backend accetta origini configurate in `.env`; per dev locale già configurato per `localhost:*` ed Expo Go. Espone a JavaScript `X-Total-Count`, `ETag` e `Retry-After` (§6) |
@@ -916,15 +916,21 @@ tutti i cinema della finestra, quindi non serve più una chiamata per sala. `GET
 `GET /film/settimana` restano disponibili ma l'app integrata non li chiama: il cartellone della Home
 si costruisce dagli spettacoli della data scelta (ogni `ShowingDetail` porta il film annidato).
 
-Il contratto nazionale aggiunge due possibilità che la Home può usare quando il client sarà
-aggiornato (l'app non è stata toccata in questo ciclo):
+Il contratto nazionale aggiunge due possibilità che la Home non usa ancora (i filtri del client
+non sono stati toccati in questo ciclo):
 
 - restringere gli spettacoli alla città scelta: `GET /showings?city=Perugia&date=2026-12-10`;
 - aprire il modal filtro per regione: `GET /cinema?region=Umbria`.
 
 Con `city` il payload scende (Perugia: 197 righe, 174.466 byte il `2026-12-10`, §4.12) e il
-`X-Total-Count` dice quante righe esistono oltre la pagina. Oggi il client chiama ancora
-`/showings?date=` senza filtri e non usa il proxy locandine.
+`X-Total-Count` dice quante righe esistono oltre la pagina.
+
+Il client attuale (`app/src/api/api.js`) **pagina da solo**: `getShowings(filters)` chiede la
+prima pagina senza `offset`, legge `X-Total-Count` e continua con `offset=items.length` finché non
+ha tutte le righe (tetto `MAX_LIST_PAGES=20`; header assente o non numerico → resta la prima
+pagina). La Home chiama `GET /showings?date=YYYY-MM-DD`, la schermata Cerca
+`GET /showings?date_from=X&date_to=Y` sulla finestra di 7 giorni: nessun filtro `city`, `region`,
+`cinema_slug` o `q`, nessun `If-None-Match` e nessun uso del proxy locandine.
 
 **Sala senza spettacoli nella data scelta**: nel modal filtro della Home la sala compare lo stesso,
 etichettata `(nessun orario)` e ancora selezionabile. È una scelta di prodotto — una sala che oggi

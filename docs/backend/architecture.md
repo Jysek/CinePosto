@@ -1,6 +1,6 @@
 # Backend — Architettura tecnica
 
-> Verificato su `feat/backend-nazionale` (`22cc7ba`) il `2026-12-10`: migrazioni idempotenti e
+> Verificato su `feat/backend-nazionale` (`a9a0425`) il `2026-12-10`: migrazioni idempotenti e
 > creazione delle tabelle nel lifespan, rate limit con proxy fidati (`TRUSTED_PROXIES`) e budget
 > separato per le locandine, proxy locandine con cache normalizzata e tetto su disco. Filtri
 > nazionali con `X-Total-Count`, cache HTTP con ETag/`304`, modello con `province` e indici su
@@ -234,21 +234,27 @@ ETag (http_cache_middleware) → GZip → rate limit → CORS
   `Content-Length`. L'hash è calcolato sul JSON **non compresso**, perché l'ETag sta dentro GZip.
 - **GZip**: compressione sopra i 1024 byte. Non altera l'ETag: l'hash è del corpo originale.
 - **Rate limit** (`app/middleware/ratelimit.py`): finestra scorrevole in memoria, per processo, con
-  **due budget separati**. La chiave è l'IP del client: il peer diretto (`request.client.host`)
-  finché non è un proxy nostro; con `TRUSTED_PROXIES` (CSV di IP/CIDR, **default vuoto = nessuno
-  fidato**) se il peer è in elenco si legge `X-Forwarded-For` e si prende da destra il primo hop
-  **non** fidato, altrimenti resta il peer. Con peer non fidato l'header è spoofabile e viene
-  ignorato. Budget API `120`/minuto (`rate_limit_requests`); proxy locandine `60`/minuto per IP
-  (`poster_rate_limit_requests`), separato perché una pagina con 20 poster non consuma il budget
-  dei dati. Esenti solo `/health` e i preflight `OPTIONS`. Oltre il limite risponde `429` JSON con
-  `Retry-After` in secondi interi (`>= 1`); il limiter si azzera al riavvio e vive per processo
-  (accettato dal brief B8).
+  **due budget separati**. La chiave è l'IP del client, ricavato in due modalità. *(1) Peer fidato e
+  scan di `X-Forwarded-For`*: conta il peer diretto (`request.client.host`) finché non è un proxy
+  nostro; con `TRUSTED_PROXIES` (CSV di IP/CIDR, **default vuoto = nessuno fidato**), se il peer è
+  in elenco si legge `X-Forwarded-For` e si prende da destra il primo hop **non** fidato.
+  *(2) Header esplicito per deployment*: se `CLIENT_IP_HEADER` è valorizzato (es. `fly-client-ip`) e
+  il peer è fidato, l'IP del client viene da quell'header; serve su Fly, dove il proxy raggiunge la
+  VM su IPv4 privato e l'ultimo `X-Forwarded-For` è l'IP pubblico dell'app (uno solo per tutti),
+  mentre `Fly-Client-IP` è sovrascritto dal proxy e il client non può sceglierlo. Header assente o
+  non un IP → fallback sullo scan di `X-Forwarded-For`. Con peer non fidato ogni header è
+  spoofabile e viene ignorato. Budget API `120`/minuto (`rate_limit_requests`); proxy locandine
+  `60`/minuto per IP (`poster_rate_limit_requests`), separato perché una pagina con 20 poster non
+  consuma il budget dei dati. Esenti solo `/health` e i preflight `OPTIONS`. Oltre il limite
+  risponde `429` JSON con `Retry-After` in secondi interi (`>= 1`); il limiter si azzera al riavvio
+  e vive per processo (accettato dal brief B8).
 - **CORS**: il più esterno, così gli header CORS arrivano anche su `304` e `429`. Espone a
   JavaScript `ETag`, `Retry-After` e `X-Total-Count`.
 
 Configurazione (`app/config.py`, `Settings`): `http_cache_max_age_seconds=60`,
 `http_cache_stale_while_revalidate_seconds=300`, `rate_limit_requests=120`,
 `rate_limit_window_seconds=60`, `trusted_proxies=""` (CSV di IP/CIDR),
+`client_ip_header=""` (header del client impostato dal proxy, letto solo da peer fidato),
 `poster_rate_limit_requests=60`. Le costanti di pagina sono di modulo, non `Settings`, perché
 fanno da default nei `Query()` valutati all'import: `CINEMAS_DEFAULT_LIMIT=200`,
 `CINEMAS_MAX_LIMIT=500`, `SHOWINGS_DEFAULT_LIMIT=500`, `SHOWINGS_MAX_LIMIT=1000`.
@@ -272,9 +278,11 @@ sono nel service.
   risposta malevola non porta il backend su un host fuori allowlist.
 - **Timeout e dimensione**: `asyncio.timeout` avvolge **risoluzione DNS**, richiesta e stream; il
   tetto è sul totale (`poster_timeout_seconds=5`), non sulla singola operazione, quindi un resolver
-  lento diventa un poster mancante e non occupa un thread condiviso oltre il tetto. Lettura in
-  streaming con tetto `poster_max_bytes=5 MB`, oltre il quale la richiesta fallisce e nulla viene
-  salvato.
+  lento diventa un poster mancante entro il tetto. Il thread della risoluzione però non è
+  cancellabile: `getaddrinfo` gira in `asyncio.to_thread` e `asyncio.timeout` annulla solo l'await,
+  quindi la garanzia è sulla **richiesta** (che torna entro il tetto), non sul thread del resolver,
+  che si libera quando il resolver risponde, anche dopo la scadenza. Lettura in streaming con tetto
+  `poster_max_bytes=5 MB`, oltre il quale la richiesta fallisce e nulla viene salvato.
 - **Media type**: solo `image/jpeg`, `image/png`, `image/webp`, `image/gif`, `image/avif`,
   `image/svg+xml`; l'estensione del file di cache è accoppiata al tipo.
 - **Cache su disco**: nome `sha256(url senza #fragment).<ext>`, così due URL che differiscono solo

@@ -853,11 +853,13 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
 - **2026-12-10** — ciclo `fix-p0p1-backend-nazionale`: chiusi i 2 P0 e i 5 P1 del review
   `v1-backend-nazionale`. Le migrazioni idempotenti (`cinemas.province`, indici) girano nel
   lifespan prima di `create_all`, così un DB di produzione già esistente è aggiornato al primo
-  avvio e non solo al seed. Il rate limit legge l'ultimo hop non fidato di `X-Forwarded-For` solo
-  se il peer è in `TRUSTED_PROXIES` (default vuoto; `172.16.0.0/12` dietro Caddy, `fdaa::/16` su
-  Fly); le locandine hanno un budget proprio di 60/min per IP, separato dalle 120 delle API. Il
+  avvio e non solo al seed. La chiave del rate limit è il peer diretto, oppure — solo se il
+  peer è in `TRUSTED_PROXIES` (default vuoto) — l'ultimo hop non fidato di `X-Forwarded-For`
+  dietro Caddy (`172.16.0.0/12`) o `Fly-Client-IP` (`CLIENT_IP_HEADER`) su Fly, dove il proxy
+  raggiunge la VM su IPv4 privato e l'ultimo `X-Forwarded-For` è l'IP pubblico dell'app. Le
+  locandine hanno un budget proprio di 60/min per IP, separato dalle 120 delle API. Il
   proxy locandine calcola il nome di cache sull'URL senza `#fragment`, tiene la cache sotto 64 MB
   con eviction per mtime e include la risoluzione DNS nel timeout complessivo. L'app pagina da
-  sola gli spettacoli oltre la prima pagina. Conteggi: 243 test backend, 75 test app, 728 scraper.
+  sola gli spettacoli oltre la prima pagina. Conteggi: 254 test backend, 75 test app, 728 scraper.
   Aggiornati `docs/backend/architecture.md`, `docs/backend/api.md`, `docs/development.md` e
   `docs/deploy.md`.
