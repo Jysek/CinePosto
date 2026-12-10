@@ -1,7 +1,7 @@
 # Guida allo sviluppo
 
 > Verificato su `1254f1f` (`2026-12-09`): registro a 30 coperte e conteggi allineati
-> (133 backend, 684 scraper, 71 test app).
+> (226 backend, 728 scraper, 71 test app).
 > Precedente: `8c2971b` (`2026-12-05`): canarino live e conteggi allineati (114 backend, 555
 > scraper, 32 test app).
 > Precedente: `a7878fc` (`2026-12-05`): conteggi allineati (114 backend, 471 scraper di
@@ -173,7 +173,7 @@ Swagger UI: `http://localhost:8000/docs`.
 ### Test
 
 ```bash
-python -m pytest tests/ -q       # 133 test (~2s)
+python -m pytest tests/ -q       # 226 test
 python -m pytest tests/ -v       # verbose
 ```
 

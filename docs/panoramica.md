@@ -2,7 +2,7 @@
 
 > Verificato su `main` (`1254f1f`, `2026-12-09`): registro nazionale a 30 sale coperte
 > (26 manuali dell'Umbria + 4 di piattaforma in Lombardia, Sardegna e Veneto), orchestrazione
-> guidata dal registro, canarino a 30 fonti; conteggi dei test 133 backend, 684 scraper, 71 app.
+> guidata dal registro, canarino a 30 fonti; conteggi dei test 226 backend, 728 scraper, 71 app.
 > Precedente: `a74b403` (`2026-12-02`): copertura chiusa al 100% dei 92 comuni, 26 sale
 > permanenti (Cinema al Ridotto di Assisi è la nuova entrata); run di produzione con 26 cinema.
 > Precedente: `59e5705` (`2026-12-02`): deploy delle fonti ufficiali di Pegasus, Lucioli e Carpine,
@@ -62,7 +62,7 @@ Le **30 sale** e la tecnica di ciascuna sono nel registro [`scraper/copertura.md
 
 Dopo la raccolta: **normalizzazione titoli** (minuscole, via accenti e punteggiatura — serve a capire che "Dune – Parte 2" e "DUNE Parte 2" sono lo stesso film), **dedup**, **arricchimento Wikidata** (SPARQL, con cache locale per non ribombardare l'endpoint), **delta tracking** (un film che sparisce dalla programmazione viene marcato "rimosso" dopo 7 giorni, non cancellato subito).
 
-- Numeri: **684 test**, 30 connettori; l'output copre le 30 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
+- Numeri: **728 test**, 30 connettori; l'output copre le 30 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
 - Etica scraping: rispetto robots.txt, rate limiting, una run al giorno, User-Agent identificabile con contatto reale (RF-09/RNF-04).
 - Produzione: una macchina Fly.io con volume persistente; il run giornaliero è un thread dell'entrypoint che esegue `--once` e poi il seed (decisione L3: lo scraper resta `--once`, nessuno scheduler dentro il pacchetto).
 
@@ -89,7 +89,7 @@ schemas/      → DTO Pydantic: il contratto JSON verso l'app (trasversale)
 
 **Endpoint principali** (12 totali, Swagger su `/docs`): `/api/v1/film/oggi`, `/film/settimana`, `/film/search?q=`, `/film/{id}`, `/cinema`, `/cinema/{slug}/showings`, `/showings?date=` o `?date_from=&date_to=`, `/dataset` (stato e freschezza dei dati, pubblico), più 2 admin protetti da token (`/admin/reimport`, `/admin/dataset-info`) e `/health`.
 
-- Numeri: **133 test** (unit sui repository, seed con archiviazione dei residui e guardia di identità, script di manutenzione, end-to-end con TestClient su DB in-memory).
+- Numeri: **226 test** (unit sui repository, seed con archiviazione dei residui e guardia di identità, script di manutenzione, end-to-end con TestClient su DB in-memory).
 - Decisioni chiave: **SQLite anche in produzione** (D4 — un file, zero amministrazione, carico di lettura minuscolo: perfetto per l'MVP), **Wikidata-only senza TMDB** (D1 — niente API key, niente limiti commerciali).
 
 📂 Dettaglio: [backend/architecture.md](backend/architecture.md) · [backend/schema-mapping.md](backend/schema-mapping.md) (come ogni campo JSON diventa colonna) · [backend/api.md](backend/api.md) (contratto API completo per l'app)
@@ -129,7 +129,7 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 
 ## 7. Qualità
 
-- **825 test automatici lato server** verdi (684 scraper, 133 backend, 8 entrypoint) e **71 test app**, lint ruff pulito su entrambi, CI a 2 job.
+- **962 test automatici lato server** verdi (728 scraper, 226 backend, 8 entrypoint) e **71 test app**, lint ruff pulito su entrambi, CI a 2 job.
 - Seed **idempotente**: importare gli stessi JSON N volte produce sempre lo stesso DB.
 - Docstring complete su tutto il codice di produzione (backend, scraper, connettori).
 

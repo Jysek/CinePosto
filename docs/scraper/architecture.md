@@ -775,9 +775,11 @@ cinema non ce l'ha (il campo è opzionale) e un **errore** se una URL presente �
 à `https://www.google.com/maps/place/…`: manderebbe l'utente da una parte sbagliata di Maps).
 
 Il sorgente è `CINEMA_LOCATIONS` in `config.py` (derivato da `MANUAL_CINEMA_LOCATIONS` +
-registro): slug, nome, indirizzo, city, region, lat, lon, website, maps_place_url. La
-serializzazione `cinemas_to_json` non filtra le chiavi, quindi ogni campo del dizionario
-finisce nel JSON.
+registro): slug, nome, indirizzo, city, region, province, lat, lon, website, maps_place_url.
+La serializzazione `cinemas_to_json` non filtra le chiavi, quindi ogni campo del dizionario
+finisce nel JSON. `province` è obbligatoria in `cinemas.json` per le sale coperte (nome
+esteso, dal registro o dal manuale) e `validate_output.py` la tratta come errore critico se
+manca.
 
 **Campi nullable:** `poster`, `description`, `director`, `duration`, `genres` (può essere `null`), `screen`, `language`, `source_url`, `session_attributes`, `display_title`.
 

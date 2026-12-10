@@ -20,7 +20,7 @@ cineposto/
 ```
 
 Una pipeline in tre stadi collegati da **contratti espliciti**: file JSON tra scraper e backend,
-API REST tra backend e app. Ogni stadio si testa da solo: **825 test** (684 scraper, 133 backend, 8 entrypoint del job).
+API REST tra backend e app. Ogni stadio si testa da solo: **962 test** (728 scraper, 226 backend, 8 entrypoint del job).
 
 | Componente | Tecnologie | Cosa fa |
 |---|---|---|
@@ -40,7 +40,7 @@ git clone https://github.com/Jysek/CinePosto.git && cd CinePosto
 make dev     # accende Docker se serve, avvia backend e app (browser + telefono)
 make scrape  # scarica la programmazione aggiornata dai siti dei cinema
 make seed    # carica i dati nel database
-make test    # 133 test backend dentro il container
+make test    # 226 test backend dentro il container
 make help    # tutti i comandi
 ```
 

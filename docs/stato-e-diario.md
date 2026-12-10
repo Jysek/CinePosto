@@ -830,3 +830,22 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   I P2 della review restano aperti. Gate: pytest scraper, ruff check/format, `make
   check-console` verdi; Docker non disponibile, fallback locale documentato in `AGENTS.md`.
   Aggiornato `docs/scraper/architecture.md`.
+
+- **2026-12-10** — ciclo `v1-backend-nazionale` (passi 1-12), branch `feat/backend-nazionale`. Il
+  contratto dei cinema acquisisce `province`: da `cinemas.json` a `cinemas.province` e a
+  `CinemaOut`; run del `2026-12-10` committata con 30 sale, 59 film attivi e 1040 spettacoli nella
+  finestra 10-17 dicembre; migrazioni idempotenti `migrate_cinema_province.py` e
+  `migrate_indexes.py`. Filtri `region`/`province`/`q` su `/cinema` e
+  `city`/`region`/`cinema_slug` su `/showings`, limiti (500 showings, 200 cinema) con
+  `X-Total-Count`, indici su regione/città/provincia e `showings(date, cinema_slug)`. ETag
+  debole più `Cache-Control` 60/300 e `304`; rate limit 120/min/IP con `429` e `Retry-After`
+  (esenti `/health`, `/api/v1/img/*` e `OPTIONS`); proxy `GET /api/v1/img/poster` con allowlist
+  dal DB più `POSTER_ALLOWED_HOSTS`, nessun redirect, blocco degli IP non pubblici, timeout
+  totale 5 s, tetto 5 MB, cache sha256 immutabile. Misura: Perugia 197 righe/174 KB, Brescia
+  191/141 KB, Cagliari 106/84 KB, Rovigo 97/76 KB, dump globale default 500/1040 righe per
+  412 KB; Roma e Milano hanno 0 sale coperte (tutte `pending`), P2 in `problemi-aperti.md` e
+  tetto B3 da rimisurare. Gate: `make lint` e `make test` (226) verdi; `make test-scraper`
+  (728) eseguito una sola volta al passo 1; `make deploy-test` N/A (`deploy/` non toccato);
+  nessun `.db` né cache committato. Aggiornati `docs/backend/api.md` (esempi veri),
+  `docs/backend/architecture.md`, `docs/backend/schema-mapping.md`, `docs/development.md`,
+  `docs/scraper/architecture.md` e i conteggi in AGENTS/README/panoramica.

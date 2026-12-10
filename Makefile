@@ -69,10 +69,10 @@ build: ## Ricostruisce le immagini  ->  docker compose build
 shell: ## Shell nel container backend  ->  docker compose run --rm backend bash
 	$(BACKEND) bash
 
-test: ## Test del backend (133)  ->  docker compose run --rm backend python -m pytest tests/ -q
+test: ## Test del backend (226)  ->  docker compose run --rm backend python -m pytest tests/ -q
 	$(BACKEND) python -m pytest tests/ -q
 
-| test-scraper: ## Test dello scraper (684)  ->  docker compose run --rm scraper python -m pytest tests/ -q
+| test-scraper: ## Test dello scraper (728)  ->  docker compose run --rm scraper python -m pytest tests/ -q
 	$(SCRAPER) python -m pytest tests/ -q
 
 canary: ## Canarino live delle fonti: struttura + silenzio, una GET per URL unico
