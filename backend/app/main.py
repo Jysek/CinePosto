@@ -1,10 +1,11 @@
 """FastAPI entrypoint — composizione app + router + middleware + lifecycle."""
 
 from contextlib import asynccontextmanager
+import hashlib
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
@@ -17,6 +18,47 @@ from app.database import Base, engine
 # prima di chiamare Base.metadata.create_all().
 from app.models import Cinema, Film, Showing  # noqa: F401
 from app.routers import admin, cinema, dataset, film, showings
+
+# Prefissi che non entrano nella cache HTTP pubblica:
+# - /api/v1/img/ è il proxy locandine, che ha già una cache immutable propria;
+# - /api/v1/admin/ non è pubblico e non va messo in cache da intermediari.
+_HTTP_CACHE_EXCLUDED_PREFIXES = ("/api/v1/img/", "/api/v1/admin/")
+
+
+def _is_cacheable_read(request: Request, response: Response) -> bool:
+    """True solo per le letture pubbliche JSON sotto /api/v1/ da marcare con ETag."""
+    if request.method != "GET":
+        return False
+    path = request.url.path
+    if not path.startswith("/api/v1/") or path.startswith(_HTTP_CACHE_EXCLUDED_PREFIXES):
+        return False
+    if response.status_code != 200:
+        return False
+    return response.headers.get("content-type", "").startswith("application/json")
+
+
+def _weak_etag(body: bytes) -> str:
+    """ETag debole: l'hash è del body così com'è, non un identificatore di versione."""
+    return f'W/"{hashlib.sha256(body).hexdigest()}"'
+
+
+def _normalized_etag(tag: str) -> str:
+    """Toglie il prefisso di debolezza per il confronto debole (RFC 9110)."""
+    tag = tag.strip()
+    if tag.startswith("W/"):
+        tag = tag[2:]
+    return tag
+
+
+def _etag_matches(if_none_match: str | None, etag: str) -> bool:
+    """Confronto debole: accetta una lista separata da virgole oppure `*`."""
+    if not if_none_match:
+        return False
+    candidates = [candidate.strip() for candidate in if_none_match.split(",")]
+    if "*" in candidates:
+        return True
+    expected = _normalized_etag(etag)
+    return any(_normalized_etag(candidate) == expected for candidate in candidates)
 
 
 @asynccontextmanager
@@ -39,7 +81,7 @@ def create_app() -> FastAPI:
 
     Tenere la costruzione in una funzione (invece che a livello modulo) permette
     di creare app configurate diversamente nei test e rende esplicito l'ordine
-    di composizione: middleware CORS → router → route di monitoring.
+    di composizione: middleware (ETag → GZip → CORS) → router → route di monitoring.
     """
     settings = get_settings()
 
@@ -50,7 +92,42 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    # ORDINE DEI MIDDLEWARE: con add_middleware l'ultimo aggiunto è il più esterno.
+    # Dal più interno al più esterno: ETag → GZip → CORS.
+    # - ETag deve vedere il JSON NON compresso: l'hash non cambia con o senza gzip.
+    # - CORS fuori da tutto: gli header CORS arrivano anche su 304.
+    @app.middleware("http")
+    async def http_cache_middleware(request: Request, call_next):
+        """ETag debole + Cache-Control sulle sole letture pubbliche JSON."""
+        response = await call_next(request)
+        if not _is_cacheable_read(request, response):
+            return response
+
+        # Consumiamo il body solo per le risposte che marchiamo: le altre
+        # proseguono in streaming, senza copia.
+        body = b"".join([chunk async for chunk in response.body_iterator])
+        etag = _weak_etag(body)
+
+        headers = dict(response.headers)
+        headers["etag"] = etag
+        headers["cache-control"] = (
+            f"public, max-age={settings.http_cache_max_age_seconds}, "
+            f"stale-while-revalidate={settings.http_cache_stale_while_revalidate_seconds}"
+        )
+
+        if _etag_matches(request.headers.get("if-none-match"), etag):
+            # 304: corpo vuoto, ma ETag e Cache-Control restano (RFC 9110).
+            headers.pop("content-length", None)
+            return Response(status_code=304, headers=headers)
+
+        return Response(content=body, status_code=200, headers=headers)
+
+    # Compressione anche senza Caddy davanti (su Fly il web statico è servito da qui).
+    # Sopra l'ETag: l'hash resta quello del JSON non compresso.
+    app.add_middleware(GZipMiddleware, minimum_size=1024)
+
     # CORS: le origin sono in .env (JSON array); se assente, config.py mette i default dev (localhost).
+    # Aggiunto per ultimo = middleware più esterno: gli header CORS girano anche sui 304.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -62,9 +139,6 @@ def create_app() -> FastAPI:
         # totale arriverebbe solo a curl, non all'app web.
         expose_headers=["X-Total-Count"],
     )
-
-    # Compressione anche senza Caddy davanti (su Fly il web statico è servito da qui).
-    app.add_middleware(GZipMiddleware, minimum_size=1024)
 
     # Router principali sotto /api/v1
     app.include_router(cinema.router, prefix="/api/v1")

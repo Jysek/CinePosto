@@ -67,6 +67,13 @@ class Settings(BaseSettings):
     # 36h = due cicli mancati non si perdonano, uno saltato sì.
     dataset_stale_after_hours: int = 36
 
+    # Cache HTTP delle letture pubbliche (brief B7): ETag debole + Cache-Control.
+    # 60 s di copia fresca + 300 s di stale-while-revalidate: il client continua a
+    # mostrare la copia vecchia mentre rivalida in background, così una run dello
+    # scraper non svuota la cache di tutti gli utenti nello stesso istante.
+    http_cache_max_age_seconds: int = 60
+    http_cache_stale_while_revalidate_seconds: int = 300
+
     # CORS: se .env non specifica CORS_ORIGINS, usa i default dev.
     cors_origins: list[str] = Field(default_factory=lambda: list(_DEV_CORS_DEFAULTS))
 
