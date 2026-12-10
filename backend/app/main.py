@@ -19,7 +19,7 @@ from app.middleware.ratelimit import RateLimiter, rate_limit_middleware
 # Import dei moduli models — necessario perche' SQLAlchemy scopra tutte le tabelle
 # prima di chiamare Base.metadata.create_all().
 from app.models import Cinema, Film, Showing  # noqa: F401
-from app.routers import admin, cinema, dataset, film, showings
+from app.routers import admin, cinema, dataset, film, images, showings
 
 # Prefissi che non entrano nella cache HTTP pubblica:
 # - /api/v1/img/ è il proxy locandine, che ha già una cache immutable propria;
@@ -162,6 +162,7 @@ def create_app() -> FastAPI:
     app.include_router(dataset.router, prefix="/api/v1")
     app.include_router(film.router, prefix="/api/v1")
     app.include_router(showings.router, prefix="/api/v1")
+    app.include_router(images.router, prefix="/api/v1")
     app.include_router(admin.router, prefix="/api/v1")
 
     # /health resta senza versione (usato da UptimeRobot / monitoring)

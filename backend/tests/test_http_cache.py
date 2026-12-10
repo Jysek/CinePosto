@@ -95,10 +95,10 @@ def test_health_has_no_cache_headers(client):
 
 
 def test_image_proxy_has_no_etag(client):
-    # Il router arriva al passo 9: oggi è 404, l'importante è che non sia cachato.
+    # Con l'allowlist vuota il proxy risponde 403: l'importante è che non sia cachato.
     resp = client.get("/api/v1/img/poster", params={"u": "https://example.org/x.jpg"})
 
-    assert resp.status_code == 404
+    assert resp.status_code == 403
     assert "etag" not in resp.headers
     assert "cache-control" not in resp.headers
 

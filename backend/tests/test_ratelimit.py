@@ -122,8 +122,8 @@ def test_image_proxy_is_exempt_after_the_limit(client):
 
     resp = client.get("/api/v1/img/poster", params={"u": "https://example.org/x.jpg"})
 
-    # Il router arriva al passo 9: 404, comunque non 429.
-    assert resp.status_code == 404
+    # Allowlist vuota: 403, comunque non 429.
+    assert resp.status_code == 403
 
 
 def test_options_is_exempt_after_the_limit(client):
