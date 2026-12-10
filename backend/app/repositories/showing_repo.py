@@ -20,6 +20,13 @@ class CinemaShowings(NamedTuple):
     showings: int
 
 
+class ShowingsPage(NamedTuple):
+    """Pagina di spettacoli: righe della pagina e totale che soddisfa i filtri."""
+
+    items: list[Showing]
+    total: int
+
+
 def _active_only() -> tuple[ColumnElement[bool], ...]:
     """Condizioni di visibilità condivise dalle letture pubbliche.
 
@@ -89,6 +96,67 @@ def list_by_film(db: Session, film_id: int, from_date: date_type) -> list[Showin
         .order_by(Showing.date)
     )
     return list(db.scalars(stmt))
+
+
+def _page_conditions(
+    date_from: date_type,
+    date_to: date_type,
+    *,
+    city: str | None,
+    region: str | None,
+    cinema_slug: str | None,
+) -> tuple[ColumnElement[bool], ...]:
+    """Filtri condivisi da items e count: se divergono, il totale mente."""
+    conditions: list[ColumnElement[bool]] = [
+        *_active_only(),
+        Showing.date >= date_from,
+        Showing.date <= date_to,
+    ]
+    if cinema_slug:
+        conditions.append(Showing.cinema_slug == cinema_slug)
+    if city:
+        conditions.append(func.lower(func.trim(Cinema.city)) == city.strip().lower())
+    if region:
+        conditions.append(func.lower(func.trim(Cinema.region)) == region.strip().lower())
+    return tuple(conditions)
+
+
+def list_page(
+    db: Session,
+    date_from: date_type,
+    date_to: date_type,
+    *,
+    city: str | None = None,
+    region: str | None = None,
+    cinema_slug: str | None = None,
+    limit: int,
+    offset: int,
+) -> ShowingsPage:
+    """Pagina di spettacoli attivi nel range, filtrati per città, regione o sala.
+
+    `limit`/`offset` tagliano solo gli items: il totale si conta con gli stessi
+    filtri e lo stesso join, quindi non dipende dalla pagina richiesta. L'ordine
+    e' stabile (`date`, nome cinema, id) per non duplicare o saltare righe tra
+    una pagina e la successiva.
+    """
+    conditions = _page_conditions(date_from, date_to, city=city, region=region, cinema_slug=cinema_slug)
+
+    items_stmt = (
+        select(Showing)
+        .join(Cinema, Showing.cinema_slug == Cinema.slug)
+        .options(joinedload(Showing.film), joinedload(Showing.cinema))
+        .where(*conditions)
+        .order_by(Showing.date, Cinema.name, Showing.id)
+        .limit(limit)
+        .offset(offset)
+    )
+    items = list(db.scalars(items_stmt))
+
+    total_stmt = (
+        select(func.count()).select_from(Showing).join(Cinema, Showing.cinema_slug == Cinema.slug).where(*conditions)
+    )
+    total = db.scalar(total_stmt) or 0
+    return ShowingsPage(items=items, total=total)
 
 
 def count_by_cinema(db: Session, cinema_slug: str) -> int:
