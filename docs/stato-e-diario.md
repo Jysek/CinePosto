@@ -891,3 +891,16 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   nativo del `.ics` non è provato su un telefono fisico (verificato per contenuto e con download
   reale in Playwright); la Cerca resta sul catalogo nazionale e il dettaglio che apre è filtrato
   dal contesto; sopra 60 sale la mappa usa punti aggregati e non i loghi.
+
+- **2026-12-10** — ciclo `fix-app-nazionale-20261210`: chiusi i tre finding P0/P1 della review
+  `v1-app-nazionale-2026-12-10.md`. Privacy 1.1 (in vigore dal 10 dicembre 2026): dichiara la
+  posizione letta sul dispositivo e mai inviata, città e preferiti in memoria locale, e il solo
+  nome di città/regione inviato all'API; il test legale asserisce le voci in `legal.js` e nella
+  copia d'archivio, e le copie `docs/legal/` sono allineate (note 1.1, termini 1.0). `CityContext`
+  non sovrascrive più una scelta manuale fatta mentre la posizione è in corso: un contatore delle
+  scelte manuali viene confrontato prima di salvare, e `locate()` esplicita continua a funzionare.
+  Il dettaglio film mostra «Orari a <città>» sotto «Orari per data», anche su una data senza
+  spettacoli. Numeri: 149 test app (19 suite) e 38 smoke Playwright (37 eseguiti + 1 skip
+  previsto). Gate: `npm test`, `expo export --platform web`, `expo-doctor` (20/20) e
+  `playwright test` verdi. Aggiornati `docs/app/overview.md`, `docs/legal/` e questo diario. I P2
+  della review restano fuori ciclo.

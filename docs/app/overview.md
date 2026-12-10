@@ -1,12 +1,13 @@
 # App — React Native + Expo
 
-> Verificato su `feat/app-nazionale` (`87dd5c8`) il `2026-12-10`: contesto città esplicito
+> Verificato su `feat/app-nazionale` (`33db2d4`) il `2026-12-10`: contesto città esplicito
 > (`CityContext`, storage `@cineposto_city`, città più vicina calcolata sul dispositivo),
 > selettore città per regione, home e mappa filtrate per città/regione, elenco cinema
 > paginato (`X-Total-Count`, tetto 20 pagine), preferiti cinema in
-> `@cineposto_favorite_cinemas`, condivisione con link web assoluto, `.ics` reale,
-> deep link `/film/:id`, `/cinema/:slug`, `/oggi/:date`. 147 test app (Jest + React Native
-> Testing Library, 18 suite) e 38 smoke Playwright (37 eseguiti + 1 skip previsto).
+> `@cineposto_favorite_cinemas`, condivisione con link web assoluto, `.ics` reale, privacy 1.1
+> che dichiara posizione e preferiti locali, deep link `/film/:id`, `/cinema/:slug`,
+> `/oggi/:date`. 149 test app (Jest + React Native Testing Library, 19 suite) e 38 smoke
+> Playwright (37 eseguiti + 1 skip previsto).
 > La storia del file sta in `docs/stato-e-diario.md`.
 
 App mobile/web di CinePosto: mostra i film in programmazione dei cinema italiani nel
@@ -212,8 +213,10 @@ anche in locale.
   `showings[]` con il `cinema` annidato e **senza** `film` (il film è il padre della
   risposta). Gli orari sono **filtrati al contesto città/regione**: non si mostrano sale a
   800 km, e quando il film non è programmato nell'ambito la schermata lo dice invece di
-  restare vuota. Senza città (link aperto da un dispositivo nuovo) si mostrano tutti gli
-  orari della finestra. Gli orari vengono riportati alla finestra `getNext7Days()`, perché il
+  restare vuota. La città o la regione del contesto resta sempre in chiaro: sotto «Orari
+  per data» una riga «Orari a <città>» con icona posizione è visibile anche quando la data
+  scelta non ha spettacoli (decisione A7). Senza città (link aperto da un dispositivo nuovo)
+  si mostrano tutti gli orari della finestra. Gli orari vengono riportati alla finestra `getNext7Days()`, perché il
   backend li restituisce da oggi in poi anche oltre i 7 giorni: senza il filtro una
   data fuori finestra risulterebbe selezionata senza tab attivo.
   Poster, durata, regista, generi, trama con "leggi di più", link al trailer (ricerca
@@ -244,8 +247,10 @@ anche in locale.
   arrivano da `constants/legal.js`; le sezioni sono rese come titoli e paragrafi. In fondo il
   blocco contatto: mostra `EMAIL_CONTATTO` e apre `mailto:` quando è un indirizzo vero, altrimenti
   resta testo con la nota che sarà pubblicato appena disponibile. Oggi il contatto è
-  `cineposto@protonmail.com`. Il bottone indietro riporta alla schermata precedente. La copia d'archivio
-  degli stessi testi vive in `docs/legal/`.
+  `cineposto@protonmail.com`. Il bottone indietro riporta alla schermata precedente. La privacy,
+  versione 1.1 in vigore dal 10 dicembre 2026, dichiara anche la posizione letta sul dispositivo
+  e mai inviata, la città e i preferiti in memoria locale, e il solo nome di città o regione
+  inviato all'API. La copia d'archivio degli stessi testi vive in `docs/legal/`.
 
 ## Componenti chiave
 
@@ -259,7 +264,9 @@ anche in locale.
   (`{ city, region }`), catalogo cinema, città raggruppabili, `locate()` e i setter;
   salva in `@cineposto_city` e non richiede la posizione più di una volta
   (`@cineposto_location_asked`). Il tentativo di posizione è chiuso in
-  `withTimeout(10 s)`: un prompt ignorato non lascia l'app su uno spinner.
+  `withTimeout(10 s)`: un prompt ignorato non lascia l'app su uno spinner. Una scelta
+  manuale fatta mentre la posizione è ancora in corso vince: il risultato della posizione
+  non la sovrascrive.
 - **CityPickerSheet**: sheet di scelta città — «Usa la mia posizione», ricerca senza
   accenti su città e regione, gruppi per regione con «Tutta la regione» e città con il
   numero di sale. Sul web è largo al massimo 560 px. Un permesso negato mostra il
@@ -429,16 +436,17 @@ Due comandi coprono i regressi dell'app.
 
 ```bash
 cd app
-npm test                          # Jest + React Native Testing Library: 147 test, 18 suite
+npm test                          # Jest + React Native Testing Library: 149 test, 19 suite
 npx expo export --platform web    # export necessario prima degli E2E
 npx playwright test               # smoke sull'export web: 38 test (19 per project; 1 skip totale)
 ```
 
 `npm test` copre contesto città (lettura da storage, permesso negato, città più vicina,
-timeout), elenco città e ricerca senza accenti, `CityPickerSheet`, `CinemaFilterSheet`,
-`CinemaBadge`, griglia, HTML della mappa (marker e clustering), client API (paginazione,
-preferiti cinema, nessuna coordinata negli URL), condivisione, `.ics` (escape, piegatura,
-cavallo di mezzanotte), Località con preferiti e filtro, contenuti e schermata legali.
+timeout, scelta manuale durante la posizione), elenco città e ricerca senza accenti,
+`CityPickerSheet`, `CinemaFilterSheet`, `CinemaBadge`, griglia, HTML della mappa (marker e
+clustering), client API (paginazione, preferiti cinema, nessuna coordinata negli URL),
+condivisione, `.ics` (escape, piegatura, cavallo di mezzanotte), Località con preferiti e
+filtro, dettaglio film con la città del contesto, contenuti e schermata legali.
 `npx playwright test` apre l'export statico a 390×844 (project `mobile`) e 1280×800 (project
 `desktop`); dei 38 test complessivi 37 girano e 1 è saltato, il controllo della piega nel project `desktop`
 (la piega interessa solo il telefono). Copre primo avvio con l'invito alla città,
