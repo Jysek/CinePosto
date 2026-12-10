@@ -6,6 +6,7 @@
 // gia' avviato dalla config (`scripts/serve-web.mjs dist 3100`), quindi
 // l'export web deve esistere prima di lanciare i test.
 const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
 const fixture = require('./fixtures/api.json');
 
 // Altezza della tab bar (App.js: height 70). Serve al controllo della piega.
@@ -491,6 +492,95 @@ test('Deep link /oggi/:date carica la programmazione di quella data', async ({ p
 
   expect(richiesteApi.some((url) => url.includes('date=2026-12-07'))).toBe(true);
   expect(richiesteApi.some((url) => url.includes('date=2026-12-10'))).toBe(false);
+  expect(errori).toEqual([]);
+});
+
+// Data di oggi in ora locale, formato YYYY-MM-DD: e' la data che la Home usa
+// per aprire il dettaglio e la finestra che il calendario deve mostrare.
+function dataDiOggi() {
+  const oggi = new Date();
+  const mese = String(oggi.getMonth() + 1).padStart(2, '0');
+  const giorno = String(oggi.getDate()).padStart(2, '0');
+  return `${oggi.getFullYear()}-${mese}-${giorno}`;
+}
+
+// Apre il dettaglio del film dalla griglia della Home. L'attesa e' sul
+// bottone Condividi, che esiste solo nel dettaglio: il titolo della card resta
+// nel DOM (stack navigation) e non dimostrerebbe la navigazione.
+async function apriDettaglio(page, titolo) {
+  await page
+    .locator('[data-testid^="movie-card-"]')
+    .filter({ hasText: titolo })
+    .first()
+    .click();
+  await expect(page.getByTestId('share-film')).toBeVisible({ timeout: ATTESA_RENDER });
+}
+
+test('Flusso: citta -> dettaglio -> condivisione', async ({ page }) => {
+  // Sul browser la condivisione passa da navigator.share: si registra la
+  // chiamata vera, senza aprire un foglio che in headless non esiste.
+  await page.addInitScript(() => {
+    window.__condivisioni = [];
+    navigator.share = async (dati) => {
+      window.__condivisioni.push(dati);
+    };
+  });
+
+  await apriHome(page);
+  await page.reload();
+  await attendiHome(page);
+  await apriDettaglio(page, 'Il Cinema Ritrovato');
+
+  await page.getByTestId('share-film').click();
+
+  await expect
+    .poll(() => page.evaluate(() => (window.__condivisioni || []).length))
+    .toBe(1);
+  const dati = await page.evaluate(() => window.__condivisioni[0]);
+
+  expect(dati.text).toContain('Il Cinema Ritrovato');
+  expect(dati.text).toContain('https://cineposto.fly.dev/film/1');
+
+  expect(errori).toEqual([]);
+});
+
+test('Flusso: dettaglio -> aggiungi al calendario scarica un .ics valido', async ({ page }) => {
+  // Il dettaglio servito dalla fixture usa gli spettacoli committati, che sono
+  // di giorni fa: per il calendario serve uno spettacolo di oggi.
+  const oggi = dataDiOggi();
+  const base = corpoFixture('/api/v1/film/1');
+  const filmOggi = {
+    ...base,
+    showings: [{ ...base.showings[0], date: oggi, times: ['21:00'] }],
+  };
+  await page.route('**/api/v1/film/1', async (route) => {
+    await route.fulfill({
+      status: 200,
+      headers: {
+        'content-type': 'application/json',
+        'access-control-allow-origin': '*',
+      },
+      body: JSON.stringify(filmOggi),
+    });
+  });
+
+  await apriHome(page);
+  await apriDettaglio(page, 'Il Cinema Ritrovato');
+
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByTestId('calendar-add-postmodernissimo').click();
+  const download = await downloadPromise;
+
+  expect(download.suggestedFilename()).toBe(
+    `cineposto-1-postmodernissimo-${oggi}.ics`
+  );
+  const contenuto = fs.readFileSync(await download.path(), 'utf8');
+  expect(contenuto).toContain('BEGIN:VCALENDAR');
+  expect(contenuto).toContain(`DTSTART:${oggi.replace(/-/g, '')}T210000`);
+  expect(contenuto).toContain('SUMMARY:Il Cinema Ritrovato - PostModernissimo');
+
+  await expect(page.getByTestId('calendar-feedback')).toContainText('Il Cinema Ritrovato');
+
   expect(errori).toEqual([]);
 });
 
