@@ -43,12 +43,14 @@ Onda 0 (padre, prima di ogni figlio): blocco 0 e blocco 1.
 
 - `lane-main`: `backend/app/main.py`, `backend/tests/test_lifespan_migrations.py` (nuovo)
 - `lane-limiter`: `backend/app/middleware/ratelimit.py`, `backend/tests/test_ratelimit.py`
-- `lane-poster`: `backend/app/services/poster_proxy.py`, `backend/app/routers/images.py`, `backend/tests/test_poster_proxy.py`
+- `lane-poster`: `backend/app/services/poster_proxy.py`, `backend/app/routers/images.py`, `backend/tests/test_poster_proxy.py`, `backend/tests/test_images_router.py` (aggiunto in corso: spy con firma chiusa)
 - `lane-migrate`: `backend/app/maintenance/migrate_cinema_province.py`, `backend/tests/test_maintenance_migrate_cinema_province.py`
 - `lane-app`: `app/src/api/api.js`, `app/src/api/__tests__/api.test.js` (nuovo)
 - `lane-deploy`: `compose.prod.yaml`, `fly.toml`
 
-Barriera: gate backend + gate app, poi commit unico dell'onda.
+Barriera: gate backend + gate app, poi commit per componente (`fix(backend)`, `fix(app)`,
+`fix(deploy)`), non un commit unico dell'onda: i confini logici di `AGENTS.md` vincono sul
+dettaglio procedurale.
 
 **Onda 2** — dopo il gate, il numero dei test è noto:
 

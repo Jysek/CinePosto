@@ -1,11 +1,11 @@
 # App — React Native + Expo
 
-> Verificato su `main` (`b2d41bd`) il `2026-12-08`: 26 sale, di cui 23 con logo e 3 a
-> iniziali; filtro cinema a bottom sheet, hero al 38% (tetto 420 px), marker della mappa
-> da 36 px con `object-fit: cover`; pagine legali (privacy, termini, note) raggiungibili
-> dal footer della home; 71 test app (Jest + React Native Testing Library) e 14 smoke
-> Playwright (13 eseguiti + 1 skip previsto). La storia
-> del file sta in `docs/stato-e-diario.md`.
+> Verificato su `main` (`f44cf05`) il `2026-12-10`: il client pagina `getShowings` leggendo
+> `X-Total-Count` (tetto 20 pagine, header assente = prima pagina); 26 sale, di cui 23 con logo e
+> 3 a iniziali; filtro cinema a bottom sheet, hero al 38% (tetto 420 px), marker della mappa da
+> 36 px con `object-fit: cover`; pagine legali (privacy, termini, note) raggiungibili dal footer
+> della home; 75 test app (Jest + React Native Testing Library) e 14 smoke Playwright (13 eseguiti
+> + 1 skip previsto). La storia del file sta in `docs/stato-e-diario.md`.
 
 App mobile/web di CinePosto: mostra i film in programmazione nei cinema dell'Umbria,
 con orari per data e cinema, ricerca, dettaglio film e mappa. Consuma il backend
@@ -261,8 +261,14 @@ Chiama il backend via `fetch`; l'indirizzo base è in `constants/config.js`.
 | `getCinemaBySlug(slug)` | `GET /cinema/{slug}` |
 | `getCinemaShowings(slug, from, to)` | `GET /cinema/{slug}/showings?date_from=&date_to=` |
 | `getShowingsToday()` | `GET /showings` |
-| `getShowings(filters)` | `GET /showings?date=YYYY-MM-DD` oppure `GET /showings?date_from=&date_to=` |
+| `getShowings(filters)` | `GET /showings?date=YYYY-MM-DD` oppure `GET /showings?date_from=&date_to=` (tutte le pagine: vedi sotto) |
 | `getDatasetInfo()` | `GET /dataset` |
+
+`getShowings` non si ferma alla prima pagina: il backend tronca le liste (`limit` di default 500) e
+la settimana ne misura più di mille, quindi un helper interno legge `X-Total-Count` e richiede con
+`offset` finché non ha tutte le righe (tetto di sicurezza 20 pagine). Se l'header manca, o non è un
+numero, resta la prima pagina: il comportamento non peggiora su un backend vecchio. Lo stesso helper
+non è applicato a `getCinemas` (default 200): con 30 sale non morde, ed è un residuo dichiarato.
 
 Usate dalle schermate: `getDatasetInfo`, `getCinemas` e `getShowings({ date })` per la Home;
 `searchFilms` e `getShowings({ date_from, date_to })` per la Cerca; `getFilmById` per il dettaglio

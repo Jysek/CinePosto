@@ -1091,10 +1091,10 @@ function FilmCard({ film }) {
 
 L'integrazione dell'app con questa API è **completata**: il client sta in `app/src/api/api.js`, la base URL è configurabile via `EXPO_PUBLIC_API_BASE`, tutte le schermate leggono dal backend (niente più dati finti), con gestione di loading ed errori, e la mappa dei cinema usa OpenFreeMap con MapLibre GL JS. La home chiama anche `GET /dataset` e mostra il banner «Programmazione non aggiornata» quando `is_stale` è vero (§4.10). Il dettaglio del client è in [app/overview.md](../app/overview.md).
 
-Il backend `feat/backend-nazionale` (`291882a`) espone in più: filtri `region`, `province`, `q`,
+Il backend `feat/backend-nazionale` (`f44cf05`) espone in più: filtri `region`, `province`, `q`,
 `city`, `cinema_slug`; paginazione con `X-Total-Count`; cache HTTP con ETag/`304`; rate limit con
-`429` e `Retry-After`; proxy locandine `/api/v1/img/poster`. **L'app non è stata toccata in questo
-ciclo**: non passa ancora i nuovi filtri, non legge `X-Total-Count`, non invia `If-None-Match` e
-non usa il proxy. L'integrazione lato client è il passo successivo; fino ad allora il client
-continua a funzionare con il comportamento precedente (`/showings?date=` senza filtri), perché i
-parametri nuovi sono additivi e i default non cambiano la forma delle risposte.
+`429` e `Retry-After`; proxy locandine `/api/v1/img/poster`. L'app **legge già `X-Total-Count`**:
+`getShowings` pagina con `offset` finché non ha tutte le righe della finestra richiesta, perché il
+default di 500 troncherebbe la settimana. Restano fuori dal client i nuovi filtri, `If-None-Match` e
+il proxy: l'integrazione di quelli è il passo successivo, e i parametri sono additivi, quindi il
+client continua a funzionare con il comportamento precedente (`/showings?date=` senza filtri).

@@ -1,7 +1,8 @@
 # Sviluppo su Windows
 
-> Verificato su `main` (`8d8323a`, `2026-12-02`): conteggi allineati (114 backend, 471 scraper,
-> di cui 1 `xfail`).
+> Verificato su `main` (`f44cf05`, `2026-12-10`): conteggi allineati (243 backend, 75 app, 728
+> scraper di cui 1 `xfail`).
+> Precedente: `8d8323a` (`2026-12-02`): 114 backend, 471 scraper.
 > Precedente: `c42a931` (`2026-11-30`): 25 sale, 415 scraper.
 > Precedente: `0908be7` (`2026-11-29`): comandi `make deploy-test` e `make health-sources`.
 > Precedente: `0af560a` (`2026-11-29`): `make health-sources` e conteggi.
