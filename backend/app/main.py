@@ -58,6 +58,9 @@ def create_app() -> FastAPI:
         allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],
+        # Senza questo, il browser nasconde `X-Total-Count` alle pagine: il
+        # totale arriverebbe solo a curl, non all'app web.
+        expose_headers=["X-Total-Count"],
     )
 
     # Compressione anche senza Caddy davanti (su Fly il web statico è servito da qui).

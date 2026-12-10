@@ -16,6 +16,17 @@ _DEV_CORS_DEFAULTS = [
     "http://localhost:3000",  # test web occasionale
 ]
 
+# Limiti delle liste pubbliche. Costanti di modulo (non campi di Settings) perché
+# fanno da default nei `Query()` dei router, valutati all'import: un Settings letto
+# a runtime non potrebbe popolarli.
+# Il default degli showings è tarato sul payload: 500 righe x ~870 B misurate in
+# produzione ~= 435 KB, sotto il tetto di 500 KB del brief (B3). Il tetto massimo
+# lascia spazio a una città grande senza aprire la porta al dump illimitato.
+CINEMAS_DEFAULT_LIMIT = 200
+CINEMAS_MAX_LIMIT = 500
+SHOWINGS_DEFAULT_LIMIT = 500
+SHOWINGS_MAX_LIMIT = 1000
+
 
 class Settings(BaseSettings):
     """Configurazione dell'applicazione, letta da variabili d'ambiente e file .env.

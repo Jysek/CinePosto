@@ -2,9 +2,10 @@
 
 from datetime import date
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy.orm import Session
 
+from app.config import CINEMAS_DEFAULT_LIMIT, CINEMAS_MAX_LIMIT
 from app.database import get_db
 from app.schemas import CinemaOut, CinemaWithCount, ShowingDetail
 from app.services import cinema_service, showing_service
@@ -13,9 +14,31 @@ router = APIRouter(prefix="/cinema", tags=["cinema"])
 
 
 @router.get("", response_model=list[CinemaOut])
-def list_cinemas(db: Session = Depends(get_db)):
-    """Lista tutti i cinema (ordinati per nome)."""
-    return cinema_service.list_cinemas(db)
+def list_cinemas(
+    response: Response,
+    region: str | None = Query(None, description="Regione della sala (es. Lazio), case-insensitive."),
+    province: str | None = Query(None, description="Provincia della sala (es. Perugia), case-insensitive."),
+    q: str | None = Query(None, min_length=2, max_length=80, description="Ricerca in nome o città."),
+    limit: int = Query(CINEMAS_DEFAULT_LIMIT, ge=1, le=CINEMAS_MAX_LIMIT, description="Righe nella pagina."),
+    offset: int = Query(0, ge=0, description="Righe da saltare prima della pagina."),
+    db: Session = Depends(get_db),
+):
+    """Lista dei cinema, filtrata e paginata, ordinata per nome.
+
+    Il totale che soddisfa i filtri arriva nell'header `X-Total-Count`,
+    indipendente da `limit`/`offset`. Una città o regione senza cinema è una
+    lista vuota con totale 0, non un 404.
+    """
+    items, total = cinema_service.list_cinemas(
+        db,
+        region=region,
+        province=province,
+        query=q,
+        limit=limit,
+        offset=offset,
+    )
+    response.headers["X-Total-Count"] = str(total)
+    return items
 
 
 @router.get("/{slug}", response_model=CinemaWithCount)
