@@ -1,6 +1,7 @@
 """Settings centralizzate caricate da .env (pydantic-settings)."""
 
 from functools import lru_cache
+import ipaddress
 import os
 from pathlib import Path
 
@@ -80,6 +81,18 @@ class Settings(BaseSettings):
     rate_limit_requests: int = 120
     rate_limit_window_seconds: int = 60
 
+    # Indirizzi dei proxy nostri, in CSV di IP/CIDR. Vuoto = nessuno fidato: la chiave
+    # del rate limit resta il peer diretto. Quando il peer e' in elenco la chiave viene
+    # dall'ultimo hop non fidato di `X-Forwarded-For`: Caddy e il proxy di Fly lo
+    # impostano, un client esterno non puo' sceglierlo. In produzione: `172.16.0.0/12`
+    # dietro Caddy (rete bridge Docker) e `fdaa::/16` su Fly (rete 6PN).
+    trusted_proxies: str = ""
+
+    # Budget separato del proxy locandine: una pagina con 20 poster non consuma le 120
+    # richieste delle API, ma il proxy e' l'unico endpoint che esce in rete e non puo'
+    # restare illimitato (era l'amplificatore del riempimento disco).
+    poster_rate_limit_requests: int = 60
+
     # Proxy locandine (brief B9): host extra ammessi oltre a quelli dei
     # `Film.poster_url` del DB, in CSV. Vuoto = solo gli host del DB.
     poster_allowed_hosts: str = ""
@@ -88,6 +101,10 @@ class Settings(BaseSettings):
     # Tetto del corpo scaricato: una locandina reale sta sotto 1 MB, 5 MB lascia
     # margine ai formati moderni senza aprire la porta a download arbitrari.
     poster_max_bytes: int = 5 * 1024 * 1024
+    # Tetto della cache su disco: 64 MB su un volume da 1 GB condiviso col DB. Prima
+    # di scrivere, se si sfora, si cancellano le locandine piu' vecchie (mtime): il
+    # seed notturno non deve trovare il disco pieno di poster.
+    poster_cache_max_bytes: int = 64 * 1024 * 1024
     # Cache su disco: se assente si deriva dalla cartella del DB SQLite, così
     # in produzione (DB su /data) finisce sul volume persistente.
     poster_cache_dir: Path | None = None
@@ -103,6 +120,24 @@ class Settings(BaseSettings):
     def poster_allowed_hosts_set(self) -> set[str]:
         """Host extra del proxy: CSV ripulito, minuscolo, senza voci vuote."""
         return {host.strip().lower() for host in self.poster_allowed_hosts.split(",") if host.strip()}
+
+    @property
+    def trusted_proxies_networks(self) -> tuple[ipaddress.IPv4Network | ipaddress.IPv6Network, ...]:
+        """Reti dei proxy fidati lette dal CSV; una voce non valida ferma l'avvio.
+
+        Meglio un errore all'avvio che un limiter che conta tutti gli utenti insieme
+        perche' una rete e' scritta male: l'errore nomina la voce colpevole.
+        """
+        networks: list[ipaddress.IPv4Network | ipaddress.IPv6Network] = []
+        for raw in self.trusted_proxies.split(","):
+            entry = raw.strip()
+            if not entry:
+                continue
+            try:
+                networks.append(ipaddress.ip_network(entry, strict=False))
+            except ValueError as exc:
+                raise ValueError(f"TRUSTED_PROXIES: voce non valida {entry!r}") from exc
+        return tuple(networks)
 
     @property
     def resolved_poster_cache_dir(self) -> Path:
