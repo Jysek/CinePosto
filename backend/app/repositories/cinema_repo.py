@@ -1,6 +1,6 @@
 """Data access layer: query su Cinema. SOLO query, niente logica business."""
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models.cinema import Cinema
@@ -14,6 +14,36 @@ def get_by_slug(db: Session, slug: str) -> Cinema | None:
 def list_all(db: Session) -> list[Cinema]:
     """Ritorna tutti i cinema, ordinati per nome."""
     return list(db.scalars(select(Cinema).order_by(Cinema.name)))
+
+
+def list_filtered(
+    db: Session,
+    *,
+    region: str | None = None,
+    province: str | None = None,
+    query: str | None = None,
+) -> list[Cinema]:
+    """Cinema filtrati per regione, provincia e ricerca su nome o città.
+
+    Confronti case-insensitive sui valori trimmatti: DB e parametro possono
+    arrivare con spazi e maiuscole diverse (es. "Perugia " / "perugia").
+    `query` cerca una sottostringa in nome O città. L'ordinamento e' stabile:
+    `name` da solo non basta, due sale possono chiamarsi allo stesso modo.
+    """
+    stmt = select(Cinema)
+    if region:
+        stmt = stmt.where(func.lower(func.trim(Cinema.region)) == region.strip().lower())
+    if province:
+        stmt = stmt.where(func.lower(func.trim(Cinema.province)) == province.strip().lower())
+    if query:
+        pattern = f"%{query.strip().lower()}%"
+        stmt = stmt.where(
+            or_(
+                func.lower(func.trim(Cinema.name)).like(pattern),
+                func.lower(func.trim(Cinema.city)).like(pattern),
+            )
+        )
+    return list(db.scalars(stmt.order_by(Cinema.name, Cinema.slug)))
 
 
 def count_all(db: Session) -> int:
