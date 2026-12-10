@@ -214,6 +214,11 @@ Il repo mantiene anche lo stack Docker con Caddy (`compose.prod.yaml`, `make pro
 `make prod-up`) per chi vuole una VM propria: stessi container, TLS gestito da Caddy e
 scraping con timer systemd. Non è il percorso di produzione attuale.
 
+Lo stack compose passa `TRUSTED_PROXIES` con default `172.16.0.0/12` (la rete bridge Docker):
+Caddy è l'unico peer fidato e il rate limit legge l'IP reale del client da `X-Forwarded-For`,
+invece di contare tutti gli utenti nello stesso secchio; su Fly `fly.toml` imposta
+`fdaa::/16` (rete 6PN).
+
 Le immagini arrivano da GHCR (`ghcr.io/jysek/cineposto-*:prod`, pubblicate da `publish.yml`).
 Su GitHub i package nascono **privati**: o si rendono pubblici da *Packages → Settings*, oppure
 sulla VM si esegue una volta `docker login ghcr.io -u Jysek` con un PAT che abbia `read:packages`.

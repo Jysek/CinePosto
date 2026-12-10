@@ -1,7 +1,9 @@
 # Guida allo sviluppo
 
-> Verificato su `1254f1f` (`2026-12-09`): registro a 30 coperte e conteggi allineati
-> (226 backend, 728 scraper, 71 test app).
+> Verificato su `22cc7ba` (`2026-12-10`): migrazioni nel lifespan, proxy fidati per il rate limit,
+> budget dedicato e cache con tetto per le locandine; conteggi allineati (243 backend, 728
+> scraper, 75 test app).
+> Precedente: `1254f1f` (`2026-12-09`): registro a 30 coperte e conteggi allineati.
 > Precedente: `8c2971b` (`2026-12-05`): canarino live e conteggi allineati (114 backend, 555
 > scraper, 32 test app).
 > Precedente: `a7878fc` (`2026-12-05`): conteggi allineati (114 backend, 471 scraper di
@@ -173,7 +175,7 @@ Swagger UI: `http://localhost:8000/docs`.
 ### Test
 
 ```bash
-python -m pytest tests/ -q       # 226 test
+python -m pytest tests/ -q       # 243 test
 python -m pytest tests/ -v       # verbose
 ```
 
@@ -201,6 +203,9 @@ Setup dei test:
 | `SEED_ARCHIVE_ENABLED` | `true` | Il seed archivia i residui non più nei JSON (`removed_at`), mai cancellati. `false` = solo upsert |
 | `SEED_ARCHIVE_MIN_RATIO` | `0.5` | Guardia anti-fonte-rotta: sotto questo ratio importati/già nel DB l'archiviazione per quel cinema si salta |
 | `ADMIN_TOKEN` | *(auto-generato)* | Se vuoto o `"change-me-before-deploy"`, il backend genera un token random e lo stampa una volta al boot |
+| `TRUSTED_PROXIES` | *(vuoto)* | CSV di IP/CIDR dei proxy nostri. Solo se il peer diretto è in elenco il rate limit legge `X-Forwarded-For` e usa l'ultimo hop non fidato come IP del client; vuoto = nessuno fidato, vale il peer diretto. In produzione: `172.16.0.0/12` dietro Caddy (rete bridge Docker) e `fdaa::/16` su Fly (rete 6PN) |
+| `POSTER_RATE_LIMIT_REQUESTS` | `60` | Budget del proxy locandine: richieste/minuto per IP nella stessa finestra del rate limit. Separato dalle 120 delle API, così una pagina con 20 poster non consuma il budget dei dati |
+| `POSTER_CACHE_MAX_BYTES` | `67108864` (64 MB) | Tetto della cache su disco delle locandine: prima di scrivere si cancellano i file più vecchi (mtime); un file singolo oltre il tetto non viene salvato |
 | `POSTER_ALLOWED_HOSTS` | *(vuoto)* | CSV di host extra ammessi dal proxy locandine, oltre a quelli dei `poster_url` nel DB. Opzionale; vuoto = solo host del DB |
 | `POSTER_CACHE_DIR` | *(derivata dal DB)* | Cartella della cache locandine. Opzionale; se assente è `poster_cache` accanto al file SQLite (`/data/poster_cache` in Docker, `backend/data/poster_cache` in dev) |
 
@@ -222,7 +227,7 @@ EXPO_PUBLIC_API_BASE="http://<IP-LAN>:8000/api/v1" npx expo start
 - **Web**: apri `http://localhost:8081` (o premi `w`).
 - **Telefono**: Expo Go → scansiona il QR (telefono e backend sulla stessa Wi-Fi).
 - **Build web statica**: `npx expo export --platform web` → `dist/`.
-- **Test dei componenti**: `npm test` (Jest + React Native Testing Library) - 71 test su
+- **Test dei componenti**: `npm test` (Jest + React Native Testing Library) - 75 test su
   griglia, ricerca, `CinemaBadge`, `CinemaFilterSheet` e HTML della mappa.
 - **Smoke E2E**: `npx expo export --platform web` e poi `npx playwright test` — 12 test
   sull'export web (project `mobile` 390×844 e `desktop` 1280×800). La prima volta serve

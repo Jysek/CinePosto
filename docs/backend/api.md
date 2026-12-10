@@ -1,6 +1,11 @@
 # CinePosto — Contratto API (v1)
 
-> Verificato su `feat/backend-nazionale` (`291882a`) il `2026-12-10`: filtri nazionali
+> Verificato su `feat/backend-nazionale` (`22cc7ba`) il `2026-12-10`: proxy fidati nel rate limit
+> (`TRUSTED_PROXIES`) con budget separato di 60/min per le locandine, cache del proxy normalizzata
+> e con tetto su disco. Filtri nazionali (`region`, `province`, `q`, `city`, `cinema_slug`),
+> paginazione con `X-Total-Count`, cache HTTP con ETag/304, rate limit con `429` e proxy locandine
+> con allowlist (§2, §4.1, §4.8, §4.11, §4.12). Misura del payload del palinsesto nazionale (§4.12).
+> Precedente `feat/backend-nazionale` (`291882a`) il `2026-12-10`: filtri nazionali
 > (`region`, `province`, `q`, `city`, `cinema_slug`), paginazione con `X-Total-Count`, cache HTTP
 > con ETag/304, rate limit con `429` e proxy locandine con allowlist (§2, §4.1, §4.8, §4.11,
 > §4.12). Misura del payload del palinsesto nazionale (§4.12).
@@ -65,8 +70,8 @@ Su Android, se il backend gira sul PC (non sull'emulatore), invece di `localhost
 | **Totale** | Header `X-Total-Count` sulle liste: quante righe soddisfano i filtri, **indipendente** da `limit`/`offset`. C'è anche quando la lista è vuota (`0`) |
 | **Cache HTTP** | ETag debole (hash del corpo) + `Cache-Control: public, max-age=60, stale-while-revalidate=300` sulle letture pubbliche JSON |
 | **Rivalidazione** | Se `If-None-Match` coincide con l'ETag, la risposta è `304` a corpo vuoto con ETag e Cache-Control |
-| **Rate limit** | 120 richieste al minuto per IP, in memoria. Oltre → `429` con header `Retry-After` (secondi interi). Esenti `/health` e `/api/v1/img/*` |
-| **Proxy locandine** | `GET /api/v1/img/poster`: `Cache-Control: public, max-age=2592000, immutable` (30 giorni), ETag e rate limit esenti (ha una cache propria su disco) |
+| **Rate limit** | API: 120 richieste al minuto per IP, in memoria; il proxy locandine ha un budget proprio di 60/min (§4.11). Oltre → `429` con header `Retry-After` (secondi interi). Esenti solo `/health` e i preflight `OPTIONS`. L'IP è il peer diretto, oppure l'ultimo hop non fidato di `X-Forwarded-For` quando il peer è elencato in `TRUSTED_PROXIES` (default vuoto = nessuno fidato) |
+| **Proxy locandine** | `GET /api/v1/img/poster`: `Cache-Control: public, max-age=2592000, immutable` (30 giorni), escluso dall'ETag; consuma il budget rate limit proprio di 60/min per IP |
 | **Cosa torna agli endpoint** | Solo film e spettacoli **in programmazione**: le righe fuori dai JSON dell'ultima importazione sono archiviate nel DB (`removed_at`) e non compaiono — nemmeno i loro spettacoli. `removed_at` **non è esposto**: la forma delle risposte non cambia |
 | **CORS** | Backend accetta origini configurate in `.env`; per dev locale già configurato per `localhost:*` ed Expo Go. Espone a JavaScript `X-Total-Count`, `ETag` e `Retry-After` (§6) |
 
@@ -690,11 +695,15 @@ Regole:
 - nessun redirect seguito: un `3xx` è trattato come poster mancante;
 - gli indirizzi risolti devono essere pubblici (privati, loopback, link-local, reserved,
   multicast e unspecified rifiutati);
-- timeout complessivo 5 s, tetto del corpo 5 MB, `Content-Type` deve essere un'immagine ammessa
-  (`image/jpeg`, `image/png`, `image/webp`, `image/gif`, `image/avif`, `image/svg+xml`);
-- cache su disco con nome `sha256(url).<ext>`: un hit non fa né DNS né rete. La cartella è
-  derivata dal DB (`/data/poster_cache` in produzione, `backend/data/poster_cache` in dev) o da
-  `POSTER_CACHE_DIR` se valorizzata.
+- timeout complessivo 5 s che include **anche la risoluzione DNS**; tetto del corpo 5 MB;
+  `Content-Type` deve essere un'immagine ammessa (`image/jpeg`, `image/png`, `image/webp`,
+  `image/gif`, `image/avif`, `image/svg+xml`);
+- cache su disco con nome `sha256(url senza #fragment).<ext>`: un hit non fa né DNS né rete e due
+  URL che differiscono solo per il fragment condividono il file. La cartella è derivata dal DB
+  (`/data/poster_cache` in produzione, `backend/data/poster_cache` in dev) o da `POSTER_CACHE_DIR`
+  se valorizzata;
+- tetto della cache `POSTER_CACHE_MAX_BYTES` (64 MB): prima di scrivere si cancellano i file più
+  vecchi per mtime; un singolo corpo oltre il tetto non viene salvato.
 
 **Errori**:
 - **`403`** se l'host non è in allowlist o l'URL non rispetta le regole (schema, credenziali,
@@ -702,11 +711,14 @@ Regole:
 - **`404` con corpo vuoto** se la locandina non è recuperabile: rete, status diverso da 200,
   `Content-Type` non ammesso, corpo oltre 5 MB, timeout. Mai un `500`: il client ha già il suo
   fallback.
+- **`429`** se lo stesso IP supera le 60 richieste al minuto del budget locandine: rispetta
+  `Retry-After` come per le API.
 
 **Header di successo**: `Cache-Control: public, max-age=2592000, immutable` (30 giorni: una
 locandina non cambia), `X-Content-Type-Options: nosniff` e una CSP che neutralizza contenuti
-attivi. Il proxy è **esente** da ETag e rate limit (`/api/v1/img/*`): ha una cache propria e una
-pagina con 20 poster non deve consumare 20 richieste del budget API.
+attivi. Il proxy è **escluso dall'ETag** (ha una cache propria) e consuma un budget dedicato di
+60 richieste/minuto per IP (`POSTER_RATE_LIMIT_REQUESTS`), separato dalle 120 delle API, così una
+pagina con 20 poster non esaurisce il budget dei dati.
 
 **Esempio reale** (host non in allowlist, nessuna richiesta di rete):
 ```bash

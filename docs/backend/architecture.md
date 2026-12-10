@@ -1,6 +1,11 @@
 # Backend — Architettura tecnica
 
-> Verificato su `feat/backend-nazionale` (`291882a`) il `2026-12-10`: filtri nazionali con
+> Verificato su `feat/backend-nazionale` (`22cc7ba`) il `2026-12-10`: migrazioni idempotenti e
+> creazione delle tabelle nel lifespan, rate limit con proxy fidati (`TRUSTED_PROXIES`) e budget
+> separato per le locandine, proxy locandine con cache normalizzata e tetto su disco. Filtri
+> nazionali con `X-Total-Count`, cache HTTP con ETag/`304`, modello con `province` e indici su
+> regione, città, provincia e `showings(date, cinema_slug)`.
+> Precedente `feat/backend-nazionale` (`291882a`) il `2026-12-10`: filtri nazionali con
 > `X-Total-Count`, cache HTTP con ETag/`304`, rate limit per IP con `429`, proxy locandine con
 > allowlist e cache su disco. Modello con `province` e indici su regione, città, provincia e
 > `showings(date, cinema_slug)`; migrazioni idempotenti `migrate_cinema_province.py` e
@@ -167,16 +172,23 @@ seeded_at     datetime default now  -- aggiornato a ogni seed: quando il seed ha
 ### Migrazioni idempotenti (`app/maintenance/`)
 
 Il DB contiene storico e non si ricrea dal seed, quindi niente Alembic: le modifiche di schema
-sono script idempotenti eseguiti dal seed **prima** di importare i JSON.
+sono script idempotenti. Girano in due momenti:
+
+- **a ogni avvio**, nel lifespan (`app/main.py`) e **prima** di `Base.metadata.create_all`: un DB
+  di produzione già esistente è aggiornato prima della prima richiesta, senza aspettare il seed
+  delle 09:00;
+- **a ogni seed**, in `seed_from_json.main` prima di importare i JSON.
+
+Lo stesso script produce lo stesso risultato in entrambi i casi, quindi rilanciarlo non ha effetti.
 
 | Migrazione | Cosa fa | Idempotenza |
 |---|---|---|
 | `migrate_cinema_province.py` | aggiunge `cinemas.province VARCHAR` se manca (`ALTER TABLE`), nullable | legge `PRAGMA table_info(cinemas)`; se la colonna c'è non tocca nulla; se la tabella non esiste la salta (la crea `Base.metadata.create_all`) |
 | `migrate_indexes.py` | crea `ix_cinemas_region`, `ix_cinemas_city`, `ix_cinemas_province` e `ix_showings_date_cinema` | `CREATE INDEX IF NOT EXISTS`, con controllo `PRAGMA index_list`; la seconda esecuzione ritorna una lista vuota |
 
-Entrambe girano anche da sole (`python -m app.maintenance.<nome>`) e sono chiamate da
-`seed_from_json.main` insieme alle migrazioni di `removed_at`, `maps_place_url` e
-`display_title`.
+Il lifespan esegue queste due, che servono al modello letto a ogni richiesta; il seed aggiunge
+anche `migrate_removed_at.py`, `migrate_maps_place_url.py` e `migrate_display_title.py`. Tutte
+girano anche da sole (`python -m app.maintenance.<nome>`).
 
 ---
 
@@ -221,17 +233,23 @@ ETag (http_cache_middleware) → GZip → rate limit → CORS
   lista separata da virgole o `*`), risponde `304` con ETag e Cache-Control e senza
   `Content-Length`. L'hash è calcolato sul JSON **non compresso**, perché l'ETag sta dentro GZip.
 - **GZip**: compressione sopra i 1024 byte. Non altera l'ETag: l'hash è del corpo originale.
-- **Rate limit** (`app/middleware/ratelimit.py`): finestra scorrevole in memoria per IP, chiave
-  `request.client.host` (nessun `X-Forwarded-For` di default: è spoofabile dal client, si abilita
-  solo dietro un proxy nostro che sovrascrive l'header). Esenti `/health`, `/api/v1/img/*` e i
-  preflight `OPTIONS`. Oltre il limite risponde `429` JSON con `Retry-After` in secondi interi
-  (`>= 1`); il limiter si azzera al riavvio e vive per processo (accettato dal brief B8).
+- **Rate limit** (`app/middleware/ratelimit.py`): finestra scorrevole in memoria, per processo, con
+  **due budget separati**. La chiave è l'IP del client: il peer diretto (`request.client.host`)
+  finché non è un proxy nostro; con `TRUSTED_PROXIES` (CSV di IP/CIDR, **default vuoto = nessuno
+  fidato**) se il peer è in elenco si legge `X-Forwarded-For` e si prende da destra il primo hop
+  **non** fidato, altrimenti resta il peer. Con peer non fidato l'header è spoofabile e viene
+  ignorato. Budget API `120`/minuto (`rate_limit_requests`); proxy locandine `60`/minuto per IP
+  (`poster_rate_limit_requests`), separato perché una pagina con 20 poster non consuma il budget
+  dei dati. Esenti solo `/health` e i preflight `OPTIONS`. Oltre il limite risponde `429` JSON con
+  `Retry-After` in secondi interi (`>= 1`); il limiter si azzera al riavvio e vive per processo
+  (accettato dal brief B8).
 - **CORS**: il più esterno, così gli header CORS arrivano anche su `304` e `429`. Espone a
   JavaScript `ETag`, `Retry-After` e `X-Total-Count`.
 
 Configurazione (`app/config.py`, `Settings`): `http_cache_max_age_seconds=60`,
 `http_cache_stale_while_revalidate_seconds=300`, `rate_limit_requests=120`,
-`rate_limit_window_seconds=60`. Le costanti di pagina sono di modulo, non `Settings`, perché
+`rate_limit_window_seconds=60`, `trusted_proxies=""` (CSV di IP/CIDR),
+`poster_rate_limit_requests=60`. Le costanti di pagina sono di modulo, non `Settings`, perché
 fanno da default nei `Query()` valutati all'import: `CINEMAS_DEFAULT_LIMIT=200`,
 `CINEMAS_MAX_LIMIT=500`, `SHOWINGS_DEFAULT_LIMIT=500`, `SHOWINGS_MAX_LIMIT=1000`.
 
@@ -252,22 +270,28 @@ sono nel service.
   il connect sono due passi distinti; servirebbe un transport con IP fissato.
 - **Redirect**: mai seguiti (`follow_redirects=False`); un `3xx` è un poster mancante, così una
   risposta malevola non porta il backend su un host fuori allowlist.
-- **Timeout e dimensione**: `asyncio.timeout` avvolge richiesta e stream, tetto complessivo
-  `poster_timeout_seconds=5`; lettura in streaming con tetto `poster_max_bytes=5 MB`, oltre il
-  quale la richiesta fallisce e nulla viene salvato.
+- **Timeout e dimensione**: `asyncio.timeout` avvolge **risoluzione DNS**, richiesta e stream; il
+  tetto è sul totale (`poster_timeout_seconds=5`), non sulla singola operazione, quindi un resolver
+  lento diventa un poster mancante e non occupa un thread condiviso oltre il tetto. Lettura in
+  streaming con tetto `poster_max_bytes=5 MB`, oltre il quale la richiesta fallisce e nulla viene
+  salvato.
 - **Media type**: solo `image/jpeg`, `image/png`, `image/webp`, `image/gif`, `image/avif`,
   `image/svg+xml`; l'estensione del file di cache è accoppiata al tipo.
-- **Cache su disco**: nome `sha256(url).<ext>`, scrittura atomica (file temporaneo +
+- **Cache su disco**: nome `sha256(url senza #fragment).<ext>`, così due URL che differiscono solo
+  per il fragment condividono un file mentre `?v=` distingue; scrittura atomica (file temporaneo +
   `os.replace`). Un hit viene letto **prima** di DNS e HTTP: un poster già scaricato non esce in
   rete. La cartella è `poster_cache_dir` se valorizzata, altrimenti derivata dal DB SQLite:
   `/data/poster_cache` in produzione (`sqlite:////data/cineposto.db`) e `backend/data/poster_cache`
-  in dev (`sqlite:///./cineposto.db`).
+  in dev (`sqlite:///./cineposto.db`). Il tetto è `poster_cache_max_bytes=64 MB`: prima di scrivere
+  si cancellano i file più vecchi per mtime finché il nuovo corpo ci sta; un singolo corpo oltre il
+  tetto non viene salvato (warning nei log).
 - **Errori**: `PosterHostNotAllowed` → `403` con `detail`; `PosterNotFound` → `404` con corpo
   vuoto, mai `500` (l'app ha già il fallback). Successo → `Cache-Control: public,
   max-age=2592000, immutable`, `X-Content-Type-Options: nosniff`, CSP `default-src 'none';
   sandbox`.
-- **Esente da ETag e rate limit**: `/api/v1/img/*` ha una cache propria e una pagina con 20 poster
-  non deve consumare 20 richieste del budget API.
+- **Budget proprio**: `/api/v1/img/*` è escluso dall'ETag (ha una cache propria), ma consuma
+  `poster_rate_limit_requests=60` richieste/minuto per IP, separate dalle 120 delle API, così una
+  pagina con 20 poster non esaurisce il budget dei dati.
 
 ---
 
@@ -370,7 +394,7 @@ perché sono film che l'app mostra due volte.
 | Framework | FastAPI | Async, Pydantic integrato, Swagger auto |
 | ORM | SQLAlchemy 2.0 sync | Sufficiente per la scala, più semplice di async |
 | DB dev + prod | **SQLite** (D4) | Bassa concorrenza, lettura-pesante, zero ops |
-| Migrations | **nessun tool (niente Alembic)** | Le tabelle nascono con `Base.metadata.create_all` nel lifespan; le colonne e gli indici nuovi arrivano con migrazioni idempotenti (`app/maintenance/migrate_removed_at.py`, `migrate_maps_place_url.py`, `migrate_cinema_province.py`, `migrate_display_title.py`, `migrate_indexes.py`) eseguite dal seed, perché il DB contiene storico e non si ricrea dal seed. In questo ciclo `migrate_cinema_province.py` aggiunge `cinemas.province` (nullable) e `migrate_indexes.py` crea gli indici dei filtri (`ix_cinemas_region`, `ix_cinemas_city`, `ix_cinemas_province`, `ix_showings_date_cinema`). Alembic va introdotto solo quando il DB non sarà più ricreabile (regola di `AGENTS.md`) |
+| Migrations | **nessun tool (niente Alembic)** | Le tabelle nascono con `Base.metadata.create_all` nel lifespan; le colonne e gli indici nuovi arrivano con migrazioni idempotenti (`app/maintenance/migrate_removed_at.py`, `migrate_maps_place_url.py`, `migrate_cinema_province.py`, `migrate_display_title.py`, `migrate_indexes.py`) eseguite a ogni avvio (le due che servono al modello) e dal seed, perché il DB contiene storico e non si ricrea dal seed. In questo ciclo `migrate_cinema_province.py` aggiunge `cinemas.province` (nullable) e `migrate_indexes.py` crea gli indici dei filtri (`ix_cinemas_region`, `ix_cinemas_city`, `ix_cinemas_province`, `ix_showings_date_cinema`). Alembic va introdotto solo quando il DB non sarà più ricreabile (regola di `AGENTS.md`) |
 | Arricchimento dati | **Wikidata via scraper** (D1) | Già fatto a monte, gratis, niente API key |
 | Scheduling | **Esterno** (systemd timer + `--once`) (D2/L3) | Backend resta stateless rispetto allo scraping |
 | Identità Cinema | **PK slug stringa** (D3) | Allineato JSON, URL parlanti |
