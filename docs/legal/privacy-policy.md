@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-> Copia d'archivio del testo pubblicato nell'app (fonte: app/src/constants/legal.js). Versione (PRIVACY_VERSION): 1.1 - in vigore dal 10 dicembre 2026.
+> Copia d'archivio del testo pubblicato nell'app (fonte: app/src/constants/legal.js). Versione (PRIVACY_VERSION): 1.2 - in vigore dal 10 dicembre 2026.
 
 ## Titolare del trattamento e contatti
 
@@ -70,6 +70,8 @@ CinePosto non profila gli utenti, non costruisce profili commerciali e non prend
 
 Non ci sono tracker pubblicitari, non ci sono inserzioni e nessun dato viene venduto o scambiato con intermediari.
 
+Oggi CinePosto non attiva alcuna misura di analisi, non carica script di tracciamento e non usa cookie. Se in futuro venisse attivata, sarebbe una misura aggregata e senza cookie, senza identificatori personali e senza profilazione; il fornitore sarebbe indicato in questa informativa prima dell'attivazione.
+
 ## Minori
 
 Il servizio non è rivolto a minori di 14 anni e non raccoglie consapevolmente dati che li riguardino.
@@ -78,7 +80,7 @@ Se un genitore o un tutore ritiene che un minore abbia comunque trasmesso dati p
 
 ## Versione ed entrata in vigore
 
-Questa informativa è in vigore dal 10 dicembre 2026 ed è la versione 1.1.
+Questa informativa è in vigore dal 10 dicembre 2026 ed è la versione 1.2.
 
 Se il testo cambia in modo sostanziale, la versione e la data vengono aggiornate e la nuova versione diventa visibile nella schermata legale dell'app, con l'indicazione della data di entrata in vigore. Continuando a usare il servizio dopo l'aggiornamento prendi visione della nuova versione.
 

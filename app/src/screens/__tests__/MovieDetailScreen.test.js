@@ -1,7 +1,10 @@
 // Dettaglio film con il contesto città (decisione D3): la città scelta si
 // legge sempre sotto «Orari per data», anche su una data senza spettacoli,
 // e le sale fuori città non compaiono tra gli orari.
+// Da privacy 1.2 gli eventi di misura (film_open, share, buy_click) usano il
+// modulo analytics vero: qui si installa un sink finto per verificarli.
 import React from 'react';
+import { Linking } from 'react-native';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import MovieDetailScreen from '../MovieDetailScreen';
 import { getFilmById } from '../../api/api';
@@ -14,6 +17,13 @@ jest.mock('../../api/api', () => ({
 jest.mock('../../context/CityContext', () => ({
   useCity: () => ({ scope: { city: 'Perugia', region: 'Umbria' } }),
 }));
+
+// La condivisione aprirebbe il foglio di sistema: qui interessa solo l'evento.
+jest.mock('../../utils/share', () => ({
+  shareFilm: jest.fn().mockResolvedValue({ shared: true, copied: false }),
+}));
+
+const BUY_URL = 'https://postmodernissimo.example/biglietti';
 
 const FILM = {
   id: 42,
@@ -28,6 +38,7 @@ const FILM = {
         region: 'Umbria',
       },
       times: ['20:30'],
+      buy_url: BUY_URL,
     },
     {
       date: getToday(),
@@ -41,6 +52,20 @@ const FILM = {
     },
   ],
 };
+
+const sink = { track: jest.fn() };
+
+beforeEach(() => {
+  sink.track.mockClear();
+  globalThis.cinepostoAnalytics = sink;
+  // Il click di acquisto esce dall'app: nei test l'URL non si apre davvero.
+  jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+});
+
+afterEach(() => {
+  delete globalThis.cinepostoAnalytics;
+  jest.restoreAllMocks();
+});
 
 describe('MovieDetailScreen', () => {
   test('mostra la città del contesto e nasconde le sale fuori città', async () => {
@@ -66,5 +91,70 @@ describe('MovieDetailScreen', () => {
     expect(
       screen.getByText('Nessuna sala a Perugia per questo film, in questa data.')
     ).toBeVisible();
+  });
+
+  test('misura l apertura del film una sola volta per id', async () => {
+    getFilmById.mockResolvedValue(FILM);
+
+    await render(
+      <MovieDetailScreen
+        route={{ params: { id: 42 } }}
+        navigation={{ goBack: jest.fn() }}
+      />
+    );
+
+    await waitFor(() => expect(screen.getByTestId('movie-scope-label')).toBeTruthy());
+
+    const aperture = sink.track.mock.calls.filter(([name]) => name === 'film_open');
+    expect(aperture).toEqual([['film_open', { filmId: 42 }]]);
+  });
+
+  test('misura la condivisione prima di aprire il foglio di sistema', async () => {
+    getFilmById.mockResolvedValue(FILM);
+
+    await render(
+      <MovieDetailScreen
+        route={{ params: { id: 42 } }}
+        navigation={{ goBack: jest.fn() }}
+      />
+    );
+
+    await waitFor(() => expect(screen.getByTestId('share-film')).toBeTruthy());
+    await fireEvent.press(screen.getByTestId('share-film'));
+
+    expect(sink.track).toHaveBeenCalledWith('share', { filmId: 42 });
+  });
+
+  test("misura il click di acquisto e apre l'URL della sala", async () => {
+    getFilmById.mockResolvedValue(FILM);
+
+    await render(
+      <MovieDetailScreen
+        route={{ params: { id: 42 } }}
+        navigation={{ goBack: jest.fn() }}
+      />
+    );
+
+    await waitFor(() =>
+      expect(screen.getByTestId('buy-time-postmodernissimo-20:30')).toBeTruthy()
+    );
+
+    await fireEvent.press(screen.getByTestId('buy-time-postmodernissimo-20:30'));
+
+    expect(sink.track).toHaveBeenCalledWith('buy_click', {
+      filmId: 42,
+      cinemaSlug: 'postmodernissimo',
+    });
+    expect(Linking.openURL).toHaveBeenCalledWith(BUY_URL);
+
+    // Anche «Vai al sito →» passa dalla stessa funzione di acquisto.
+    sink.track.mockClear();
+    await fireEvent.press(screen.getByTestId('buy-cinema-postmodernissimo'));
+
+    expect(sink.track).toHaveBeenCalledWith('buy_click', {
+      filmId: 42,
+      cinemaSlug: 'postmodernissimo',
+    });
+    expect(Linking.openURL).toHaveBeenCalledTimes(2);
   });
 });

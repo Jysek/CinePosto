@@ -5,14 +5,16 @@
 // aggiornano entrambi nello stesso commit, altrimenti le due copie divergono.
 //
 // I testi citano solo servizi che esistono oggi nell'architettura (hosting,
-// repository, mappe) e nessuna funzione che il servizio non ha: niente analisi,
-// niente pubblicità, niente account.
+// repository, mappe). L'analisi è implementata ma spenta: nessun fornitore
+// scelto, nessuno script caricato, nessun cookie. Si attiverà solo quando il
+// backend inietterà un `ANALYTICS_SRC` valorizzato, e il fornitore sarà
+// indicato qui prima dell'attivazione.
 // EMAIL_CONTATTO è l'indirizzo pubblico fornito dall'utente, una casella dedicata
 // al progetto; va usato sempre tramite interpolazione, mai riscritto a mano nelle
 // stringhe, così i testi e la copia d'archivio restano allineati.
 
 // Versione delle sezioni: si incrementa quando cambia il testo.
-export const PRIVACY_VERSION = '1.1';
+export const PRIVACY_VERSION = '1.2';
 export const TERMS_VERSION = '1.0';
 
 // Data di entrata in vigore, in formato ISO per ordinarla e mostrarla.
@@ -100,6 +102,7 @@ export const PRIVACY_SECTIONS = [
     paragraphs: [
       `CinePosto non profila gli utenti, non costruisce profili commerciali e non prende decisioni automatizzate che producano effetti giuridici o incidano in modo significativo sulla persona.`,
       `Non ci sono tracker pubblicitari, non ci sono inserzioni e nessun dato viene venduto o scambiato con intermediari.`,
+      `Oggi CinePosto non attiva alcuna misura di analisi, non carica script di tracciamento e non usa cookie. Se in futuro venisse attivata, sarebbe una misura aggregata e senza cookie, senza identificatori personali e senza profilazione; il fornitore sarebbe indicato in questa informativa prima dell'attivazione.`,
     ],
   },
   {

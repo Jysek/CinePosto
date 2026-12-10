@@ -11,9 +11,9 @@ qui il documento corrispondente, altrimenti le due versioni divergono.
 
 | File | Contenuto | Versione dichiarata |
 |---|---|---|
-| [`privacy-policy.md`](privacy-policy.md) | Informativa sulla privacy, 10 sezioni | 1.1 |
+| [`privacy-policy.md`](privacy-policy.md) | Informativa sulla privacy, 10 sezioni | 1.2 |
 | [`termini.md`](termini.md) | Termini d'uso, 6 sezioni | 1.0 |
-| [`note-legali.md`](note-legali.md) | Note legali, 4 sezioni | 1.1 |
+| [`note-legali.md`](note-legali.md) | Note legali, 4 sezioni | 1.2 |
 
 Tutti i documenti sono in vigore dal 10 dicembre 2026. Il contatto pubblico è
 `cineposto@protonmail.com`: se cambia, si aggiorna sia in `legal.js` sia qui, nello stesso commit.

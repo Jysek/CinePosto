@@ -25,6 +25,7 @@ import { useCity } from '../context/CityContext';
 import { hasScope, scopeLabel } from '../utils/cities';
 import { shareFilm } from '../utils/share';
 import { buildIcs, downloadIcsWeb, icsFileName, shareIcsFile } from '../utils/ics';
+import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
 
 const HEADER_HEIGHT = 300;
 
@@ -137,6 +138,13 @@ export default function MovieDetailScreen({ route, navigation }) {
 
   const dates = useMemo(() => getNext7Days(), []);
 
+  // Apertura del film misurata una volta per id. Senza sink (analisi spenta)
+  // l'evento resta sul dispositivo e non esce da nessuna parte.
+  useEffect(() => {
+    if (!film?.id) return;
+    trackEvent(ANALYTICS_EVENTS.FILM_OPEN, { filmId: film.id });
+  }, [film?.id]);
+
   if (loading) {
     return (
       <View style={styles.centered}>
@@ -166,7 +174,16 @@ export default function MovieDetailScreen({ route, navigation }) {
   const posterUrl = film.poster_url || null;
   const genres = film.genres?.split(',').map((g) => g.trim()).join(' · ') || '';
 
+  // Acquisto: il click si misura prima di uscire dall'app. Senza URL non c'è
+  // nessun click da misurare e non si apre nulla.
+  const openBuyUrl = (url, cinemaSlug) => {
+    if (!url) return;
+    trackEvent(ANALYTICS_EVENTS.BUY_CLICK, { filmId: film.id, cinemaSlug });
+    Linking.openURL(url);
+  };
+
   const handleShare = async () => {
+    trackEvent(ANALYTICS_EVENTS.SHARE, { filmId: film.id });
     try {
       const result = await shareFilm(film);
       setShareFeedback(result.copied ? 'Link copiato negli appunti.' : null);
@@ -399,8 +416,9 @@ export default function MovieDetailScreen({ route, navigation }) {
                     {group.entries.map((entry, eIdx) => (
                       <TouchableOpacity
                         key={eIdx}
+                        testID={`buy-time-${group.slug}-${entry.time}`}
                         style={styles.timeChip}
-                        onPress={() => entry.buy_url && Linking.openURL(entry.buy_url)}
+                        onPress={() => openBuyUrl(entry.buy_url, group.slug)}
                         activeOpacity={0.7}
                       >
                         <Text style={styles.timeText}>{entry.time}</Text>
@@ -416,7 +434,10 @@ export default function MovieDetailScreen({ route, navigation }) {
                     ))}
                   </View>
                   {group.buy_url && (
-                    <TouchableOpacity onPress={() => Linking.openURL(group.buy_url)}>
+                    <TouchableOpacity
+                      testID={`buy-cinema-${group.slug}`}
+                      onPress={() => openBuyUrl(group.buy_url, group.slug)}
+                    >
                       <Text style={styles.linkText}>Vai al sito →</Text>
                     </TouchableOpacity>
                   )}

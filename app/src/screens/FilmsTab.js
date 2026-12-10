@@ -28,6 +28,7 @@ import { getToday } from '../utils/dates';
 import { cinemasInScope, hasScope, scopeFilters, scopeLabel } from '../utils/cities';
 import { useCity } from '../context/CityContext';
 import { getDatasetInfo, getShowings } from '../api/api';
+import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
 
 // Raggruppa gli spettacoli di una data in una card per film.
 // Ogni showing (ShowingDetail) porta con sé film e cinema annidati: così ogni
@@ -219,6 +220,7 @@ export default function FilmsTab({ navigation, route }) {
       onSelect={(next) => {
         if (next.city) chooseCity(next.city, next.region);
         else chooseRegion(next.region);
+        trackEvent(ANALYTICS_EVENTS.CITY_CHANGE, { city: next.city, region: next.region });
       }}
       onLocate={locate}
       onRetry={refreshCatalog}

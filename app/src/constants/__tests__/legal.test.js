@@ -135,6 +135,19 @@ test('la privacy dichiara posizione, memoria locale e città inviata all API', (
   }
 });
 
+// Privacy 1.2 (2026-12-10): l'analisi è implementata nel codice ma resta spenta
+// finché il backend non inietta un fornitore. Il test fissa che la policy dica
+// la verità in entrambe le copie: nessuna misura attiva, nessun cookie oggi.
+test("la privacy dichiara che oggi non c'e' alcuna misura di analisi", () => {
+  const testi = [testoUnito(PRIVACY_SECTIONS), leggiDocumento('privacy-policy.md')];
+
+  for (const testo of testi) {
+    expect(testo).toContain('non attiva alcuna misura di analisi');
+    expect(testo).toContain('cookie');
+    expect(testo).toContain('senza identificatori personali');
+  }
+});
+
 // Regressione del referto 2026-12-08: la retention dichiarata deve essere
 // quella reale del fornitore (Fly.io, 7 giorni), non un meccanismo nostro.
 test('la retention dei log è quella del fornitore, non 30 giorni', () => {
