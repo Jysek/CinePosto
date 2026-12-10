@@ -32,6 +32,9 @@ const ATTESA_MAPPA = 15000;
 
 // Errori JS non gestiti raccolti pagina per pagina nel beforeEach.
 let errori = [];
+// URL delle richieste all'API di questa pagina: servono a dimostrare che
+// nessuna coordinata esce dal dispositivo.
+let richiesteApi = [];
 
 // Restituisce il corpo fixture corrispondente al path dell'API richiesto.
 function corpoFixture(pathname) {
@@ -43,12 +46,14 @@ function corpoFixture(pathname) {
 
 test.beforeEach(async ({ page }) => {
   errori = [];
+  richiesteApi = [];
   page.on('pageerror', (err) => errori.push(err.message));
 
   // La chiamata e' cross-origin (:3100 -> :8000): anche se `route.fulfill`
   // scavalca la rete, gli header CORS la rendono identica a una risposta vera.
   await page.route('**/api/v1/**', async (route) => {
     const { pathname } = new URL(route.request().url());
+    richiesteApi.push(route.request().url());
     const body = corpoFixture(pathname);
     if (body === null) {
       await route.fulfill({ status: 404, body: 'endpoint non previsto dallo smoke' });
@@ -72,6 +77,28 @@ async function attendiHome(page) {
   await expect(page.locator('[data-testid^="movie-card-"]').first()).toBeVisible({
     timeout: ATTESA_RENDER,
   });
+}
+
+// Primo avvio: nessuna citta' salvata, quindi la home invita a sceglierla.
+// I test che vogliono la griglia scelgono Perugia come farebbe l'utente.
+async function scegliCitta(page, citta = 'Perugia') {
+  const invito = page.getByTestId('home-city-invite-button');
+  if ((await invito.count()) > 0) {
+    await invito.click();
+  } else {
+    await page.getByTestId('home-city-chip').click();
+  }
+  await page.getByTestId('city-picker-search').fill(citta);
+  await page
+    .locator('[data-testid="city-picker-row"]')
+    .filter({ hasText: citta })
+    .first()
+    .click();
+}
+
+async function apriHome(page, citta = 'Perugia') {
+  await scegliCitta(page, citta);
+  await attendiHome(page);
 }
 
 // Ricava il numero di colonne dal rapporto tra larghezza card e larghezza del
@@ -106,6 +133,48 @@ async function posizioniCard(page) {
     );
 }
 
+test('Primo avvio: la home invita a scegliere la citta', async ({ page }) => {
+  // Nessuna citta' salvata: nessuna griglia e nessun elenco nazionale
+  // silenzioso, solo l'invito esplicito con la via d'uscita.
+  await expect(page.getByTestId('home-city-invite')).toBeVisible({ timeout: ATTESA_RENDER });
+  await expect(page.getByTestId('home-city-chip')).toHaveText(/Scegli la città/);
+  await expect(page.locator('[data-testid^="movie-card-"]')).toHaveCount(0);
+  // Non e' stata chiesta la programmazione senza un contesto.
+  expect(richiesteApi.some((url) => url.includes('/showings'))).toBe(false);
+
+  expect(errori).toEqual([]);
+});
+
+test('La citta scelta resta al riavvio', async ({ page }) => {
+  await apriHome(page);
+  await expect(page.getByTestId('home-city-chip')).toHaveText(/Perugia/);
+
+  await page.reload();
+  await attendiHome(page);
+
+  await expect(page.getByTestId('home-city-invite')).toHaveCount(0);
+  await expect(page.getByTestId('home-city-chip')).toHaveText(/Perugia/);
+  expect(errori).toEqual([]);
+});
+
+test('Nessuna coordinata esce dal dispositivo', async ({ page }) => {
+  await apriHome(page);
+
+  // Controllo positivo: la richiesta e' partita e porta il nome della citta',
+  // cioe' l'unico dato di contesto che il backend riceve.
+  expect(
+    richiesteApi.some((url) => url.includes('/showings') && url.includes('city=Perugia'))
+  ).toBe(true);
+
+  richiesteApi.forEach((url) => {
+    expect(url).not.toMatch(/latitude|longitude|coords/i);
+    expect(url).not.toMatch(/[?&](lat|lon)=/);
+    // Decimali lunghi = coordinate: le date usano trattini, non punti.
+    expect(url).not.toMatch(/\d{2}\.\d{4,}/);
+  });
+  expect(errori).toEqual([]);
+});
+
 test('Home: la prima riga di griglia sta sopra la tab bar', async ({ page }, testInfo) => {
   // La piega ha senso solo sul viewport telefono.
   test.skip(
@@ -113,7 +182,7 @@ test('Home: la prima riga di griglia sta sopra la tab bar', async ({ page }, tes
     'Controllo della piega limitato al project mobile (390x844)'
   );
 
-  await attendiHome(page);
+  await apriHome(page);
   const card = await posizioniCard(page);
   expect(card.length).toBeGreaterThan(0);
 
@@ -129,19 +198,21 @@ test('Home: la prima riga di griglia sta sopra la tab bar', async ({ page }, tes
 });
 
 test('Colonne della griglia: 3 su mobile e 6 su desktop', async ({ page }, testInfo) => {
-  await attendiHome(page);
+  await apriHome(page);
   const attese = testInfo.project.name === 'desktop' ? 6 : 3;
   expect(await contaColonne(page)).toBe(attese);
 
   expect(errori).toEqual([]);
 });
 
-test('Filtro: 27 righe scorrevoli fino all ultima sala, ricerca Terni', async ({ page }) => {
-  await attendiHome(page);
+test('Filtro: solo le sale della citta scelta, ricerca senza accenti', async ({ page }) => {
+  await apriHome(page);
 
   await page.getByLabel('Filtra per cinema').click();
   const righe = page.locator('[data-testid="cinema-filter-row"]');
-  await expect(righe).toHaveCount(27);
+  // La riga fissa "Tutti i cinema" piu' le 5 sale di Perugia: il filtro non
+  // propone sale fuori dal contesto scelto.
+  await expect(righe).toHaveCount(6);
 
   // L'ultima sala deve essere raggiungibile scorrendo la lista del pannello,
   // non solo presente nel DOM.
@@ -149,48 +220,48 @@ test('Filtro: 27 righe scorrevoli fino all ultima sala, ricerca Terni', async ({
   await ultima.scrollIntoViewIfNeeded();
   await expect(ultima).toBeVisible();
 
-  // La ricerca filtra per nome e per citta': "Terni" lascia la riga fissa
-  // "Tutti i cinema" piu' le due sale con citta' Terni.
-  await page.getByTestId('cinema-filter-search').fill('Terni');
-  await expect(righe).toHaveCount(3);
-  await expect(page.getByText('The Space Cinema Terni', { exact: true })).toBeVisible();
+  // La ricerca filtra per nome e per citta': "postmodern" lascia la riga
+  // fissa piu' la sola sala che lo contiene.
+  await page.getByTestId('cinema-filter-search').fill('postmodern');
+  await expect(righe).toHaveCount(2);
+  await expect(page.getByText('PostModernissimo', { exact: true })).toBeVisible();
   await expect(page.getByText('UCI Cinemas Perugia', { exact: true })).toHaveCount(0);
 
   expect(errori).toEqual([]);
 });
 
 test('Selezione chiude il pannello e mostra la chip in Home', async ({ page }) => {
-  await attendiHome(page);
+  await apriHome(page);
 
   await page.getByLabel('Filtra per cinema').click();
   const righe = page.locator('[data-testid="cinema-filter-row"]');
-  await expect(righe).toHaveCount(27);
+  await expect(righe).toHaveCount(6);
 
-  // Filtra su Terni e seleziona la sala.
-  await page.getByTestId('cinema-filter-search').fill('Terni');
-  await expect(righe).toHaveCount(3);
+  // Filtra su PostModernissimo e seleziona la sala.
+  await page.getByTestId('cinema-filter-search').fill('postmodern');
+  await expect(righe).toHaveCount(2);
   await page
     .locator('[data-testid="cinema-filter-row"]')
-    .filter({ hasText: 'The Space Cinema Terni' })
+    .filter({ hasText: 'PostModernissimo' })
     .click();
 
   // Il pannello sparisce: nessuna riga filtro nel DOM.
   await expect(righe).toHaveCount(0);
   // La Home mostra il nome della sala selezionata (chip e titolo griglia).
-  await expect(page.getByText('The Space Cinema Terni', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('PostModernissimo', { exact: true }).first()).toBeVisible();
 
   // Riaprendo il filtro la ricerca NON si azzera: lo stato `query` vive nel
-  // componente sempre montato (CinemaFilterSheet), quindi restano le 3 righe
+  // componente sempre montato (CinemaFilterSheet), quindi restano le 2 righe
   // filtrate. Il comportamento reale e' questo; il test lo documenta invece
   // di forzare un reset che l'app non fa.
   await page.getByLabel('Filtra per cinema').click();
-  await expect(righe).toHaveCount(3);
+  await expect(righe).toHaveCount(2);
 
   expect(errori).toEqual([]);
 });
 
 test('Localita: 26 righe con badge e nome della sala', async ({ page }) => {
-  await attendiHome(page);
+  await apriHome(page);
 
   await page.getByText('Località', { exact: true }).click();
   const righe = page.locator('[data-testid^="cinema-row-"]');
@@ -217,7 +288,7 @@ test('Mappa: marker da 36 px se MapLibre e partito', async ({ page }, testInfo) 
   // muore per timeout invece di annotare "MapLibre non partito".
   test.setTimeout(ATTESA_RENDER + ATTESA_MAPPA + 10000);
 
-  await attendiHome(page);
+  await apriHome(page);
 
   await page.getByText('Località', { exact: true }).click();
   await expect(page.locator('[data-testid^="cinema-row-"]').first()).toBeVisible();
@@ -281,7 +352,7 @@ test('Footer legale: dalla home si raggiungono privacy, termini e note e si torn
   // (30 s) non basta su una macchina lenta, lo si allarga in modo esplicito.
   test.setTimeout(ATTESA_RENDER * 2);
 
-  await attendiHome(page);
+  await apriHome(page);
 
   // Le tre pagine nell'ordine del footer: link, titolo atteso e sezione che
   // dimostra che il documento e' stato davvero renderizzato.

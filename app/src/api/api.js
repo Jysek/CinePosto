@@ -32,11 +32,10 @@ export const getFilmById = async (id) => {
 };
 
 // Cinema
-export const getCinemas = async () => {
-  const res = await fetch(`${API_BASE}/cinema`);
-  if (!res.ok) throw new Error('Errore nel caricamento cinema');
-  return res.json();
-};
+// Il backend pagina (default 200): con 400 sale una sola pagina perderebbe
+// cinema in silenzio, quindi si usa lo stesso helper di getShowings.
+export const getCinemas = async (filters = {}) =>
+  fetchAllPages('/cinema', filters, 'Errore nel caricamento cinema');
 
 export const getCinemaBySlug = async (slug) => {
   const res = await fetch(`${API_BASE}/cinema/${slug}`);
