@@ -58,6 +58,9 @@ export function CityProvider({ children }) {
   // Copia sempre aggiornata del catalogo: `locate` è una callback stabile e
   // non deve dipendere dall'array (altrimenti cambierebbe a ogni fetch).
   const catalogRef = useRef([]);
+  // Ogni scelta manuale incrementa il contatore: `locate` lo confronta per
+  // non sovrascrivere una città scelta mentre la posizione era in corso.
+  const manualChoiceRef = useRef(0);
 
   const saveScope = useCallback(async (next) => {
     setScope(next);
@@ -117,6 +120,9 @@ export function CityProvider({ children }) {
   // Non solleva mai: un permesso negato è un esito normale, non un errore.
   const locate = useCallback(
     async () => {
+      // Cattura il contatore prima dell'attesa: se nel frattempo l'utente
+      // sceglie a mano, il risultato della posizione non salva nulla.
+      const manualChoices = manualChoiceRef.current;
       setLocating(true);
       try {
         const result = await withTimeout(
@@ -125,6 +131,7 @@ export function CityProvider({ children }) {
           'timeout'
         );
         if (!result.ok) return result;
+        if (manualChoiceRef.current !== manualChoices) return result;
         await saveScope(result.scope);
         return result;
       } catch (error) {
@@ -177,12 +184,18 @@ export function CityProvider({ children }) {
   }, [loadCatalog, locate, markLocationAsked]);
 
   const chooseCity = useCallback(
-    (city, region) => saveScope({ city, region: region || null }),
+    (city, region) => {
+      manualChoiceRef.current += 1;
+      return saveScope({ city, region: region || null });
+    },
     [saveScope]
   );
 
   const chooseRegion = useCallback(
-    (region) => saveScope({ city: null, region }),
+    (region) => {
+      manualChoiceRef.current += 1;
+      return saveScope({ city: null, region });
+    },
     [saveScope]
   );
 

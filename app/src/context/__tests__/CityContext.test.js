@@ -130,6 +130,37 @@ describe('CityProvider', () => {
     expect(await AsyncStorage.getItem(CITY_STORAGE_KEY)).not.toContain('latitude');
   });
 
+  test('una scelta manuale durante la posizione non viene sovrascritta', async () => {
+    let resolvePermission;
+    Location.requestForegroundPermissionsAsync.mockReturnValue(
+      new Promise((resolve) => {
+        resolvePermission = resolve;
+      })
+    );
+    Location.getCurrentPositionAsync.mockResolvedValue({
+      coords: { latitude: 43.1107, longitude: 12.3908 },
+    });
+
+    const { result } = await mountCity();
+    await waitFor(() =>
+      expect(Location.requestForegroundPermissionsAsync).toHaveBeenCalled()
+    );
+
+    await act(async () => {
+      await result.current.chooseCity('Terni', 'Umbria');
+    });
+
+    await act(async () => {
+      resolvePermission({ granted: true });
+    });
+    await waitFor(() => expect(result.current.ready).toBe(true));
+
+    expect(result.current.scope).toEqual({ city: 'Terni', region: 'Umbria' });
+    expect(await AsyncStorage.getItem(CITY_STORAGE_KEY)).toBe(
+      JSON.stringify({ city: 'Terni', region: 'Umbria' })
+    );
+  });
+
   test('un errore di posizione non solleva e non blocca l app', async () => {
     Location.requestForegroundPermissionsAsync.mockRejectedValue(
       new Error('servizio posizione spento')
