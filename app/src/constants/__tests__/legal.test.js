@@ -112,19 +112,25 @@ test("le tre copie d'archivio dichiarano versione e data dell'app", () => {
   }
 });
 
-// Regressione del referto 2026-12-08: l'app non ha geolocalizzazione né
-// preferiti raggiungibili, quindi i testi non possono dichiararli.
-test('i testi non descrivono funzioni che l app non ha', () => {
-  const testo = [
-    testoUnito(PRIVACY_SECTIONS),
-    testoUnito(TERMS_SECTIONS),
-    testoUnito(LEGAL_NOTES_SECTIONS),
-  ].join(' ');
+// Privacy 1.1 (2026-12-10): l'app legge la posizione su richiesta, tiene città
+// e preferiti in memoria locale e invia all'API solo il nome dello scope. Il
+// test fissa le voci nel testo dell'app e nella copia d'archivio: se uno dei
+// tre paragrafi sparisce, diventa rosso.
+test('la privacy dichiara posizione, memoria locale e città inviata all API', () => {
+  const sezioneDati = PRIVACY_SECTIONS.find((sezione) => sezione.id === 'dati');
+  const testi = [testoUnito([sezioneDati]), leggiDocumento('privacy-policy.md')];
 
-  expect(testo).not.toMatch(/geolocalizz/i);
-  // `\b` esclude "opposizione", che è un diritto e resta nel testo.
-  expect(testo).not.toMatch(/\bposizione\b/i);
-  expect(testo).not.toMatch(/preferit/i);
+  for (const testo of testi) {
+    expect(testo).toContain('Posizione, solo se scegli');
+    expect(testo).toContain('coordinate');
+    expect(testo).toContain('restano sul dispositivo');
+    expect(testo).toContain('preferiti');
+    expect(testo).toContain('memoria locale');
+    expect(testo).toContain('localStorage');
+    expect(testo).toContain('nome della città o della regione');
+    expect(testo).toContain('filtro della programmazione');
+    expect(testo).toContain('nessuna coordinata');
+  }
 });
 
 // Regressione del referto 2026-12-08: la retention dichiarata deve essere

@@ -12,11 +12,11 @@
 // stringhe, così i testi e la copia d'archivio restano allineati.
 
 // Versione delle sezioni: si incrementa quando cambia il testo.
-export const PRIVACY_VERSION = '1.0';
+export const PRIVACY_VERSION = '1.1';
 export const TERMS_VERSION = '1.0';
 
 // Data di entrata in vigore, in formato ISO per ordinarla e mostrarla.
-export const LEGAL_LAST_UPDATED = '2026-12-08';
+export const LEGAL_LAST_UPDATED = '2026-12-10';
 
 // Titolare del trattamento: persona fisica, non una società. La città è quella
 // dichiarata dall'utente e serve a identificare la persona senza ambiguità.
@@ -42,6 +42,9 @@ export const PRIVACY_SECTIONS = [
     title: `Quali dati trattiamo`,
     paragraphs: [
       `Log tecnici del server: quando il browser o l'app chiamano l'API vengono registrati automaticamente indirizzo IP, user agent, data e ora della richiesta e l'indirizzo richiesto. Servono a far funzionare il servizio e a riconoscere gli abusi.`,
+      `Posizione, solo se scegli «Usa la mia posizione»: l'app chiede il permesso al sistema e legge le coordinate del dispositivo. Le coordinate servono soltanto a scegliere la città più vicina tra quelle del catalogo, restano sul dispositivo e non vengono salvate né inviate al server. Se neghi il permesso, scegli la città a mano e il servizio funziona allo stesso modo.`,
+      `Città e preferiti: la città o la regione che scegli e i cinema che aggiungi ai preferiti restano nella memoria locale del dispositivo (lo storage dell'app; sul web è il localStorage del browser). I preferiti non vengono inviati a CinePosto né condivisi con terzi; si cancellano eliminando i dati dell'app o del sito.`,
+      `All'API viene inviato soltanto il nome della città o della regione scelta, come filtro della programmazione: nessuna coordinata e nessun identificativo del dispositivo.`,
       `Dati di programmazione: titoli, orari, sale, locandine e sinossi sono informazioni pubbliche raccolte dai siti dei cinema. Non riguardano te come persona.`,
     ],
   },

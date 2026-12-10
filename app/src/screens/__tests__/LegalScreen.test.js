@@ -7,6 +7,7 @@ import LegalScreen, { formatLegalDate, isValidEmail } from '../LegalScreen';
 import {
   PRIVACY_SECTIONS,
   PRIVACY_VERSION,
+  LEGAL_LAST_UPDATED,
   EMAIL_CONTATTO,
 } from '../../constants/legal';
 
@@ -67,7 +68,7 @@ test('mostra la versione e la data scritta in italiano', async () => {
   // Il testo della riga unisce versione e data: qui interessa che entrambe
   // siano dentro `legal-version`.
   expect(versione.props.children).toContain(`Versione ${PRIVACY_VERSION}`);
-  expect(versione.props.children).toContain('8 dicembre 2026');
+  expect(versione.props.children).toContain(formatLegalDate(LEGAL_LAST_UPDATED));
 });
 
 test('con un contatto vero mostra il link email e nessuna nota', async () => {

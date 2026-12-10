@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-> Copia d'archivio del testo pubblicato nell'app (fonte: app/src/constants/legal.js). Versione (PRIVACY_VERSION): 1.0 - in vigore dall'8 dicembre 2026.
+> Copia d'archivio del testo pubblicato nell'app (fonte: app/src/constants/legal.js). Versione (PRIVACY_VERSION): 1.1 - in vigore dal 10 dicembre 2026.
 
 ## Titolare del trattamento e contatti
 
@@ -13,6 +13,12 @@ CinePosto non ha account utente, non richiede registrazione e non chiede dati an
 ## Quali dati trattiamo
 
 Log tecnici del server: quando il browser o l'app chiamano l'API vengono registrati automaticamente indirizzo IP, user agent, data e ora della richiesta e l'indirizzo richiesto. Servono a far funzionare il servizio e a riconoscere gli abusi.
+
+Posizione, solo se scegli «Usa la mia posizione»: l'app chiede il permesso al sistema e legge le coordinate del dispositivo. Le coordinate servono soltanto a scegliere la città più vicina tra quelle del catalogo, restano sul dispositivo e non vengono salvate né inviate al server. Se neghi il permesso, scegli la città a mano e il servizio funziona allo stesso modo.
+
+Città e preferiti: la città o la regione che scegli e i cinema che aggiungi ai preferiti restano nella memoria locale del dispositivo (lo storage dell'app; sul web è il localStorage del browser). I preferiti non vengono inviati a CinePosto né condivisi con terzi; si cancellano eliminando i dati dell'app o del sito.
+
+All'API viene inviato soltanto il nome della città o della regione scelta, come filtro della programmazione: nessuna coordinata e nessun identificativo del dispositivo.
 
 Dati di programmazione: titoli, orari, sale, locandine e sinossi sono informazioni pubbliche raccolte dai siti dei cinema. Non riguardano te come persona.
 
@@ -72,7 +78,7 @@ Se un genitore o un tutore ritiene che un minore abbia comunque trasmesso dati p
 
 ## Versione ed entrata in vigore
 
-Questa informativa è in vigore dall'8 dicembre 2026 ed è la versione 1.0.
+Questa informativa è in vigore dal 10 dicembre 2026 ed è la versione 1.1.
 
 Se il testo cambia in modo sostanziale, la versione e la data vengono aggiornate e la nuova versione diventa visibile nella schermata legale dell'app, con l'indicazione della data di entrata in vigore. Continuando a usare il servizio dopo l'aggiornamento prendi visione della nuova versione.
 

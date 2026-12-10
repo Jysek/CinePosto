@@ -1,6 +1,6 @@
 # Note legali
 
-> Copia d'archivio del testo pubblicato nell'app (fonte: app/src/constants/legal.js). Versione 1.0 - in vigore dall'8 dicembre 2026.
+> Copia d'archivio del testo pubblicato nell'app (fonte: app/src/constants/legal.js). Versione 1.1 - in vigore dal 10 dicembre 2026.
 
 ## Titolare e contatto
 

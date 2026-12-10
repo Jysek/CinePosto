@@ -37,7 +37,7 @@ La data in vigore diventa il 10 dicembre 2026 e la versione la 1.1; la copia
 ## Passi
 
 - 1. Committare brief e piano (blocco 0) | files: docs/briefs/fix-app-nazionale-20261210/plan-brief.md,docs/briefs/fix-app-nazionale-20261210/plan.md | done: `git log -1 --name-only` mostra i due file e `git status --porcelain` è vuoto | Stato: DONE
-- 2. Onda 1, lane legal P0: L1 aggiorna `legal.js` (tre paragrafi, `PRIVACY_VERSION` 1.1, `LEGAL_LAST_UPDATED` 2026-12-10) e `legal.test.js` (sostituisce il divieto con le asserzioni positive, copia d'archivio compresa); L2 allinea `privacy-policy.md` e `note-legali.md`; il padre aggiorna la sola intestazione di `termini.md`; commit unico | files: app/src/constants/legal.js,app/src/constants/__tests__/legal.test.js,docs/legal/privacy-policy.md,docs/legal/note-legali.md,docs/legal/termini.md | done: `cd app; npx jest src/constants/__tests__/legal.test.js --ci` verde; togliendo un paragrafo il test diventa rosso; `git diff --stat` corrisponde ai cinque file | Stato: TODO
+- 2. Onda 1, lane legal P0: L1 aggiorna `legal.js` (tre paragrafi, `PRIVACY_VERSION` 1.1, `LEGAL_LAST_UPDATED` 2026-12-10) e `legal.test.js` (sostituisce il divieto con le asserzioni positive, copia d'archivio compresa); L2 allinea `privacy-policy.md` e `note-legali.md`; il padre aggiorna la sola intestazione di `termini.md`; commit unico | files: app/src/constants/legal.js,app/src/constants/__tests__/legal.test.js,app/src/screens/__tests__/LegalScreen.test.js,docs/legal/privacy-policy.md,docs/legal/note-legali.md,docs/legal/termini.md,docs/legal/README.md | done: `cd app; npx jest src/constants/__tests__/legal.test.js --ci` verde; togliendo un paragrafo il test diventa rosso; `git diff --stat` corrisponde ai file dichiarati | Stato: DONE
 - 3. Onda 1, lane CityContext P1: contatore delle scelte manuali in `CityContext.js`; test di regressione con permesso sospeso, `chooseCity('Terni')` e coordinate di Perugia; commit | files: app/src/context/CityContext.js,app/src/context/__tests__/CityContext.test.js | done: `npx jest src/context/__tests__/CityContext.test.js --ci` verde; senza la fix il test nuovo è rosso | Stato: TODO
 - 4. Onda 1, lane MovieDetail P1: riga «Orari a <scopeLabel>» sotto «Orari per data» con `testID` e nuovo test che mocka `getFilmById` e `useCity`; commit | files: app/src/screens/MovieDetailScreen.js,app/src/screens/__tests__/MovieDetailScreen.test.js | done: `npx jest src/screens/__tests__/MovieDetailScreen.test.js --ci` verde; con scope Perugia si legge la città e non la sala di Terni | Stato: TODO
 - 5. Gate completo e conteggi reali: `npm test -- --ci`, `npx expo export --platform web`, `npx expo-doctor@latest`, `npx playwright test` | files: nessuno | done: quattro comandi verdi; annotare test/suite/smoke | Stato: TODO
@@ -47,9 +47,9 @@ La data in vigore diventa il 10 dicembre 2026 e la versione la 1.1; la copia
 
 ## Lanes
 
-- **L1** (onda 1): `app/src/constants/legal.js`, `app/src/constants/__tests__/legal.test.js`.
+- **L1** (onda 1): `app/src/constants/legal.js`, `app/src/constants/__tests__/legal.test.js`, `app/src/screens/__tests__/LegalScreen.test.js`.
 - **L2** (onda 1): `docs/legal/privacy-policy.md`, `docs/legal/note-legali.md`.
 - **C** (onda 1): `app/src/context/CityContext.js`, `app/src/context/__tests__/CityContext.test.js`.
 - **M** (onda 1): `app/src/screens/MovieDetailScreen.js`, `app/src/screens/__tests__/MovieDetailScreen.test.js` (nuovo).
-- **Padre/integrazione** (dopo l'onda 1): `docs/legal/termini.md` (solo intestazione), `docs/app/overview.md`, `docs/stato-e-diario.md`.
+- **Padre/integrazione** (dopo l'onda 1): `docs/legal/termini.md` (solo intestazione), `docs/legal/README.md` (tabella), `docs/app/overview.md`, `docs/stato-e-diario.md`.
 - File `shared`: nessuno; L1 e L2 sono accoppiate dal test legale, quindi si committano insieme.
