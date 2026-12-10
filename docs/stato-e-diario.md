@@ -930,4 +930,5 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   `/robots.txt` `text/plain`, `/sitemap.xml` `application/xml`, `/manifest.json`
   `application/manifest+json`, `/sw.js` `text/javascript` e `no-cache`, service worker attivo,
   titolo corretto su `/` e `/film/44`. Nuovi test Playwright: 6 (tre rotte per due project). Dieci
-  degli undici P2 del review restano aperti; `docs/app/overview.md` cita ancora 40 test Playwright.
+  degli undici P2 del review restano aperti; l'unico chiuso è quello delle intestazioni di
+  verifica, ora a `6b5d029`. `docs/app/overview.md` cita ancora 40 test Playwright.

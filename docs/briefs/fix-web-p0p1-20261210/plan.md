@@ -37,7 +37,9 @@ con il nome della rotta.
   `fly releases`, non inventato.
 
 **Esclusioni**: i P2 del review (`lang`, `/index.html`, `og:type`, analisi, Caddyfile,
-plan-brief, intestazioni, test di sitemap/analytics/sw), il dominio personalizzato, il push.
+plan-brief, test di sitemap/analytics/sw), il dominio personalizzato, il push. L'unico P2 del
+review toccato è quello delle intestazioni di verifica, aggiornate a `6b5d029` come effetto del
+passo 6: il deploy si registra sotto il commit che lo ha prodotto.
 
 ## How to resume
 
@@ -68,8 +70,8 @@ plan-brief, intestazioni, test di sitemap/analytics/sw), il dominio personalizza
 - 3. Gate completo | files: — | done: i sette comandi del gate exit 0; `git status --porcelain` pulito | Stato: DONE
 - 4. Deploy dell'immagine corrente su Fly | files: — | done: `fly deploy --ha=false` exit 0; `fly status` mostra la macchina sana; l'id `deployment-…` è letto da `fly releases --json` | Stato: DONE
 - 5. Verifica live di meta, file e titolo | files: — | done: `/` ha `og:title` e JSON-LD; `/robots.txt` `text/plain`; `/sitemap.xml` `application/xml`; `/manifest.json` `application/manifest+json`; `/sw.js` `text/javascript` con `no-cache`; Playwright live: titolo non «FilmsHome» su `/` e `/film/44`, service worker registrato | Stato: DONE
-- 6. Documenti allineati al deploy | files: `docs/briefs/v1-web-distribuzione/plan.md`, `docs/stato-e-diario.md`, `docs/deploy.md` | done: il piano del ciclo web ha il passo di deploy con l'id immagine; la riga Deploy del diario cita `2026-12-10` e l'immagine; `deploy.md` ha la nuova voce in testa alla catena; riga di diario della sessione | Stato: DONE
-- 7. Review a contesto fresco e chiusura | files: — | done: `reviewer` e `reviewer-contract` senza P0/P1 aperti; `git status` pulito | Stato: TODO
+- 6. Documenti allineati al deploy | files: `docs/briefs/v1-web-distribuzione/plan.md`, `docs/stato-e-diario.md`, `docs/deploy.md` | done: il piano del ciclo web ha il passo di deploy con l'id immagine; la riga Deploy del diario cita `2026-12-10` e l'immagine; `deploy.md` ha la nuova voce in testa alla catena; riga di diario della sessione; le tre intestazioni di verifica citano `6b5d029` | Stato: DONE
+- 7. Review a contesto fresco e chiusura | files: — | done: `reviewer` e `reviewer-contract` senza P0/P1 aperti; `git status` pulito | Stato: DONE
 
 ## Lanes
 
