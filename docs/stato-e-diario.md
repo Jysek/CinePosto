@@ -863,3 +863,29 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   sola gli spettacoli oltre la prima pagina. Conteggi: 254 test backend, 75 test app, 728 scraper.
   Aggiornati `docs/backend/architecture.md`, `docs/backend/api.md`, `docs/development.md` e
   `docs/deploy.md`.
+
+- **2026-12-10** — ciclo `v1-app-nazionale` (passi 1-12), branch `feat/app-nazionale` creato
+  sopra `feat/backend-nazionale` perché il brief dichiara quella dipendenza. Modalità `single`:
+  manca la condizione «nessuna lane dipende dal codice di un'altra» (lane-mappa usa
+  `CityContext`, lane-azioni i preferiti in `api.js`, lane-test copre tutto) e `api.js`/`LocationTab.js`
+  restano contesi; i blocchi sono stati eseguiti in sequenza con gate a ogni confine. Aggiunti
+  `expo-location`, `expo-file-system`, `expo-sharing` (solo con `npx expo install`, permesso
+  motivato in `app.json`). `CityContext` tiene città/regione in `@cineposto_city`, legge il
+  catalogo cinema una volta (`getCinemas` ora pagina con `X-Total-Count`, prima si fermava a 200
+  sale), risolve la città più vicina sul dispositivo e non richiede la posizione più di una volta
+  (`@cineposto_location_asked`); il tentativo di posizione ha un timeout di 10 s, così un prompt
+  ignorato non blocca l'avvio. Senza città la home mostra un invito esplicito e non chiede
+  spettacoli; con la città le richieste portano solo `city` o `region`. `CityPickerSheet` elenca
+  le città per regione con ricerca senza accenti e «Tutta la regione». Preferiti **cinema** in
+  `@cineposto_favorite_cinemas` con stella e filtro su mappa ed elenco. Condivisione con link
+  assoluto `https://cineposto.fly.dev/film/{id}` (foglio di sistema, Web Share, altrimenti
+  appunti) e `.ics` reale (escape RFC 5545, righe piegate, evento a cavallo di mezzanotte).
+  Deep link `/film/:id`, `/cinema/:slug`, `/oggi/:date`, `/legal/:section`; un film inesistente
+  mostra «Film non trovato». Mappa centrata sullo scope (zoom 11 città, 8 regione) e clustering
+  nativo MapLibre sopra le 60 sale. Numeri: 147 test app (erano 75) e 36 smoke Playwright (35
+  eseguiti + 1 skip previsto). Gate: `npm test`, `expo export --platform web`, `playwright test`
+  ed `expo-doctor` (20/20) verdi; nessun `dist`, `test-results`, `.expo` o `node_modules`
+  committato. Aggiornato `docs/app/overview.md`. Limiti dichiarati: il foglio di condivisione
+  nativo del `.ics` non è provato su un telefono fisico (verificato per contenuto e con download
+  reale in Playwright); la Cerca resta sul catalogo nazionale e il dettaglio che apre è filtrato
+  dal contesto; sopra 60 sale la mappa usa punti aggregati e non i loghi.

@@ -42,7 +42,7 @@ automatico: senza test il passo è rosso. Regole complete e tabella per area: `A
 - 9. Deep linking: `linking` su `NavigationContainer` per `/film/:id`, `/cinema/:slug`, `/oggi/:date` | files: `app/App.js` | done: l'URL `/film/42` apre il dettaglio del film 42 su web | Stato: DONE
 - 10. Mappa: clustering dei marker, inquadratura sulla città scelta, filtro per regione | files: `app/src/components/mapHtml.js`, `app/src/components/CinemaMap.js`, `app/src/screens/LocationTab.js` | done: test del generato verifica `cluster: true` e il centro sulla città; Playwright non deve superare i 45 s | Stato: DONE
 - 11. Test: Jest per contesto, picker, preferiti, condivisione, `.ics`, link; Playwright per il flusso città → dettaglio → condivisione | files: `app/src/context/__tests__/CityContext.test.js`, `app/src/utils/__tests__/*.test.js`, `app/e2e/smoke.spec.js` | done: `npm test` verde con almeno 12 test nuovi e `playwright test` verde | Stato: DONE
-- 12. Documentare schermate, contesto città, preferiti e calendario in `docs/app/overview.md`; diario e gate finale | files: `docs/app/overview.md`, `docs/stato-e-diario.md` | done: `docs/app/overview.md` descrive le tre funzioni e il flusso di scelta città | Stato: TODO
+- 12. Documentare schermate, contesto città, preferiti e calendario in `docs/app/overview.md`; diario e gate finale | files: `docs/app/overview.md`, `docs/stato-e-diario.md` | done: `docs/app/overview.md` descrive le tre funzioni e il flusso di scelta città | Stato: DONE
 
 ## Criteri di giudizio
 
