@@ -113,6 +113,9 @@ export const getDatasetInfo = async () => {
 
 // Preferiti (locali con AsyncStorage)
 const FAVORITES_KEY = '@cineposto_favorites';
+// Decisione P8: i preferiti sono cinema, non film, e vivono solo sul
+// dispositivo. Chiave separata: i vecchi preferiti film restano leggibili.
+const FAVORITE_CINEMAS_KEY = '@cineposto_favorite_cinemas';
 
 export const getFavorites = async () => {
   try {
@@ -140,4 +143,45 @@ export const removeFavorite = async (filmId) => {
 export const isFavorite = async (filmId) => {
   const favorites = await getFavorites();
   return favorites.includes(filmId);
+};
+
+// Preferiti cinema: elenco di slug, nessun account e nessuna rete.
+// Uno storage illeggibile vale "nessun preferito" invece di rompere la mappa.
+export const getFavoriteCinemas = async () => {
+  try {
+    const json = await AsyncStorage.getItem(FAVORITE_CINEMAS_KEY);
+    const parsed = json ? JSON.parse(json) : [];
+    return Array.isArray(parsed) ? parsed.filter((slug) => typeof slug === 'string') : [];
+  } catch {
+    return [];
+  }
+};
+
+export const addFavoriteCinema = async (slug) => {
+  if (!slug) return false;
+  const favorites = await getFavoriteCinemas();
+  if (favorites.includes(slug)) return false;
+  await AsyncStorage.setItem(
+    FAVORITE_CINEMAS_KEY,
+    JSON.stringify([...favorites, slug])
+  );
+  return true;
+};
+
+export const removeFavoriteCinema = async (slug) => {
+  const favorites = await getFavoriteCinemas();
+  const updated = favorites.filter((item) => item !== slug);
+  await AsyncStorage.setItem(FAVORITE_CINEMAS_KEY, JSON.stringify(updated));
+  return updated.length !== favorites.length;
+};
+
+// Restituisce lo stato dopo il cambio: true se la sala ora e' preferita.
+export const toggleFavoriteCinema = async (slug) => {
+  const favorites = await getFavoriteCinemas();
+  if (favorites.includes(slug)) {
+    await removeFavoriteCinema(slug);
+    return false;
+  }
+  await addFavoriteCinema(slug);
+  return true;
 };

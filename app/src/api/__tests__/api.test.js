@@ -1,16 +1,21 @@
 // Test del client HTTP: le liste paginano da sole leggendo X-Total-Count, cosi'
 // la schermata riceve sempre la lista completa senza saperlo; inoltre nessuna
 // richiesta porta coordinate: la posizione si risolve sul dispositivo.
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
+  addFavoriteCinema,
   getCinemaBySlug,
   getCinemaShowings,
   getCinemas,
   getDatasetInfo,
+  getFavoriteCinemas,
   getFilmById,
   getFilmsToday,
   getShowings,
   getShowingsToday,
+  removeFavoriteCinema,
   searchFilms,
+  toggleFavoriteCinema,
 } from '../api';
 import { API_BASE } from '../../constants/config';
 
@@ -27,8 +32,9 @@ const okResponse = (body, totalCount) => ({
   },
 });
 
-beforeEach(() => {
+beforeEach(async () => {
   global.fetch = jest.fn();
+  await AsyncStorage.clear();
 });
 
 test('scarica tutte le pagine e restituisce la lista completa', async () => {
@@ -94,7 +100,7 @@ test('senza X-Total-Count la lista cinema tiene la prima pagina', async () => {
   expect(global.fetch).toHaveBeenCalledTimes(1);
 });
 
-test('gli spettacoli si filtrano con città e regione, non con la posizione', async () => {
+test('gli spettacoli si filtrano con cittÃ  e regione, non con la posizione', async () => {
   global.fetch.mockResolvedValueOnce(okResponse([], null));
 
   await getShowings({ date: '2026-12-10', city: 'Perugia', region: 'Umbria' });
@@ -127,5 +133,42 @@ test('nessuna richiesta del client contiene coordinate', async () => {
     expect(url).not.toMatch(/[?&](lat|lon)=/);
     // Decimali lunghi = coordinate. Le date hanno trattini, non punti.
     expect(url).not.toMatch(/\d{2}\.\d{4,}/);
+  });
+});
+
+describe('preferiti cinema', () => {
+  test('aggiunta e rimozione persistono nello storage dedicato', async () => {
+    expect(await getFavoriteCinemas()).toEqual([]);
+
+    await addFavoriteCinema('postmodernissimo');
+    await addFavoriteCinema('uci-perugia');
+    expect(await getFavoriteCinemas()).toEqual([
+      'postmodernissimo',
+      'uci-perugia',
+    ]);
+
+    await removeFavoriteCinema('postmodernissimo');
+    expect(await getFavoriteCinemas()).toEqual(['uci-perugia']);
+  });
+
+  test('aggiungere due volte la stessa sala non crea doppioni', async () => {
+    await addFavoriteCinema('cinema-zenith');
+    const added = await addFavoriteCinema('cinema-zenith');
+
+    expect(added).toBe(false);
+    expect(await getFavoriteCinemas()).toEqual(['cinema-zenith']);
+  });
+
+  test('il toggle restituisce lo stato dopo il cambio', async () => {
+    expect(await toggleFavoriteCinema('cinema-melies')).toBe(true);
+    expect(await getFavoriteCinemas()).toEqual(['cinema-melies']);
+
+    expect(await toggleFavoriteCinema('cinema-melies')).toBe(false);
+    expect(await getFavoriteCinemas()).toEqual([]);
+  });
+
+  test('uno storage corrotto vale "nessun preferito"', async () => {
+    await AsyncStorage.setItem('@cineposto_favorite_cinemas', '{rotto');
+    expect(await getFavoriteCinemas()).toEqual([]);
   });
 });

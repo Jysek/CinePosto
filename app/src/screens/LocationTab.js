@@ -1,5 +1,6 @@
-// Schermata "Località": mappa Leaflet dei cinema + elenco con indirizzi,
-// ognuno apribile in Google Maps. I cinema arrivano dall'API.
+// Schermata "Località": mappa dei cinema + elenco con indirizzi, ognuno
+// apribile in Google Maps. I cinema arrivano dall'API; i preferiti sono
+// cinema (non film), salvati solo sul dispositivo, e filtrano mappa ed elenco.
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image, StyleSheet, StatusBar, TouchableOpacity, Platform, ActivityIndicator, ScrollView } from 'react-native';
 import Ionicons from '@react-native-vector-icons/ionicons';
@@ -8,7 +9,7 @@ import CinemaMap from '../components/CinemaMap';
 import CinemaBadge from '../components/CinemaBadge';
 import Colors from '../constants/colors';
 import { CINEMA_LOGOS, cinemaColor } from '../constants/cinemas';
-import { getCinemas } from '../api/api';
+import { getCinemas, getFavoriteCinemas, toggleFavoriteCinema } from '../api/api';
 import { openCinemaInMaps } from '../utils/mapsUrl';
 
 // Converte il logo in data URI per incorporarlo nell'HTML della mappa.
@@ -34,6 +35,8 @@ async function assetToDataUri(assetModule) {
 
 export default function LocationTab() {
   const [cinemas, setCinemas] = useState([]);
+  const [favorites, setFavorites] = useState([]);
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -41,7 +44,12 @@ export default function LocationTab() {
     (async () => {
       try {
         setError(null);
-        const data = await getCinemas();
+        // Catalogo e preferiti in parallelo: i preferiti sono locali e non
+        // devono aspettare la rete per essere letti.
+        const [data, storedFavorites] = await Promise.all([
+          getCinemas(),
+          getFavoriteCinemas(),
+        ]);
         // Arricchisce ogni cinema con la presentazione (colore/logo) e con il
         // logo convertito in data URI per la mappa; i dati anagrafici restano
         // quelli dell'API (lat/lon piatti).
@@ -56,6 +64,7 @@ export default function LocationTab() {
           })
         );
         setCinemas(enriched);
+        setFavorites(storedFavorites);
       } catch (e) {
         setError(e.message);
       } finally {
@@ -65,6 +74,17 @@ export default function LocationTab() {
   }, []);
 
   const openInMaps = (cinema) => openCinemaInMaps(cinema);
+
+  // La stella aggiorna prima lo schermo e poi lo storage (il toggle torna lo
+  // stato nuovo): si crea un array nuovo, l'elenco corrente non si muta.
+  const toggleFavorite = async (slug) => {
+    const isNowFavorite = await toggleFavoriteCinema(slug);
+    setFavorites((current) =>
+      isNowFavorite
+        ? [...current.filter((item) => item !== slug), slug]
+        : current.filter((item) => item !== slug)
+    );
+  };
 
   if (loading) {
     return (
@@ -84,8 +104,14 @@ export default function LocationTab() {
     );
   }
 
+  // "Solo preferiti" filtra insieme mappa ed elenco: una sala fuori dal
+  // filtro non deve restare sulla mappa.
+  const visibleCinemas = onlyFavorites
+    ? cinemas.filter((cinema) => favorites.includes(cinema.slug))
+    : cinemas;
+
   // La mappa si aspetta `coords.latitude/longitude`: l'API fornisce lat/lon.
-  const mapCinemas = cinemas.map((c) => ({
+  const mapCinemas = visibleCinemas.map((c) => ({
     ...c,
     coords: { latitude: c.lat, longitude: c.lon },
   }));
@@ -96,38 +122,87 @@ export default function LocationTab() {
       <View style={styles.header}>
         <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
       </View>
-      {cinemas.length > 0 && <CinemaMap cinemas={mapCinemas} style={styles.map} />}
+      {mapCinemas.length > 0 && <CinemaMap cinemas={mapCinemas} style={styles.map} />}
 
       <View style={styles.listPanel}>
-        <Text style={styles.panelTitle}>Cinema in Umbria</Text>
-        {cinemas.length === 0 ? (
-          <Text style={styles.emptyText}>Nessun cinema disponibile</Text>
+        <View style={styles.panelHeader}>
+          <Text style={styles.panelTitle}>Cinema in Umbria</Text>
+          <TouchableOpacity
+            testID="favorites-filter"
+            style={[styles.favoritesFilter, onlyFavorites && styles.favoritesFilterActive]}
+            onPress={() => setOnlyFavorites((value) => !value)}
+            accessibilityRole="button"
+            accessibilityLabel="Solo preferiti"
+            accessibilityState={{ selected: onlyFavorites }}
+          >
+            <Ionicons
+              name={onlyFavorites ? 'star' : 'star-outline'}
+              size={16}
+              color={onlyFavorites ? Colors.white : Colors.primary}
+            />
+            <Text
+              style={[
+                styles.favoritesFilterText,
+                onlyFavorites && styles.favoritesFilterTextActive,
+              ]}
+            >
+              Solo preferiti
+            </Text>
+          </TouchableOpacity>
+        </View>
+        {visibleCinemas.length === 0 ? (
+          <Text style={styles.emptyText}>
+            {onlyFavorites
+              ? 'Nessun cinema preferito. Tocca la stella accanto a una sala.'
+              : 'Nessun cinema disponibile'}
+          </Text>
         ) : (
           // Con 8 cinema l'elenco non entra tutto: scorre, così la mappa resta
           // visibile invece di essere schiacciata a zero.
           <ScrollView showsVerticalScrollIndicator={false}>
-            {cinemas.map((cinema) => (
-              <TouchableOpacity
-                key={cinema.slug}
-                testID={`cinema-row-${cinema.slug}`}
-                style={styles.cinemaRow}
-                onPress={() => openInMaps(cinema)}
-                activeOpacity={0.7}
-              >
-                <CinemaBadge
-                  slug={cinema.slug}
-                  name={cinema.name}
-                  size={40}
-                  accessibilityLabel={cinema.name}
-                  style={styles.cinemaBadge}
-                />
-                <View style={styles.cinemaDetails}>
-                  <Text style={styles.cinemaName}>{cinema.name}</Text>
-                  <Text style={styles.cinemaAddress}>{cinema.address}</Text>
-                </View>
-                <Ionicons name="navigate-outline" size={20} color={Colors.primary} />
-              </TouchableOpacity>
-            ))}
+            {visibleCinemas.map((cinema) => {
+              const isFavorite = favorites.includes(cinema.slug);
+              return (
+                <TouchableOpacity
+                  key={cinema.slug}
+                  testID={`cinema-row-${cinema.slug}`}
+                  style={styles.cinemaRow}
+                  onPress={() => openInMaps(cinema)}
+                  activeOpacity={0.7}
+                >
+                  <CinemaBadge
+                    slug={cinema.slug}
+                    name={cinema.name}
+                    size={40}
+                    accessibilityLabel={cinema.name}
+                    style={styles.cinemaBadge}
+                  />
+                  <View style={styles.cinemaDetails}>
+                    <Text style={styles.cinemaName}>{cinema.name}</Text>
+                    <Text style={styles.cinemaAddress}>{cinema.address}</Text>
+                  </View>
+                  <TouchableOpacity
+                    testID={`favorite-cinema-${cinema.slug}`}
+                    onPress={() => toggleFavorite(cinema.slug)}
+                    style={styles.favoriteButton}
+                    accessibilityRole="button"
+                    accessibilityLabel={
+                      isFavorite
+                        ? `Togli ${cinema.name} dai preferiti`
+                        : `Aggiungi ${cinema.name} ai preferiti`
+                    }
+                    accessibilityState={{ selected: isFavorite }}
+                  >
+                    <Ionicons
+                      name={isFavorite ? 'star' : 'star-outline'}
+                      size={20}
+                      color={isFavorite ? Colors.primary : Colors.gray}
+                    />
+                  </TouchableOpacity>
+                  <Ionicons name="navigate-outline" size={20} color={Colors.primary} />
+                </TouchableOpacity>
+              );
+            })}
           </ScrollView>
         )}
       </View>
@@ -189,7 +264,40 @@ const styles = StyleSheet.create({
     color: Colors.white,
     fontSize: 18,
     fontWeight: 'bold',
+  },
+  panelHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginBottom: 16,
+    gap: 12,
+  },
+  favoritesFilter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: Colors.primary,
+  },
+  favoritesFilterActive: {
+    backgroundColor: Colors.primary,
+  },
+  favoritesFilterText: {
+    color: Colors.primary,
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  favoritesFilterTextActive: {
+    color: Colors.white,
+  },
+  favoriteButton: {
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   cinemaRow: {
     flexDirection: 'row',
