@@ -1,8 +1,8 @@
 # Guida allo sviluppo
 
-> Verificato su `main` (`1ffee4b`, `2026-12-11`): migrazioni nel lifespan, proxy fidati per il rate
-> limit, budget dedicato e cache con tetto per le locandine; conteggi allineati (293 backend, 728
-> scraper, 258 test app).
+> Verificato su `main` (`69043bd`, `2026-12-11`): migrazioni nel lifespan, proxy fidati per il rate
+> limit, budget dedicato e cache con tetto per le locandine; conteggi allineati (293 backend, 735
+> scraper, 258 test app, 14 deploy).
 > Precedente: `1254f1f` (`2026-12-09`): registro a 30 coperte e conteggi allineati.
 > Precedente: `8c2971b` (`2026-12-05`): canarino live e conteggi allineati (114 backend, 555
 > scraper, 32 test app).
@@ -256,7 +256,7 @@ sudo journalctl -u cineposto-scraper.service -f --since "1 hour ago"
 ## Job del mattino di produzione
 
 ```bash
-make deploy-test        # 8 test dell'entrypoint, nei container
+make deploy-test        # 14 test di deploy e asset web, nei container
 ```
 
 L'entrypoint vive in `deploy/fly_entrypoint.py`: avvia il thread dello scraping e serve l'API

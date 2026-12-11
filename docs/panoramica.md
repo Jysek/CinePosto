@@ -1,8 +1,8 @@
 # CinePosto — Panoramica del sistema
 
-> Verificato su `main` (`1ffee4b`, `2026-12-11`): web installabile (PWA), meta SEO iniettati a
+> Verificato su `main` (`69043bd`, `2026-12-11`): web installabile (PWA), meta SEO iniettati a
 > runtime, `robots.txt` e `sitemap.xml` dal DB, misura predisposta e spenta senza fornitore.
-> Conteggi dei test: 293 backend, 728 scraper, 258 app, 13 deploy (1.292 totali).
+> Conteggi dei test: 293 backend, 735 scraper, 258 app, 14 deploy (1.300 totali).
 > Precedente `feat/backend-nazionale` (`a9a0425`, `2026-12-10`): registro nazionale a 30 sale
 > coperte (26 manuali dell'Umbria + 4 di piattaforma in Lombardia, Sardegna e Veneto),
 > orchestrazione guidata dal registro, canarino a 30 fonti; conteggi dei test 254 backend,
@@ -74,7 +74,7 @@ Le **30 sale** e la tecnica di ciascuna sono nel registro [`scraper/copertura.md
 
 Dopo la raccolta: **normalizzazione titoli** (minuscole, via accenti e punteggiatura — serve a capire che "Dune – Parte 2" e "DUNE Parte 2" sono lo stesso film), **dedup**, **arricchimento Wikidata** (SPARQL, con cache locale per non ribombardare l'endpoint), **delta tracking** (un film che sparisce dalla programmazione viene marcato "rimosso" dopo 7 giorni, non cancellato subito).
 
-- Numeri: **728 test**, 30 connettori; l'output copre le 30 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
+- Numeri: **735 test**, 30 connettori; l'output copre le 30 sale con qualche decina di film e alcune centinaia di spettacoli (i conteggi cambiano a ogni giro, perché i cinema pubblicano il palinsesto solo pochi giorni in anticipo).
 - Etica scraping: rispetto robots.txt, rate limiting, una run al giorno, User-Agent identificabile con contatto reale (RF-09/RNF-04).
 - Produzione: una macchina Fly.io con volume persistente; il run giornaliero è un thread dell'entrypoint che esegue `--once` e poi il seed (decisione L3: lo scraper resta `--once`, nessuno scheduler dentro il pacchetto).
 
@@ -141,7 +141,7 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 
 ## 7. Qualità
 
-- **1.034 test Python** verdi (728 scraper, 293 backend, 13 deploy) e **258 test app**, lint ruff pulito su entrambi, CI a 2 job.
+- **1.042 test Python** verdi (735 scraper, 293 backend, 14 deploy) e **258 test app**, lint ruff pulito su entrambi, CI a 2 job.
 - Seed **idempotente**: importare gli stessi JSON N volte produce sempre lo stesso DB.
 - Docstring complete su tutto il codice di produzione (backend, scraper, connettori).
 

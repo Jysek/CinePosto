@@ -20,7 +20,7 @@ cineposto/
 ```
 
 Una pipeline in tre stadi collegati da **contratti espliciti**: file JSON tra scraper e backend,
-API REST tra backend e app. Ogni stadio si testa da solo: **1.292 test** (728 scraper, 293 backend, 258 app, 13 deploy).
+API REST tra backend e app. Ogni stadio si testa da solo: **1.300 test** (735 scraper, 293 backend, 258 app, 14 deploy).
 
 | Componente | Tecnologie | Cosa fa |
 |---|---|---|

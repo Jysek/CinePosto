@@ -72,13 +72,13 @@ shell: ## Shell nel container backend  ->  docker compose run --rm backend bash
 test: ## Test del backend (293)  ->  docker compose run --rm backend python -m pytest tests/ -q
 	$(BACKEND) python -m pytest tests/ -q
 
-test-scraper: ## Test dello scraper (728)  ->  docker compose run --rm scraper python -m pytest tests/ -q
+test-scraper: ## Test dello scraper (735)  ->  docker compose run --rm scraper python -m pytest tests/ -q
 	$(SCRAPER) python -m pytest tests/ -q
 
 canary: ## Canarino live delle fonti: struttura + silenzio, una GET per URL unico
 	$(SCRAPER) python -m scraper.canary
 
-deploy-test: ## Test di deploy e asset web (13)  ->  docker compose run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q
+deploy-test: ## Test di deploy e asset web (14)  ->  docker compose run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q
 	$(COMPOSE) run --rm -v ./deploy:/deploy backend python -m pytest /deploy/tests -q
 
 lint: ## Ruff (check + format) su backend, scraper e deploy
