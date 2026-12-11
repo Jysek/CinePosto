@@ -1,6 +1,6 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `main` (`a788015`) il `2026-12-11`: le voci risolte sono state cancellate; restano
+> Verificato su `main` (`1ffee4b`) il `2026-12-11`: le voci risolte sono state cancellate; restano
 > aperti i limiti delle fonti e i P2 dei cicli.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
@@ -17,10 +17,6 @@ Una o due righe: cosa dovrebbe succedere e cosa succede invece.
 
 ## Voci aperte
 
-### P1 — LCP mobile sopra il criterio di 2,5 s (2026-12-11)
-**Dove**: `docs/app/design.md` §Verifica (criterio Q3), `app/App.js` (bundle iniziale) · **Prova**: Lighthouse mobile, due run del `2026-12-11` sui commit `0c31959`/`a788015` → peggiore **3,131 s**, contro **6,30 s** del `2026-12-08`; Playwright 4G+CPU 4x con la Home caricata: **2,35 s**. Bloccando ogni sottorisorsa il pavimento resta **2,736 s**; il bundle iniziale `index-*.js` pesa **986 KB raw / 270 KB gzip**. · **Data**: `2026-12-11`
-Il criterio `LCP < 2,5 s` non è raggiunto: il collo di bottiglia è il bundle iniziale, parsato prima del primo paint. Leve misurate e scartate: subset del font Ionicons (fatto, −1,1 s), shell+chunk della Home (peggiora di 81 ms). **In attesa di una decisione esplicita: soddisfare il criterio o rinegoziarlo.**
-
 ### P2 del referto legale del 2026-12-08
 
 Finding P2 del referto `docs/reviews/v1-legal-prodotto-2026-12-08.md`, non corretti nel ciclo
@@ -28,7 +24,9 @@ che ha chiuso P0 e P1. Ognuno ha la sua prova; il referto ha il dettaglio comple
 
 Due P2 del referto sono stati chiusi di passata dal fix stesso, senza voce: il test tautologico
 «PRIVACY_VERSION» (riscritto dal passo 12) e il criterio dello screenshot nel passo 7 del piano
-(riscritto sul comportamento reale). Restano aperti i sette sotto.
+(riscritto sul comportamento reale). Il settimo (footer legale solo dalla Home) è chiuso da
+`a61808f`, che monta il footer in tutte le schermate e la rotta `Legal` in tutti gli stack. Restano
+aperti i sei sotto.
 
 - **User agent dichiarato nei log** — `app/src/constants/legal.js:46`,
   `docs/legal/privacy-policy.md:15`: il backend non registra lo user agent. Fix: toglierlo dal
@@ -39,9 +37,6 @@ Due P2 del referto sono stati chiusi di passata dal fix stesso, senza voce: il t
 - **Crediti senza gli autori del `LICENSE`** — `app/src/constants/legal.js:206`: nomina solo
   Andrea Cestelli, `LICENSE:3-4` ne nomina quattro (Team RepCode). Fix: riportare la riga di
   copyright del `LICENSE`.
-- **Footer legale solo dalla Home** — `app/src/components/AppFooter.js:1-4`, montato in
-  `app/src/screens/FilmsTab.js:420`; la rotta `Legal` esiste solo in `FilmsStack` (`app/App.js:111`).
-  Fix: footer e rotta anche negli altri stack, o commento e `docs/app/overview.md` corretti.
 - **`formatLegalDate` accetta giorni inesistenti** — `app/src/screens/LegalScreen.js:68-83`:
   `formatLegalDate('2026-02-31')` restituisce «31 febbraio 2026». Fix: validare il giorno contro
   i giorni del mese, con test.
@@ -78,8 +73,8 @@ che ha chiuso P0 e P1 (`2026-12-09`). Di passata sono stati chiusi il path dell'
 riga fuori tabella; l'ottavo finding (intestazioni di verifica) è chiuso dalla convenzione
 dichiarata in `docs/index.md` §Convenzioni. Restano:
 
-- **`--check` va in traceback su stato o slug mancante** — `scraper/scraper/tools/registry_merge.py:288`
-  (`_counts`) e `:544` (`_validate_manual`): una voce con `status` fuori da `STATUSES` o `slug`
+- **`--check` va in traceback su stato o slug mancante** — `scraper/scraper/tools/registry_merge.py:285`
+  (`_counts`) e `:543` (`_validate_manual`): una voce con `status` fuori da `STATUSES` o `slug`
   assente solleva `KeyError` prima di stampare l'errore (`_counts([{'status': 'bogus'}])` e
   `_validate_manual([{}], [])` → `KeyError`). Fix: rendere i due punti difensivi.
 - **MiC assente saltato in silenzio con `--source all`** — `scraper/scraper/tools/ingest_cinemas.py:113-116`:
@@ -94,7 +89,7 @@ dichiarata in `docs/index.md` §Convenzioni. Restano:
 - **Test dedup senza eccezione stagionale** — `scraper/tests/test_registry.py:230`: vieta coppie
   omonime sotto 150 m anche quando una è `seasonal`, mentre `_deduplicate` e `_validate_dedup`
   le ammettono. Fix: applicare la stessa eccezione nel test.
-- **`clean_city` non canonicalizza** — `scraper/scraper/tools/registry_data.py:322`: città come
+- **`clean_city` non canonicalizza** — `scraper/scraper/tools/registry_data.py:325`: città come
   `Faena`, `S.agata Bolognese`, `Bolzano - Bozen` non risolvono. Fix: alias o lookup dal registro
   comuni. Il nuovo check città/regione le salta quando non risolvono, quindi non produce falsi
   positivi.
@@ -210,7 +205,7 @@ ciclo `fix-p0p1-backend-nazionale` (perimetro in `docs/briefs/fix-p0p1-backend-n
 §Esclusioni). Il referto ha `file:riga` e prova di ognuno; qui restano tracciati:
 
 - **`HEAD` senza ETag** — `backend/app/main.py:40`: `_is_cacheable_read` esige `GET`; `HEAD` non riceve ETag né Cache-Control. Fix: accettare `GET` e `HEAD`.
-- **Limiter sui path statici** — `backend/app/middleware/ratelimit.py:94` e `:153-170`: su Fly il budget copre `/_expo/*` e il fallback SPA. Fix: limiter ai soli path `/api/`.
+- **Limiter sui path statici** — `backend/app/middleware/ratelimit.py:93` e `:155-167`: su Fly il budget copre `/_expo/*` e il fallback SPA. Fix: limiter ai soli path `/api/`.
 - **Query sincrona nel router async** — `backend/app/routers/images.py:47`: `get_poster` è `async` ma fa una query sincrona sull'event loop, prima della cache. Fix: threadpool o allowlist dopo la cache.
 - **Indici non usabili dai filtri** — `backend/app/repositories/cinema_repo.py:32`: i filtri usano `lower(trim(colonna))`, gli indici restano inutilizzati e manca l'`EXPLAIN` documentato. Fix: indici di espressione o correzione del documento.
 - **Test dell'offset debole** — `backend/tests/test_routers_filters.py:247`: asserisce solo lunghezza e totale; con `offset=0` resterebbe verde. Fix: asserire le righe esatte.
@@ -219,3 +214,14 @@ ciclo `fix-p0p1-backend-nazionale` (perimetro in `docs/briefs/fix-p0p1-backend-n
 - **Repository senza chiamanti** — `backend/app/repositories/showing_repo.py:45,60`: `list_by_date` ha solo il test e `list_by_date_range` nessun chiamante di produzione. Fix: rimuoverli col test che li copre.
 - **Esempi mancanti per tre parametri** — `docs/backend/api.md:208-212`, `481-484`: `region`, `cinema_slug`, `offset` senza esempio di risposta. Fix: un esempio per ciascuno.
 - **Contraddizione sul DNS rebinding** — `docs/briefs/v1-backend-nazionale/plan-brief.md:51` promette «nessuna richiesta verso IP privati» mentre `backend/app/services/poster_proxy.py:12` dichiara il limite noto. Fix: allineare il brief o fissare il transport all'IP validato.
+
+### P2 del referto qualità e lancio (2026-12-11)
+
+- **Il copy pubblico dice ancora «Umbria», mentre il prodotto è nazionale** —
+  `backend/app/services/seo_service.py:29,125,152,178` (description di default, titolo della home
+  e titolo/description delle schede film), `deploy/web/manifest.json:4` e `deploy/web/og.svg:11,25`;
+  restano anche `README.md:3` e `AGENTS.md:8`. **Prova**: `rg -n Umbria deploy/web
+  backend/app/services/seo_service.py` → le righe citate; `docs/product.md` §9 (P1) dichiara il
+  prodotto nazionale e `docs/index.md` è stato allineato. **Data**: `2026-12-11`. Manifest e asset
+  web sono codice: non si toccano da un documento. Fix: cambio di copy con deploy (più una
+  decisione esplicita per `AGENTS.md`).
