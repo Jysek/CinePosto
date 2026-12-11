@@ -174,6 +174,17 @@ test('La citta scelta resta al riavvio', async ({ page }) => {
   expect(errori).toEqual([]);
 });
 
+test('La Home senza data resta sulla radice, mai /oggi/undefined', async ({ page }) => {
+  // Il mount della navigazione riscrive l'URL con getPathFromState. Senza data
+  // selezionata l'URL deve restare `/`; solo il deep link esplicito può portare
+  // la forma /oggi/YYYY-MM-DD.
+  await apriHome(page);
+
+  const path = new URL(page.url()).pathname;
+  expect(path).toMatch(/^\/$|^\/oggi\/\d{4}-\d{2}-\d{2}$/);
+  expect(page.url()).not.toContain('undefined');
+});
+
 test('Nessuna coordinata esce dal dispositivo', async ({ page }) => {
   await apriHome(page);
 
@@ -524,6 +535,8 @@ test('Deep link /oggi/:date carica la programmazione di quella data', async ({ p
 
   expect(richiesteApi.some((url) => url.includes('date=2026-12-07'))).toBe(true);
   expect(richiesteApi.some((url) => url.includes('date=2026-12-10'))).toBe(false);
+  // Il deep link resta il contratto pubblico: l'URL non viene riscritto.
+  expect(new URL(page.url()).pathname).toBe('/oggi/2026-12-07');
   expect(errori).toEqual([]);
 });
 

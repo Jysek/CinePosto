@@ -79,13 +79,19 @@ const stackScreenOptions = {
 // sulla sala, /oggi/:data la home su quella data. Il dettaglio esiste in due
 // stack: la rotta pubblica punta a quello della tab Films, la copia dentro
 // Cerca resta raggiungibile via /cerca/film/:id.
-const linking = {
+//
+// La Home ha due rotte per lo stesso componente: FilmsHome sulla radice (nessun
+// parametro, nessun `/oggi/undefined` nell'URL) e FilmsDate sul deep link datato.
+// La data resta opzionale nel senso di "rotta propria senza data", non un
+// parametro inventato.
+export const linking = {
   prefixes: [WEB_BASE, 'cineposto://'],
   config: {
     screens: {
       Films: {
         screens: {
-          FilmsHome: 'oggi/:date',
+          FilmsHome: '',
+          FilmsDate: 'oggi/:date',
           MovieDetail: 'film/:id',
           Legal: 'legal/:section',
         },
@@ -107,6 +113,7 @@ function FilmsStack() {
   return (
     <Stack.Navigator screenOptions={stackScreenOptions}>
       <Stack.Screen name="FilmsHome" component={FilmsTab} />
+      <Stack.Screen name="FilmsDate" component={FilmsTab} />
       <Stack.Screen name="MovieDetail" component={LazyMovieDetailScreen} />
       <Stack.Screen name="Legal" component={LazyLegalScreen} />
     </Stack.Navigator>
