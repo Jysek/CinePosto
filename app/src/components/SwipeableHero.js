@@ -71,8 +71,11 @@ export default function SwipeableHero({ movies, onPress }) {
         onPress={() => onPress(item)}
         // Il contenitore è una superficie di tocco per chi vede; per lo screen
         // reader l'azione esplicita è il bottone «Orari», così i due bottoni
-        // interni restano raggiungibili.
+        // interni restano raggiungibili. `role=none` evita che il contenitore
+        // diventi un terzo bottone con un nome che non copre il testo visibile.
         accessible={false}
+        accessibilityRole="none"
+        focusable={false}
         style={[styles.slide, { width: slideWidth }]}
       >
         <View style={[styles.hero, { width: slideWidth }]}>

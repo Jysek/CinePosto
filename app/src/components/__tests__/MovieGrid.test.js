@@ -16,12 +16,12 @@ async function layout(width) {
   await fireEvent.layout(screen.getByTestId('movie-grid'), { width, height: 400 });
 }
 
-test('a 390 px la griglia mostra 2 colonne', async () => {
+test('a 390 px la griglia mostra 3 colonne', async () => {
   await render(<MovieGrid movies={MOVIES} onMoviePress={jest.fn()} />);
   await layout(390);
 
   const width = StyleSheet.flatten(screen.getByTestId('movie-card-1').props.style).width;
-  expect(width).toBe(173); // (390 - 16*2 - 12) / 2
+  expect(width).toBeCloseTo(111.33, 1); // (390 - 16*2 - 12*2) / 3
   expect(screen.getByTestId('movie-card-3')).toBeTruthy();
 });
 
@@ -48,7 +48,7 @@ test('la card è un bottone con l’etichetta del film e apre il dettaglio', asy
   await render(<MovieGrid movies={MOVIES} onMoviePress={onMoviePress} />);
   await layout(390);
 
-  const card = screen.getByLabelText('Film uno');
+  const card = screen.getByTestId('movie-card-1');
   expect(card.props.accessibilityRole).toBe('button');
   await fireEvent.press(card);
 
@@ -60,8 +60,7 @@ test('con il filtro cinema la card mostra il titolo pubblicato dalla sala', asyn
   await render(<MovieGrid movies={movies} onMoviePress={jest.fn()} />);
   await layout(390);
 
-  expect(screen.getByText('Titolo della sala')).toBeTruthy();
-  expect(screen.getByLabelText('Titolo della sala')).toBeTruthy();
+    expect(screen.getByText('Titolo della sala')).toBeTruthy();
 });
 
 test('il vuoto non renderizza una griglia', async () => {

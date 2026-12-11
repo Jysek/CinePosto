@@ -39,7 +39,6 @@ export default function MovieGrid({ movies, onMoviePress }) {
             onPress={() => onMoviePress(movie)}
             activeOpacity={0.75}
             accessibilityRole="button"
-            accessibilityLabel={displayedTitle}
           >
             {movie.poster_url ? (
               <PosterImage

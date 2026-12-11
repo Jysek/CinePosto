@@ -86,7 +86,6 @@ export default function CityPickerSheet({
             onClose?.();
           }}
           accessibilityRole="button"
-          accessibilityLabel={`Tutta la regione ${region}`}
           accessibilityState={{ selected: regionSelected }}
         >
           <Ionicons name="map-outline" size={CHEVRON_SIZE} color={Colors.primaryText} />
@@ -109,7 +108,6 @@ export default function CityPickerSheet({
                 onClose?.();
               }}
               accessibilityRole="button"
-              accessibilityLabel={entry.city}
               accessibilityState={{ selected: isSelected }}
             >
               <View style={styles.labelGroup}>

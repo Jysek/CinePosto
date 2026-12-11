@@ -74,7 +74,11 @@ async function violazioniGravi(page) {
         id: v.id,
         impact: v.impact,
         help: v.help,
-        nodes: v.nodes.map((n) => n.target.join(' ')),
+        nodes: v.nodes.map((n) => ({
+          target: n.target.join(' '),
+          html: n.html,
+          summary: n.failureSummary,
+        })),
       }));
   });
 }
