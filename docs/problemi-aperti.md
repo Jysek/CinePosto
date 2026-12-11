@@ -17,6 +17,10 @@ Una o due righe: cosa dovrebbe succedere e cosa succede invece.
 
 ## Voci aperte
 
+### P1 — I conteggi dei cluster non hanno i glyph della mappa
+**Dove**: `app/src/components/mapHtml.js:347-357` · **Prova**: `npx playwright test e2e/smoke.spec.js --project=desktop -g clustering` → 404 su `https://tiles.openfreemap.org/fonts/Open%20Sans%20Regular,Arial%20Unicode%20MS%20Regular/0-255.pbf`; la CI del push `560f188` (run `48895440151`) è rossa sullo stesso smoke, anche al retry · **Data**: `2026-12-12`
+Il layer `cinema-cluster-count` non dichiara `text-font`: MapLibre usa il default «Open Sans Regular», che OpenFreeMap non ospita, e il numero dentro i cluster non viene disegnato. Fix: dichiarare `Noto Sans Regular`, il font dello stile `dark`.
+
 ### P2 del referto legale del 2026-12-08
 
 Finding P2 del referto `docs/reviews/v1-legal-prodotto-2026-12-08.md`, non corretti nel ciclo
