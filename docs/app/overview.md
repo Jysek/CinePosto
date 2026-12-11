@@ -1,9 +1,9 @@
 # App — React Native + Expo
 
-> Verificato su `main` (`6b1648a`) il `2026-12-10`: privacy 1.2, misura condizionale spenta,
+> Verificato su `main` (`a788015`) il `2026-12-11`: privacy 1.2, misura condizionale spenta,
 > web installabile come PWA con service worker e pagina offline, SEO con head iniettato dal
-> backend. 161 test app (Jest + React Native Testing Library, 21 suite) e 40 smoke Playwright
-> (39 eseguiti + 1 skip previsto).
+> backend. 248 test app (Jest + React Native Testing Library, 37 suite) e 58 smoke Playwright
+> (56 eseguiti + 2 skip previsti).
 > Precedente: `feat/app-nazionale` (`cf55040`) il `2026-12-10`: contesto città esplicito
 > (`CityContext`, storage `@cineposto_city`, città più vicina calcolata sul dispositivo),
 > selettore città per regione, home e mappa filtrate per città/regione, elenco cinema
@@ -478,9 +478,9 @@ Due comandi coprono i regressi dell'app.
 
 ```bash
 cd app
-npm test                          # Jest + React Native Testing Library: 161 test, 21 suite
+npm test                          # Jest + React Native Testing Library: 248 test, 37 suite
 npx expo export --platform web    # export necessario prima degli E2E
-npx playwright test               # smoke sull'export web: 40 test (20 per project; 1 skip totale)
+npx playwright test               # smoke sull'export web: 58 test (29 per project; 2 skip totali)
 ```
 
 `npm test` copre contesto città (lettura da storage, permesso negato, città più vicina,
@@ -491,8 +491,9 @@ condivisione, `.ics` (escape, piegatura, cavallo di mezzanotte), Località con p
 filtro, dettaglio film con la città del contesto, contenuti e schermata legali, eventi di misura
 (allowlist e sink inerte).
 `npx playwright test` apre l'export statico a 390×844 (project `mobile`) e 1280×800 (project
-`desktop`); dei 40 test complessivi 39 girano e 1 è saltato, il controllo della piega nel project `desktop`
-(la piega interessa solo il telefono). Copre primo avvio con l'invito alla città,
+`desktop`); dei 58 test complessivi 56 girano e 2 sono saltati: il controllo della piega nel
+project `desktop` (la piega interessa solo il telefono) e il controllo del focus da tastiera nel
+project `mobile` (il focus si prova da desktop). Copre primo avvio con l'invito alla città,
 persistenza al riavvio, filtro cinema nell'ambito, cambio città che azzera il filtro, nessuna coordinata nelle richieste API,
 Località per città e per regione, preferiti con stella/filtro/riavvio, clustering con 80 sale,
 deep link a film/cinema/giorno, link rotto con messaggio, condivisione (Web Share registrata),
