@@ -17,6 +17,25 @@ import { installFocusStyles } from './src/utils/focusStyles';
 import { installInertGuard } from './src/utils/webA11y';
 import Colors from './src/constants/colors';
 
+// Il TTF completo di Ionicons pesa 390 KB (210 KB gzip) e l'app usa 27 glifi.
+// Sul web registriamo subito il subset sotto lo stesso nome di famiglia: il
+// caricatore dinamico del pacchetto icone lo trova già presente e non scarica
+// il font completo, che sarebbe il singolo asset più pesante del primo load.
+// Su nativo restano il font incorporato (iOS) e il caricamento del pacchetto.
+// Questo è l'unico punto in cui il font viene registrato: le schermate
+// importano Ionicons e trovano la famiglia già pronta.
+export function loadIconFontForWeb(platform, loadFonts, source) {
+  if (platform !== 'web') return undefined;
+  return loadFonts({ Ionicons: source });
+}
+
+if (Platform.OS === 'web') {
+  const { loadAsync: loadFonts } = require('expo-font');
+  Promise.resolve(
+    loadIconFontForWeb(Platform.OS, loadFonts, require('./assets/fonts/Ionicons-subset.ttf'))
+  ).catch((error) => console.warn('Font icone non caricato:', error.message));
+}
+
 // Schermate non iniziali: caricate a chunk separato. La Home resta il primo
 // paint; Cerca, Località, dettaglio e legale arrivano solo quando servono.
 const SearchTab = lazy(() => import('./src/screens/SearchTab'));

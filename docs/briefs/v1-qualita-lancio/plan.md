@@ -34,12 +34,23 @@ passo 9; il prossimo lavoro riparte da lì e non rinegozia il brief.
 - **Passo 9 (TODO, parziale)**: già in `main` code splitting delle schermate non iniziali
   (`App.js`), server di prova con gzip (`scripts/serve-web.mjs`), loghi WebP (da 61/52 KB a
   20/13 KB), niente splash sul web, `CityContext` che non blocca il primo paint sulla
-  posizione. Misure del `2026-12-11`: Lighthouse mobile first-run LCP **4,16 s** (era 6,30 s);
-  Playwright 4G+CPU 4x first-run **2,47 s**, Home con dati **2,62 s** (era 10,39 s). Il criterio
-  `< 2,5 s` su Lighthouse non è ancora raggiunto. Prossime leve, in ordine: subset del font
-  Ionicons (210 KB gzip, il singolo asset più pesante), poi eventuale resize delle locandine nel
-  proxy (uscirebbe dal perimetro «backend N/A», da dichiarare). Ripetere due volte e prendere
-  il peggiore.
+  posizione. In questo giro **subset del font Ionicons**: `app/assets/fonts/Ionicons-subset.ttf`
+  (7.840 byte per i 27 glifi usati) registrato in `App.js` sotto la famiglia «Ionicons» prima
+  del primo render, così il TTF completo (389.724 byte raw, ~210 KB gzip) non viene più
+  richiesto. Rigenerazione (fonttools 4.69.1):
+  `python -m fontTools.subset app/node_modules/@react-native-vector-icons/ionicons/fonts/Ionicons.ttf --unicodes=U+F127,U+F1D6,U+F21D,U+F232,U+F23B,U+F24A,U+F24B,U+F25B,U+F2FE,U+F2FF,U+F3C1,U+F3C4,U+F3C5,U+F42C,U+F442,U+F443,U+F470,U+F48A,U+F514,U+F55F,U+F563,U+F575,U+F595,U+F599,U+F5DB,U+F5DE,U+F629 --output-file=app/assets/fonts/Ionicons-subset.ttf`.
+  Misure del `2026-12-11`: Lighthouse mobile first-run LCP **3,139 s** (era 4,230 s
+  misurato prima della modifica; peggiore delle run dopo la modifica; elemento LCP: il testo
+  dell'invito città), FCP 2,112 s, TBT 322 ms, performance 0,84; Playwright 4G+CPU 4x
+  first-run **2,568 s**, Home con dati **2,400 s** (era 2,62 s). Le
+  locandine della griglia, misurate con `HEAD` sul dataset del giorno (Perugia), stanno tutte
+  sotto 150 KB: massimo **97.223 byte**. Il criterio `< 2,5 s` su Lighthouse **non è ancora
+  raggiunto**: anche bloccando font, API, logo e favicon il pavimento simulato resta **2,736 s**,
+  perché il collo di bottiglia è il bundle iniziale (986 KB raw / 270 KB gzip) parsato prima
+  del primo paint. Leva residua: caricare la Home in un chunk separato dietro una shell leggera
+  (tocca `App.js` oltre il solo font e cambia il primo paint) oppure ridurre il bundle iniziale
+  (fuori dal perimetro del passo). Il resize delle locandine nel proxy non serve: le immagini
+  sono già sotto 150 KB.
 - **Passo 10 (TODO)**: 223 test Jest, 56 Playwright passati + 2 skip, `e2e/a11y.spec.js` verde
   su mobile e desktop. Manca il test di `SearchTab`; mancano test dedicati per
   `StaleDataBanner`, `CinemaMap` e `SplashScreen` (o copertura esplicita dalla schermata).
