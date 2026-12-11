@@ -208,7 +208,7 @@ test('La Home senza data resta sulla radice, mai /oggi/undefined', async ({ page
   await apriHome(page);
 
   const path = new URL(page.url()).pathname;
-  expect(path).toMatch(/^\/$|^\/oggi\/\d{4}-\d{2}-\d{2}$/);
+  expect(path).toBe('/');
   expect(page.url()).not.toContain('undefined');
   expect(errori).toEqual([]);
   expect(erroriConsoleInattesi()).toEqual([]);
