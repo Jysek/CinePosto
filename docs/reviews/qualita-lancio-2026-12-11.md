@@ -188,7 +188,7 @@ Verifiche live su `https://cineposto.fly.dev` (curl del `2026-12-11`):
 `_expo/static/js/web/index-9779afe92c10021b6a176054bc9b5304.js`, mentre l'export locale di
 `a1b0d0a` produce `index-d055218eb6f81870c32112dfb6c92cac.js`; manifest e service worker hanno
 `last-modified: Thu, 10 Dec 2026 14:36:15 GMT`. È la build del `2026-12-10` (`6b5d029`, immagine
-`deployment-01M9H0K6712KEMJC1NTHGAQGG6`) descritta in `docs/stato-e-diario.md:927-934`.
+`deployment-01M9H0K6712KEMJC1NTHGAQGG6`) descritta in `docs/stato-e-diario.md:929-936`.
 
 Misura su rete vera, cache vuota, del `2026-12-11`: primo testo a **3,0 s** e LCP **3,16 s** in
 produzione, contro **0,4 s** dello stesso HEAD in locale. Causa: in `6b5d029` `CityContext`

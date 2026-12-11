@@ -29,7 +29,7 @@ L'ambiente primario è **Docker** (funziona uguale su Windows e macOS, e non ric
 | Avvia il backend | `make up` |
 | Test backend (287) | `make test` |
 | Test scraper (728) | `make test-scraper` |
-| Test app (161) | `cd app; npm test` |
+| Test app (250) | `cd app; npm test` |
 | Test deploy e asset web (13) | `make deploy-test` |
 | Lint | `make lint` |
 | Messaggi di console ASCII | `make check-console` |

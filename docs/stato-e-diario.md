@@ -1,7 +1,7 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`6b5d029`, 2026-12-10): 287 test backend, 728 scraper, 161 app (21 suite),
-> 13 deploy; Playwright 46 (45 eseguiti + 1 skip previsto), `expo-doctor` 20/20.
+> Verificato su `main` (`a1b0d0a`, 2026-12-11): 287 test backend, 728 scraper, 250 app (37 suite),
+> 13 deploy; Playwright 58 (56 eseguiti + 2 skip previsti), `expo-doctor` 20/20.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -19,14 +19,16 @@ app (Jest e Playwright), export web e deploy a ogni push.
 |---|---|---|
 | Scraper | 30 sale coperte dal registro, 728 test | `scraper/copertura.md` |
 | Backend | 12 endpoint REST + 4 rotte web (SEO/PWA), 287 test | `backend/api.md` |
-| App | web + iOS + Android, 161 test Jest, 46 Playwright (45+1), PWA e offline | `app/overview.md` |
-| Deploy | online su Fly.io (`cineposto.fly.dev`), immagine `deployment-01M9H0K6712KEMJC1NTHGAQGG6` del 2026-12-10 con SEO e PWA, job con retry e sentinella | `deploy.md` |
+| App | web + iOS + Android, 250 test Jest, 58 Playwright (56+2), PWA e offline | `app/overview.md` |
+| Deploy | online su Fly.io (`cineposto.fly.dev`), immagine `deployment-01M9H0K6712KEMJC1NTHGAQGG6` del 2026-12-10 con SEO e PWA, job con retry e sentinella; il deploy di `a1b0d0a` è rimandato dopo la review | `deploy.md` |
 | Misura | spenta: `ANALYTICS_SRC` vuota, sink inerte, nessun cookie; privacy 1.2 | `app/overview.md` |
 
-**In corso / prossimo passo**: il ciclo `v1-web-distribuzione` è chiuso (SEO, robots/sitemap, PWA
-offline e misura condizionale). Il prossimo è `v1-qualita-lancio` (design, accessibilità AA,
-prestazioni, documenti e lancio). Restano condizionati: il dominio personalizzato è N/A finché non
-arrivano donazioni; l'analisi resta spenta in attesa della scelta del fornitore (U3).
+**In corso / prossimo passo**: il ciclo `v1-qualita-lancio` ha chiuso i passi 13-14: la checklist
+di lancio del `product.md` §6 è eseguita e scritta in `docs/reviews/qualita-lancio-2026-12-11.md`
+(5 punti pubblicati, 3 rimandati: legale, LCP, misura). Resta aperto il passo 9 (LCP: 3,131 s
+Lighthouse, 2,616 s Playwright 4G) e il deploy di `a1b0d0a` è rimandato dopo la review. Restano
+condizionati: il dominio personalizzato è N/A finché non arrivano donazioni; l'analisi resta spenta
+in attesa della scelta del fornitore (U3).
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
 
@@ -956,3 +958,22 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   `SearchTab` e dei componenti ancora scoperti, allineamento dei numeri in README/docs,
   `problemi-aperti.md`, checklist di lancio e gate finale. Il piano contiene §Stato al
   2026-12-11 con il dettaglio della ripresa.
+
+- **2026-12-11** — ciclo `v1-qualita-lancio`, passi 13-14 chiusi. Checklist di lancio del
+  `product.md` §6 eseguita punto per punto e scritta in
+  `docs/reviews/qualita-lancio-2026-12-11.md` (il piano indicava `...-2026-12-08.md`: deviazione
+  di data dichiarata nel referto): **5 PUBBLICATI** (copertura, freschezza, scala, distribuzione,
+  documentazione) e **3 RIMANDATI** (legale: footer e rotta `Legal` solo dalla Home; qualità: LCP
+  3,131 s Lighthouse e 2,616 s Playwright 4G contro il criterio di 2,5 s; misura: `ANALYTICS_SRC`
+  vuota e fornitore U3 non scelto). Numeri veri: **250 test app** (37 suite), **58 Playwright**
+  (56 eseguiti + 2 skip), **287 backend**, **728 scraper**, **13 deploy**, **1.278** totali. Gate
+  verdi: `npx jest`, `expo export --platform web`, `npx playwright test`, `expo-doctor` 20/20,
+  `make check-console`; backend e scraper non toccati, `make test` e `make test-scraper` `N/A`.
+  Resta aperto il passo 9 (LCP: due run 2,616 / 2,608 s; dopo le due leve scartate ~2,68-2,72 s).
+  Scoperta: la produzione `cineposto.fly.dev` serve la build del `2026-12-10` (`6b5d029`, bundle
+  `index-9779afe9…`): primo testo 3,0 s e LCP 3,16 s su rete vera contro 0,4 s dello stesso HEAD
+  in locale, per il `CityContext` che aspetta il permesso di posizione. Il deploy di `a1b0d0a` è
+  **rimandato dopo la review** (decisione dell'utente); la produzione serve 26 fonti contro le 30
+  dell'output attuale, allineamento atteso con deploy e run successivi. Conteggi stantii ripuliti
+  in `AGENTS.md`, `docs/panoramica.md`, `docs/development.md`, `docs/development-windows.md` e
+  nell'intestazione di `docs/app/overview.md`. Passi 13 e 14 del piano `DONE`.

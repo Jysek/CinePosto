@@ -1,8 +1,8 @@
 # CinePosto — Panoramica del sistema
 
-> Verificato su `main` (`6b1648a`, `2026-12-10`): web installabile (PWA), meta SEO iniettati a
+> Verificato su `main` (`a1b0d0a`, `2026-12-11`): web installabile (PWA), meta SEO iniettati a
 > runtime, `robots.txt` e `sitemap.xml` dal DB, misura predisposta e spenta senza fornitore.
-> Conteggi dei test: 287 backend, 728 scraper, 161 app, 13 deploy.
+> Conteggi dei test: 287 backend, 728 scraper, 250 app, 13 deploy.
 > Precedente `feat/backend-nazionale` (`a9a0425`, `2026-12-10`): registro nazionale a 30 sale
 > coperte (26 manuali dell'Umbria + 4 di piattaforma in Lombardia, Sardegna e Veneto),
 > orchestrazione guidata dal registro, canarino a 30 fonti; conteggi dei test 254 backend,
@@ -141,7 +141,7 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 
 ## 7. Qualità
 
-- **1.028 test Python** verdi (728 scraper, 287 backend, 13 deploy) e **161 test app**, lint ruff pulito su entrambi, CI a 2 job.
+- **1.028 test Python** verdi (728 scraper, 287 backend, 13 deploy) e **250 test app**, lint ruff pulito su entrambi, CI a 2 job.
 - Seed **idempotente**: importare gli stessi JSON N volte produce sempre lo stesso DB.
 - Docstring complete su tutto il codice di produzione (backend, scraper, connettori).
 

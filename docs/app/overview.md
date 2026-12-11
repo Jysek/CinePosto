@@ -1,6 +1,6 @@
 # App — React Native + Expo
 
-> Verificato su `main` (`a788015`) il `2026-12-11`: privacy 1.2, misura condizionale spenta,
+> Verificato su `main` (`a1b0d0a`) il `2026-12-11`: privacy 1.2, misura condizionale spenta,
 > web installabile come PWA con service worker e pagina offline, SEO con head iniettato dal
 > backend. 250 test app (Jest + React Native Testing Library, 37 suite) e 58 smoke Playwright
 > (56 eseguiti + 2 skip previsti).
