@@ -26,6 +26,33 @@ di regressione che senza il fix fallisce. Ogni componente nuovo o modificato ha 
 automatico: senza test il passo è rosso. Regole complete e tabella per area: `AGENTS.md`
 §Regola di blocco e §Test obbligatorio per componente.
 
+## Stato al 2026-12-11 (ripresa)
+
+Passi 0-8 `DONE`. Il ciclo è stato interrotto su richiesta dell'utente prima di chiudere il
+passo 9; il prossimo lavoro riparte da lì e non rinegozia il brief.
+
+- **Passo 9 (TODO, parziale)**: già in `main` code splitting delle schermate non iniziali
+  (`App.js`), server di prova con gzip (`scripts/serve-web.mjs`), loghi WebP (da 61/52 KB a
+  20/13 KB), niente splash sul web, `CityContext` che non blocca il primo paint sulla
+  posizione. Misure del `2026-12-11`: Lighthouse mobile first-run LCP **4,16 s** (era 6,30 s);
+  Playwright 4G+CPU 4x first-run **2,47 s**, Home con dati **2,62 s** (era 10,39 s). Il criterio
+  `< 2,5 s` su Lighthouse non è ancora raggiunto. Prossime leve, in ordine: subset del font
+  Ionicons (210 KB gzip, il singolo asset più pesante), poi eventuale resize delle locandine nel
+  proxy (uscirebbe dal perimetro «backend N/A», da dichiarare). Ripetere due volte e prendere
+  il peggiore.
+- **Passo 10 (TODO)**: 223 test Jest, 56 Playwright passati + 2 skip, `e2e/a11y.spec.js` verde
+  su mobile e desktop. Manca il test di `SearchTab`; mancano test dedicati per
+  `StaleDataBanner`, `CinemaMap` e `SplashScreen` (o copertura esplicita dalla schermata).
+  `MovieGrid.test.js`, `DateBar.test.js`, `SwipeableHero.test.js`, `PosterImage.test.js` sono
+  nuovi.
+- **Passo 11 (TODO)**: i numeri veri sono app **223**, backend **287**, scraper **728**, deploy
+  **13**, Playwright **56 + 2 skip**. `README.md` dichiara ancora 647; `Makefile` ha già 287 e
+  728; `docs/` va allineato.
+- **Passi 12-14 (TODO)**: pulizia `problemi-aperti.md`, checklist `product.md` §6, diario e gate
+  finale.
+- **Backend e scraper**: non toccati in questo ciclo; i loro gate sono `N/A` (dichiarato nel
+  diario). Il solo conteggio è stato letto con `pytest --collect-only` il `2026-12-11`.
+
 ## Passi
 
 - 0. Committare brief e piano | files: `docs/briefs/v1-qualita-lancio/plan-brief.md`, `docs/briefs/v1-qualita-lancio/plan.md` | done: `git log -1 --name-only` elenca i due file | Stato: DONE

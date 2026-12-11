@@ -932,3 +932,27 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   titolo corretto su `/` e `/film/44`. Nuovi test Playwright: 6 (tre rotte per due project). Dieci
   degli undici P2 del review restano aperti; l'unico chiuso è quello delle intestazioni di
   verifica, ora a `6b5d029`. `docs/app/overview.md` cita ancora 40 test Playwright.
+
+- **2026-12-11** — ciclo `v1-qualita-lancio`, sessione interrotta su richiesta dell'utente
+  dopo i passi 0-8 e la parte iniziale del 9. Baseline misurata e committata prima di toccare
+  l'interfaccia (`docs/reviews/qualita-lancio-baseline-2026-12-08.md`): Lighthouse mobile
+  LCP 6,30 s, performance 0,56; axe 19 nodi serious su Home/dettaglio/Località; 22
+  `accessibilityLabel`; bundle 2.137 KB (1.024 KB JS). Direzione visiva `true-black flat`
+  scritta in `docs/app/design.md`, con rapporti di contrasto calcolati e test che li
+  bloccano (`colors.test.js`, `theme.test.js`). Home rifatta (hero senza sfondo sfocato,
+  date bianche/invertite, griglia a 3 colonne, quattro stati), dettaglio con le tre azioni
+  sopra la piega, mappa con stile OpenFreeMap `dark`, shell con focus visibile e `inert`
+  sulle schermate inattive. Accessibilità: axe zero violazioni serious sulle tre schermate
+  dopo il render dei dati, 48 `accessibilityLabel` (erano 22), target 44/24 verificati da
+  Playwright. Prestazioni: code splitting delle schermate non iniziali, gzip anche su font
+  nel server di prova, loghi WebP (da 61/52 KB a 20/13 KB), niente splash sul web,
+  `CityContext` che non attende la posizione per il primo paint. Misure del giorno:
+  Lighthouse mobile first-run LCP 4,16 s; Playwright 4G+CPU 4x first-run 2,47 s e Home con
+  dati 2,62 s (da 10,39 s). Il criterio `< 2,5 s` su Lighthouse resta aperto (passo 9 TODO).
+  Numeri: **223 test app** (31 suite), **56 Playwright passati + 2 skip previsti**,
+  `expo-doctor` 20/20, `make check-console` OK, export web verde. Backend e scraper non
+  toccati: `make test` e `make test-scraper` `N/A`; conteggi letti con
+  `pytest --collect-only` (287 e 728). Restano TODO i passi 9-14: chiusura LCP, test di
+  `SearchTab` e dei componenti ancora scoperti, allineamento dei numeri in README/docs,
+  `problemi-aperti.md`, checklist di lancio e gate finale. Il piano contiene §Stato al
+  2026-12-11 con il dettaglio della ripresa.
