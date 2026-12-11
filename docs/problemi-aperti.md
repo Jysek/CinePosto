@@ -205,7 +205,7 @@ Il parametro `page` è rispettato: il connettore legge fino a `ED_LEWIS_MAX_PAGE
   payload; se una città supera il tetto, paginare per data (non per cinema) e aggiornare
   `docs/backend/api.md`.
 
-I nove P2 di `docs/reviews/v1-backend-nazionale-2026-12-10.md` non sono stati corretti nel
+I dieci P2 di `docs/reviews/v1-backend-nazionale-2026-12-10.md` non sono stati corretti nel
 ciclo `fix-p0p1-backend-nazionale` (perimetro in `docs/briefs/fix-p0p1-backend-nazionale/plan-brief.md`,
 §Esclusioni). Il referto ha `file:riga` e prova di ognuno; qui restano tracciati:
 
@@ -215,6 +215,7 @@ ciclo `fix-p0p1-backend-nazionale` (perimetro in `docs/briefs/fix-p0p1-backend-n
 - **Indici non usabili dai filtri** — `backend/app/repositories/cinema_repo.py:32`: i filtri usano `lower(trim(colonna))`, gli indici restano inutilizzati e manca l'`EXPLAIN` documentato. Fix: indici di espressione o correzione del documento.
 - **Test dell'offset debole** — `backend/tests/test_routers_filters.py:247`: asserisce solo lunghezza e totale; con `offset=0` resterebbe verde. Fix: asserire le righe esatte.
 - **Città senza cinema non testata su `/cinema`** — `docs/backend/api.md:268` promette `200`, `[]`, totale `0`; `rg -n 'cinema\?q=' backend/tests` non trova test. Fix: test.
+- **Commento con byte diversi dalla misura** — `backend/app/config.py:23` (870 B/riga, 435 KB per 500 righe) contro `docs/backend/api.md:760-761` (500 righe, 422.400 byte, ~845 B/riga, ~412 KB). Fix: allineare.
 - **Repository senza chiamanti** — `backend/app/repositories/showing_repo.py:45,60`: `list_by_date` ha solo il test e `list_by_date_range` nessun chiamante di produzione. Fix: rimuoverli col test che li copre.
 - **Esempi mancanti per tre parametri** — `docs/backend/api.md:208-212`, `481-484`: `region`, `cinema_slug`, `offset` senza esempio di risposta. Fix: un esempio per ciascuno.
 - **Contraddizione sul DNS rebinding** — `docs/briefs/v1-backend-nazionale/plan-brief.md:51` promette «nessuna richiesta verso IP privati» mentre `backend/app/services/poster_proxy.py:12` dichiara il limite noto. Fix: allineare il brief o fissare il transport all'IP validato.
