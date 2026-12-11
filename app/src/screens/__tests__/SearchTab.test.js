@@ -62,6 +62,16 @@ test('all avvio chiede almeno due lettere e non interroga il server', async () =
   expect(getShowings).not.toHaveBeenCalled();
 });
 
+test('il footer legale è montato anche in Cerca e apre la rotta Legal', async () => {
+  const navigation = await renderSearch();
+
+  expect(screen.getByTestId('app-footer-search')).toBeTruthy();
+
+  await fireEvent.press(screen.getByTestId('footer-link-termini'));
+
+  expect(navigation.navigate).toHaveBeenCalledWith('Legal', { section: 'termini' });
+});
+
 test('con una sola lettera non parte nessuna ricerca', async () => {
   await renderSearch();
 

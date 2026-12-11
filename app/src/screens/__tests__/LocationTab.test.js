@@ -34,10 +34,10 @@ const CINEMAS = [
   { slug: 'cinema-c', name: 'Cinema C', address: 'Via C 3', city: 'Terni', region: 'Umbria', lat: 42.5, lon: 12.6 },
 ];
 
-const mountLocation = () =>
+const mountLocation = (navigation = { navigate: jest.fn() }) =>
   render(
     <CityProvider>
-      <LocationTab />
+      <LocationTab navigation={navigation} />
     </CityProvider>
   );
 
@@ -151,5 +151,17 @@ describe('LocationTab', () => {
       configurable: true,
       value: original,
     });
+  });
+
+  test('il footer legale è montato anche in Località e apre la rotta Legal', async () => {
+    const navigation = { navigate: jest.fn() };
+    await mountLocation(navigation);
+    await waitFor(() => expect(screen.getByTestId('cinema-row-cinema-a')).toBeTruthy());
+
+    expect(screen.getByTestId('app-footer-location')).toBeTruthy();
+
+    await fireEvent.press(screen.getByTestId('footer-link-privacy'));
+
+    expect(navigation.navigate).toHaveBeenCalledWith('Legal', { section: 'privacy' });
   });
 });

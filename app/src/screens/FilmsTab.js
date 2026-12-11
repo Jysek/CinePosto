@@ -417,7 +417,10 @@ export default function FilmsTab({ navigation, route }) {
 
         {/* Footer sempre presente, anche senza città o risultati: è fuori dal ramo
             condizionale della griglia, così i testi legali restano raggiungibili. */}
-        <AppFooter onOpenLegal={(section) => navigation.navigate('Legal', { section })} />
+        <AppFooter
+          testID="app-footer-films"
+          onOpenLegal={(section) => navigation.navigate('Legal', { section })}
+        />
       </ScrollView>
 
       {/* Filtro cinema: bottom sheet con ricerca e lista scorrevole */}

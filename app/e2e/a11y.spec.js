@@ -223,7 +223,7 @@ test('la pagina ha un solo main landmark e un titolo leggibile', async ({ page }
   await expect(page.locator('main')).toHaveCount(1);
   await expect(page).toHaveTitle(/CinePosto/i);
   // Il footer legale è raggiungibile e i suoi link hanno un nome.
-  const privacy = page.getByTestId('footer-link-privacy');
+  const privacy = page.getByTestId('app-footer-films').getByTestId('footer-link-privacy');
   await privacy.scrollIntoViewIfNeeded();
   await expect(privacy).toBeVisible();
 });

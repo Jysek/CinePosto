@@ -100,9 +100,15 @@ export const linking = {
         screens: {
           SearchHome: 'cerca',
           MovieDetail: 'cerca/film/:id',
+          Legal: 'cerca/legal/:section',
         },
       },
-      'Località': 'cinema/:slug',
+      'Località': {
+        screens: {
+          LocationHome: 'cinema/:slug',
+          Legal: 'localita/legal/:section',
+        },
+      },
     },
   },
 };
@@ -125,6 +131,18 @@ function SearchStack() {
     <Stack.Navigator screenOptions={stackScreenOptions}>
       <Stack.Screen name="SearchHome" component={LazySearchTab} />
       <Stack.Screen name="MovieDetail" component={LazyMovieDetailScreen} />
+      <Stack.Screen name="Legal" component={LazyLegalScreen} />
+    </Stack.Navigator>
+  );
+}
+
+// Anche Località ha uno stack: la rotta Legal è sorella della mappa, così il
+// footer del pannello elenco apre i testi legali senza cambiare tab.
+function LocationStack() {
+  return (
+    <Stack.Navigator screenOptions={stackScreenOptions}>
+      <Stack.Screen name="LocationHome" component={LazyLocationTab} />
+      <Stack.Screen name="Legal" component={LazyLegalScreen} />
     </Stack.Navigator>
   );
 }
@@ -176,7 +194,7 @@ function HomeTabs() {
       />
       <Tab.Screen
         name="Località"
-        component={LazyLocationTab}
+        component={LocationStack}
         options={{ tabBarLabel: 'Località' }}
       />
     </Tab.Navigator>

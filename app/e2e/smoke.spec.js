@@ -629,53 +629,97 @@ test('Flusso: dettaglio -> aggiungi al calendario scarica un .ics valido', async
   expect(errori).toEqual([]);
 });
 
-test('Footer legale: dalla home si raggiungono privacy, termini e note e si torna indietro', async ({
-  page,
-}) => {
-  // Tre andate e ritorno, ognuna con l'attesa della home: il budget di default
-  // (30 s) non basta su una macchina lenta, lo si allarga in modo esplicito.
+// Le tre pagine legali nell'ordine del footer: link, titolo atteso e sezione
+// che dimostra che il documento e' stato davvero renderizzato.
+const PAGINE_LEGALI = [
+  {
+    link: 'footer-link-privacy',
+    titolo: 'Privacy policy',
+    sezione: 'legal-section-titolare',
+  },
+  {
+    link: 'footer-link-termini',
+    titolo: "Termini d'uso",
+    sezione: 'legal-section-marchi',
+  },
+  {
+    link: 'footer-link-note',
+    titolo: 'Note legali',
+    sezione: 'legal-section-rimozione',
+  },
+];
+
+// Ogni schermata monta il proprio footer con un testID dedicato: le tab
+// inattive restano nel DOM, quindi un selettore globale sarebbe ambiguo.
+function footerVisibile(page, schermata) {
+  return page.getByTestId(`app-footer-${schermata}`);
+}
+
+// Scorre fino al footer della schermata indicata, apre una pagina legale e
+// verifica titolo e sezione; non torna indietro: lo decide il test chiamante.
+async function apriPaginaLegale(page, pagina, schermata) {
+  const footer = footerVisibile(page, schermata);
+  await expect(footer).toBeVisible({ timeout: ATTESA_RENDER });
+  await footer.scrollIntoViewIfNeeded();
+  await footer.getByTestId(pagina.link).click();
+
+  await expect(page.getByTestId('legal-title')).toHaveText(pagina.titolo);
+  await expect(page.getByTestId(pagina.sezione)).toBeVisible();
+
+  // Sulla privacy si controlla anche la testata (versione in vigore) e il
+  // blocco contatto: sono gli unici dati che devono sempre comparire.
+  if (pagina.link === 'footer-link-privacy') {
+    await expect(page.getByTestId('legal-version')).toBeVisible();
+    await expect(page.getByTestId('legal-contact')).toBeVisible();
+  }
+
+  await page.getByLabel('Torna indietro').click();
+}
+
+test('Footer legale da Films: privacy, termini e note raggiungibili', async ({ page }) => {
+  // Tre andate e ritorno, ognuna con l'attesa della schermata: il budget di
+  // default (30 s) non basta su una macchina lenta, lo si allarga.
   test.setTimeout(ATTESA_RENDER * 2);
 
   await apriHome(page);
 
-  // Le tre pagine nell'ordine del footer: link, titolo atteso e sezione che
-  // dimostra che il documento e' stato davvero renderizzato.
-  const pagine = [
-    {
-      link: 'footer-link-privacy',
-      titolo: 'Privacy policy',
-      sezione: 'legal-section-titolare',
-    },
-    {
-      link: 'footer-link-termini',
-      titolo: "Termini d'uso",
-      sezione: 'legal-section-marchi',
-    },
-    {
-      link: 'footer-link-note',
-      titolo: 'Note legali',
-      sezione: 'legal-section-rimozione',
-    },
-  ];
-
-  for (const pagina of pagine) {
-    // Il footer vive in fondo allo ScrollView della home: senza scorrimento il
-    // link esiste nel DOM ma non e' cliccabile.
-    await page.getByTestId('app-footer').scrollIntoViewIfNeeded();
-    await page.getByTestId(pagina.link).click();
-
-    await expect(page.getByTestId('legal-title')).toHaveText(pagina.titolo);
-    await expect(page.getByTestId(pagina.sezione)).toBeVisible();
-
-    // Sulla privacy si controlla anche la testata (versione in vigore) e il
-    // blocco contatto: sono gli unici dati che devono sempre comparire.
-    if (pagina.link === 'footer-link-privacy') {
-      await expect(page.getByTestId('legal-version')).toBeVisible();
-      await expect(page.getByTestId('legal-contact')).toBeVisible();
-    }
-
-    await page.getByLabel('Torna indietro').click();
+  for (const pagina of PAGINE_LEGALI) {
+    await apriPaginaLegale(page, pagina, 'films');
     await attendiHome(page);
+  }
+
+  expect(errori).toEqual([]);
+});
+
+test('Footer legale da Cerca: privacy, termini e note raggiungibili', async ({ page }) => {
+  test.setTimeout(ATTESA_RENDER * 2);
+
+  await apriHome(page);
+  await page.getByText('Cerca', { exact: true }).click();
+  await expect(page.getByTestId('search-input')).toBeVisible({ timeout: ATTESA_RENDER });
+
+  for (const pagina of PAGINE_LEGALI) {
+    await apriPaginaLegale(page, pagina, 'search');
+    await expect(page.getByTestId('search-input')).toBeVisible({ timeout: ATTESA_RENDER });
+  }
+
+  expect(errori).toEqual([]);
+});
+
+test('Footer legale da Localita: privacy, termini e note raggiungibili', async ({ page }) => {
+  test.setTimeout(ATTESA_RENDER * 2);
+
+  await apriHome(page);
+  await page.getByText('Località', { exact: true }).click();
+  await expect(page.locator('[data-testid^="cinema-row-"]').first()).toBeVisible({
+    timeout: ATTESA_RENDER,
+  });
+
+  for (const pagina of PAGINE_LEGALI) {
+    await apriPaginaLegale(page, pagina, 'location');
+    await expect(page.locator('[data-testid^="cinema-row-"]').first()).toBeVisible({
+      timeout: ATTESA_RENDER,
+    });
   }
 
   expect(errori).toEqual([]);

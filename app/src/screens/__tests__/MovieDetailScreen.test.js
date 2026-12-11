@@ -236,4 +236,24 @@ describe('MovieDetailScreen', () => {
       value: original,
     });
   });
+
+  test('il dettaglio film espone il footer legale e apre la rotta Legal', async () => {
+    getFilmById.mockResolvedValue(FILM);
+    const navigate = jest.fn();
+
+    await render(
+      <MovieDetailScreen
+        route={{ params: { id: 42 } }}
+        navigation={{ goBack: jest.fn(), navigate }}
+      />
+    );
+
+    await waitFor(() => expect(screen.getByTestId('movie-scope-label')).toBeTruthy());
+
+    expect(screen.getByTestId('app-footer-detail')).toBeTruthy();
+
+    await fireEvent.press(screen.getByTestId('footer-link-note'));
+
+    expect(navigate).toHaveBeenCalledWith('Legal', { section: 'note' });
+  });
 });

@@ -21,6 +21,7 @@ import Skeleton from '../components/Skeleton';
 import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
 import OfflineNotice from '../components/OfflineNotice';
+import AppFooter from '../components/AppFooter';
 import Colors from '../constants/colors';
 import { RADIUS, SPACE, TYPE } from '../constants/theme';
 import { cinemaColor } from '../constants/cinemas';
@@ -544,6 +545,13 @@ export default function MovieDetailScreen({ route, navigation }) {
             </Text>
           )}
         </View>
+
+        {/* Il footer chiude la pagina dettaglio: da un film si raggiungono i
+            testi legali senza tornare indietro alla Home. */}
+        <AppFooter
+          testID="app-footer-detail"
+          onOpenLegal={(section) => navigation.navigate('Legal', { section })}
+        />
       </ScrollView>
     </View>
   );

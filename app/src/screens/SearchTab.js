@@ -7,6 +7,7 @@ import {
   View,
   TextInput,
   FlatList,
+  ScrollView,
   Text,
   Image,
   TouchableOpacity,
@@ -21,6 +22,7 @@ import Skeleton from '../components/Skeleton';
 import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
 import OfflineNotice from '../components/OfflineNotice';
+import AppFooter from '../components/AppFooter';
 import Colors from '../constants/colors';
 import { RADIUS, SPACE, TYPE } from '../constants/theme';
 import { getNext7Days } from '../utils/dates';
@@ -144,6 +146,16 @@ export default function SearchTab({ navigation }) {
 
   const showHint = !searched && !loading && !error;
 
+  // Il footer legale viaggia con lo stato corrente (suggerimento, errore,
+  // risultati): privacy, termini e note restano raggiungibili da Cerca in ogni
+  // momento, non solo quando una ricerca ha prodotto risultati.
+  const legalFooter = (
+    <AppFooter
+      testID="app-footer-search"
+      onOpenLegal={(section) => navigation.navigate('Legal', { section })}
+    />
+  );
+
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
@@ -184,28 +196,40 @@ export default function SearchTab({ navigation }) {
       </View>
 
       {loading ? (
-        <Skeleton variant="list" count={5} testID="search-loading" />
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <Skeleton variant="list" count={5} testID="search-loading" />
+          {legalFooter}
+        </ScrollView>
       ) : error ? (
-        <ErrorState
-          testID="search-error"
-          title="Ricerca non disponibile"
-          message={error}
-          onRetry={() => runSearch(query)}
-        />
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <ErrorState
+            testID="search-error"
+            title="Ricerca non disponibile"
+            message={error}
+            onRetry={() => runSearch(query)}
+          />
+          {legalFooter}
+        </ScrollView>
       ) : showHint ? (
-        <EmptyState
-          testID="search-empty-hint"
-          icon="search-outline"
-          title="Cerca un film"
-          message="Scrivi almeno due lettere del titolo."
-        />
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <EmptyState
+            testID="search-empty-hint"
+            icon="search-outline"
+            title="Cerca un film"
+            message="Scrivi almeno due lettere del titolo."
+          />
+          {legalFooter}
+        </ScrollView>
       ) : searched && results.length === 0 ? (
-        <EmptyState
-          testID="search-empty"
-          icon="search-outline"
-          title="Nessun film trovato"
-          message="Prova con un altro titolo o con meno parole."
-        />
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <EmptyState
+            testID="search-empty"
+            icon="search-outline"
+            title="Nessun film trovato"
+            message="Prova con un altro titolo o con meno parole."
+          />
+          {legalFooter}
+        </ScrollView>
       ) : (
         <FlatList
           data={results}
@@ -214,6 +238,7 @@ export default function SearchTab({ navigation }) {
           contentContainerStyle={styles.list}
           showsVerticalScrollIndicator={false}
           keyboardDismissMode="on-drag"
+          ListFooterComponent={legalFooter}
         />
       )}
     </View>

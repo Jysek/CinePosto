@@ -10,6 +10,7 @@ import { Asset } from 'expo-asset';
 import CinemaMap from '../components/CinemaMap';
 import CinemaBadge from '../components/CinemaBadge';
 import CityPickerSheet from '../components/CityPickerSheet';
+import AppFooter from '../components/AppFooter';
 import Skeleton from '../components/Skeleton';
 import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
@@ -44,7 +45,7 @@ async function assetToDataUri(assetModule) {
   }
 }
 
-export default function LocationTab({ route }) {
+export default function LocationTab({ route, navigation }) {
   const {
     scope,
     catalog,
@@ -267,31 +268,31 @@ export default function LocationTab({ route }) {
           </Text>
         )}
 
-        {!scopeChosen ? (
-          <EmptyState
-            testID="location-empty-scope"
-            icon="location-outline"
-            title="Scegli la città"
-            message="Per vedere i cinema e la mappa della tua zona scegli una città."
-            actionLabel="Scegli la città"
-            onAction={() => setPickerVisible(true)}
-          />
-        ) : visibleCinemas.length === 0 ? (
-          <EmptyState
-            testID="location-empty"
-            icon="star-outline"
-            title={onlyFavorites ? 'Nessun cinema preferito' : 'Nessun cinema disponibile'}
-            message={
-              onlyFavorites
-                ? 'Tocca la stella accanto a una sala per ritrovarla qui.'
-                : 'In questa zona non risultano sale.'
-            }
-            actionLabel={onlyFavorites ? 'Mostra tutti i cinema' : undefined}
-            onAction={onlyFavorites ? () => setOnlyFavorites(false) : undefined}
-          />
-        ) : (
-          <ScrollView showsVerticalScrollIndicator={false}>
-            {visibleCinemas.map((cinema) => {
+        <ScrollView showsVerticalScrollIndicator={false}>
+          {!scopeChosen ? (
+            <EmptyState
+              testID="location-empty-scope"
+              icon="location-outline"
+              title="Scegli la città"
+              message="Per vedere i cinema e la mappa della tua zona scegli una città."
+              actionLabel="Scegli la città"
+              onAction={() => setPickerVisible(true)}
+            />
+          ) : visibleCinemas.length === 0 ? (
+            <EmptyState
+              testID="location-empty"
+              icon="star-outline"
+              title={onlyFavorites ? 'Nessun cinema preferito' : 'Nessun cinema disponibile'}
+              message={
+                onlyFavorites
+                  ? 'Tocca la stella accanto a una sala per ritrovarla qui.'
+                  : 'In questa zona non risultano sale.'
+              }
+              actionLabel={onlyFavorites ? 'Mostra tutti i cinema' : undefined}
+              onAction={onlyFavorites ? () => setOnlyFavorites(false) : undefined}
+            />
+          ) : (
+            visibleCinemas.map((cinema) => {
               const isFavorite = favorites.includes(cinema.slug);
               return (
                 <View
@@ -349,9 +350,16 @@ export default function LocationTab({ route }) {
                   </TouchableOpacity>
                 </View>
               );
-            })}
-          </ScrollView>
-        )}
+            })
+          )}
+
+          {/* Il footer sta dentro lo scroll del pannello elenco, sotto le sale:
+              è raggiungibile senza coprire mappa e controlli. */}
+          <AppFooter
+            testID="app-footer-location"
+            onOpenLegal={(section) => navigation?.navigate?.('Legal', { section })}
+          />
+        </ScrollView>
       </View>
       {picker}
     </View>

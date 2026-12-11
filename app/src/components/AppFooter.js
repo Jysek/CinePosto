@@ -11,9 +11,9 @@ import { EMAIL_CONTATTO } from '../constants/legal';
 const contattoValido =
   typeof EMAIL_CONTATTO === 'string' && EMAIL_CONTATTO.includes('@');
 
-export default function AppFooter({ onOpenLegal }) {
+export default function AppFooter({ onOpenLegal, testID = 'app-footer' }) {
   return (
-    <View style={styles.container} testID="app-footer">
+    <View style={styles.container} testID={testID}>
       <Text style={styles.brand}>CinePosto</Text>
       <Text style={styles.tagline}>Orari dei cinema, senza registrazione.</Text>
 
