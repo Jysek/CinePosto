@@ -26,7 +26,7 @@ from app.services import dataset_service
 
 _SITE_NAME = "CinePosto"
 _SITE_DESCRIPTION = (
-    "La programmazione dei cinema dell'Umbria: film di oggi, orari, sale in mappa, aggiornata ogni giorno."
+    "La programmazione dei cinema in Italia: film di oggi, orari, sale in mappa, aggiornata ogni giorno."
 )
 _THEME_COLOR = "#141414"
 # Immagine social di ripiego, committata in `deploy/web/og.png` e copiata
@@ -122,7 +122,7 @@ def home_page(db: Session) -> SeoPage:
     """
     base = _base_url()
     return SeoPage(
-        title=f"{_SITE_NAME} - La programmazione dei cinema in Umbria",
+        title=f"{_SITE_NAME} - La programmazione dei cinema in Italia",
         description=_SITE_DESCRIPTION,
         canonical_path="/",
         image_url=_default_image(base),
@@ -149,7 +149,7 @@ def film_page(db: Session, film_id: int) -> SeoPage | None:
 
     base = _base_url()
     year_label = f" ({film.year})" if film.year is not None else ""
-    description = _trim(_plain_text(film.synopsis) or f"{film.title}{year_label}: orari e cinema in Umbria.")
+    description = _trim(_plain_text(film.synopsis) or f"{film.title}{year_label}: orari e cinema in Italia.")
 
     json_ld: dict = {
         "@context": "https://schema.org",
@@ -175,7 +175,7 @@ def film_page(db: Session, film_id: int) -> SeoPage | None:
         image_url = _default_image(base)
 
     return SeoPage(
-        title=f"{film.title}{year_label} - orari e cinema in Umbria | {_SITE_NAME}",
+        title=f"{film.title}{year_label} - orari e cinema in Italia | {_SITE_NAME}",
         description=description,
         canonical_path=f"/film/{film.id}",
         image_url=image_url,
