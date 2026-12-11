@@ -20,9 +20,11 @@ from app.services import seo_service
 
 BASE_URL = "https://test.example"
 
+# L'export reale di Expo dichiara `lang="en"` (`app/dist/index.html`): la fixture
+# imita quell'export, non un HTML gia' corretto, altrimenti il difetto non si vede.
 INDEX_HTML = (
     "<!doctype html>"
-    '<html lang="it">'
+    '<html lang="en">'
     "<head>"
     '<meta charset="utf-8" />'
     "<title>CinePosto</title>"
@@ -92,6 +94,8 @@ def test_film_route_injects_title_og_meta_and_json_ld(seo_client, session, sampl
     assert body.count("<title") == 1
     assert "<title>CinePosto</title>" not in body
     assert f"<title>{sample_film.title}" in body
+    # L'HTML servito dichiara la lingua italiana anche sui deep link.
+    assert '<html lang="it">' in body
     assert 'property="og:title"' in body
     assert f'content="{BASE_URL}/film/{sample_film.id}"' in body
     blocks = _json_ld_blocks(body)
@@ -101,6 +105,45 @@ def test_film_route_injects_title_og_meta_and_json_ld(seo_client, session, sampl
     # Il corpo della SPA resta quello dell'export: l'iniezione sta solo nella testa.
     assert 'id="root">MARKER-SPA</div>' in body
     assert body.index("MARKER-SPA") > body.index("</head>")
+
+
+def test_served_html_declares_italian_language(seo_client):
+    """L'export dichiara `lang="en"`: l'HTML servito deve dire italiano, una volta sola."""
+    body = seo_client.get("/").text
+
+    html_tags = re.findall(r"<html\b[^>]*>", body, flags=re.IGNORECASE)
+    assert html_tags == ['<html lang="it">']
+    assert 'lang="en"' not in body
+
+
+def test_inject_head_is_idempotent_on_language():
+    """Due passaggi di `inject_head` non duplicano l'attributo e restano identici."""
+    once = seo_service.inject_head(INDEX_HTML, "<title>CinePosto</title>")
+    twice = seo_service.inject_head(once, "<title>CinePosto</title>")
+
+    assert twice == once
+    assert twice.count('lang="it"') == 1
+    assert 'lang="en"' not in twice
+
+
+def test_inject_head_adds_language_when_html_tag_has_none():
+    """Un `<html>` senza `lang` riceve l'attributo italiano."""
+    document = "<!doctype html><html><head><title>CinePosto</title></head><body>MARKER</body></html>"
+
+    result = seo_service.inject_head(document, "")
+
+    assert result.startswith('<!doctype html><html lang="it">')
+    assert result.count("lang=") == 1
+
+
+def test_inject_head_without_html_tag_does_not_invent_it():
+    """Senza tag `<html>` il documento resta com'e': non si aggiunge una struttura."""
+    document = "<!doctype html><head><title>CinePosto</title></head><body>MARKER</body>"
+
+    result = seo_service.inject_head(document, '<meta name="description" content="x">')
+
+    assert "<html" not in result
+    assert '<meta name="description" content="x">' in result
 
 
 def test_cinema_route_injects_movie_theater_json_ld(seo_client, session, sample_cinema):

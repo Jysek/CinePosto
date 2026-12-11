@@ -112,7 +112,10 @@ def test_inject_head_replaces_the_export_title_and_keeps_the_body():
 
     # Un solo <title>: quello iniettato. Quello dell'export (generico) sparisce,
     # altrimenti i crawler leggerebbero il primo e ignorerebbero il meta della pagina.
-    assert injected == ('<html><head><title>nuovo</title><meta name="x" content="y"></head><body>corpo</body></html>')
+    # Il tag <html> senza `lang` riceve quello italiano.
+    assert injected == (
+        '<html lang="it"><head><title>nuovo</title><meta name="x" content="y"></head><body>corpo</body></html>'
+    )
     assert injected.count("<title") == 1
 
 

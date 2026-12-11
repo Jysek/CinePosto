@@ -321,6 +321,36 @@ def head_for_path(db: Session, path: str, base_url: str, analytics_src: str) -> 
 
 _TITLE_ELEMENT = re.compile(r"<title\b[^>]*>.*?</title\s*>", re.IGNORECASE | re.DOTALL)
 
+# Il sito pubblica solo in italiano (docs/product.md §2): l'export di Expo
+# dichiara `lang="en"` e l'HTML servito deve riallineare il tag al contenuto.
+_HTML_LANG = "it"
+_HTML_OPEN_TAG = re.compile(r"<html\b[^>]*>", re.IGNORECASE)
+_HTML_TAG_START = re.compile(r"<html\b", re.IGNORECASE)
+# L'attributo `lang` da solo, non `data-lang` o `xml:lang`: il lookbehind
+# esclude i caratteri che lo renderebbero parte di un altro nome.
+_HTML_LANG_ATTRIBUTE = re.compile(
+    r"""(?<![\w:-])lang\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)""",
+    re.IGNORECASE,
+)
+
+
+def _normalize_html_lang(html: str) -> str:
+    """Porta il tag `<html>` a `lang="it"`, idempotente e solo su quel tag.
+
+    Si sostituisce il solo attributo `lang` del primo `<html>` (o lo si aggiunge
+    se manca): il resto del documento non si tocca. Se il tag `<html>` non c'e',
+    l'HTML resta com'e': non si inventa una struttura che l'export non ha.
+    """
+    match = _HTML_OPEN_TAG.search(html)
+    if match is None:
+        return html
+    tag = match.group(0)
+    if _HTML_LANG_ATTRIBUTE.search(tag):
+        normalized_tag = _HTML_LANG_ATTRIBUTE.sub(f'lang="{_HTML_LANG}"', tag, count=1)
+    else:
+        normalized_tag = _HTML_TAG_START.sub(f'<html lang="{_HTML_LANG}"', tag, count=1)
+    return f"{html[: match.start()]}{normalized_tag}{html[match.end() :]}"
+
 
 def inject_head(html: str, head: str) -> str:
     """Inserisce `head` subito prima di `</head>`; senza marker torna l'HTML dato.
@@ -329,6 +359,10 @@ def inject_head(html: str, head: str) -> str:
     export che scrive `</HEAD>` resta valido. Se manca, meglio servire la SPA
     senza meta che rompere il documento.
 
+    Il tag `<html>` esce con `lang="it"`: l'export di Expo dichiara `en` mentre
+    il contenuto e' italiano. La normalizzazione e' idempotente. Un documento
+    senza marker `</head>` resta com'e': non si inietta e non si inventa nulla.
+
     L'export di Expo porta gia' un `<title>CinePosto</title>`: lo si toglie prima
     di iniettare. Due `<title>` non sono equivalenti — i crawler leggono il primo,
     cioe' quello generico, e la pagina film finirebbe indicizzata col titolo sbagliato.
@@ -336,7 +370,8 @@ def inject_head(html: str, head: str) -> str:
     index = html.lower().find("</head>")
     if index == -1:
         return html
-    before_head = _TITLE_ELEMENT.sub("", html[:index], count=1)
+    before_head = _normalize_html_lang(html[:index])
+    before_head = _TITLE_ELEMENT.sub("", before_head, count=1)
     return f"{before_head}{head}{html[index:]}"
 
 
