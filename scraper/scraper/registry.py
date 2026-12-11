@@ -9,11 +9,12 @@ chiuderebbe un ciclo. Gli import pesanti stanno dentro `_connector_factories`.
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from copy import deepcopy
 from functools import cache, partial
 import json
 import logging
+import os
 from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple
 
@@ -23,10 +24,41 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 # Il percorso si calcola da qui, non da `config`: `config` importa questo modulo
-# all'avvio, quindi un import inverso sarebbe circolare. La forma
-# `scraper/scraper/registry.py` → `scraper/data/cinemas_master.json` vale sia in
-# sviluppo sia nel container (il Dockerfile copia `data/` accanto al package).
-REGISTRY_PATH = Path(__file__).resolve().parent.parent / "data" / "cinemas_master.json"
+# all'avvio, quindi un import inverso sarebbe circolare.
+REGISTRY_ENV = "CINEPOSTO_REGISTRY_PATH"
+_REGISTRY_RELATIVE_PATH = Path("data") / "cinemas_master.json"
+
+
+def resolve_registry_path(module_file: str | Path, environ: Mapping[str, str] | None = None) -> Path:
+    """Sceglie il file del registro tra i layout in cui lo scraper può girare.
+
+    Ordine:
+      1. `CINEPOSTO_REGISTRY_PATH`, se impostata: un override esplicito vince
+         sempre, anche se il file non esiste. Meglio un warning che nomina il
+         percorso sbagliato che un fallback silenzioso su un altro registro;
+      2. `<module>/../../data/cinemas_master.json`: checkout di sviluppo e
+         installazione editable (`pip install -e`), dove `__file__` resta sul
+         sorgente (nell'immagine: `/opt/scraper-src/scraper/registry.py`);
+      3. `<module>/../data/cinemas_master.json`: dati dentro il pacchetto
+         installato, per una installazione non editable che li includa.
+    Se nessun candidato esiste si restituisce (2): è il percorso che l'errore di
+    `_load_cinemas_cached` deve nominare, perché è quello atteso dal progetto.
+    """
+    module_path = Path(module_file).resolve()
+    env = os.environ if environ is None else environ
+    override = env.get(REGISTRY_ENV)
+    if override:
+        return Path(override).expanduser().resolve()
+    source_adjacent = module_path.parent.parent / _REGISTRY_RELATIVE_PATH
+    installed_package = module_path.parent / _REGISTRY_RELATIVE_PATH
+    if source_adjacent.is_file():
+        return source_adjacent
+    if installed_package.is_file():
+        return installed_package
+    return source_adjacent
+
+
+REGISTRY_PATH = resolve_registry_path(__file__)
 
 # Campi dell'anagrafica che il registro può prestare a `CINEMA_LOCATIONS`.
 _LOCATION_FIELDS = ("name", "address", "city", "region", "province", "lat", "lon", "website")

@@ -31,7 +31,12 @@ RUN pip install -r requirements.txt
 
 COPY backend/ ./
 COPY scraper/ /opt/scraper-src/
-RUN pip install /opt/scraper-src
+# Installazione editable, non una copia in site-packages: `import scraper` resta
+# su /opt/scraper-src/scraper, quindi `registry.py` risolve il registro in
+# /opt/scraper-src/data/cinemas_master.json. Una `pip install` normale metterebbe
+# `__file__` in site-packages, dove `data/` non esiste, e lo scraper partirebbe
+# senza sale (P0 del 2026-12-11). I dati restano una copia sola, quella sorgente.
+RUN pip install -e /opt/scraper-src
 
 COPY --from=web /web/dist ./static
 # Manifest, service worker e icone PWA vivono fuori dall'export Expo: vanno
