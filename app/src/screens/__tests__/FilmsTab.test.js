@@ -152,7 +152,10 @@ test('la card film ha un’etichetta accessibile e apre il dettaglio', async () 
   // griglia (telefono a 390 px) per far comparire le card.
   await fireEvent.layout(screen.getByTestId('movie-grid'), { width: 390, height: 400 });
 
-  const card = await waitFor(() => screen.getByLabelText('Il cinema ritrovato'));
+  const card = await waitFor(() => screen.getByTestId('movie-card-7'));
+  // Il nome accessibile è composto dal testo visibile: nessun
+  // `accessibilityLabel` separato da tenere in sincrono con il titolo.
+  expect(card).toHaveAccessibleName('Il cinema ritrovato');
   await fireEvent.press(card);
 
   expect(navigation.navigate).toHaveBeenCalledWith('MovieDetail', {
