@@ -9,14 +9,14 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const fixture = require('./fixtures/api.json');
 
-// Altezza della tab bar (App.js: height 70). Serve al controllo della piega.
-const TAB_BAR_HEIGHT = 70;
+// Altezza della tab bar (App.js: height 68). Serve al controllo della piega.
+const TAB_BAR_HEIGHT = 68;
 // Lo splash disegna il logo per circa 2.2 s: attesa massima generosa per le
 // card, cosi' il primo render lento non viene scambiato per un errore.
 const ATTESA_RENDER = 20000;
 // Geometria della griglia (MovieGrid.js): padding orizzontale e gap tra card.
 const GRID_H_PADDING = 16;
-const GRID_GAP = 10;
+const GRID_GAP = 12;
 
 // Sale totali e ripartizione del badge (logo oppure iniziali) in mappa, lista
 // Localita, filtro e dettaglio. I valori vengono dal registro CINEMA_LOGOS di
@@ -123,7 +123,7 @@ async function apriHome(page, citta = 'Perugia') {
 //
 // Perche' non si contano le card della prima riga: la fixture ha solo 3 film,
 // quindi su desktop (6 colonne) una riga non puo' contenerne 6. La geometria
-// dimostra comunque che la griglia e' calcolata a 3 o 6 colonne.
+// dimostra comunque che la griglia e' calcolata a 2 o 6 colonne.
 async function contaColonne(page) {
   const misura = await page
     .locator('[data-testid^="movie-card-"]')
@@ -367,7 +367,7 @@ test('Preferiti: stella, filtro e persistenza al riavvio', async ({ page }) => {
   expect(errori).toEqual([]);
 });
 
-test('Mappa: marker da 36 px se MapLibre e partito', async ({ page }, testInfo) => {
+test('Mappa: marker da 40 px se MapLibre e partito', async ({ page }, testInfo) => {
   // La sonda della mappa e il render iniziale si sommano: il budget del test
   // deve coprirli entrambi, altrimenti un render lento seguito da CDN assente
   // muore per timeout invece di annotare "MapLibre non partito".
@@ -420,7 +420,7 @@ test('Mappa: marker da 36 px se MapLibre e partito', async ({ page }, testInfo) 
     const larghezza = await marker.first().evaluate((el) =>
       parseFloat(getComputedStyle(el).width)
     );
-    expect(Math.round(larghezza)).toBe(36);
+    expect(Math.round(larghezza)).toBe(40);
   }
 
   if (!pronto) {

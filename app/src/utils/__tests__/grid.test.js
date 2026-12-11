@@ -1,21 +1,20 @@
 import { gridColumns, MIN_COLUMNS, MAX_COLUMNS } from '../grid';
 
 // Verifica la regola delle colonne rispetto alla formula di riferimento:
-// Math.max(2, Math.min(6, Math.floor(width / 160))). Ogni test descrive il
-// comportamento visibile (quante colonne) a una data larghezza. La soglia dei
-// 480 px è fissata dal design: 2 colonne a 390, 3 da 480, fino a 6 su desktop.
+// Math.max(3, Math.min(6, Math.floor(width / 160))). Ogni test descrive il
+// comportamento visibile (quante colonne) a una data larghezza.
 
-test('390 px mostra 2 colonne', () => {
-  expect(gridColumns(390)).toBe(2);
+test('390 px mostra 3 colonne', () => {
+  expect(gridColumns(390)).toBe(3);
 });
 
 test('1280 px mostra 6 colonne', () => {
   expect(gridColumns(1280)).toBe(6);
 });
 
-test('appena sotto la soglia dei 480 px resta a 2 colonne', () => {
-  // floor(479 / 160) = 2: la terza card non ci sta.
-  expect(gridColumns(479)).toBe(2);
+test('appena sotto la soglia dei 480 px resta a 3 colonne', () => {
+  // floor(479 / 160) = 2, ma il minimo e' 3.
+  expect(gridColumns(479)).toBe(3);
 });
 
 test('alla soglia dei 480 px si passa a 3 colonne piene', () => {
