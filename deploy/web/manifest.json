@@ -1,7 +1,7 @@
 {
   "name": "CinePosto",
   "short_name": "CinePosto",
-  "description": "La programmazione dei cinema in Umbria: orari, film e sale aggiornati ogni giorno.",
+  "description": "La programmazione dei cinema in Italia: orari, film e sale aggiornati ogni giorno.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
