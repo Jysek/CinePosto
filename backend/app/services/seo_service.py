@@ -15,6 +15,7 @@ from datetime import date
 from html import escape, unescape
 import json
 import re
+from urllib.parse import quote
 from xml.sax.saxutils import escape as xml_escape
 
 from sqlalchemy.orm import Session
@@ -31,6 +32,9 @@ _THEME_COLOR = "#141414"
 # Immagine social di ripiego, committata in `deploy/web/og.png` e copiata
 # nell'export: se manca non e' un errore, il meta punta a un 404 gestito dal catch-all.
 _OG_IMAGE_NAME = "og.png"
+# Proxy delle locandine: og:image e JSON-LD puntano al nostro dominio, non al CDN
+# della sala o a TMDB (product.md §5: l'IP di chi legge non deve finire altrove).
+_POSTER_PROXY_PATH = "/api/v1/img/poster"
 # Le description oltre ~160 caratteri vengono troncate nei risultati di ricerca.
 _DESCRIPTION_MAX_CHARS = 160
 
@@ -72,6 +76,16 @@ def _base_url() -> str:
 def _default_image(base_url: str) -> str:
     """Immagine social di ripiego: l'anteprima del sito, non un poster mancante."""
     return f"{base_url}/{_OG_IMAGE_NAME}"
+
+
+def _poster_proxy_url(base_url: str, poster_url: str) -> str:
+    """Locandina servita dal nostro dominio tramite `GET /api/v1/img/poster`.
+
+    L'URL di origine resta nella query (`u=`), quindi il crawler che scarica
+    l'immagine parla col nostro backend, che ha allowlist e cache. Se l'URL non
+    fosse codificato, `?` e `&` del poster spezzerebbero la query del proxy.
+    """
+    return f"{base_url}{_POSTER_PROXY_PATH}?u={quote(poster_url, safe='')}"
 
 
 def _is_https_url(value: str | None) -> bool:
@@ -151,15 +165,20 @@ def film_page(db: Session, film_id: int) -> SeoPage | None:
         json_ld["director"] = {"@type": "Person", "name": film.director}
     if film.genres:
         json_ld["genre"] = film.genres
+    # Un poster http o assente non puo' finire in og:image: ripiego sul sito.
+    # Con un poster https l'URL pubblico e' quello del proxy, cosi' anche i
+    # crawler non chiamano direttamente il CDN esterno.
     if _is_https_url(film.poster_url):
-        json_ld["image"] = film.poster_url
+        image_url = _poster_proxy_url(base, film.poster_url)
+        json_ld["image"] = image_url
+    else:
+        image_url = _default_image(base)
 
     return SeoPage(
         title=f"{film.title}{year_label} - orari e cinema in Umbria | {_SITE_NAME}",
         description=description,
         canonical_path=f"/film/{film.id}",
-        # Un poster http o assente non puo' finire in og:image: ripiego sul sito.
-        image_url=film.poster_url if _is_https_url(film.poster_url) else _default_image(base),
+        image_url=image_url,
         json_ld=json_ld,
     )
 

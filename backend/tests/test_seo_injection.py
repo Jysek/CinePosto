@@ -8,6 +8,7 @@ della fixture `engine`, iniettato con l'override di `get_db`.
 
 import json
 import re
+from urllib.parse import quote, urlsplit
 
 from fastapi.testclient import TestClient
 import pytest
@@ -105,6 +106,22 @@ def test_film_route_injects_title_og_meta_and_json_ld(seo_client, session, sampl
     # Il corpo della SPA resta quello dell'export: l'iniezione sta solo nella testa.
     assert 'id="root">MARKER-SPA</div>' in body
     assert body.index("MARKER-SPA") > body.index("</head>")
+
+
+def test_film_og_image_is_served_from_our_host(seo_client, sample_film):
+    """og:image e twitter:image puntano al proxy sul nostro dominio, non al CDN del poster."""
+    response = seo_client.get(f"/film/{sample_film.id}")
+
+    og_image = re.search(r'<meta property="og:image" content="([^"]+)">', response.text)
+    twitter_image = re.search(r'<meta name="twitter:image" content="([^"]+)">', response.text)
+    assert og_image is not None
+    assert twitter_image is not None
+    assert og_image.group(1) == twitter_image.group(1)
+
+    parsed = urlsplit(og_image.group(1))
+    assert parsed.netloc == "test.example"
+    assert parsed.path == "/api/v1/img/poster"
+    assert parsed.query == f"u={quote(sample_film.poster_url, safe='')}"
 
 
 def test_served_html_declares_italian_language(seo_client):

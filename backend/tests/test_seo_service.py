@@ -7,6 +7,7 @@ coprono anche i due comportamenti che tengono su l'iniezione: il marcatore
 """
 
 from dataclasses import replace
+from urllib.parse import quote, urlsplit
 
 import pytest
 
@@ -58,13 +59,31 @@ def test_film_page_has_film_title_and_movie_json_ld(session, sample_film, base_u
     assert sample_film.title in page.title
     assert page.canonical_path == f"/film/{sample_film.id}"
     assert page.description == "Trama del film di test."
-    # Il poster e' https: diventa l'immagine social, senza ripiegare su og.png.
-    assert page.image_url == sample_film.poster_url
+    # Il poster e' https: immagine social e JSON-LD passano dal proxy nostro,
+    # senza ripiegare su og.png e senza puntare al CDN di origine.
+    poster_proxy = f"{BASE_URL}/api/v1/img/poster?u={quote(sample_film.poster_url, safe='')}"
+    assert page.image_url == poster_proxy
     assert page.json_ld is not None
     assert page.json_ld["@type"] == "Movie"
     assert page.json_ld["name"] == sample_film.title
     assert page.json_ld["url"] == f"{BASE_URL}/film/{sample_film.id}"
-    assert page.json_ld["image"] == sample_film.poster_url
+    assert page.json_ld["image"] == poster_proxy
+
+
+def test_film_poster_is_served_from_our_host_not_from_tmdb(session, sample_film, base_url_env):
+    """Un poster TMDB in DB diventa un og:image sul nostro dominio, non su image.tmdb.org."""
+    tmdb_url = "https://image.tmdb.org/t/p/w500/poster.jpg"
+    sample_film.poster_url = tmdb_url
+    session.commit()
+
+    page = seo_service.film_page(session, sample_film.id)
+
+    assert page is not None
+    parsed = urlsplit(page.image_url)
+    assert parsed.netloc == "test.example"
+    assert parsed.path == "/api/v1/img/poster"
+    # L'origine resta solo nella query, codificata: il crawler chiama noi.
+    assert parsed.query == f"u={quote(tmdb_url, safe='')}"
 
 
 def test_film_page_falls_back_to_site_image_without_a_https_poster(session, sample_film, base_url_env):
