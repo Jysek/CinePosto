@@ -165,6 +165,66 @@ describe('CityProvider', () => {
     );
   });
 
+  // Il permesso può restare concesso ma la posizione non arrivare mai (GPS
+  // spento o prompt del sistema ignorato): oltre il limite l'app deve
+  // arrendersi, non restare in attesa per sempre.
+  describe('timeout della posizione', () => {
+    afterEach(() => {
+      jest.useRealTimers();
+    });
+
+    test('la posizione che non risponde scade e libera locating senza sollevare', async () => {
+      jest.useFakeTimers();
+      // Preferenza già salvata: disattiva il tentativo automatico del primo
+      // avvio, così il test chiama `locate()` una volta sola.
+      await AsyncStorage.setItem(LOCATION_ASKED_KEY, 'true');
+      Location.requestForegroundPermissionsAsync.mockResolvedValue({ granted: true });
+      Location.getCurrentPositionAsync.mockReturnValue(new Promise(() => {}));
+
+      const { result } = await mountCity();
+      await waitFor(() => expect(result.current.ready).toBe(true));
+      expect(result.current.locating).toBe(false);
+
+      let pending;
+      await act(async () => {
+        pending = result.current.locate();
+      });
+      expect(result.current.locating).toBe(true);
+
+      let outcome;
+      await act(async () => {
+        jest.advanceTimersByTime(10000);
+        // Se `locate()` sollevasse, l'await qui fallirebbe il test.
+        outcome = await pending;
+      });
+
+      expect(outcome).toMatchObject({ ok: false, reason: 'timeout' });
+      expect(result.current.locating).toBe(false);
+      expect(await AsyncStorage.getItem(CITY_STORAGE_KEY)).toBeNull();
+    });
+
+    test('il primo avvio senza risposta salva la preferenza e resta senza città', async () => {
+      jest.useFakeTimers();
+      Location.requestForegroundPermissionsAsync.mockResolvedValue({ granted: true });
+      Location.getCurrentPositionAsync.mockReturnValue(new Promise(() => {}));
+
+      const { result } = await mountCity();
+      await waitFor(() => expect(Location.getCurrentPositionAsync).toHaveBeenCalled());
+      expect(result.current.locating).toBe(true);
+
+      await act(async () => {
+        jest.advanceTimersByTime(10000);
+      });
+
+      await waitFor(async () =>
+        expect(await AsyncStorage.getItem(LOCATION_ASKED_KEY)).toBe('true')
+      );
+      expect(result.current.scope).toEqual({ city: null, region: null });
+      expect(result.current.locating).toBe(false);
+      expect(await AsyncStorage.getItem(CITY_STORAGE_KEY)).toBeNull();
+    });
+  });
+
   test('un errore di posizione non solleva e non blocca l app', async () => {
     Location.requestForegroundPermissionsAsync.mockRejectedValue(
       new Error('servizio posizione spento')
