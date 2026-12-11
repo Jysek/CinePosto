@@ -214,7 +214,7 @@ describe('MovieDetailScreen', () => {
     expect(getFilmById).toHaveBeenCalledTimes(2);
   });
 
-  test('offline mostra l’avviso in cima alla schermata', async () => {
+  test('offline mostra l’avviso con Riprova che ricarica il film', async () => {
     getFilmById.mockResolvedValue(FILM);
     const original = globalThis.navigator;
     Object.defineProperty(globalThis, 'navigator', {
@@ -230,6 +230,12 @@ describe('MovieDetailScreen', () => {
     );
 
     await waitFor(() => expect(screen.getByTestId('offline-notice')).toBeTruthy());
+    expect(screen.getByText('Riprova')).toBeVisible();
+
+    await fireEvent.press(screen.getByText('Riprova'));
+
+    await waitFor(() => expect(getFilmById).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.getByTestId('movie-scope-label')).toBeTruthy());
 
     Object.defineProperty(globalThis, 'navigator', {
       configurable: true,

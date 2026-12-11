@@ -255,7 +255,7 @@ export default function MovieDetailScreen({ route, navigation }) {
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       <ScrollView showsVerticalScrollIndicator={false}>
-        {offline && <OfflineNotice />}
+        {offline && <OfflineNotice onRetry={loadFilm} />}
 
         <View style={styles.headerBackdrop}>
           {posterUrl ? (
