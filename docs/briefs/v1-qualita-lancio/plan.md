@@ -10,8 +10,9 @@
 2. **Stato**: `grep '| Stato: TODO' docs/briefs/v1-qualita-lancio/plan.md`.
 3. **Gate**: `cd app; npm test`, `npx expo export --platform web`, `npx playwright test`,
    `npx expo-doctor`, `make check-console`. Il backend è stato toccato dai fix del `2026-12-11`
-   (`2dc5a6e`, `1ffee4b`): il suo gate è `make test` **293**. Lo scraper non è stato toccato:
-   `make test-scraper` è `N/A` (**728** di collect). Dichiararlo nel diario.
+   (`2dc5a6e`, `1ffee4b`): il suo gate è `make test` **293**. Lo scraper è stato toccato dal P0
+   del registro (`ad1add8`) e dalla guardia sul Dockerfile (`69043bd`): il suo gate è
+   `make test-scraper` **735**; il deploy è `make deploy-test` **14**.
 4. **Trappole**: Lighthouse su `file://` non vale, serve un server statico (`npx serve dist` o
    `scripts/check-app-web.sh`). axe su una SPA va lanciato **dopo** il render dei dati: con
    fixture deterministiche di Playwright, non con la rete di produzione.
@@ -55,10 +56,15 @@ ha dato **BLOCK** con cinque P1, tutti chiusi nello stesso giorno con test di re
   non scelto, privacy 1.2 dichiara nessuna misura. Si lancia senza misura attiva, con il motivo
   scritto in `product.md` §6 e nel diario.
 - **Test e deploy**: app **258** (37 suite), Playwright **66 passati + 2 skip**, backend **293**,
-  scraper **728**, deploy **13**, totale **1.292**. La produzione serve ancora `6b5d029` del
-  10 dicembre: il deploy di HEAD è **pendente dopo la review finale**.
+  scraper **735**, deploy **14**, totale **1.300**. La produzione è aggiornata al `2026-12-11`
+  (`deployment-01M9JP4R5M1X34DBJWG3CEQ4DE`): `lang="it"`, primo paint 0,53-0,74 s, 30 cinema.
 - **Backend e scraper**: il backend è stato toccato dai fix (`2dc5a6e`, `1ffee4b`), gate
-  `make test` **293**; lo scraper non è stato toccato (`N/A`, **728** di collect).
+  `make test` **293**; lo scraper è stato toccato dal P0 del registro (`ad1add8`) e dalla rete
+  di sicurezza (`69043bd`), gate `make test-scraper` **735**.
+- **P0 della produzione (chiuso)**: la run delle 09:00 non aggiornava i dati dal 10 dicembre
+  perché l'immagine installava lo scraper in `site-packages` e il registro non si trovava. Fix,
+  test e run manuale: 30 cinema, 2159 spettacoli, `is_stale=false`. Prova definitiva: la run
+  automatica del `2026-12-12` alle 09:00.
 
 ## Passi
 
