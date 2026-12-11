@@ -1006,3 +1006,20 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   la produzione serve ancora `6b5d029` del 10 dicembre. Backend toccato dai fix (`2dc5a6e`,
   `1ffee4b`) con gate `make test` **293**; scraper non toccato (`N/A`, **728** di collect).
   `make check-console` OK.
+
+- **2026-12-11** — chiusura dei documenti del ciclo `v1-qualita-lancio` dopo la seconda review: il
+  referto `docs/reviews/v1-qualita-lancio-2026-12-11-2.md` dà **PASS**, zero P0 e zero P1; i cinque
+  P1 del `BLOCK` sono chiusi con test di regressione e i conteggi tornano con l'output dei comandi,
+  non con una ricostruzione statica. I quattro P2 della revisione sono chiusi: `da5177c` dichiara in
+  `release-v1.md` che il criterio LCP precedente di 2,5 s non è stato raggiunto, aggiorna
+  l'intestazione del `plan-brief.md` e riscrive il §Debito noto di `AGENTS.md` (debito dei test
+  chiuso, **258** test in **37** file); `a9d24a0` fa pretendere allo smoke la radice `/` esatta, così
+  non confonde il fix scelto con l'alternativa scartata. Restano valide le decisioni già scritte
+  nella riga sopra: Q3 rinegoziato coi numeri misurati e misura attiva `RIMANDATO` per scelta. Gate
+  eseguiti davvero sul codice finale (`a9d24a0`): Jest **258** in **37** suite, Playwright **66
+  passati + 2 skip**, export web, `expo-doctor` 20/20, `make check-console`, backend `make test`
+  **293**, `make test-scraper` **728**, `make deploy-test` **13**, `make lint`; totale **1.292**.
+  **Push, CI e deploy ancora da fare**: la produzione serve `6b5d029` del 10 dicembre. Documenti
+  chiusi: il passo 13 del piano cita ora anche i due referti di review; `problemi-aperti.md` non
+  aveva voci residue da cancellare (la voce LCP era già uscita in `71f568d`) e `docs/index.md` non
+  elenca i referti singoli, quindi resta com'è.
