@@ -1056,3 +1056,24 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   l'intestazione cita il commit `b4e022a`. Il push doc-only su `origin` chiude il ritardo rispetto
   a `b4e022a`, che era l'ultimo commit remoto. Nessun codice toccato e gate non rieseguiti (solo
   documenti); **CI da verificare** dopo il push.
+
+- **2026-12-12** — ciclo `copy-nazionale-20261212`: il copy pubblico dichiara il perimetro
+  nazionale. Applicato in `backend/app/services/seo_service.py` nei quattro punti (description di
+  default, titolo della home, description di ripiego e titolo della scheda film),
+  `deploy/web/manifest.json`, `deploy/web/og.svg` (titolo, riga grande e tagline maiuscola) e
+  `README.md:3`; `og.png` rigenerato dall'SVG con il Chromium di Playwright, **1200×630**.
+  `AGENTS.md:8` resta invariato: richiede una conferma esplicita dell'utente, non arrivata; il P2
+  del testo legale «termini» resta un ciclo separato. La voce P2 è cancellata da
+  `docs/problemi-aperti.md` insieme alla sua intestazione. **P1 trovato dal gate e chiuso**: la CI
+  del push doc-only era rossa perché il layer `cinema-cluster-count`
+  (`app/src/components/mapHtml.js`) non dichiarava `text-font`; MapLibre chiedeva `Open Sans
+  Regular` (404 su OpenFreeMap) e il numero nei cluster non si disegnava. Test di regressione in
+  `app/src/components/__tests__/mapHtml.test.js` (rosso prima, verde dopo), fix `bc0163d` con
+  `Noto Sans Regular`. Commit del ciclo: `1431bb2` piano, `560f188` diario board, `df8fa3b` P1
+  registrato, `bc0163d` fix P1, `87f47a3` stato passo 1, `2da7021` test copy, `05767a8` fix backend, `5f7c45d` fix deploy,
+  `fd2f0ad` README e stato, `25044a2` og.png. Gate misurati: `make lint` exit 0, `make test`
+  **296** backend, `make deploy-test` **16**, app Jest **259** (37 suite; in serie perché il
+  runner Windows va in timeout con i worker paralleli), Playwright **66 passati + 2 skip**,
+  `expo-doctor` **20/20**, `rg -n "Umbria" backend/app/services/seo_service.py deploy/web` vuoto;
+  totali **1.306** (735 scraper + 296 backend + 259 app + 16 deploy). CI verde sul push `bc0163d`
+  (run `48897747597`).
