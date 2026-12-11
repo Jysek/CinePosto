@@ -1,9 +1,9 @@
 # App — React Native + Expo
 
-> Verificato su `main` (`a1b0d0a`) il `2026-12-11`: privacy 1.2, misura condizionale spenta,
+> Verificato su `main` (`1ffee4b`) il `2026-12-11`: privacy 1.2, misura condizionale spenta,
 > web installabile come PWA con service worker e pagina offline, SEO con head iniettato dal
-> backend. 250 test app (Jest + React Native Testing Library, 37 suite) e 58 smoke Playwright
-> (56 eseguiti + 2 skip previsti).
+> backend. 258 test app (Jest + React Native Testing Library, 37 suite) e 68 smoke Playwright
+> (66 eseguiti + 2 skip previsti).
 > Precedente: `feat/app-nazionale` (`cf55040`) il `2026-12-10`: contesto città esplicito
 > (`CityContext`, storage `@cineposto_city`, città più vicina calcolata sul dispositivo),
 > selettore città per regione, home e mappa filtrate per città/regione, elenco cinema
@@ -192,7 +192,7 @@ anche in locale.
 - **LocationTab** (Località): mappa ed elenco delle sale dell'ambito scelto, non più il catalogo
   intero. La chip del contesto è sempre visibile e apre `CityPickerSheet`; con una città attiva
   c'è anche «Tutta la regione», che allarga l'ambito alla regione e ricentra la mappa (zoom 11
-  sulla città, 8 sulla regione). La mappa OpenFreeMap mostra i marker da 36 px con logo o
+  sulla città, 8 sulla regione). La mappa OpenFreeMap mostra i marker da 44 px con logo o
   iniziali quando le sale sono poche; sopra le 60 passa a un GeoJSON con **clustering nativo di
   MapLibre** (un solo layer canvas, mai centinaia di nodi DOM) e il click su un punto apre lo
   stesso popup di sempre. Un deep link `/cinema/:slug` evidenzia la sala e mostra «Cinema dal
@@ -306,7 +306,7 @@ iniziali** (Monicelli e Don Bosco senza marchio ufficiale; Astra San Giustino sc
 perché il marchio è bianco su trasparente, invisibile sulla tela bianca).
 
 I file sono PNG RGB 256×256, ciascuno ≤80 KB, con margine attorno al marchio; il marker
-della mappa resta **36 px** e li mostra con `object-fit: cover`. Sopra le 60 sale la mappa
+della mappa è **44 px** e li mostra con `object-fit: cover`. Sopra le 60 sale la mappa
 passa però ai punti clusterizzati (GeoJSON), quindi i loghi restano visibili nei badge di
 elenco, filtro e dettaglio e sulla mappa quando le sale dell'ambito sono poche. Nessun hotlink a runtime:
 i PNG sono committati e importati da Metro, così l'app non contatta i siti delle sale. I
@@ -478,9 +478,9 @@ Due comandi coprono i regressi dell'app.
 
 ```bash
 cd app
-npm test                          # Jest + React Native Testing Library: 250 test, 37 suite
+npm test                          # Jest + React Native Testing Library: 258 test, 37 suite
 npx expo export --platform web    # export necessario prima degli E2E
-npx playwright test               # smoke sull'export web: 58 test (29 per project; 2 skip totali)
+npx playwright test               # smoke sull'export web: 68 test (34 per project; 2 skip totali)
 ```
 
 `npm test` copre contesto città (lettura da storage, permesso negato, città più vicina,
@@ -491,7 +491,7 @@ condivisione, `.ics` (escape, piegatura, cavallo di mezzanotte), Località con p
 filtro, dettaglio film con la città del contesto, contenuti e schermata legali, eventi di misura
 (allowlist e sink inerte).
 `npx playwright test` apre l'export statico a 390×844 (project `mobile`) e 1280×800 (project
-`desktop`); dei 58 test complessivi 56 girano e 2 sono saltati: il controllo della piega nel
+`desktop`); dei 68 test complessivi 66 girano e 2 sono saltati: il controllo della piega nel
 project `desktop` (la piega interessa solo il telefono) e il controllo del focus da tastiera nel
 project `mobile` (il focus si prova da desktop). Copre primo avvio con l'invito alla città,
 persistenza al riavvio, filtro cinema nell'ambito, cambio città che azzera il filtro, nessuna coordinata nelle richieste API,

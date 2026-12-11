@@ -1,8 +1,8 @@
 # CinePosto — Panoramica del sistema
 
-> Verificato su `main` (`a1b0d0a`, `2026-12-11`): web installabile (PWA), meta SEO iniettati a
+> Verificato su `main` (`1ffee4b`, `2026-12-11`): web installabile (PWA), meta SEO iniettati a
 > runtime, `robots.txt` e `sitemap.xml` dal DB, misura predisposta e spenta senza fornitore.
-> Conteggi dei test: 287 backend, 728 scraper, 250 app, 13 deploy.
+> Conteggi dei test: 293 backend, 728 scraper, 258 app, 13 deploy (1.292 totali).
 > Precedente `feat/backend-nazionale` (`a9a0425`, `2026-12-10`): registro nazionale a 30 sale
 > coperte (26 manuali dell'Umbria + 4 di piattaforma in Lombardia, Sardegna e Veneto),
 > orchestrazione guidata dal registro, canarino a 30 fonti; conteggi dei test 254 backend,
@@ -101,7 +101,7 @@ schemas/      → DTO Pydantic: il contratto JSON verso l'app (trasversale)
 
 **Endpoint principali** (12 REST, Swagger su `/docs`, più 4 rotte web di sistema per SEO/PWA fuori da `/api/v1`): `/api/v1/film/oggi`, `/film/settimana`, `/film/search?q=`, `/film/{id}`, `/cinema`, `/cinema/{slug}/showings`, `/showings?date=` o `?date_from=&date_to=`, `/dataset` (stato e freschezza dei dati, pubblico), più 2 admin protetti da token (`/admin/reimport`, `/admin/dataset-info`) e `/health`. Le rotte web di sistema sono `/robots.txt`, `/sitemap.xml`, `/manifest.json` e `/sw.js`.
 
-- Numeri: **287 test** (unit sui repository, seed con archiviazione dei residui e guardia di identità, script di manutenzione, end-to-end con TestClient su DB in-memory).
+- Numeri: **293 test** (unit sui repository, seed con archiviazione dei residui e guardia di identità, script di manutenzione, end-to-end con TestClient su DB in-memory).
 - Decisioni chiave: **SQLite anche in produzione** (D4 — un file, zero amministrazione, carico di lettura minuscolo: perfetto per l'MVP), **Wikidata-only senza TMDB** (D1 — niente API key, niente limiti commerciali).
 
 📂 Dettaglio: [backend/architecture.md](backend/architecture.md) · [backend/schema-mapping.md](backend/schema-mapping.md) (come ogni campo JSON diventa colonna) · [backend/api.md](backend/api.md) (contratto API completo per l'app)
@@ -141,7 +141,7 @@ l'immagine, quindi non esiste un secondo host da gestire. La CI GitHub Actions
 
 ## 7. Qualità
 
-- **1.028 test Python** verdi (728 scraper, 287 backend, 13 deploy) e **250 test app**, lint ruff pulito su entrambi, CI a 2 job.
+- **1.034 test Python** verdi (728 scraper, 293 backend, 13 deploy) e **258 test app**, lint ruff pulito su entrambi, CI a 2 job.
 - Seed **idempotente**: importare gli stessi JSON N volte produce sempre lo stesso DB.
 - Docstring complete su tutto il codice di produzione (backend, scraper, connettori).
 

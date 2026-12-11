@@ -1,8 +1,8 @@
 # Guida allo sviluppo
 
-> Verificato su `main` (`a1b0d0a`, `2026-12-11`): migrazioni nel lifespan, proxy fidati per il rate
-> limit, budget dedicato e cache con tetto per le locandine; conteggi allineati (287 backend, 728
-> scraper, 250 test app).
+> Verificato su `main` (`1ffee4b`, `2026-12-11`): migrazioni nel lifespan, proxy fidati per il rate
+> limit, budget dedicato e cache con tetto per le locandine; conteggi allineati (293 backend, 728
+> scraper, 258 test app).
 > Precedente: `1254f1f` (`2026-12-09`): registro a 30 coperte e conteggi allineati.
 > Precedente: `8c2971b` (`2026-12-05`): canarino live e conteggi allineati (114 backend, 555
 > scraper, 32 test app).
@@ -175,7 +175,7 @@ Swagger UI: `http://localhost:8000/docs`.
 ### Test
 
 ```bash
-python -m pytest tests/ -q       # 287 test
+python -m pytest tests/ -q       # 293 test
 python -m pytest tests/ -v       # verbose
 ```
 
@@ -228,10 +228,10 @@ EXPO_PUBLIC_API_BASE="http://<IP-LAN>:8000/api/v1" npx expo start
 - **Web**: apri `http://localhost:8081` (o premi `w`).
 - **Telefono**: Expo Go → scansiona il QR (telefono e backend sulla stessa Wi-Fi).
 - **Build web statica**: `npx expo export --platform web` → `dist/`.
-- **Test dei componenti**: `npm test` (Jest + React Native Testing Library) - 250 test su
+- **Test dei componenti**: `npm test` (Jest + React Native Testing Library) - 258 test su
   griglia, ricerca, `CinemaBadge`, `CinemaFilterSheet` e HTML della mappa.
-- **Smoke E2E**: `npx expo export --platform web` e poi `npx playwright test` — 58 test
-  sull'export web (project `mobile` 390×844 e `desktop` 1280×800; 56 eseguiti + 2 skip). La
+- **Smoke E2E**: `npx expo export --platform web` e poi `npx playwright test` — 68 test
+  sull'export web (project `mobile` 390×844 e `desktop` 1280×800; 66 eseguiti + 2 skip). La
   prima volta serve `npx playwright install chromium`. Il backend **non** serve: le fixture
   (`app/e2e/fixtures/api.json`) intercettano `/api/v1/**`.
 

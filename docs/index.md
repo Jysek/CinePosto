@@ -1,9 +1,10 @@
 # Documentazione CinePosto
 
-Aggregatore della programmazione dei cinema dell'Umbria: uno scraper Python raccoglie i palinsesti,
-un backend FastAPI li serve via REST, un'app React Native (Expo) li mostra su web, iOS e Android
-e il web è installabile come PWA (manifest, service worker, pagina offline). Nessuna registrazione
-utente.
+Aggregatore della programmazione dei cinema italiani (il prodotto è nazionale: la copertura di
+oggi parte dalle 26 sale dell'Umbria e dalle 4 sale di piattaforma del registro): uno scraper
+Python raccoglie i palinsesti, un backend FastAPI li serve via REST, un'app React Native (Expo) li
+mostra su web, iOS e Android e il web è installabile come PWA (manifest, service worker, pagina
+offline). Nessuna registrazione utente.
 
 > Questa cartella racconta **cosa il progetto è oggi**, non la sua storia. Se un capitolo
 > contraddice il codice, vince il codice e il capitolo si corregge. Ogni documento vivo dichiara in

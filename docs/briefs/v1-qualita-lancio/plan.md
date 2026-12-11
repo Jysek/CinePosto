@@ -1,6 +1,6 @@
 # Piano - Qualità, design e lancio
 
-> Verificato su main (`d82b111`) il `2026-12-08`. Classe L, stile full.
+> Verificato su main (`1ffee4b`) il `2026-12-11`. Classe L, stile full.
 > Contratto e decisioni: [plan-brief.md](plan-brief.md). Origine: richiesta utente del `2026-12-08`.
 
 ## How to resume
@@ -9,8 +9,9 @@
    diverse; `app/src/constants/colors.js` e `app/App.js` hanno un solo proprietario.
 2. **Stato**: `grep '| Stato: TODO' docs/briefs/v1-qualita-lancio/plan.md`.
 3. **Gate**: `cd app; npm test`, `npx expo export --platform web`, `npx playwright test`,
-   `npx expo-doctor`, `make check-console`. Backend e scraper non si toccano: `make test` e
-   `make test-scraper` sono `N/A` (dichiararlo nel diario).
+   `npx expo-doctor`, `make check-console`. Il backend è stato toccato dai fix del `2026-12-11`
+   (`2dc5a6e`, `1ffee4b`): il suo gate è `make test` **293**. Lo scraper non è stato toccato:
+   `make test-scraper` è `N/A` (**728** di collect). Dichiararlo nel diario.
 4. **Trappole**: Lighthouse su `file://` non vale, serve un server statico (`npx serve dist` o
    `scripts/check-app-web.sh`). axe su una SPA va lanciato **dopo** il render dei dati: con
    fixture deterministiche di Playwright, non con la rete di produzione.
@@ -26,80 +27,56 @@ di regressione che senza il fix fallisce. Ogni componente nuovo o modificato ha 
 automatico: senza test il passo è rosso. Regole complete e tabella per area: `AGENTS.md`
 §Regola di blocco e §Test obbligatorio per componente.
 
-## Stato al 2026-12-11 (ripresa)
+## Stato finale al 2026-12-11
 
-Passi 0-8 `DONE`. Il ciclo è stato interrotto su richiesta dell'utente prima di chiudere il
-passo 9; il prossimo lavoro riparte da lì e non rinegozia il brief.
+Passi 0-14 `DONE`. Il `2026-12-11` la review di chiusura
+[`docs/reviews/v1-qualita-lancio-2026-12-11.md`](../../reviews/v1-qualita-lancio-2026-12-11.md)
+ha dato **BLOCK** con cinque P1, tutti chiusi nello stesso giorno con test di regressione:
 
-- **Passo 9 (TODO, parziale)**: già in `main` code splitting delle schermate non iniziali
-  (`App.js`), server di prova con gzip (`scripts/serve-web.mjs`), loghi WebP (da 61/52 KB a
-  20/13 KB), niente splash sul web, `CityContext` che non blocca il primo paint sulla
-  posizione. In questo giro **subset del font Ionicons**: `app/assets/fonts/Ionicons-subset.ttf`
-  (7.840 byte per i 27 glifi usati) registrato in `App.js` sotto la famiglia «Ionicons» prima
-  del primo render, così il TTF completo (389.724 byte raw, ~210 KB gzip) non viene più
-  richiesto. Rigenerazione (fonttools 4.69.1):
-  `python -m fontTools.subset app/node_modules/@react-native-vector-icons/ionicons/fonts/Ionicons.ttf --unicodes=U+F127,U+F1D6,U+F21D,U+F232,U+F23B,U+F24A,U+F24B,U+F25B,U+F2FE,U+F2FF,U+F3C1,U+F3C4,U+F3C5,U+F42C,U+F442,U+F443,U+F470,U+F48A,U+F514,U+F55F,U+F563,U+F575,U+F595,U+F599,U+F5DB,U+F5DE,U+F629 --output-file=app/assets/fonts/Ionicons-subset.ttf`.
-  Misure del `2026-12-11`: Lighthouse mobile first-run LCP **3,139 s** (era 4,230 s
-  misurato prima della modifica; peggiore delle run dopo la modifica; elemento LCP: il testo
-  dell'invito città), FCP 2,112 s, TBT 322 ms, performance 0,84; Playwright 4G+CPU 4x
-  first-run **2,568 s**, Home con dati **2,400 s** (era 2,62 s). Le
-  locandine della griglia, misurate con `HEAD` sul dataset del giorno (Perugia), stanno tutte
-  sotto 150 KB: massimo **97.223 byte**. Il criterio `< 2,5 s` su Lighthouse **non è ancora
-  raggiunto**: anche bloccando font, API, logo e favicon il pavimento simulato resta **2,736 s**,
-  perché il collo di bottiglia è il bundle iniziale (986 KB raw / 270 KB gzip) parsato prima
-  del primo paint. Il resize delle locandine nel proxy non serve: le immagini sono già sotto
-  150 KB.
-  **Leva «shell + Home in chunk» provata e scartata il `2026-12-11`**: `HomeShell` (fondo
-  `Colors.background`, `Skeleton` a griglia, stesso padding del caricamento) come fallback
-  sospeso della Home, `FilmsTab` in chunk separato con prefetch idle in `App.js`. Due coppie di
-  Lighthouse mobile: prima peggiore **3,193 s** (FCP 2,114 s, TBT 390 ms), seconda coppia dopo
-  il revert peggiore **3,131 s**; con la shell peggiore **3,274 s** (FCP 1,962 s, TBT 265 ms).
-  La shell anticipa il primo paint (FCP −150 ms) ma l'LCP è il testo dell'invito, che sta nel
-  chunk della Home: il round trip in più costa ~80-140 ms e il gzip totale non cala
-  (270,6 → 274,0 KB, `FilmsTab` 7,8 KB più `__common`). Playwright Home con dati: 2,352 →
-  2,408 s. Codice ripristinato; con una shell di solo `Skeleton` la leva non sposta l'LCP.
-  **Leva «expo-location in import dinamico» provata e scartata il `2026-12-11`**:
-  `CityContext` teneva `expo-location` in un import statico; spostarlo in un `import()` dentro
-  `readDeviceCity` funziona (Metro emette un chunk separato da 13.662 byte raw / 3.581 gzip-9)
-  e il bundle iniziale cala da 985.563 a 971.901 byte raw (−13.662) e da 270.400 a 267.406
-  byte trasferiti (−2.994), ma il pacchetto pesa l'1,4% del bundle. Playwright primo avvio
-  (CDP 4G 1,6/0,75 Mbps, 150 ms, CPU 4x, browser nuovo per run, elemento LCP sempre il testo
-  dell'invito città): HEAD 2.676 e 2.720 ms (peggiore 2.720); con il chunk 3.596 e 2.708 ms
-  (peggiore 3.596), seconda coppia 2.840 e 2.680 ms; in A/B con i due bundle affiancati
-  2.680–3.056 ms prima contro 2.652–3.172 ms dopo. Le distribuzioni si sovrappongono: nessun
-  miglioramento misurabile, codice ripristinato. Nota per chi riprova: Jest non esegue
-  `import()` senza `--experimental-vm-modules`, quindi il caricatore va reso iniettabile nei test.
-  Leva residua: ridurre il bundle iniziale, fuori dal perimetro del passo.
-- **Passo 10 (TODO)**: 223 test Jest, 56 Playwright passati + 2 skip, `e2e/a11y.spec.js` verde
-  su mobile e desktop. Manca il test di `SearchTab`; mancano test dedicati per
-  `StaleDataBanner`, `CinemaMap` e `SplashScreen` (o copertura esplicita dalla schermata).
-  `MovieGrid.test.js`, `DateBar.test.js`, `SwipeableHero.test.js`, `PosterImage.test.js` sono
-  nuovi.
-- **Passo 11 (TODO)**: i numeri veri sono app **223**, backend **287**, scraper **728**, deploy
-  **13**, Playwright **56 + 2 skip**. `README.md` dichiara ancora 647; `Makefile` ha già 287 e
-  728; `docs/` va allineato.
-- **Passi 12-14 (TODO)**: pulizia `problemi-aperti.md`, checklist `product.md` §6, diario e gate
-  finale.
-- **Backend e scraper**: non toccati in questo ciclo; i loro gate sono `N/A` (dichiarato nel
-  diario). Il solo conteggio è stato letto con `pytest --collect-only` il `2026-12-11`.
+- `2dc5a6e` e `301ba26`: l'HTML servito dichiara `lang="it"` (backend e lato app web).
+- `a61808f`: il legale è raggiungibile da ogni schermata principale (footer ovunque, rotta
+  `Legal` in tutti gli stack, test da Cerca, Località e dettaglio).
+- `5e0d35d`: la Home senza data resta sulla radice, mai `/oggi/undefined`.
+- `b7c6051`: i target della mappa passano da 40 a 44 px (marker e cluster).
+- P2 chiusi: `4dc4543` (Riprova nel dettaglio offline), `a306d53` (lo smoke intercetta anche i
+  `console.error`), `1ffee4b` (`og:image` dei film dal proxy locandine), più i conteggi, il nome
+  della baseline e `docs/index.md` allineati in questo giro.
+
+- **Q3 (LCP) rinegoziato con decisione esplicita del `2026-12-11`**, non raggiunto. La misura che
+  vale è quella reale 4G applicata: **2,600 s** Playwright CDP (1,6/0,75 Mbps, latenza 150 ms,
+  CPU 4×, primo avvio; peggiore di due run: 2,572 e 2,600 s). Lighthouse 13.8 mobile simulato dà
+  **3,043 s** (peggiore di 3,019 e 3,043 s) ed è dichiarato **diagnostica più severa, non gate**.
+  Primo paint reale senza throttling: **0,40 s**. Pavimento del bundle iniziale: **2,736 s**
+  bloccando ogni sottorisorsa (986 KB raw / 270 KB gzip). Leve misurate e scartate: subset del
+  font Ionicons (tenuta, −1,1 s), shell+chunk della Home (+81 ms), `expo-location` in import
+  dinamico (−3 KB gzip, LCP invariato). La decisione vive in `plan-brief.md` (Q3 e criterio 5) e
+  `product.md` §6/§9.
+- **Misura attiva `RIMANDATO` per scelta del `2026-12-11`**: `ANALYTICS_SRC` vuota, fornitore U3
+  non scelto, privacy 1.2 dichiara nessuna misura. Si lancia senza misura attiva, con il motivo
+  scritto in `product.md` §6 e nel diario.
+- **Test e deploy**: app **258** (37 suite), Playwright **66 passati + 2 skip**, backend **293**,
+  scraper **728**, deploy **13**, totale **1.292**. La produzione serve ancora `6b5d029` del
+  10 dicembre: il deploy di HEAD è **pendente dopo la review finale**.
+- **Backend e scraper**: il backend è stato toccato dai fix (`2dc5a6e`, `1ffee4b`), gate
+  `make test` **293**; lo scraper non è stato toccato (`N/A`, **728** di collect).
 
 ## Passi
 
 - 0. Committare brief e piano | files: `docs/briefs/v1-qualita-lancio/plan-brief.md`, `docs/briefs/v1-qualita-lancio/plan.md` | done: `git log -1 --name-only` elenca i due file | Stato: DONE
-- 1. Baseline misurata: Lighthouse mobile e desktop, axe sulle tre schermate, conteggio label e testID, peso bundle | files: `docs/reviews/qualita-lancio-baseline-2026-12-08.md` (nuovo) | done: il file contiene i quattro numeri e la data, prima di qualsiasi modifica | Stato: DONE
+- 1. Baseline misurata: Lighthouse mobile e desktop, axe sulle tre schermate, conteggio label e testID, peso bundle | files: `docs/reviews/qualita-lancio-baseline-2026-12-11.md` (nuovo; rinominato dal vecchio nome `-2026-12-08` perché la misura è del `2026-12-11`) | done: il file contiene i quattro numeri e la data, prima di qualsiasi modifica | Stato: DONE
 - 2. Direzione visiva scritta: palette con rapporti di contrasto calcolati, scala tipografica, spazi, raggi, movimento, regole di stato | files: `docs/app/design.md` (nuovo), `app/src/constants/colors.js` | done: ogni colore ha il suo rapporto di contrasto e il valore AA accanto | Stato: DONE
 - 3. Componenti di stato condivisi: `Skeleton`, `EmptyState`, `ErrorState`, `OfflineNotice` | files: `app/src/components/Skeleton.js`, `app/src/components/EmptyState.js`, `app/src/components/ErrorState.js`, `app/src/components/OfflineNotice.js`, `app/src/components/__tests__/states.test.js` | done: quattro test, uno per componente, verificano testo e azione | Stato: DONE
 - 4. Home: hero, barra date, griglia, chip città con la nuova direzione visiva e i quattro stati | files: `app/src/screens/FilmsTab.js`, `app/src/components/SwipeableHero.js`, `app/src/components/MovieGrid.js`, `app/src/components/DateBar.js` | done: Hero ≤ 420 px, griglia leggibile a 390×844, test aggiornati verdi | Stato: DONE
 - 5. Dettaglio film: gerarchia (titolo, metadati, sale, orari), bottone acquisto, condivisione e calendario evidenti | files: `app/src/screens/MovieDetailScreen.js` | done: screenshot a 390×844 con le tre azioni sopra la piega | Stato: DONE
-- 6. Mappa ed elenco sale: badge, clustering, scheda sala, filtro preferiti, con la nuova direzione | files: `app/src/screens/LocationTab.js`, `app/src/components/mapHtml.js`, `app/src/components/CinemaBadge.js`, `app/src/components/CinemaFilterSheet.js` | done: marker ≥ 36 px, 400 marker simulati senza blocco, test del generato verdi | Stato: DONE
+- 6. Mappa ed elenco sale: badge, clustering, scheda sala, filtro preferiti, con la nuova direzione | files: `app/src/screens/LocationTab.js`, `app/src/components/mapHtml.js`, `app/src/components/CinemaBadge.js`, `app/src/components/CinemaFilterSheet.js` | done: marker ≥ 44 px (target tattile, portati da 40 px con `b7c6051`), 400 marker simulati senza blocco, test del generato verdi | Stato: DONE
 - 7. Navigazione e shell: tab bar, header, footer legale, focus visibile su web, font e icone caricati una volta | files: `app/App.js`, `app/src/components/AppFooter.js` | done: tab bar con etichette leggibili, focus visibile da tastiera e un solo caricamento di font all'avvio | Stato: DONE
 - 8. Accessibilità AA: label su ogni controllo, ruoli, ordine di lettura, contrasti, target tattili | files: `app/src/screens/`, `app/src/components/`, `app/e2e/a11y.spec.js` | done: axe zero violazioni gravi sulle tre schermate e `grep -c accessibilityLabel` cresce di almeno 20 | Stato: DONE
-- 9. Prestazioni: immagini ridimensionate nel proxy o nel client, lista virtualizzata dove serve | files: `app/src/components/PosterImage.js`, `app/src/components/MovieGrid.js` | done: LCP misurato < 2,5 s su 4G simulato, nessuna immagine > 150 KB nella griglia | Stato: TODO (il 2026-12-11 la leva shell+chunk è stata misurata e scartata: LCP 3,274 s contro 3,131 s; anche la leva expo-location in import dinamico è stata scartata: bundle iniziale −13.662 byte raw / −2.994 gzip, LCP invariato; vedi «Stato al 2026-12-11 (ripresa)»)
-- 10. Test aggiornati al nuovo comportamento e debito di test colmato (schermate, componenti e client API elencati in `AGENTS.md`), senza abbassare asserzioni | files: `app/src/**/__tests__/`, `app/e2e/smoke.spec.js` | done: ogni file di `app/src/screens/` e `app/src/components/` ha il suo test, `npm test` e `playwright test` verdi, numero di test dichiarato nel diario | Stato: DONE (248 test Jest in 37 suite, 56 Playwright + 2 skip)
-- 11. Documenti allineati: `docs/app/overview.md`, `docs/app/design.md`, `docs/index.md`, numeri in `README.md` e nell'help del `Makefile` | files: `docs/app/overview.md`, `docs/app/design.md`, `docs/index.md`, `README.md`, `Makefile` | done: i numeri dei test nei documenti coincidono con l'output reale di `npm test`, `make test`, `make test-scraper` | Stato: DONE (248 test Jest in 37 suite, 287 backend, 728 scraper, 13 deploy, 56 Playwright + 2 skip; README e overview allineati, help del Makefile già corretto)
-- 12. `docs/problemi-aperti.md`: cancellare le voci risolte, aggiungere quelle nuove trovate con prova | files: `docs/problemi-aperti.md` | done: nessuna voce descrive un problema già risolto | Stato: DONE (voci risolte cancellate, prove aggiornate, voce P1 LCP 3,131 s aggiunta)
-- 13. Checklist di lancio eseguita punto per punto, con esito scritto | files: `docs/reviews/qualita-lancio-2026-12-08.md` (nuovo) | done: gli 8 punti del `product.md` §6 hanno un esito verificabile | Stato: DONE (referto `docs/reviews/qualita-lancio-2026-12-11.md`: 5 PUBBLICATI, 3 RIMANDATI — legale, LCP 3,131 s/2,616 s, misura spenta; deviazione di data dichiarata)
-- 14. Diario e gate finale | files: `docs/stato-e-diario.md` | done: tutti i gate verdi, diario aggiornato con i numeri misurati | Stato: DONE (Jest 250/37, Playwright 56+2, export web, expo-doctor 20/20, check-console OK; backend e scraper N/A; conteggi allineati)
+- 9. Prestazioni: immagini ridimensionate nel proxy o nel client, lista virtualizzata dove serve | files: `app/src/components/PosterImage.js`, `app/src/components/MovieGrid.js` | done: LCP misurato in configurazione 4G dichiarata e criterio rinegoziato per iscritto, nessuna immagine > 150 KB nella griglia | Stato: DONE (criterio **cambiato con decisione esplicita del `2026-12-11`**: 2,600 s Playwright CDP peggiore di due run, 3,043 s Lighthouse mobile simulato come diagnostica più severa e non gate, 0,40 s di primo paint reale, pavimento 2,736 s del bundle iniziale 986 KB raw / 270 KB gzip; leve scartate: shell+chunk della Home +81 ms, `expo-location` dinamico −3 KB gzip con LCP invariato; vedi «Stato finale al 2026-12-11»)
+- 10. Test aggiornati al nuovo comportamento e debito di test colmato (schermate, componenti e client API elencati in `AGENTS.md`), senza abbassare asserzioni | files: `app/src/**/__tests__/`, `app/e2e/smoke.spec.js` | done: ogni file di `app/src/screens/` e `app/src/components/` ha il suo test, `npm test` e `playwright test` verdi, numero di test dichiarato nel diario | Stato: DONE (258 test Jest in 37 suite, 66 Playwright + 2 skip)
+- 11. Documenti allineati: `docs/app/overview.md`, `docs/app/design.md`, `docs/index.md`, numeri in `README.md` e nell'help del `Makefile` | files: `docs/app/overview.md`, `docs/app/design.md`, `docs/index.md`, `README.md`, `Makefile` | done: i numeri dei test nei documenti coincidono con l'output reale di `npm test`, `make test`, `make test-scraper` | Stato: DONE (258 test Jest in 37 suite, 293 backend, 728 scraper, 13 deploy, 1.292 totali, 66 Playwright + 2 skip; README, AGENTS.md, overview, panoramica, development e help del Makefile allineati)
+- 12. `docs/problemi-aperti.md`: cancellare le voci risolte, aggiungere quelle nuove trovate con prova | files: `docs/problemi-aperti.md` | done: nessuna voce descrive un problema già risolto | Stato: DONE (voci risolte cancellate, prove e righe aggiornate; la voce P1 LCP è stata rimossa: la decisione vive in `plan-brief.md` e `product.md`)
+- 13. Checklist di lancio eseguita punto per punto, con esito scritto | files: `docs/reviews/qualita-lancio-2026-12-11.md` (nuovo) | done: gli 8 punti del `product.md` §6 hanno un esito verificabile | Stato: DONE (referto `docs/reviews/qualita-lancio-2026-12-11.md`: esito iniziale 5 PUBBLICATI, 3 RIMANDATI — legale, LCP 3,131 s/2,616 s, misura spenta; dopo i fix del giorno il legale è chiuso e LCP/misura hanno una decisione esplicita: rinegoziazione e `RIMANDATO` per scelta)
+- 14. Diario e gate finale | files: `docs/stato-e-diario.md` | done: tutti i gate verdi, diario aggiornato con i numeri misurati | Stato: DONE (Jest 258/37, Playwright 66+2, export web, expo-doctor 20/20, check-console OK; backend `make test` 293, scraper N/A con 728 di collect; conteggi allineati)
 
 ## Criteri di giudizio
 
@@ -129,11 +106,11 @@ passo 9; il prossimo lavoro riparte da lì e non rinegozia il brief.
   File: `app/src/screens/LocationTab.js`, `app/src/components/mapHtml.js`,
   `app/src/components/CinemaBadge.js`, `app/src/components/CinemaFilterSheet.js`.
 - **lane-qualita** — passi 1, 8, 10.
-  File: `docs/reviews/qualita-lancio-baseline-2026-12-08.md`, `app/e2e/a11y.spec.js`,
+  File: `docs/reviews/qualita-lancio-baseline-2026-12-11.md`, `app/e2e/a11y.spec.js`,
   `app/e2e/smoke.spec.js`, `app/src/**/__tests__/`.
 - **lane-docs** — passi 11, 12, 13.
   File: `docs/app/overview.md`, `docs/index.md`, `README.md`, `Makefile`,
-  `docs/problemi-aperti.md`, `docs/reviews/qualita-lancio-2026-12-08.md`.
+  `docs/problemi-aperti.md`, `docs/reviews/qualita-lancio-2026-12-11.md`.
 - **shared** — `app/src/constants/colors.js` e `app/App.js` (lane-fondamenta): le altre lane
   usano i token, non li modificano. `app/e2e/smoke.spec.js` (lane-qualita). Nessuna lane tocca
   i test di un'altra.
