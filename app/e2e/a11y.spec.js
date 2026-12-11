@@ -208,6 +208,16 @@ test('Mappa: i marker rispettano la soglia dei target dentro l iframe', async ({
   expect(piccoli).toEqual([]);
 });
 
+test('la pagina dichiara la lingua italiana per screen reader e indicizzazione', async ({ page }) => {
+  // L'HTML esportato dichiara `lang` e l'app lo conferma al mount: se una delle
+  // due strade torna a `en`, uno screen reader pronuncia l'italiano con le
+  // regole inglesi e i motori leggono la pagina nella lingua sbagliata.
+  await expect(page.getByText('Località', { exact: true }).first()).toBeVisible({
+    timeout: ATTESA_RENDER,
+  });
+  expect(await page.evaluate(() => document.documentElement.lang)).toBe('it');
+});
+
 test('la pagina ha un solo main landmark e un titolo leggibile', async ({ page }) => {
   await scegliPerugia(page);
   await expect(page.locator('main')).toHaveCount(1);

@@ -187,6 +187,11 @@ export default function App() {
   // nascoste.
   useEffect(() => {
     if (Platform.OS !== 'web') return undefined;
+    // L'export di Expo scrive `lang="en"` se app.json non lo dichiara e il
+    // backend può servire l'HTML da una build diversa: la lingua va affermata
+    // qui, al mount, così screen reader e motori leggono sempre l'italiano.
+    // app.json (web.lang) copre anche l'HTML statico, questo ramo copre il runtime.
+    document.documentElement.lang = 'it';
     const removeFocusStyles = installFocusStyles();
     const stopInertGuard = installInertGuard();
     return () => {
