@@ -47,10 +47,18 @@ passo 9; il prossimo lavoro riparte da lì e non rinegozia il brief.
   sotto 150 KB: massimo **97.223 byte**. Il criterio `< 2,5 s` su Lighthouse **non è ancora
   raggiunto**: anche bloccando font, API, logo e favicon il pavimento simulato resta **2,736 s**,
   perché il collo di bottiglia è il bundle iniziale (986 KB raw / 270 KB gzip) parsato prima
-  del primo paint. Leva residua: caricare la Home in un chunk separato dietro una shell leggera
-  (tocca `App.js` oltre il solo font e cambia il primo paint) oppure ridurre il bundle iniziale
-  (fuori dal perimetro del passo). Il resize delle locandine nel proxy non serve: le immagini
-  sono già sotto 150 KB.
+  del primo paint. Il resize delle locandine nel proxy non serve: le immagini sono già sotto
+  150 KB.
+  **Leva «shell + Home in chunk» provata e scartata il `2026-12-11`**: `HomeShell` (fondo
+  `Colors.background`, `Skeleton` a griglia, stesso padding del caricamento) come fallback
+  sospeso della Home, `FilmsTab` in chunk separato con prefetch idle in `App.js`. Due coppie di
+  Lighthouse mobile: prima peggiore **3,193 s** (FCP 2,114 s, TBT 390 ms), seconda coppia dopo
+  il revert peggiore **3,131 s**; con la shell peggiore **3,274 s** (FCP 1,962 s, TBT 265 ms).
+  La shell anticipa il primo paint (FCP −150 ms) ma l'LCP è il testo dell'invito, che sta nel
+  chunk della Home: il round trip in più costa ~80-140 ms e il gzip totale non cala
+  (270,6 → 274,0 KB, `FilmsTab` 7,8 KB più `__common`). Playwright Home con dati: 2,352 →
+  2,408 s. Codice ripristinato; con una shell di solo `Skeleton` la leva non sposta l'LCP.
+  Leva residua: ridurre il bundle iniziale, fuori dal perimetro del passo.
 - **Passo 10 (TODO)**: 223 test Jest, 56 Playwright passati + 2 skip, `e2e/a11y.spec.js` verde
   su mobile e desktop. Manca il test di `SearchTab`; mancano test dedicati per
   `StaleDataBanner`, `CinemaMap` e `SplashScreen` (o copertura esplicita dalla schermata).
@@ -75,7 +83,7 @@ passo 9; il prossimo lavoro riparte da lì e non rinegozia il brief.
 - 6. Mappa ed elenco sale: badge, clustering, scheda sala, filtro preferiti, con la nuova direzione | files: `app/src/screens/LocationTab.js`, `app/src/components/mapHtml.js`, `app/src/components/CinemaBadge.js`, `app/src/components/CinemaFilterSheet.js` | done: marker ≥ 36 px, 400 marker simulati senza blocco, test del generato verdi | Stato: DONE
 - 7. Navigazione e shell: tab bar, header, footer legale, focus visibile su web, font e icone caricati una volta | files: `app/App.js`, `app/src/components/AppFooter.js` | done: tab bar con etichette leggibili, focus visibile da tastiera e un solo caricamento di font all'avvio | Stato: DONE
 - 8. Accessibilità AA: label su ogni controllo, ruoli, ordine di lettura, contrasti, target tattili | files: `app/src/screens/`, `app/src/components/`, `app/e2e/a11y.spec.js` | done: axe zero violazioni gravi sulle tre schermate e `grep -c accessibilityLabel` cresce di almeno 20 | Stato: DONE
-- 9. Prestazioni: immagini ridimensionate nel proxy o nel client, lista virtualizzata dove serve | files: `app/src/components/PosterImage.js`, `app/src/components/MovieGrid.js` | done: LCP misurato < 2,5 s su 4G simulato, nessuna immagine > 150 KB nella griglia | Stato: TODO
+- 9. Prestazioni: immagini ridimensionate nel proxy o nel client, lista virtualizzata dove serve | files: `app/src/components/PosterImage.js`, `app/src/components/MovieGrid.js` | done: LCP misurato < 2,5 s su 4G simulato, nessuna immagine > 150 KB nella griglia | Stato: TODO (il 2026-12-11 la leva shell+chunk è stata misurata e scartata: LCP 3,274 s contro 3,131 s; vedi «Stato al 2026-12-11 (ripresa)»)
 - 10. Test aggiornati al nuovo comportamento e debito di test colmato (schermate, componenti e client API elencati in `AGENTS.md`), senza abbassare asserzioni | files: `app/src/**/__tests__/`, `app/e2e/smoke.spec.js` | done: ogni file di `app/src/screens/` e `app/src/components/` ha il suo test, `npm test` e `playwright test` verdi, numero di test dichiarato nel diario | Stato: DONE (248 test Jest in 37 suite, 56 Playwright + 2 skip)
 - 11. Documenti allineati: `docs/app/overview.md`, `docs/app/design.md`, `docs/index.md`, numeri in `README.md` e nell'help del `Makefile` | files: `docs/app/overview.md`, `docs/app/design.md`, `docs/index.md`, `README.md`, `Makefile` | done: i numeri dei test nei documenti coincidono con l'output reale di `npm test`, `make test`, `make test-scraper` | Stato: TODO
 - 12. `docs/problemi-aperti.md`: cancellare le voci risolte, aggiungere quelle nuove trovate con prova | files: `docs/problemi-aperti.md` | done: nessuna voce descrive un problema già risolto | Stato: TODO
