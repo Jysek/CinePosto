@@ -1049,3 +1049,10 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   2159 showings. Numeri finali: app **258**, backend **293**, scraper **735** (728 + 7), deploy
   **14** (13 + 1), totale **1.300**. Lancio in soft launch: Q3 rinegoziato, misura U3 `RIMANDATO`
   per scelta, copertura visibile 30 sale.
+
+- **2026-12-11** — board della release allineata ai piani chiusi nel commit `1ec3226`: in
+  `release-v1.md` i tre piani nazionali (`v1-scraper-nazionale`, `v1-backend-nazionale`,
+  `v1-app-nazionale`) passano a `DONE` con i referti e i cicli di fix che li hanno chiusi, e
+  l'intestazione cita il commit `b4e022a`. Il push doc-only su `origin` chiude il ritardo rispetto
+  a `b4e022a`, che era l'ultimo commit remoto. Nessun codice toccato e gate non rieseguiti (solo
+  documenti); **CI da verificare** dopo il push.
