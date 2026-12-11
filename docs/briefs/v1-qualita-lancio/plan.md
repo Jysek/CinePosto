@@ -58,6 +58,17 @@ passo 9; il prossimo lavoro riparte da lì e non rinegozia il brief.
   chunk della Home: il round trip in più costa ~80-140 ms e il gzip totale non cala
   (270,6 → 274,0 KB, `FilmsTab` 7,8 KB più `__common`). Playwright Home con dati: 2,352 →
   2,408 s. Codice ripristinato; con una shell di solo `Skeleton` la leva non sposta l'LCP.
+  **Leva «expo-location in import dinamico» provata e scartata il `2026-12-11`**:
+  `CityContext` teneva `expo-location` in un import statico; spostarlo in un `import()` dentro
+  `readDeviceCity` funziona (Metro emette un chunk separato da 13.662 byte raw / 3.581 gzip-9)
+  e il bundle iniziale cala da 985.563 a 971.901 byte raw (−13.662) e da 270.400 a 267.406
+  byte trasferiti (−2.994), ma il pacchetto pesa l'1,4% del bundle. Playwright primo avvio
+  (CDP 4G 1,6/0,75 Mbps, 150 ms, CPU 4x, browser nuovo per run, elemento LCP sempre il testo
+  dell'invito città): HEAD 2.676 e 2.720 ms (peggiore 2.720); con il chunk 3.596 e 2.708 ms
+  (peggiore 3.596), seconda coppia 2.840 e 2.680 ms; in A/B con i due bundle affiancati
+  2.680–3.056 ms prima contro 2.652–3.172 ms dopo. Le distribuzioni si sovrappongono: nessun
+  miglioramento misurabile, codice ripristinato. Nota per chi riprova: Jest non esegue
+  `import()` senza `--experimental-vm-modules`, quindi il caricatore va reso iniettabile nei test.
   Leva residua: ridurre il bundle iniziale, fuori dal perimetro del passo.
 - **Passo 10 (TODO)**: 223 test Jest, 56 Playwright passati + 2 skip, `e2e/a11y.spec.js` verde
   su mobile e desktop. Manca il test di `SearchTab`; mancano test dedicati per
@@ -83,7 +94,7 @@ passo 9; il prossimo lavoro riparte da lì e non rinegozia il brief.
 - 6. Mappa ed elenco sale: badge, clustering, scheda sala, filtro preferiti, con la nuova direzione | files: `app/src/screens/LocationTab.js`, `app/src/components/mapHtml.js`, `app/src/components/CinemaBadge.js`, `app/src/components/CinemaFilterSheet.js` | done: marker ≥ 36 px, 400 marker simulati senza blocco, test del generato verdi | Stato: DONE
 - 7. Navigazione e shell: tab bar, header, footer legale, focus visibile su web, font e icone caricati una volta | files: `app/App.js`, `app/src/components/AppFooter.js` | done: tab bar con etichette leggibili, focus visibile da tastiera e un solo caricamento di font all'avvio | Stato: DONE
 - 8. Accessibilità AA: label su ogni controllo, ruoli, ordine di lettura, contrasti, target tattili | files: `app/src/screens/`, `app/src/components/`, `app/e2e/a11y.spec.js` | done: axe zero violazioni gravi sulle tre schermate e `grep -c accessibilityLabel` cresce di almeno 20 | Stato: DONE
-- 9. Prestazioni: immagini ridimensionate nel proxy o nel client, lista virtualizzata dove serve | files: `app/src/components/PosterImage.js`, `app/src/components/MovieGrid.js` | done: LCP misurato < 2,5 s su 4G simulato, nessuna immagine > 150 KB nella griglia | Stato: TODO (il 2026-12-11 la leva shell+chunk è stata misurata e scartata: LCP 3,274 s contro 3,131 s; vedi «Stato al 2026-12-11 (ripresa)»)
+- 9. Prestazioni: immagini ridimensionate nel proxy o nel client, lista virtualizzata dove serve | files: `app/src/components/PosterImage.js`, `app/src/components/MovieGrid.js` | done: LCP misurato < 2,5 s su 4G simulato, nessuna immagine > 150 KB nella griglia | Stato: TODO (il 2026-12-11 la leva shell+chunk è stata misurata e scartata: LCP 3,274 s contro 3,131 s; anche la leva expo-location in import dinamico è stata scartata: bundle iniziale −13.662 byte raw / −2.994 gzip, LCP invariato; vedi «Stato al 2026-12-11 (ripresa)»)
 - 10. Test aggiornati al nuovo comportamento e debito di test colmato (schermate, componenti e client API elencati in `AGENTS.md`), senza abbassare asserzioni | files: `app/src/**/__tests__/`, `app/e2e/smoke.spec.js` | done: ogni file di `app/src/screens/` e `app/src/components/` ha il suo test, `npm test` e `playwright test` verdi, numero di test dichiarato nel diario | Stato: DONE (248 test Jest in 37 suite, 56 Playwright + 2 skip)
 - 11. Documenti allineati: `docs/app/overview.md`, `docs/app/design.md`, `docs/index.md`, numeri in `README.md` e nell'help del `Makefile` | files: `docs/app/overview.md`, `docs/app/design.md`, `docs/index.md`, `README.md`, `Makefile` | done: i numeri dei test nei documenti coincidono con l'output reale di `npm test`, `make test`, `make test-scraper` | Stato: DONE (248 test Jest in 37 suite, 287 backend, 728 scraper, 13 deploy, 56 Playwright + 2 skip; README e overview allineati, help del Makefile già corretto)
 - 12. `docs/problemi-aperti.md`: cancellare le voci risolte, aggiungere quelle nuove trovate con prova | files: `docs/problemi-aperti.md` | done: nessuna voce descrive un problema già risolto | Stato: DONE (voci risolte cancellate, prove aggiornate, voce P1 LCP 3,131 s aggiunta)
