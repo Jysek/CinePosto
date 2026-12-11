@@ -23,7 +23,10 @@ const MAPLIBRE_CDN = `https://unpkg.com/maplibre-gl@${MAPLIBRE_VERSION}/dist`;
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/dark';
 
 // Geometria e inquadratura: valori nominati, niente numeri sparsi nell'HTML.
-const MARKER_SIZE_PX = 40;
+// Il brief chiede target tattili di almeno 44 px su mobile: il marker ha 44 px
+// di lato (piu' il bordo decorativo), quindi 44 px di diametro per cluster e
+// punti del ramo GeoJSON (raggio 22).
+const MARKER_SIZE_PX = 44;
 const MARKER_INITIALS_PX = 13;
 const MARKER_BORDER_PX = 3;
 const POPUP_PADDING_PX = 10;
@@ -39,9 +42,11 @@ const CLUSTER_RADIUS_PX = 50;
 const CLUSTER_MAX_ZOOM = 14;
 export const MAP_ZOOM_CITY = 11;
 export const MAP_ZOOM_REGION = 8;
-const CLUSTER_CIRCLE_MIN_PX = 18;
+// MapLibre interpreta i valori come raggi: 22 px di raggio = 44 px di diametro,
+// il minimo richiesto dal brief per i target tattili su mobile.
+const CLUSTER_CIRCLE_MIN_PX = 22;
 const CLUSTER_CIRCLE_MAX_PX = 30;
-const POINT_RADIUS_PX = 8;
+const POINT_RADIUS_PX = 22;
 
 // Testi del fallback senza WebGL: stesso tono dello stato di errore di LocationTab.
 const FALLBACK_ICON = '!';

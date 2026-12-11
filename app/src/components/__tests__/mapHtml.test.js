@@ -1,6 +1,7 @@
 // Test dell'HTML della mappa generato da buildMapHtml. Blindano la geometria
-// compatta del ciclo (marker 36 px, iniziali 12 px, popup 10 px, offset 20)
-// insieme ai vincoli del brief: fallback senza WebGL e MapLibre pinnato.
+// (marker 44 px, iniziali 13 px, popup 10 px, offset 20) insieme ai vincoli
+// del brief: target tattili almeno 44 px, fallback senza WebGL e MapLibre
+// pinnato.
 import buildMapHtml from '../mapHtml';
 
 // Due cinema finti con la forma attesa da buildMapHtml: la stessa dei dati
@@ -37,9 +38,28 @@ const CINEMA_WITH_LOGO = {
 describe('buildMapHtml', () => {
   const html = buildMapHtml(CINEMAS);
 
-  test('disegna i marker a 40 px con le iniziali a 13 px', () => {
-    expect(html).toContain('width: 40px');
+  test('disegna i marker a 44 px con le iniziali a 13 px', () => {
+    // Il selettore e' esplicito: un `width: 44px` generico esiste gia' nel
+    // fallback senza WebGL e non dimostrerebbe la misura del marker.
+    expect(html).toMatch(/\.cinema-marker \{\s*width: 44px;\s*height: 44px;/);
     expect(html).toContain('font-size: 13px');
+  });
+
+  test('tiene ogni target interattivo della mappa ad almeno 44 px di diametro', () => {
+    // Cluster e punti del ramo GeoJSON vivono nel canvas: la loro unica
+    // geometria verificabile è quella iniettata nell'HTML. Il raggio minimo
+    // dei cluster e dei punti deve valere 22 px, cioè 44 px di diametro.
+    expect(html).toContain('var CLUSTER_MIN_PX = 22;');
+    expect(html).toContain('var POINT_RADIUS = 22;');
+
+    const clustering = buildMapHtml(
+      Array.from({ length: 120 }, (_, index) => ({
+        ...CINEMAS[0],
+        slug: `cinema-cluster-${index}`,
+      }))
+    );
+    expect(clustering).toContain('var CLUSTER_MIN_PX = 22;');
+    expect(clustering).toContain('var POINT_RADIUS = 22;');
   });
 
   test('usa lo stile scuro della mappa, coerente col tema', () => {

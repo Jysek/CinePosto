@@ -6,6 +6,9 @@ const axePath = require.resolve('axe-core/axe.min.js');
 const fixture = require('./fixtures/api.json');
 
 const ATTESA_RENDER = 20000;
+// MapLibre arriva dal CDN e crea i marker dopo la mappa: stessa attesa dello
+// smoke, cosi' un CDN lento non viene scambiato per un target mancante.
+const ATTESA_MAPPA = 15000;
 
 // Stessa risposta del contratto API usata dallo smoke: niente rete reale.
 function corpoFixture(pathname) {
@@ -164,6 +167,45 @@ test('il focus da tastiera è visibile sul web', async ({ page }, testInfo) => {
   }
 
   expect(trovato).toBe(true);
+});
+
+test('Mappa: i marker rispettano la soglia dei target dentro l iframe', async ({ page }, testInfo) => {
+  // La mappa vive in un iframe: i marker sono elementi DOM creati da MapLibre,
+  // quindi si misurano direttamente, senza fidarsi dei soli valori nel template.
+  test.setTimeout(ATTESA_RENDER + ATTESA_MAPPA + 10000);
+
+  await scegliPerugia(page);
+  await page.getByText('Località', { exact: true }).click();
+  await expect(page.locator('[data-testid^="cinema-row-"]').first()).toBeVisible({
+    timeout: ATTESA_RENDER,
+  });
+  await expect(page.locator('iframe[title="Mappa dei cinema"]')).toBeAttached();
+
+  const mappa = page.frameLocator('iframe[title="Mappa dei cinema"]');
+  const marker = mappa.locator('.cinema-marker');
+  const pronta = await marker
+    .first()
+    .waitFor({ state: 'attached', timeout: ATTESA_MAPPA })
+    .then(() => true)
+    .catch(() => false);
+  test.skip(!pronta, 'MapLibre non e partito: i marker della mappa non sono misurabili');
+
+  // Si misura la larghezza di contenuto (come il marker nominale del brief):
+  // il bordo decorativo di 3 px non deve poter mascherare un marker da 40 px.
+  const misure = await marker.evaluateAll((elements) =>
+    elements.map((element) => {
+      const style = window.getComputedStyle(element);
+      return {
+        label: element.getAttribute('aria-label') || 'marker',
+        width: Math.round(parseFloat(style.width)),
+        height: Math.round(parseFloat(style.height)),
+      };
+    })
+  );
+
+  const soglia = testInfo.project.name === 'mobile' ? 44 : 24;
+  const piccoli = misure.filter((m) => m.width < soglia || m.height < soglia);
+  expect(piccoli).toEqual([]);
 });
 
 test('la pagina ha un solo main landmark e un titolo leggibile', async ({ page }) => {

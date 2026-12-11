@@ -367,7 +367,7 @@ test('Preferiti: stella, filtro e persistenza al riavvio', async ({ page }) => {
   expect(errori).toEqual([]);
 });
 
-test('Mappa: marker da 40 px se MapLibre e partito', async ({ page }, testInfo) => {
+test('Mappa: marker da almeno 44 px se MapLibre e partito', async ({ page }, testInfo) => {
   // La sonda della mappa e il render iniziale si sommano: il budget del test
   // deve coprirli entrambi, altrimenti un render lento seguito da CDN assente
   // muore per timeout invece di annotare "MapLibre non partito".
@@ -413,14 +413,15 @@ test('Mappa: marker da 40 px se MapLibre e partito', async ({ page }, testInfo) 
       timeout: ATTESA_MAPPA,
     });
 
-    // Il marker ha `width: 36px` piu' un bordo di 3 px per lato: il bordo e'
-    // l'anello decorativo, non parte della misura nominale. Si controlla la
-    // larghezza di contenuto (la stessa `width: 36px` blindata dal test Jest
-    // su mapHtml), non il border-box che includerebbe l'anello.
+    // Il marker ha 44 px di contenuto piu' un bordo di 3 px per lato: il bordo
+    // e' l'anello decorativo, non parte della misura nominale. Il brief chiede
+    // target di almeno 44 px: si controlla la larghezza di contenuto (la stessa
+    // `width: 44px` blindata dal test Jest su mapHtml) con `>= 44`, cosi' il
+    // test non torna rosso se il marker viene leggermente allargato.
     const larghezza = await marker.first().evaluate((el) =>
       parseFloat(getComputedStyle(el).width)
     );
-    expect(Math.round(larghezza)).toBe(40);
+    expect(larghezza).toBeGreaterThanOrEqual(44);
   }
 
   if (!pronto) {
