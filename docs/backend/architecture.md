@@ -240,8 +240,11 @@ identici. Questo ETag HTML è separato dal middleware ETag JSON, che marca solo 
 Il router `seo` è registrato **prima** del catch-all della SPA: una rotta registrata dopo non
 verrebbe mai raggiunta. `PUBLIC_BASE_URL` (default `https://cineposto.fly.dev`) costruisce
 canonical, `og:url`, sitemap e robots; `ANALYTICS_SRC` vuota lascia l'analisi spenta, un URL
-`https://` aggiunge un solo `<script async>`. Senza `WEB_DIST` il catch-all non esiste: è la
-configurazione con Caddy davanti, che serve l'export senza iniezione.
+`https://` aggiunge un solo `<script async>`. L'`og:image` delle schede film è la locandina
+servita dal nostro dominio tramite `/api/v1/img/poster?u=...`, con `/og.png` come ripiego quando
+il poster manca o non è https: l'anteprima social non manda l'IP del lettore al CDN della sala.
+Senza `WEB_DIST` il catch-all non esiste: è la configurazione con Caddy davanti, che serve
+l'export senza iniezione.
 
 ---
 

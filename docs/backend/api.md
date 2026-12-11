@@ -787,6 +787,8 @@ non proxa queste rotte al backend, quindi meta, `robots.txt` e `sitemap.xml` non
 serve solo i file statici. Il deploy canonico resta Fly. Lì i deep link `/`, `/film/{id}` e
 `/cinema/{slug}` restano **HTML** con il `<head>` iniettato a runtime (titolo, description,
 canonical, Open Graph, Twitter, JSON-LD); il contratto JSON resta sotto `/api/v1` (§4.1-§4.12).
+L'`og:image` delle schede film è la locandina servita da `/api/v1/img/poster?u=...` (§4.11), con
+`/og.png` come ripiego quando il poster manca o non è https.
 
 | Metodo | Path | Content type | Cache-Control | Note |
 |---|---|---|---|---|
