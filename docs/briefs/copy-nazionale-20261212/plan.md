@@ -58,7 +58,7 @@ dichiara il perimetro nazionale. La copertura di oggi parte dall'Umbria, ma il p
 ## Passi
 
 - 0. Committare il piano | files: `docs/briefs/copy-nazionale-20261212/plan.md` | done: `git show --stat HEAD` elenca il piano e nessun altro file | Stato: DONE
-- 1. Riga di diario dell'allineamento board e push | files: `docs/stato-e-diario.md` | done: riga `2026-12-11` in coda che cita `1ec3226`; push su `origin`; CI verde | Stato: TODO
+- 1. Riga di diario dell'allineamento board e push | files: `docs/stato-e-diario.md` | done: riga `2026-12-11` in coda che cita `1ec3226`; push su `origin`; CI verde | Stato: DONE
 - 2. Test rossi del copy nazionale | files: `backend/tests/test_seo_service.py`, `deploy/tests/test_web_assets.py` | done: asseriscono «Italia» e vietano «Umbria» nei quattro punti di `seo_service.py`; `manifest.json` e `og.svg` senza «Umbria»; rossi sul codice attuale, verdi dopo il passo 3 | Stato: TODO
 - 3. Copy nazionale | files: `backend/app/services/seo_service.py` (`:29`, `:125`, `:152`, `:178`), `deploy/web/manifest.json` (`:4`), `deploy/web/og.svg` (`:11`, `:25`), `README.md:3` | done: `rg -n "Umbria" backend/app/services/seo_service.py deploy/web` vuoto; test del passo 2 verdi; `AGENTS.md` invariato salvo conferma | Stato: TODO
 - 4. Rigenerare l'immagine social | files: `deploy/web/og.png` | done: 1200×630, stesso testo di `og.svg`; `make deploy-test` verde | Stato: TODO
