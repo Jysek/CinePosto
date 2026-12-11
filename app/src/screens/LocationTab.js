@@ -193,7 +193,7 @@ export default function LocationTab({ route }) {
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       <View style={styles.header}>
-        <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
+        <Image source={require('../../assets/logo.webp')} style={styles.logo} resizeMode="contain" />
       </View>
 
       {offlineNotice}
@@ -502,3 +502,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
+

@@ -148,7 +148,7 @@ export default function SearchTab({ navigation }) {
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       <View style={styles.header}>
-        <Image source={require('../../assets/logo_header.png')} style={styles.logo} resizeMode="contain" />
+        <Image source={require('../../assets/logo_header.webp')} style={styles.logo} resizeMode="contain" />
       </View>
 
       {offline && <OfflineNotice />}
@@ -309,3 +309,4 @@ const styles = StyleSheet.create({
     fontSize: TYPE.caption,
   },
 });
+

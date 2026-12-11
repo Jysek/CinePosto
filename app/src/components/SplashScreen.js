@@ -64,7 +64,7 @@ export default function SplashScreen({ onAnimationEnd }) {
   return (
     <Animated.View style={[styles.container, { opacity }]}>
       <Animated.Image
-        source={require('../../assets/logo.png')}
+        source={require('../../assets/logo.webp')}
         style={[styles.logo, { transform: [{ scale }] }]}
         resizeMode="contain"
       />
@@ -84,3 +84,4 @@ const styles = StyleSheet.create({
     height: 80,
   },
 });
+

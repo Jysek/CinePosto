@@ -94,7 +94,8 @@ Solo feedback, nessuna entrata animata delle schermate (regola delle app screen)
 | Apertura foglio | 180 ms | scorrimento dal basso |
 
 `prefers-reduced-motion` disattiva le transizioni non essenziali; il contenuto resta visibile.
-Lo splash web dura al massimo 600 ms; su telefono resta l'animazione del logo.
+Sul web non c'è splash: la Home è il primo paint. Su telefono resta l'animazione del logo
+(500 ms di zoom, 1200 ms di pausa, 500 ms di uscita).
 
 ## Regole di stato (ogni schermata)
 
@@ -119,7 +120,9 @@ un 404. Un elenco vuoto non è un errore. La sala senza orari resta nell'elenco 
   bordo `border`.
 - Barra date: chip orizzontali. Selezionata = bianco pieno, testo scuro. «Oggi» porta un
   punto rosso, non un riempimento rosso.
-- Griglia: 2 colonne a 390 px, 3 da 480, fino a 6 su desktop. Titolo card 13 px, due righe.
+- Griglia: 3 colonne a 390 px, poi una in più ogni 160 px fino a 6 su desktop.
+  La prima riga resta sopra la tab bar: è il vincolo che tiene il cartellone
+  visibile senza scorrere. Titolo card 13 px, due righe.
 - Filtro cinema: chip attiva bianca con testo scuro; il foglio è `surface` con righe a filetto.
 
 ### Dettaglio film

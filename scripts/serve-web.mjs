@@ -14,6 +14,7 @@
 
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createGzip } from 'node:zlib';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const [, , dirArg, portArg] = process.argv;
@@ -51,6 +52,12 @@ const MIME = {
   '.map': 'application/json; charset=utf-8',
 };
 
+// Formati testuali: gli asset binari (immagini, font già compressi) restano
+// come sono. La produzione li serve compressi (GZipMiddleware/Caddy), quindi
+// il server di prova fa lo stesso: altrimenti Lighthouse misura un trasporto
+// che nessun utente riceve.
+const COMPRESSIBLE = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.map', '.ttf', '.otf', '.woff']);
+
 // True solo se il percorso risolto resta dentro la root: evita il path traversal.
 // Vale per entrambe le root (export e overlay).
 const isInsideRoot = (root, target) => target === root || target.startsWith(root + sep);
@@ -77,11 +84,19 @@ const server = createServer((req, res) => {
   // Fallback SPA: qualunque rotta sconosciuta torna index.html.
   if (!file) file = join(ROOT, 'index.html');
 
-  res.writeHead(200, {
-    'Content-Type': MIME[extname(file).toLowerCase()] || 'application/octet-stream',
+  const ext = extname(file).toLowerCase();
+  const acceptsGzip = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+  const compress = acceptsGzip && COMPRESSIBLE.has(ext);
+  const headers = {
+    'Content-Type': MIME[ext] || 'application/octet-stream',
     'Cache-Control': 'no-store',
-  });
-  createReadStream(file).pipe(res);
+    Vary: 'Accept-Encoding',
+  };
+  if (compress) headers['Content-Encoding'] = 'gzip';
+
+  res.writeHead(200, headers);
+  if (compress) createReadStream(file).pipe(createGzip()).pipe(res);
+  else createReadStream(file).pipe(res);
 });
 
 server.listen(PORT, () => {

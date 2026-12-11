@@ -99,9 +99,11 @@ describe('CityProvider', () => {
   test('permesso negato: resta senza città e non lo richiede al riavvio', async () => {
     const first = await mountCity();
     await waitFor(() => expect(first.result.current.ready).toBe(true));
+    await waitFor(async () =>
+      expect(await AsyncStorage.getItem(LOCATION_ASKED_KEY)).toBe('true')
+    );
 
     expect(first.result.current.scope).toEqual({ city: null, region: null });
-    expect(await AsyncStorage.getItem(LOCATION_ASKED_KEY)).toBe('true');
     await first.unmount();
 
     jest.clearAllMocks();
@@ -120,8 +122,9 @@ describe('CityProvider', () => {
     });
 
     const { result } = await mountCity();
-    await waitFor(() => expect(result.current.ready).toBe(true));
+    await waitFor(() => expect(result.current.scope.city).toBe('Perugia'));
 
+    expect(result.current.ready).toBe(true);
     expect(result.current.scope).toEqual({ city: 'Perugia', region: 'Umbria' });
     expect(await AsyncStorage.getItem(CITY_STORAGE_KEY)).toBe(
       JSON.stringify({ city: 'Perugia', region: 'Umbria' })
@@ -153,8 +156,9 @@ describe('CityProvider', () => {
     await act(async () => {
       resolvePermission({ granted: true });
     });
-    await waitFor(() => expect(result.current.ready).toBe(true));
+    await waitFor(() => expect(result.current.scope.city).toBe('Terni'));
 
+    expect(result.current.ready).toBe(true);
     expect(result.current.scope).toEqual({ city: 'Terni', region: 'Umbria' });
     expect(await AsyncStorage.getItem(CITY_STORAGE_KEY)).toBe(
       JSON.stringify({ city: 'Terni', region: 'Umbria' })
@@ -168,9 +172,11 @@ describe('CityProvider', () => {
 
     const { result } = await mountCity();
     await waitFor(() => expect(result.current.ready).toBe(true));
+    await waitFor(async () =>
+      expect(await AsyncStorage.getItem(LOCATION_ASKED_KEY)).toBe('true')
+    );
 
     expect(result.current.scope).toEqual({ city: null, region: null });
-    expect(await AsyncStorage.getItem(LOCATION_ASKED_KEY)).toBe('true');
   });
 
   test('il catalogo non disponibile si può ricaricare', async () => {

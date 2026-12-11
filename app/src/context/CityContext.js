@@ -169,6 +169,11 @@ export function CityProvider({ children }) {
         return;
       }
 
+      // Il primo paint non aspetta né il catalogo né il permesso di posizione:
+      // l'invito a scegliere la città è subito leggibile, il catalogo e la
+      // posizione arrivano dopo. Senza questo, un prompt ignorato blocca la
+      // Home per dieci secondi (timeout della posizione).
+      setReady(true);
       const cinemas = await loadCatalog();
       if (cancelled) return;
       if (cinemas) {
@@ -176,7 +181,6 @@ export function CityProvider({ children }) {
         if (cancelled) return;
         if (!result.ok) await markLocationAsked();
       }
-      setReady(true);
     })();
     return () => {
       cancelled = true;

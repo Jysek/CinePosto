@@ -308,7 +308,7 @@ export default function FilmsTab({ navigation, route }) {
         {/* Header con logo centrato */}
         <View style={styles.header}>
           {/* Versione senza tagline: a questa dimensione non sarebbe leggibile */}
-          <Image source={require('../../assets/logo_header.png')} style={styles.logo} resizeMode="contain" />
+          <Image source={require('../../assets/logo_header.webp')} style={styles.logo} resizeMode="contain" />
         </View>
 
         {/* Contesto sempre visibile (decisione A7): città corrente + filtro cinema */}
@@ -564,3 +564,4 @@ const styles = StyleSheet.create({
     marginBottom: SPACE.md,
   },
 });
+

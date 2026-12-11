@@ -1,7 +1,7 @@
 // Root dell'app: splash iniziale + navigazione. Bottom-tab (Films, Cerca,
 // Località) con stack annidati per Films e Cerca, così il dettaglio film si
 // apre mantenendo la barra di navigazione visibile.
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -9,16 +9,43 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import SplashScreen from './src/components/SplashScreen';
+import Skeleton from './src/components/Skeleton';
 import FilmsTab from './src/screens/FilmsTab';
-import SearchTab from './src/screens/SearchTab';
-import LocationTab from './src/screens/LocationTab';
-import MovieDetailScreen from './src/screens/MovieDetailScreen';
-import LegalScreen from './src/screens/LegalScreen';
 import { CityProvider } from './src/context/CityContext';
 import { WEB_BASE } from './src/utils/share';
 import { installFocusStyles } from './src/utils/focusStyles';
 import { installInertGuard } from './src/utils/webA11y';
 import Colors from './src/constants/colors';
+
+// Schermate non iniziali: caricate a chunk separato. La Home resta il primo
+// paint; Cerca, Località, dettaglio e legale arrivano solo quando servono.
+const SearchTab = lazy(() => import('./src/screens/SearchTab'));
+const LocationTab = lazy(() => import('./src/screens/LocationTab'));
+const MovieDetailScreen = lazy(() => import('./src/screens/MovieDetailScreen'));
+const LegalScreen = lazy(() => import('./src/screens/LegalScreen'));
+
+function ScreenFallback() {
+  return (
+    <View style={{ flex: 1, backgroundColor: Colors.background, paddingTop: 48 }}>
+      <Skeleton variant="list" count={4} />
+    </View>
+  );
+}
+
+function lazyScreen(Component) {
+  return function LazyScreen(props) {
+    return (
+      <Suspense fallback={<ScreenFallback />}>
+        <Component {...props} />
+      </Suspense>
+    );
+  };
+}
+
+const LazySearchTab = lazyScreen(SearchTab);
+const LazyLocationTab = lazyScreen(LocationTab);
+const LazyMovieDetailScreen = lazyScreen(MovieDetailScreen);
+const LazyLegalScreen = lazyScreen(LegalScreen);
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -61,8 +88,8 @@ function FilmsStack() {
   return (
     <Stack.Navigator screenOptions={stackScreenOptions}>
       <Stack.Screen name="FilmsHome" component={FilmsTab} />
-      <Stack.Screen name="MovieDetail" component={MovieDetailScreen} />
-      <Stack.Screen name="Legal" component={LegalScreen} />
+      <Stack.Screen name="MovieDetail" component={LazyMovieDetailScreen} />
+      <Stack.Screen name="Legal" component={LazyLegalScreen} />
     </Stack.Navigator>
   );
 }
@@ -70,8 +97,8 @@ function FilmsStack() {
 function SearchStack() {
   return (
     <Stack.Navigator screenOptions={stackScreenOptions}>
-      <Stack.Screen name="SearchHome" component={SearchTab} />
-      <Stack.Screen name="MovieDetail" component={MovieDetailScreen} />
+      <Stack.Screen name="SearchHome" component={LazySearchTab} />
+      <Stack.Screen name="MovieDetail" component={LazyMovieDetailScreen} />
     </Stack.Navigator>
   );
 }
@@ -123,7 +150,7 @@ function HomeTabs() {
       />
       <Tab.Screen
         name="Località"
-        component={LocationTab}
+        component={LazyLocationTab}
         options={{ tabBarLabel: 'Località' }}
       />
     </Tab.Navigator>
@@ -131,7 +158,9 @@ function HomeTabs() {
 }
 
 export default function App() {
-  const [showSplash, setShowSplash] = useState(true);
+  // Sul web lo splash è un lusso che si paga in LCP: la prima schermata è
+  // subito quella vera. Su telefono resta l'animazione del logo.
+  const [showSplash, setShowSplash] = useState(Platform.OS !== 'web');
 
   // Sul web il focus da tastiera non esiste di default in react-native-web:
   // il foglio di stile lo rende visibile su ogni controllo. Le schermate
