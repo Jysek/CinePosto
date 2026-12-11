@@ -177,14 +177,12 @@ Il test deve descrivere il comportamento, non il nome della funzione: `test_retu
 non `test1`. Un test che passa con qualunque implementazione (asserzione tautologica, `toBeTruthy`
 su un valore costante) non conta come copertura.
 
-**Debito noto al `2026-12-10`** (non si aumenta, si chiude): `app/src/screens/` ha test per
-`LegalScreen`, `LocationTab`, `MovieDetailScreen` e `FilmsTab` (manca `SearchTab`);
-`app/src/components/` per `AppFooter`, `CinemaBadge`, `CinemaFilterSheet`, `CityPickerSheet` e
-`mapHtml` (gli altri no); `app/src/api/api.js` ha `api.test.js`; i service del backend sono
-coperti dai test dei router, e `seo_service` ha test dedicati.
-Regola transitoria: **ogni modifica a un file di questo elenco porta con sé il test del
-comportamento toccato**, e il ciclo `v1-qualita-lancio` chiude il resto. Un file nuovo senza test
-è sempre rosso, senza eccezioni.
+**Debito noto chiuso dal ciclo `v1-qualita-lancio`** (verificato l'`2026-12-11`): `app/src/screens/`
+ha il test di tutte e cinque le schermate (`FilmsTab`, `SearchTab`, `LegalScreen`, `LocationTab`,
+`MovieDetailScreen`); `app/src/components/` ha il test di tutti e 17 i componenti (`states.test.js`
+copre `Skeleton`, `EmptyState`, `ErrorState` e `OfflineNotice`); `app/src/api/api.js` ha
+`api.test.js`. La suite dell'app è a **258 test in 37 file**.
+Regola: **un file nuovo senza test è sempre rosso**, senza eccezioni.
 
 ## Qualità strutturale: scalabile, manutenibile, affidabile
 

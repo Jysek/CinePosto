@@ -17,10 +17,10 @@ La release è pubblicata quando **tutti** questi sono veri e verificabili:
 2. Almeno 300 sale su 15 regioni nel registro, con le catene nazionali complete.
 3. Dataset di produzione non `is_stale`, sentinella verde, sale mute elencate.
 4. Home che apre sulla città giusta; risposta API di una città sotto 500 KB.
-5. Accessibilità AA sulle tre schermate, stati espliciti ovunque e LCP secondo il criterio
-   **rinegoziato per iscritto il `2026-12-11`**: misura reale 4G applicata **2,600 s** Playwright
-   CDP, con **3,043 s** Lighthouse mobile simulato dichiarato come diagnostica più severa e non
-   come gate.
+5. Accessibilità AA sulle tre schermate, stati espliciti ovunque e LCP: criterio **rinegoziato
+   per iscritto il `2026-12-11`** (non raggiunto rispetto al criterio precedente di **2,5 s**:
+   decisione del `2026-12-11`). Vale la misura reale 4G applicata **2,600 s** Playwright CDP, con
+   **3,043 s** Lighthouse mobile simulato dichiarato come diagnostica più severa e non come gate.
 6. Misura cookieless predisposta e spenta (`ANALYTICS_SRC` vuota), nessun banner necessario. La
    scelta del fornitore (U3) è **RIMANDATA**: per decisione del `2026-12-11` si lancia senza misura
    attiva, con il motivo scritto in `product.md` §6 e nel diario.

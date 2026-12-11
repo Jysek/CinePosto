@@ -1,6 +1,6 @@
 # Brief - Qualità, design e lancio
 
-> Deciso il `2026-12-08`. Verificato su `main` (`d82b111`).
+> Deciso il `2026-12-08`; Q3 e criterio 5 riscritti l'`2026-12-11`. Verificato su `main` (`dd62fdc`).
 > Contratto di prodotto: [../../product.md](../../product.md). §6 e §8.
 
 ## Perché esiste questo ciclo
