@@ -7,6 +7,7 @@ coprono anche i due comportamenti che tengono su l'iniezione: il marcatore
 """
 
 from dataclasses import replace
+import json
 from urllib.parse import quote, urlsplit
 
 import pytest
@@ -40,6 +41,20 @@ def test_home_page_has_site_title_and_website_json_ld(session, base_url_env):
     assert page.json_ld["url"] == f"{BASE_URL}/"
 
 
+def test_home_page_copy_names_italy_and_not_umbria(session, base_url_env):
+    """Il copy pubblico parla di cinema in Italia, non del solo perimetro Umbria."""
+    page = seo_service.home_page(session)
+
+    assert page.title == "CinePosto - La programmazione dei cinema in Italia"
+    assert page.description == (
+        "La programmazione dei cinema in Italia: film di oggi, orari, sale in mappa, aggiornata ogni giorno."
+    )
+    assert page.json_ld["description"] == page.description
+    assert "Umbria" not in page.title
+    assert "Umbria" not in page.description
+    assert "Umbria" not in json.dumps(page.json_ld, ensure_ascii=False)
+
+
 def test_head_declares_the_social_size_only_for_the_site_preview(session, sample_film, base_url_env):
     home_head = seo_service.render_head(seo_service.home_page(session), BASE_URL, "")
 
@@ -68,6 +83,34 @@ def test_film_page_has_film_title_and_movie_json_ld(session, sample_film, base_u
     assert page.json_ld["name"] == sample_film.title
     assert page.json_ld["url"] == f"{BASE_URL}/film/{sample_film.id}"
     assert page.json_ld["image"] == poster_proxy
+
+
+def test_film_page_copy_names_italy_and_not_umbria(session, sample_film, base_url_env):
+    """La scheda film dichiara orari e cinema in Italia, non in Umbria."""
+    page = seo_service.film_page(session, sample_film.id)
+
+    assert page is not None
+    assert page.title == "Test Film (2026) - orari e cinema in Italia | CinePosto"
+    assert "Umbria" not in page.title
+    assert "Umbria" not in page.description
+    assert "Umbria" not in json.dumps(page.json_ld, ensure_ascii=False)
+
+
+def test_film_page_description_fallback_names_italy_without_a_synopsis(session, sample_film, base_url_env):
+    """Senza sinossi la description di ripiego resta nazionale."""
+    sample_film.synopsis = None
+    session.commit()
+
+    page = seo_service.film_page(session, sample_film.id)
+
+    assert page is not None
+    assert page.description == "Test Film (2026): orari e cinema in Italia."
+    assert "Umbria" not in page.description
+
+    # La fixture e' per-test: il ripristino non serve ai test successivi, ma rende
+    # esplicito che la modifica resta dentro questo test.
+    sample_film.synopsis = "Trama del film di test."
+    session.commit()
 
 
 def test_film_poster_is_served_from_our_host_not_from_tmdb(session, sample_film, base_url_env):
@@ -119,7 +162,7 @@ def test_head_for_unknown_film_is_home_with_noindex(session, base_url_env):
     head, version = seo_service.head_for_path(session, "/film/999999", BASE_URL, "")
 
     assert 'content="noindex,follow"' in head
-    assert "<title>CinePosto - La programmazione dei cinema in Umbria</title>" in head
+    assert "<title>CinePosto - La programmazione dei cinema in Italia</title>" in head
     # Senza dataset_meta la versione e' stabile: la cache non si invalida per caso.
     assert version == "no-run"
 

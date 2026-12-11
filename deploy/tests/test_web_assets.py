@@ -44,6 +44,14 @@ def test_manifest_declares_installable_app_fields(manifest):
     assert manifest["lang"] == "it"
 
 
+def test_manifest_description_names_italy_and_not_umbria(manifest):
+    """La descrizione installabile parla del prodotto nazionale, non della sola Umbria."""
+    description = manifest["description"]
+
+    assert "Italia" in description
+    assert "umbria" not in description.lower()
+
+
 def test_manifest_icons_are_png_with_the_declared_real_sizes(manifest):
     icons = manifest["icons"]
     assert len(icons) == 2
@@ -61,6 +69,18 @@ def test_manifest_icons_are_png_with_the_declared_real_sizes(manifest):
 
 def test_social_preview_is_1200_by_630():
     assert _png_size(WEB_DIR / "og.png") == (1200, 630)
+
+
+def test_social_preview_svg_copy_names_italy_and_not_umbria():
+    """Titolo, tagline e riga grande dell'SVG dicono lo stesso perimetro nazionale del PNG."""
+    svg = (WEB_DIR / "og.svg").read_text(encoding="utf-8")
+
+    assert "CinePosto - La programmazione dei cinema in Italia" in svg
+    # Il titolo e la riga grande ripetono la stessa frase; la tagline e' maiuscola
+    # e sfuggirebbe a un controllo case-sensitive.
+    assert svg.count("La programmazione dei cinema in Italia") == 2
+    assert "TROVA IL TUO CINEMA IN ITALIA" in svg
+    assert "umbria" not in svg.lower()
 
 
 def test_offline_page_has_the_message_and_a_retry_button():
