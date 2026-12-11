@@ -138,7 +138,8 @@ un 404. Un elenco vuoto non è un errore. La sala senza orari resta nell'elenco 
 ### Mappa ed elenco sale
 
 - Mappa scura (`https://tiles.openfreemap.org/styles/dark`) per non staccare dal tema.
-- Marker e badge ≥36 px; iniziali scure su cerchio bianco con bordo del colore della sala.
+- Marker della mappa 44 px di lato (target tattile; cluster 44 px di diametro); badge 28-40 px;
+  iniziali scure su cerchio bianco con bordo del colore della sala.
 - Pannello elenco `surface`, massimo 55% dell'altezza, righe con stella 44×44.
 - Filtro «Solo preferiti»: attivo = bianco pieno, testo scuro.
 - Cluster sopra 60 sale, senza creare centinaia di nodi DOM.
@@ -171,4 +172,7 @@ un 404. Un elenco vuoto non è un errore. La sala senza orari resta nell'elenco 
 1. `cd app && npm test` — i test di `colors.test.js` e `theme.test.js` calcolano i rapporti.
 2. axe sull'export web dopo il render dei dati, tre schermate: zero violazioni serious.
 3. Playwright a 390×844 e 1280×800: target ≥44/24, focus visibile, stati espliciti.
-4. Lighthouse mobile: LCP <2,5 s su 4G simulato, misurato due volte e preso il peggiore.
+4. LCP: criterio **rinegoziato per iscritto il `2026-12-11`**, non raggiunto. Vale la misura reale
+   4G applicata: **2,600 s** Playwright CDP (1,6/0,75 Mbps, latenza 150 ms, CPU 4×, primo avvio,
+   peggiore di due run); **3,043 s** Lighthouse mobile simulato come diagnostica più severa, non
+   come gate. Primo paint reale senza throttling: **0,40 s**.

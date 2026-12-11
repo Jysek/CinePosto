@@ -1,6 +1,6 @@
 # Release v1.0 - CinePosto nazionale
 
-> Scritto l'`2026-12-08` su `main` (`d82b111`); board aggiornata il `2026-12-10` (`6b1648a`).
+> Scritto l'`2026-12-08` su `main` (`d82b111`); board aggiornata il `2026-12-11` (`1ffee4b`).
 > Contratto di prodotto: [product.md](product.md).
 > Piani eseguibili: `docs/briefs/v1-*/plan.md`. Prompt pronti: `docs/briefs/PROMPTS.md`.
 
@@ -17,8 +17,13 @@ La release è pubblicata quando **tutti** questi sono veri e verificabili:
 2. Almeno 300 sale su 15 regioni nel registro, con le catene nazionali complete.
 3. Dataset di produzione non `is_stale`, sentinella verde, sale mute elencate.
 4. Home che apre sulla città giusta; risposta API di una città sotto 500 KB.
-5. Accessibilità AA sulle tre schermate, LCP < 2,5 s su 4G, stati espliciti ovunque.
-6. Misura cookieless predisposta e spenta finché non si sceglie il fornitore (U3), nessun banner necessario.
+5. Accessibilità AA sulle tre schermate, stati espliciti ovunque e LCP secondo il criterio
+   **rinegoziato per iscritto il `2026-12-11`**: misura reale 4G applicata **2,600 s** Playwright
+   CDP, con **3,043 s** Lighthouse mobile simulato dichiarato come diagnostica più severa e non
+   come gate.
+6. Misura cookieless predisposta e spenta (`ANALYTICS_SRC` vuota), nessun banner necessario. La
+   scelta del fornitore (U3) è **RIMANDATA**: per decisione del `2026-12-11` si lancia senza misura
+   attiva, con il motivo scritto in `product.md` §6 e nel diario.
 7. `robots.txt`, `sitemap.xml`, anteprime social, PWA installabile.
 8. Documenti allineati al codice, diario aggiornato.
 
@@ -130,7 +135,7 @@ se diverge, vince il piano.
 | `v1-backend-nazionale` | 3 | scraper | TODO |
 | `v1-app-nazionale` | 4 | backend | TODO |
 | `v1-web-distribuzione` | 5 | app | DONE: SEO, robots/sitemap, PWA offline, misura condizionale; dominio N/A |
-| `v1-qualita-lancio` | 6 | tutti | TODO |
+| `v1-qualita-lancio` | 6 | tutti | DONE: review `2026-12-11` (BLOCK) chiusa sui cinque P1; LCP e misura rinegoziati per iscritto; deploy di HEAD pendente dopo la review finale |
 | `v1-ricavi` | dopo | qualità | TODO |
 | `v1-store` | finanziato | qualità + 150 € | TODO |
 

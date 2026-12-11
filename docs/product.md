@@ -1,8 +1,9 @@
 # CinePosto - Prodotto
 
-> Contratto di prodotto. Verificato il `2026-12-08` su `main` (`d82b111`).
-> Decisioni raccolte dall'utente in due round nell'`2026-12-08`; i piani che le eseguono
-> stanno in `docs/briefs/` e la sequenza in `docs/release-v1.md`.
+> Contratto di prodotto. Verificato il `2026-12-11` su `main` (`1ffee4b`).
+> Decisioni raccolte dall'utente in due round nell'`2026-12-08` e aggiornate il `2026-12-11`
+> (criterio LCP e misura attiva); i piani che le eseguono stanno in `docs/briefs/` e la sequenza
+> in `docs/release-v1.md`.
 
 Questo file dice **cosa deve essere CinePosto quando è finito** e **cosa non deve diventare**.
 Se un piano, un brief o una riga di codice contraddice questo file, vince questo file e
@@ -105,10 +106,18 @@ comando o un controllo esplicito:
    verde, e le sale mute sono un elenco noto e documentato, non una sorpresa.
 4. **Scala**: la home apre sulla città giusta senza far scegliere nulla a chi ha già scelto,
    e la risposta dell'API per una città resta sotto i **500 KB**.
-5. **Qualità**: accessibilità AA sulle schermate principali, LCP sotto 2,5 s su 4G simulato,
-   zero errori in console, stati di caricamento, vuoto ed errore espliciti ovunque.
-6. **Misura**: analisi cookieless attiva, nessun banner di consenso necessario, e un modo per
-   sapere quante persone aprono la home e quale film guardano.
+5. **Qualità**: accessibilità AA sulle schermate principali, zero errori in console, stati di
+   caricamento, vuoto ed errore espliciti ovunque. **LCP: criterio rinegoziato con decisione
+   esplicita del `2026-12-11`** (non raggiunto). La misura che vale è quella reale 4G applicata:
+   **2,600 s** Playwright CDP (1,6/0,75 Mbps, latenza 150 ms, CPU 4×, primo avvio, peggiore di
+   due run), con **3,043 s** Lighthouse mobile simulato dichiarato come **diagnostica più severa,
+   non come gate**; primo paint reale senza throttling **0,40 s**; pavimento del bundle iniziale
+   **2,736 s** (986 KB raw / 270 KB gzip).
+6. **Misura**: la misura cookieless è predisposta e **spenta** (`ANALYTICS_SRC` vuota), nessun
+   banner di consenso necessario. La scelta del fornitore (U3) non è stata fatta: per decisione
+   esplicita del `2026-12-11` **si lancia senza misura attiva**, con il motivo scritto qui e nel
+   diario; la privacy 1.2 dichiara che oggi non c'è alcuna misura attiva. Non si attiva nulla
+   finché il fornitore non è scelto.
 7. **Distribuzione**: `robots.txt`, `sitemap.xml`, meta e anteprima social corretti, PWA
    installabile con icona e nome.
 8. **Documentazione**: `docs/index.md` racconta lo stato di oggi, `docs/stato-e-diario.md` ha
@@ -150,6 +159,8 @@ comando o un controllo esplicito:
 | P10 | All'apertura: ultima città scelta, altrimenti posizione, altrimenti scelta manuale | 2026-12-08 |
 | P11 | Lancio con ~300-400 sale e catene complete, non con il 100% delle sale italiane | 2026-12-08 |
 | P12 | Dominio: si resta su `cineposto.fly.dev` finché non ci sono donazioni | 2026-12-08 |
+| P13 | LCP: criterio rinegoziato per iscritto il `2026-12-11`; vale la misura reale 4G applicata (2,600 s Playwright CDP; 3,043 s Lighthouse come diagnostica più severa, non gate) | 2026-12-11 |
+| P14 | Lancio senza misura attiva: fornitore U3 non scelto, `ANALYTICS_SRC` vuota, privacy 1.2 dichiara nessuna misura; decisione esplicita di lanciare così | 2026-12-11 |
 
 ## 10. Aperto, e va chiuso prima del lancio
 
@@ -157,5 +168,5 @@ comando o un controllo esplicito:
 |---|---|---|
 | Indirizzo email pubblico di contatto | utente | `app/src/constants/legal.js` |
 | Nome e città del titolare da scrivere in privacy policy | utente | `app/src/constants/legal.js` |
-| Scelta tra GoatCounter e Cloudflare Web Analytics | utente | `docs/briefs/v1-web-distribuzione/plan-brief.md` |
+| Scelta tra GoatCounter e Cloudflare Web Analytics (U3): **RIMANDATA** per scelta del `2026-12-11`, si lancia senza misura attiva | utente, dopo il lancio | `docs/briefs/v1-web-distribuzione/plan-brief.md` |
 | Dominio definitivo (quando ci saranno donazioni) | utente | `docs/briefs/v1-web-distribuzione/plan.md` |

@@ -19,7 +19,7 @@ nessun budget di prestazione misurato, stati di caricamento e di errore disomoge
 |---|---|---|
 | Q1 | Design pass pieno su tre superfici: Home, dettaglio film, mappa/elenco sale | round 1, domanda 10 |
 | Q2 | Accessibilità AA sulle schermate principali, non su tutto il sito | round 2, domanda 1 |
-| Q3 | LCP < 2,5 s su 4G simulato, misurato, non stimato | round 2, domanda 1 |
+| Q3 | LCP: criterio **rinegoziato per iscritto il `2026-12-11`** (decisione esplicita, non criterio raggiunto). Vale la misura reale 4G applicata: **2,600 s** Playwright CDP (1,6/0,75 Mbps, latenza 150 ms, CPU 4×, primo avvio, peggiore di due run: 2,572 e 2,600 s); **3,043 s** Lighthouse 13.8 mobile simulato (`--form-factor=mobile --screenEmulation.mobile=true --throttling-method=simulate --throttling.cpuSlowdownMultiplier=4`, peggiore di due run: 3,019 e 3,043 s) dichiarato come **diagnostica più severa, non come gate**. Primo paint reale senza throttling: **0,40 s**. Pavimento del bundle iniziale: **2,736 s** bloccando ogni sottorisorsa (986 KB raw / 270 KB gzip). Leve misurate e scartate: subset del font Ionicons (tenuta, −1,1 s), shell+chunk della Home (+81 ms), `expo-location` dinamico (−3 KB gzip, LCP invariato). | decisione utente del `2026-12-11` |
 | Q4 | Sale mute documentate non bloccano il lancio | round 2, domanda 1 |
 | Q5 | Ogni schermata ha quattro stati espliciti: caricamento, vuoto, errore, offline | `AGENTS.md` |
 | Q6 | Il design resta scuro e cinematografico, ma i contrasti passano AA | `product.md` §8.4 |
@@ -53,7 +53,7 @@ Senza baseline, "migliorato" non significa niente.
    violazioni gravi.
 3. Ogni schermata mostra caricamento, vuoto, errore e offline. Nessuno stato silenzioso.
 4. I target tattili sono almeno 44×44 pt su mobile e 24×24 px su web.
-5. LCP misurato sotto 2,5 s su 4G simulato; nessuna immagine sopra 150 KB nella griglia.
+5. LCP: criterio **cambiato con decisione esplicita del `2026-12-11`** (non raggiunto). La misura che vale è quella reale 4G applicata: **2,600 s** Playwright CDP (peggiore di due run), con **3,043 s** Lighthouse mobile simulato come diagnostica più severa e **non** come gate; primo paint reale senza throttling **0,40 s**; pavimento del bundle iniziale **2,736 s** (986 KB raw / 270 KB gzip). Nessuna immagine sopra 150 KB nella griglia.
 6. `nav` da tastiera e focus visibile su web per tutti i controlli interattivi.
 7. I documenti dichiarano i numeri veri dei test, e `docs/problemi-aperti.md` non contiene voci
    risolte.
