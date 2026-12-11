@@ -351,7 +351,11 @@ export default function buildMapHtml(cinemas, options = {}) {
             filter: ['has', 'point_count'],
             layout: {
               'text-field': ['get', 'point_count_abbreviated'],
-              'text-size': 12
+              'text-size': 12,
+              // Font ospitato dallo stile OpenFreeMap dark: senza questa riga
+              // MapLibre chiede il default Open Sans Regular e i glyph vanno in 404,
+              // quindi il numero dentro i cluster non viene disegnato.
+              'text-font': ['Noto Sans Regular']
             },
             paint: { 'text-color': WHITE }
           });

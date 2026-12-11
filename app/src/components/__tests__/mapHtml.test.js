@@ -118,6 +118,27 @@ describe('buildMapHtml', () => {
     expect(html).toContain('addSource');
   });
 
+  test('il conteggio dei cluster usa un font che OpenFreeMap ospita', () => {
+    // MapLibre, quando il layer symbol non dichiara text-font, chiede
+    // «Open Sans Regular», che lo stile OpenFreeMap `dark` non ospita: il
+    // numero dentro i cluster non viene disegnato. Il layer deve quindi
+    // dichiarare il font che quello stile serve, «Noto Sans Regular».
+    const many = Array.from({ length: 120 }, (_, index) => ({
+      ...CINEMAS[0],
+      slug: `cinema-cluster-font-${index}`,
+      coords: { latitude: 43 + index * 0.01, longitude: 12 + index * 0.01 },
+    }));
+
+    const clustering = buildMapHtml(many);
+    const start = clustering.indexOf("id: 'cinema-cluster-count'");
+    // Il blocco del layer finisce alla chiusura della chiamata addLayer: cosi'
+    // il font non puo' arrivare da un altro layer symbol della mappa.
+    const layer = clustering.slice(start, clustering.indexOf('});', start));
+
+    expect(start).toBeGreaterThan(-1);
+    expect(layer).toMatch(/'text-font':\s*\['Noto Sans Regular'\]/);
+  });
+
   test('con poche sale resta sui marker DOM', () => {
     const html = buildMapHtml(CINEMAS);
 
