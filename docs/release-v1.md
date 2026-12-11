@@ -1,6 +1,6 @@
 # Release v1.0 - CinePosto nazionale
 
-> Scritto l'`2026-12-08` su `main` (`d82b111`); board aggiornata il `2026-12-11` (`1ffee4b`).
+> Scritto l'`2026-12-08` su `main` (`d82b111`); board aggiornata il `2026-12-11` (`69043bd`).
 > Contratto di prodotto: [product.md](product.md).
 > Piani eseguibili: `docs/briefs/v1-*/plan.md`. Prompt pronti: `docs/briefs/PROMPTS.md`.
 
@@ -135,7 +135,7 @@ se diverge, vince il piano.
 | `v1-backend-nazionale` | 3 | scraper | TODO |
 | `v1-app-nazionale` | 4 | backend | TODO |
 | `v1-web-distribuzione` | 5 | app | DONE: SEO, robots/sitemap, PWA offline, misura condizionale; dominio N/A |
-| `v1-qualita-lancio` | 6 | tutti | DONE: review `2026-12-11` (BLOCK) chiusa sui cinque P1; LCP e misura rinegoziati per iscritto; deploy di HEAD pendente dopo la review finale |
+| `v1-qualita-lancio` | 6 | tutti | DONE: review `2026-12-11` (BLOCK) chiusa sui cinque P1; LCP e misura rinegoziati per iscritto; push e CI verdi su `69043bd`, deploy in produzione il `2026-12-11` (immagine `deployment-01M9JP4R5M1X34DBJWG3CEQ4DE`, poi redeploy dopo il fix del registro) e run manuale con dati freschi (30 cinema, 60 film, `is_stale=false`); misura U3 `RIMANDATO` per scelta |
 | `v1-ricavi` | dopo | qualità | TODO |
 | `v1-store` | finanziato | qualità + 150 € | TODO |
 

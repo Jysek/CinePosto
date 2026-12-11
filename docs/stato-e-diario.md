@@ -1,7 +1,7 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`1ffee4b`, 2026-12-11): 293 test backend, 728 scraper, 258 app (37 suite),
-> 13 deploy (1.292 totali); Playwright 68 (66 eseguiti + 2 skip previsti), `expo-doctor` 20/20.
+> Verificato su `main` (`69043bd`, 2026-12-11): 293 test backend, 735 scraper, 258 app (37 suite),
+> 14 deploy (1.300 totali); Playwright 68 (66 eseguiti + 2 skip previsti), `expo-doctor` 20/20.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -17,21 +17,25 @@ app (Jest e Playwright), export web e deploy a ogni push.
 
 | Area | Stato | Dove |
 |---|---|---|
-| Scraper | 30 sale coperte dal registro, 728 test | `scraper/copertura.md` |
+| Scraper | 30 sale coperte dal registro, 735 test | `scraper/copertura.md` |
 | Backend | 12 endpoint REST + 4 rotte web (SEO/PWA), 293 test | `backend/api.md` |
 | App | web + iOS + Android, 258 test Jest, 68 Playwright (66+2), PWA e offline | `app/overview.md` |
-| Deploy | online su Fly.io (`cineposto.fly.dev`), la produzione serve `6b5d029` del 2026-12-10 (immagine `deployment-01M9H0K6712KEMJC1NTHGAQGG6`) con SEO e PWA, job con retry e sentinella; il deploy di HEAD (`1ffee4b`) è rimandato dopo la review finale | `deploy.md` |
+| Deploy | online su Fly.io (`cineposto.fly.dev`), la produzione serve `69043bd` del 2026-12-11 (primo deploy dell'immagine `deployment-01M9JP4R5M1X34DBJWG3CEQ4DE` alle 13:56Z, poi redeploy dopo il fix del registro) con SEO e PWA, job con retry e sentinella; run manuale del 2026-12-11 con 60 film e `is_stale=false` | `deploy.md` |
 | Misura | spenta: `ANALYTICS_SRC` vuota, sink inerte, nessun cookie; privacy 1.2 | `app/overview.md` |
 
-**In corso / prossimo passo**: il ciclo `v1-qualita-lancio` è chiuso. La review di chiusura del
-`2026-12-11` (`docs/reviews/v1-qualita-lancio-2026-12-11.md`) ha dato `BLOCK` con cinque P1, tutti
-corretti con test di regressione: LCP (rinegoziato per iscritto), legale (`a61808f`), lingua
-(`2dc5a6e`, `301ba26`), target mappa (`b7c6051`), URL della Home (`5e0d35d`). Il passo 9 è `DONE`
-con il criterio LCP **cambiato con decisione esplicita del `2026-12-11`** (2,600 s Playwright CDP;
+**In corso / prossimo passo**: il ciclo `v1-qualita-lancio` è chiuso e il `2026-12-11` HEAD è in
+produzione (`69043bd`): push e CI verdi, deploy dell'immagine
+`deployment-01M9JP4R5M1X34DBJWG3CEQ4DE` (poi redeploy dopo il fix del registro) e run manuale con
+60 film, 30 cinema e `is_stale=false`. La review di chiusura del `2026-12-11`
+(`docs/reviews/v1-qualita-lancio-2026-12-11.md`) ha dato `BLOCK` con cinque P1, tutti corretti con
+test di regressione: LCP (rinegoziato per iscritto), legale (`a61808f`), lingua (`2dc5a6e`,
+`301ba26`), target mappa (`b7c6051`), URL della Home (`5e0d35d`). Il passo 9 è `DONE` con il
+criterio LCP **cambiato con decisione esplicita del `2026-12-11`** (2,600 s Playwright CDP;
 3,043 s Lighthouse mobile simulato come diagnostica più severa, non gate). La misura attiva resta
 `RIMANDATO` per scelta: fornitore U3 non scelto, `ANALYTICS_SRC` vuota, privacy 1.2 dichiara
-nessuna misura. Prossimo passo: **deploy di HEAD dopo la review finale** — la produzione serve
-ancora `6b5d029` del 10 dicembre. Il dominio personalizzato è N/A finché non arrivano donazioni.
+nessuna misura. Il web è in **soft launch** senza pubblicità: la copertura visibile è di **30
+sale**, sotto le 300 del criterio di uscita della release. Il dominio personalizzato è N/A finché
+non arrivano donazioni.
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
 
@@ -1023,3 +1027,25 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   chiusi: il passo 13 del piano cita ora anche i due referti di review; `problemi-aperti.md` non
   aveva voci residue da cancellare (la voce LCP era già uscita in `71f568d`) e `docs/index.md` non
   elenca i referti singoli, quindi resta com'è.
+
+- **2026-12-11** — deploy in produzione e chiusura del P0 del job notturno. Primo deploy
+  dell'immagine `deployment-01M9JP4R5M1X34DBJWG3CEQ4DE` alle `2026-12-11T13:56Z` (macchina
+  `80ee113b137e28` in stato buono), poi redeploy di `69043bd` dopo il fix del registro. Verifica in
+  produzione: `<html lang="it">`, bundle nuovo, `og:image` dei film su
+  `cineposto.fly.dev/api/v1/img/poster`, `robots.txt`/`sitemap.xml`/`manifest` con i content-type
+  giusti, primo paint/LCP **0,53-0,74 s** su rete vera (era 3,16 s) e URL della Home `/` senza
+  `undefined`. **P0 trovato e chiuso**: la run delle 09:00 non scriveva nulla dal 10 dicembre;
+  `deploy/fly.Dockerfile` installava `scraper/` in `site-packages` e `registry.py` cercava
+  `data/cinemas_master.json` accanto al sorgente (`site-packages/data/...`, inesistente), con
+  «Nessuna sala selezionata dai filtri: run non avviata». Fix `ad1add8`: risoluzione robusta in
+  `registry.py` (override `CINEPOSTO_REGISTRY_PATH`, sorgente, pacchetto) e
+  `pip install -e /opt/scraper-src` nel Dockerfile; 7 test nuovi in
+  `scraper/tests/test_registry_path.py`, prova con lo stage Python reale (`COVERED 0` prima,
+  `COVERED 30` dopo). Rete di sicurezza `69043bd`: `deploy/tests/test_fly_dockerfile.py` asserisce
+  l'install editable (rosso con `pip install` semplice, verificato). Run manuale autorizzata
+  dall'utente dopo il redeploy: scrape `python -m scraper.main --once` → 60 film attivi, 28 fonti
+  fresche, 1 errore; seed `python -m app.seed_from_json` → 30 cinema, 60 film, 938 showings. API:
+  `latest_scraped_at=2026-12-11T15:18:34Z`, `age_hours=0`, `is_stale=false`, 30 cinema, 30 fonti,
+  2159 showings. Numeri finali: app **258**, backend **293**, scraper **735** (728 + 7), deploy
+  **14** (13 + 1), totale **1.300**. Lancio in soft launch: Q3 rinegoziato, misura U3 `RIMANDATO`
+  per scelta, copertura visibile 30 sale.

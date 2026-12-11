@@ -299,6 +299,7 @@ gira come root perché deve scrivere il volume e far girare lo scraper.
 | Volume mancante | `fly volumes list`; il deploy fallisce se `cineposto_data` non esiste |
 | Meta o anteprima social mancanti | `WEB_DIST` non impostata o export incompleto: `curl -s https://cineposto.fly.dev/ \| grep -E 'og:site_name\|canonical'` deve mostrare i meta della home. Se il web è servito da Caddy, l'iniezione non c'è: quella rotta è solo del deploy Fly |
 | Offline che non parte | `curl -I https://cineposto.fly.dev/sw.js` deve rispondere `200` con `Cache-Control: no-cache`; `offline.html` deve esistere in `WEB_DIST` (`/app/static` su Fly) ed essere nel precache del service worker |
+| Job notturno che non aggiorna i dati (dataset fermo, `/data/output` vecchio) | il registro sale è risolto in `site-packages` perché lo scraper è installato non editable: `fly logs` mostra «Nessuna sala selezionata dai filtri»; l'immagine deve usare `pip install -e /opt/scraper-src` (lo blocca `deploy/tests/test_fly_dockerfile.py`) |
 
 ## Alternativa self-host
 
