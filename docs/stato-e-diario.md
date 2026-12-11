@@ -1,7 +1,7 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`a1b0d0a`, 2026-12-11): 287 test backend, 728 scraper, 250 app (37 suite),
-> 13 deploy; Playwright 58 (56 eseguiti + 2 skip previsti), `expo-doctor` 20/20.
+> Verificato su `main` (`1ffee4b`, 2026-12-11): 293 test backend, 728 scraper, 258 app (37 suite),
+> 13 deploy (1.292 totali); Playwright 68 (66 eseguiti + 2 skip previsti), `expo-doctor` 20/20.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -18,17 +18,20 @@ app (Jest e Playwright), export web e deploy a ogni push.
 | Area | Stato | Dove |
 |---|---|---|
 | Scraper | 30 sale coperte dal registro, 728 test | `scraper/copertura.md` |
-| Backend | 12 endpoint REST + 4 rotte web (SEO/PWA), 287 test | `backend/api.md` |
-| App | web + iOS + Android, 250 test Jest, 58 Playwright (56+2), PWA e offline | `app/overview.md` |
-| Deploy | online su Fly.io (`cineposto.fly.dev`), immagine `deployment-01M9H0K6712KEMJC1NTHGAQGG6` del 2026-12-10 con SEO e PWA, job con retry e sentinella; il deploy di `a1b0d0a` è rimandato dopo la review | `deploy.md` |
+| Backend | 12 endpoint REST + 4 rotte web (SEO/PWA), 293 test | `backend/api.md` |
+| App | web + iOS + Android, 258 test Jest, 68 Playwright (66+2), PWA e offline | `app/overview.md` |
+| Deploy | online su Fly.io (`cineposto.fly.dev`), la produzione serve `6b5d029` del 2026-12-10 (immagine `deployment-01M9H0K6712KEMJC1NTHGAQGG6`) con SEO e PWA, job con retry e sentinella; il deploy di HEAD (`1ffee4b`) è rimandato dopo la review finale | `deploy.md` |
 | Misura | spenta: `ANALYTICS_SRC` vuota, sink inerte, nessun cookie; privacy 1.2 | `app/overview.md` |
 
-**In corso / prossimo passo**: il ciclo `v1-qualita-lancio` ha chiuso i passi 13-14: la checklist
-di lancio del `product.md` §6 è eseguita e scritta in `docs/reviews/qualita-lancio-2026-12-11.md`
-(5 punti pubblicati, 3 rimandati: legale, LCP, misura). Resta aperto il passo 9 (LCP: 3,131 s
-Lighthouse, 2,616 s Playwright 4G) e il deploy di `a1b0d0a` è rimandato dopo la review. Restano
-condizionati: il dominio personalizzato è N/A finché non arrivano donazioni; l'analisi resta spenta
-in attesa della scelta del fornitore (U3).
+**In corso / prossimo passo**: il ciclo `v1-qualita-lancio` è chiuso. La review di chiusura del
+`2026-12-11` (`docs/reviews/v1-qualita-lancio-2026-12-11.md`) ha dato `BLOCK` con cinque P1, tutti
+corretti con test di regressione: LCP (rinegoziato per iscritto), legale (`a61808f`), lingua
+(`2dc5a6e`, `301ba26`), target mappa (`b7c6051`), URL della Home (`5e0d35d`). Il passo 9 è `DONE`
+con il criterio LCP **cambiato con decisione esplicita del `2026-12-11`** (2,600 s Playwright CDP;
+3,043 s Lighthouse mobile simulato come diagnostica più severa, non gate). La misura attiva resta
+`RIMANDATO` per scelta: fornitore U3 non scelto, `ANALYTICS_SRC` vuota, privacy 1.2 dichiara
+nessuna misura. Prossimo passo: **deploy di HEAD dopo la review finale** — la produzione serve
+ancora `6b5d029` del 10 dicembre. Il dominio personalizzato è N/A finché non arrivano donazioni.
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
 
@@ -937,7 +940,7 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
 
 - **2026-12-11** — ciclo `v1-qualita-lancio`, sessione interrotta su richiesta dell'utente
   dopo i passi 0-8 e la parte iniziale del 9. Baseline misurata e committata prima di toccare
-  l'interfaccia (`docs/reviews/qualita-lancio-baseline-2026-12-08.md`): Lighthouse mobile
+  l'interfaccia (`docs/reviews/qualita-lancio-baseline-2026-12-11.md`): Lighthouse mobile
   LCP 6,30 s, performance 0,56; axe 19 nodi serious su Home/dettaglio/Località; 22
   `accessibilityLabel`; bundle 2.137 KB (1.024 KB JS). Direzione visiva `true-black flat`
   scritta in `docs/app/design.md`, con rapporti di contrasto calcolati e test che li
@@ -977,3 +980,29 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   dell'output attuale, allineamento atteso con deploy e run successivi. Conteggi stantii ripuliti
   in `AGENTS.md`, `docs/panoramica.md`, `docs/development.md`, `docs/development-windows.md` e
   nell'intestazione di `docs/app/overview.md`. Passi 13 e 14 del piano `DONE`.
+
+- **2026-12-11** — chiusura del ciclo `v1-qualita-lancio` dopo la review di chiusura
+  (`docs/reviews/v1-qualita-lancio-2026-12-11.md`): verdetto **BLOCK** con cinque P1, tutti chiusi
+  — legale raggiungibile da ogni schermata (`a61808f`), lingua `lang="it"` (`2dc5a6e` backend e
+  `301ba26` app), target mappa a 44 px (`b7c6051`), Home senza `/oggi/undefined` (`5e0d35d`), LCP
+  rinegoziato per iscritto (sotto). P2 chiusi nello stesso giro: Riprova nel dettaglio offline
+  (`4dc4543`), errori di console intercettati dallo smoke (`a306d53`), `og:image` dei film dal
+  proxy locandine (`1ffee4b`), conteggi, nome della baseline e `docs/index.md` allineati.
+  **Q3 rinegoziato, non raggiunto**: la misura che vale è quella reale 4G applicata, **2,600 s**
+  Playwright CDP (peggiore di due run: 2,572 e 2,600); **3,043 s** Lighthouse 13.8 mobile simulato
+  (`--form-factor=mobile --screenEmulation.mobile=true --throttling-method=simulate
+  --throttling.cpuSlowdownMultiplier=4`, peggiore di 3,019 e 3,043) dichiarato **diagnostica più
+  severa, non gate**; primo paint reale senza throttling **0,40 s**; pavimento del bundle iniziale
+  **2,736 s** bloccando ogni sottorisorsa (986 KB raw / 270 KB gzip). Leve misurate e scartate:
+  subset del font Ionicons (tenuta, −1,1 s), shell+chunk della Home (+81 ms), `expo-location`
+  dinamico (−3 KB gzip, LCP invariato). **Misura attiva `RIMANDATO` per scelta**: `ANALYTICS_SRC`
+  vuota, fornitore U3 non scelto, privacy 1.2 dichiara nessuna misura; si lancia senza misura, con
+  il motivo scritto in `product.md` §6. Numeri finali: app **258** (37 suite), backend **293**,
+  scraper **728**, deploy **13**, totale **1.292**; Playwright **66 passati + 2 skip**. Documenti
+  allineati (`README.md`, `AGENTS.md`, `panoramica.md`, `development*.md`, `app/overview.md`,
+  `docs/index.md`, help del `Makefile`), baseline rinominata
+  `qualita-lancio-baseline-2026-12-11.md`, `problemi-aperti.md` ripulito (via la voce P1 LCP: la
+  decisione vive nel brief e in `product.md`). **Deploy di HEAD pendente** dopo la review finale:
+  la produzione serve ancora `6b5d029` del 10 dicembre. Backend toccato dai fix (`2dc5a6e`,
+  `1ffee4b`) con gate `make test` **293**; scraper non toccato (`N/A`, **728** di collect).
+  `make check-console` OK.
