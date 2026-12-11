@@ -1,6 +1,6 @@
 # CinePosto
 
-**La programmazione dei cinema dell'Umbria in un posto solo.** Uno scraper Python raccoglie ogni
+**La programmazione dei cinema italiani in un posto solo.** Uno scraper Python raccoglie ogni
 notte i film in cartellone, un backend FastAPI li serve via REST e un'app React Native li mostra
 su web, iOS e Android dalla stessa codebase. Nessuna registrazione: apri e vedi cosa danno stasera.
 
