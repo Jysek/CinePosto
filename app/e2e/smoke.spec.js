@@ -36,6 +36,25 @@ const ATTESA_MAPPA = 15000;
 
 // Errori JS non gestiti raccolti pagina per pagina nel beforeEach.
 let errori = [];
+// Errori scritti in console (`console.error`, eccezioni non gestite, risorse che
+// non si caricano). I warning restano fuori: non sono guasti della pagina.
+let erroriConsole = [];
+
+// Il 404 del film inesistente e' voluto dal test: la fixture risponde 404 come
+// fa l'API vera e l'app mostra «Film non trovato». Il browser registra anche una
+// risposta di rete fallita come console error; e' l'unica voce ammessa, con
+// l'URL esatto. Qualsiasi altro errore di console resta nel confronto.
+function erroriConsoleInattesi() {
+  return erroriConsole
+    .filter(
+      (voce) =>
+        !(
+          voce.text.startsWith('Failed to load resource') &&
+          voce.url.endsWith('/api/v1/film/999999')
+        )
+    )
+    .map((voce) => voce.text);
+}
 // URL delle richieste all'API di questa pagina: servono a dimostrare che
 // nessuna coordinata esce dal dispositivo.
 let richiesteApi = [];
@@ -63,8 +82,14 @@ function corpoFixture(pathname) {
 
 test.beforeEach(async ({ page }) => {
   errori = [];
+  erroriConsole = [];
   richiesteApi = [];
   page.on('pageerror', (err) => errori.push(err.message));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') {
+      erroriConsole.push({ text: msg.text(), url: msg.location().url });
+    }
+  });
 
   // La chiamata e' cross-origin (:3100 -> :8000): anche se `route.fulfill`
   // scavalca la rete, gli header CORS la rendono identica a una risposta vera.
@@ -123,7 +148,7 @@ async function apriHome(page, citta = 'Perugia') {
 //
 // Perche' non si contano le card della prima riga: la fixture ha solo 3 film,
 // quindi su desktop (6 colonne) una riga non puo' contenerne 6. La geometria
-// dimostra comunque che la griglia e' calcolata a 2 o 6 colonne.
+// dimostra comunque che la griglia e' calcolata a 3 su mobile e 6 su desktop.
 async function contaColonne(page) {
   const misura = await page
     .locator('[data-testid^="movie-card-"]')
@@ -160,6 +185,7 @@ test('Primo avvio: la home invita a scegliere la citta', async ({ page }) => {
   expect(richiesteApi.some((url) => url.includes('/showings'))).toBe(false);
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('La citta scelta resta al riavvio', async ({ page }) => {
@@ -172,6 +198,7 @@ test('La citta scelta resta al riavvio', async ({ page }) => {
   await expect(page.getByTestId('home-city-invite')).toHaveCount(0);
   await expect(page.getByTestId('home-city-chip')).toHaveText(/Perugia/);
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('La Home senza data resta sulla radice, mai /oggi/undefined', async ({ page }) => {
@@ -183,6 +210,8 @@ test('La Home senza data resta sulla radice, mai /oggi/undefined', async ({ page
   const path = new URL(page.url()).pathname;
   expect(path).toMatch(/^\/$|^\/oggi\/\d{4}-\d{2}-\d{2}$/);
   expect(page.url()).not.toContain('undefined');
+  expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Nessuna coordinata esce dal dispositivo', async ({ page }) => {
@@ -201,6 +230,7 @@ test('Nessuna coordinata esce dal dispositivo', async ({ page }) => {
     expect(url).not.toMatch(/\d{2}\.\d{4,}/);
   });
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Home: la prima riga di griglia sta sopra la tab bar', async ({ page }, testInfo) => {
@@ -223,6 +253,7 @@ test('Home: la prima riga di griglia sta sopra la tab bar', async ({ page }, tes
   expect(primaRiga.length).toBe(3);
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Colonne della griglia: 3 su mobile e 6 su desktop', async ({ page }, testInfo) => {
@@ -231,6 +262,7 @@ test('Colonne della griglia: 3 su mobile e 6 su desktop', async ({ page }, testI
   expect(await contaColonne(page)).toBe(attese);
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Filtro: solo le sale della citta scelta, ricerca senza accenti', async ({ page }) => {
@@ -256,6 +288,7 @@ test('Filtro: solo le sale della citta scelta, ricerca senza accenti', async ({ 
   await expect(page.getByText('UCI Cinemas Perugia', { exact: true })).toHaveCount(0);
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Selezione chiude il pannello e mostra la chip in Home', async ({ page }) => {
@@ -286,6 +319,7 @@ test('Selezione chiude il pannello e mostra la chip in Home', async ({ page }) =
   await expect(righe).toHaveCount(2);
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Cambiando citta il filtro cinema si azzera', async ({ page }) => {
@@ -317,6 +351,7 @@ test('Cambiando citta il filtro cinema si azzera', async ({ page }) => {
   });
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Localita: le sale della citta scelta, poi tutta la regione', async ({ page }) => {
@@ -348,6 +383,7 @@ test('Localita: le sale della citta scelta, poi tutta la regione', async ({ page
   await expect(prima.getByText('PostModernissimo', { exact: true })).toBeVisible();
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Preferiti: stella, filtro e persistenza al riavvio', async ({ page }) => {
@@ -376,6 +412,7 @@ test('Preferiti: stella, filtro e persistenza al riavvio', async ({ page }) => {
   );
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Mappa: marker da almeno 44 px se MapLibre e partito', async ({ page }, testInfo) => {
@@ -443,6 +480,7 @@ test('Mappa: marker da almeno 44 px se MapLibre e partito', async ({ page }, tes
   }
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Mappa: con molte sale passa al clustering, senza marker DOM', async ({ page }, testInfo) => {
@@ -495,6 +533,7 @@ test('Mappa: con molte sale passa al clustering, senza marker DOM', async ({ pag
   }
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Deep link /film/:id apre il dettaglio del film', async ({ page }) => {
@@ -505,6 +544,7 @@ test('Deep link /film/:id apre il dettaglio del film', async ({ page }) => {
     timeout: ATTESA_RENDER,
   });
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Un link a un film inesistente mostra un messaggio, non una schermata bianca', async ({
@@ -515,6 +555,7 @@ test('Un link a un film inesistente mostra un messaggio, non una schermata bianc
   await expect(page.getByText('Film non trovato')).toBeVisible({ timeout: ATTESA_RENDER });
   await expect(page.getByText('Torna indietro')).toBeVisible();
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Deep link /cinema/:slug apre la mappa sulla sala', async ({ page }) => {
@@ -526,6 +567,7 @@ test('Deep link /cinema/:slug apre la mappa sulla sala', async ({ page }) => {
     'Cinema dal link: PostModernissimo'
   );
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Deep link /oggi/:date carica la programmazione di quella data', async ({ page }) => {
@@ -538,6 +580,7 @@ test('Deep link /oggi/:date carica la programmazione di quella data', async ({ p
   // Il deep link resta il contratto pubblico: l'URL non viene riscritto.
   expect(new URL(page.url()).pathname).toBe('/oggi/2026-12-07');
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 // Data di oggi in ora locale, formato YYYY-MM-DD: e' la data che la Home usa
@@ -587,6 +630,7 @@ test('Flusso: citta -> dettaglio -> condivisione', async ({ page }) => {
   expect(dati.text).toContain('https://cineposto.fly.dev/film/1');
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Flusso: dettaglio -> aggiungi al calendario scarica un .ics valido', async ({ page }) => {
@@ -627,6 +671,7 @@ test('Flusso: dettaglio -> aggiungi al calendario scarica un .ics valido', async
   await expect(page.getByTestId('calendar-feedback')).toContainText('Il Cinema Ritrovato');
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 // Le tre pagine legali nell'ordine del footer: link, titolo atteso e sezione
@@ -689,6 +734,7 @@ test('Footer legale da Films: privacy, termini e note raggiungibili', async ({ p
   }
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Footer legale da Cerca: privacy, termini e note raggiungibili', async ({ page }) => {
@@ -704,6 +750,7 @@ test('Footer legale da Cerca: privacy, termini e note raggiungibili', async ({ p
   }
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
 
 test('Footer legale da Localita: privacy, termini e note raggiungibili', async ({ page }) => {
@@ -723,4 +770,5 @@ test('Footer legale da Localita: privacy, termini e note raggiungibili', async (
   }
 
   expect(errori).toEqual([]);
+  expect(erroriConsoleInattesi()).toEqual([]);
 });
