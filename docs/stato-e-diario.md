@@ -1077,3 +1077,12 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   `expo-doctor` **20/20**, `rg -n "Umbria" backend/app/services/seo_service.py deploy/web` vuoto;
   totali **1.306** (735 scraper + 296 backend + 259 app + 16 deploy). CI verde sul push `bc0163d`
   (run `48897747597`).
+
+- **2026-12-12** — review del ciclo `copy-nazionale-20261212`, due angoli a contesto fresco
+  (correttezza/sicurezza e contratto): **nessun P0/P1**, verdetto `PASS`. Evidenza TDD completa: i
+  **4 test backend** e i **2 deploy** del copy sono stati visti rossi sul codice attuale prima dei
+  fix `05767a8` e `5f7c45d`, poi verdi; il test del P1 glyph era rosso prima di `bc0163d`. Restano
+  tre P2 di documentazione: i conteggi in README, AGENTS, Makefile e `docs/` sono ancora
+  293/258/14/1.300 contro i 296/259/16/1.306 misurati; sono registrati in `problemi-aperti.md` e
+  rinviati (AGENTS richiede conferma esplicita, il resto è una passata unica). Referto in
+  `docs/reviews/copy-nazionale-20261212.md`.

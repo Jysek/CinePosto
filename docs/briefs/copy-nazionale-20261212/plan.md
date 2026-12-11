@@ -64,7 +64,7 @@ dichiara il perimetro nazionale. La copertura di oggi parte dall'Umbria, ma il p
 - 4. Rigenerare l'immagine social | files: `deploy/web/og.png` | done: 1200×630, stesso testo di `og.svg`; `make deploy-test` verde | Stato: DONE
 - 5. Chiudere il P2 e diario | files: `docs/problemi-aperti.md`, `docs/stato-e-diario.md` | done: voce P2 cancellata (non barrata); riga di diario della sessione con gate e commit | Stato: DONE
 - 6. Gate e commit | files: — | done: `make lint`, `make test`, `make deploy-test` exit 0; `git status --porcelain` pulito; commit atomici (`test:`, `fix(backend):`, `fix(deploy):`, `docs:`) | Stato: DONE
-- 7. Review a contesto fresco | files: — | done: `/review docs/briefs/copy-nazionale-20261212/plan.md` senza P0/P1 aperti; referto in `docs/reviews/` committato | Stato: TODO
+- 7. Review a contesto fresco | files: — | done: `/review docs/briefs/copy-nazionale-20261212/plan.md` senza P0/P1 aperti; referto in `docs/reviews/` committato | Stato: DONE
 
 ## Lanes
 
