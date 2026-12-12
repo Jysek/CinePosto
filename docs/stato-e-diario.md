@@ -1,6 +1,6 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`dbd267f`, 2026-12-12): 296 test backend, 735 scraper, 260 app (37 suite),
+> Verificato su `main` (`69de8b1`, 2026-12-12): 296 test backend, 735 scraper, 260 app (37 suite),
 > 16 deploy (1.307 totali); Playwright 68 (66 eseguiti + 2 skip previsti), `expo-doctor` 20/20.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
@@ -20,22 +20,18 @@ app (Jest e Playwright), export web e deploy a ogni push.
 | Scraper | 30 sale coperte dal registro, 735 test | `scraper/copertura.md` |
 | Backend | 12 endpoint REST + 4 rotte web (SEO/PWA), 296 test | `backend/api.md` |
 | App | web + iOS + Android, 260 test Jest, 68 Playwright (66+2), PWA e offline | `app/overview.md` |
-| Deploy | online su Fly.io (`cineposto.fly.dev`), la produzione serve `69043bd` del 2026-12-11 (primo deploy dell'immagine `deployment-01M9JP4R5M1X34DBJWG3CEQ4DE` alle 13:56Z, poi redeploy dopo il fix del registro) con SEO e PWA, job con retry e sentinella; run manuale del 2026-12-11 con 60 film e `is_stale=false` | `deploy.md` |
+| Deploy | online su Fly.io (`cineposto.fly.dev`), la produzione serve la release v19 (immagine `deployment-01M9JTFVZTAAPP6GYR7N4XX46V`) del 2026-12-11, con il fix del registro, SEO e PWA, job con retry e sentinella; run manuale del 2026-12-11 con 60 film e `is_stale=false`; i fix del 12 dicembre non sono ancora in produzione | `deploy.md` |
 | Misura | spenta: `ANALYTICS_SRC` vuota, sink inerte, nessun cookie; privacy 1.2 | `app/overview.md` |
 
-**In corso / prossimo passo**: il ciclo `v1-qualita-lancio` è chiuso e il `2026-12-11` HEAD è in
-produzione (`69043bd`): push e CI verdi, deploy dell'immagine
-`deployment-01M9JP4R5M1X34DBJWG3CEQ4DE` (poi redeploy dopo il fix del registro) e run manuale con
-60 film, 30 cinema e `is_stale=false`. La review di chiusura del `2026-12-11`
-(`docs/reviews/v1-qualita-lancio-2026-12-11.md`) ha dato `BLOCK` con cinque P1, tutti corretti con
-test di regressione: LCP (rinegoziato per iscritto), legale (`a61808f`), lingua (`2dc5a6e`,
-`301ba26`), target mappa (`b7c6051`), URL della Home (`5e0d35d`). Il passo 9 è `DONE` con il
-criterio LCP **cambiato con decisione esplicita del `2026-12-11`** (2,600 s Playwright CDP;
-3,043 s Lighthouse mobile simulato come diagnostica più severa, non gate). La misura attiva resta
-`RIMANDATO` per scelta: fornitore U3 non scelto, `ANALYTICS_SRC` vuota, privacy 1.2 dichiara
-nessuna misura. Il web è in **soft launch** senza pubblicità: la copertura visibile è di **30
-sale**, sotto le 300 del criterio di uscita della release. Il dominio personalizzato è N/A finché
-non arrivano donazioni.
+**In corso / prossimo passo**: i sei sprint della v1.0 sono `DONE` e il web è online in **soft
+launch** su `cineposto.fly.dev`. La produzione serve la release v19 (immagine
+`deployment-01M9JTFVZTAAPP6GYR7N4XX46V` del `2026-12-11`, con il fix del registro); i fix del
+`2026-12-12` (copy nazionale, glyph dei cluster, Località senza città, patch Expo) sono su `main`
+con CI verde (`69de8b1`) ma non ancora deployati. Il prossimo passo è la copertura: **30 sale
+coperte su 4 regioni** contro le ~300-400 della decisione P11, sotto la quale il web resta in soft
+launch. Poi `v1-ricavi` (U4) e `v1-store` (U5 + 150 euro); la misura U3 resta `RIMANDATO` e il
+dominio resta `cineposto.fly.dev` finché non ci sono donazioni. I P2 dei cicli chiusi restano in
+`problemi-aperti.md`.
 
 **Fuori scope per scelta**: account utente, acquisto biglietti in-app, notifiche push.
 
@@ -1102,3 +1098,11 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   spostato le patch attese a `expo ~58.1.3` e `expo-file-system ~58.0.18` (19/20 check passati).
   Allineate con `npx expo install` più `npm install` (nessun'altra dipendenza toccata);
   `expo-doctor` **20/20**, Jest **260**, export web verdi. Commit `babc2a6`; nuovo push.
+
+- **2026-12-12** — ciclo `ship-stato-20261212`: allineati i file della ship a HEAD `69de8b1`.
+  `release-v1.md` aggiorna i conteggi (296 backend, 735 scraper, 260 app, 16 deploy, 1.307),
+  chiude U1/U2 (email e titolare nella privacy 1.2), dichiara U3 `RIMANDATO`, la produzione alla
+  release v19 del `2026-12-11` e i fix del 12 dicembre non deployati, e aggiunge "Cosa resta"
+  (copertura 30 su 4 regioni verso ~300-400, ricavi, store, dominio, P2). `product.md` §10 passa
+  ad "Aperto dopo il lancio"; `stato-e-diario.md` riscrive lo stato di oggi. Nessun codice
+  toccato; fatti verificati su `legal.js`, CI (`69de8b1`) e `cinemas_master.json`.
