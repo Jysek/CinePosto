@@ -1097,3 +1097,8 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   una decisione sul perimetro nazionale, non sui conteggi. Gate: `make lint` verde, `make test`
   **296**, `make deploy-test` **16**, app Jest **260** in 37 suite; push e CI al termine della
   sessione.
+
+- **2026-12-12** — la CI del push `8e22260` è nata rossa su `expo-doctor`: il registro Expo ha
+  spostato le patch attese a `expo ~58.1.3` e `expo-file-system ~58.0.18` (19/20 check passati).
+  Allineate con `npx expo install` più `npm install` (nessun'altra dipendenza toccata);
+  `expo-doctor` **20/20**, Jest **260**, export web verdi. Commit `babc2a6`; nuovo push.
