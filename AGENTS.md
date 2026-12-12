@@ -27,10 +27,10 @@ L'ambiente primario è **Docker** (funziona uguale su Windows e macOS, e non ric
 |---|---|
 | Avvia tutto (Docker + backend + app) | `make dev` |
 | Avvia il backend | `make up` |
-| Test backend (293) | `make test` |
+| Test backend (296) | `make test` |
 | Test scraper (735) | `make test-scraper` |
-| Test app (258) | `cd app; npm test` |
-| Test deploy e asset web (14) | `make deploy-test` |
+| Test app (260) | `cd app; npm test` |
+| Test deploy e asset web (16) | `make deploy-test` |
 | Lint | `make lint` |
 | Messaggi di console ASCII | `make check-console` |
 | Seed DB dai JSON | `make seed` |
@@ -49,8 +49,8 @@ Senza Docker (fallback, richiede Python 3.12 locale), dal componente giusto:
 | Test scraper | `python3 -m pytest tests/ -q` (735 test) |
 | Lint scraper | `python3 -m ruff check scraper/ tests/` e `python3 -m ruff format --check scraper/ tests/` |
 | Run scraper (una volta) | `python3 -m scraper.main --once` |
-| Test backend | `python -m pytest tests/ -q` (293 test) |
-| Test deploy e asset web | `python -m pytest deploy/tests -q` (14 test) |
+| Test backend | `python -m pytest tests/ -q` (296 test) |
+| Test deploy e asset web | `python -m pytest deploy/tests -q` (16 test) |
 | Seed DB dai JSON | `python -m app.seed_from_json` |
 | Avvio backend | `uvicorn app.main:app --reload --port 8000` |
 | App: web | `npx expo start --web` |
@@ -181,7 +181,7 @@ su un valore costante) non conta come copertura.
 ha il test di tutte e cinque le schermate (`FilmsTab`, `SearchTab`, `LegalScreen`, `LocationTab`,
 `MovieDetailScreen`); `app/src/components/` ha il test di tutti e 17 i componenti (`states.test.js`
 copre `Skeleton`, `EmptyState`, `ErrorState` e `OfflineNotice`); `app/src/api/api.js` ha
-`api.test.js`. La suite dell'app è a **258 test in 37 file**.
+`api.test.js`. La suite dell'app è a **260 test in 37 file**.
 Regola: **un file nuovo senza test è sempre rosso**, senza eccezioni.
 
 ## Qualità strutturale: scalabile, manutenibile, affidabile

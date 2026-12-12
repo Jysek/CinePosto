@@ -1,6 +1,6 @@
 # CinePosto — Problemi aperti
 
-> Verificato su `main` (`1ffee4b`) il `2026-12-11`: le voci risolte sono state cancellate; restano
+> Verificato su `main` (`dbd267f`) il `2026-12-12`: le voci risolte sono state cancellate; restano
 > aperti i limiti delle fonti e i P2 dei cicli.
 
 **Come si usa questo file.** Qui finisce tutto ciò che **oggi non funziona** o non è ancora
@@ -16,10 +16,6 @@ non è una roadmap: le cose da fare che non sono difetti stanno in `README.md` (
 Una o due righe: cosa dovrebbe succedere e cosa succede invece.
 
 ## Voci aperte
-
-### P2 — Conteggi dei test non aggiornati fuori dal perimetro del ciclo copy
-**Dove**: `README.md:23,43`, `AGENTS.md:30,32,33,52,53,184`, `Makefile:72`, `docs/development.md:4,178,231,259`, `docs/development-windows.md:3,105`, `docs/panoramica.md:5,104,144`, `docs/stato-e-diario.md:3,21,22`, `docs/app/overview.md:5,481` · **Prova**: `make test` → 296, `cd app; npm test` → 259, `make deploy-test` → 16, totale 1.306; i documenti citati parlano ancora di 293/258/14/1.300 · **Data**: `2026-12-12`
-I numeri sono fermi al ciclo precedente. Il ciclo `copy-nazionale-20261212` ha aggiunto 3 test backend, 1 app e 2 deploy e ha lasciato i conteggi fuori perimetro (il piano escludeva altri P2); `AGENTS.md` richiede conferma esplicita dell'utente. Fix: una passata unica su questi file con i numeri misurati, dopo la conferma per `AGENTS.md`.
 
 ### P2 del referto legale del 2026-12-08
 

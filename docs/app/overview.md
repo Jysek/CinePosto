@@ -1,8 +1,8 @@
 # App — React Native + Expo
 
-> Verificato su `main` (`1ffee4b`) il `2026-12-11`: privacy 1.2, misura condizionale spenta,
+> Verificato su `main` (`dbd267f`) il `2026-12-12`: privacy 1.2, misura condizionale spenta,
 > web installabile come PWA con service worker e pagina offline, SEO con head iniettato dal
-> backend. 258 test app (Jest + React Native Testing Library, 37 suite) e 68 smoke Playwright
+> backend. 260 test app (Jest + React Native Testing Library, 37 suite) e 68 smoke Playwright
 > (66 eseguiti + 2 skip previsti).
 > Precedente: `feat/app-nazionale` (`cf55040`) il `2026-12-10`: contesto città esplicito
 > (`CityContext`, storage `@cineposto_city`, città più vicina calcolata sul dispositivo),
@@ -478,7 +478,7 @@ Due comandi coprono i regressi dell'app.
 
 ```bash
 cd app
-npm test                          # Jest + React Native Testing Library: 258 test, 37 suite
+npm test                          # Jest + React Native Testing Library: 260 test, 37 suite
 npx expo export --platform web    # export necessario prima degli E2E
 npx playwright test               # smoke sull'export web: 68 test (34 per project; 2 skip totali)
 ```

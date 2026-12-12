@@ -1,8 +1,8 @@
 # Guida allo sviluppo
 
-> Verificato su `main` (`69043bd`, `2026-12-11`): migrazioni nel lifespan, proxy fidati per il rate
-> limit, budget dedicato e cache con tetto per le locandine; conteggi allineati (293 backend, 735
-> scraper, 258 test app, 14 deploy).
+> Verificato su `main` (`dbd267f`, `2026-12-12`): migrazioni nel lifespan, proxy fidati per il rate
+> limit, budget dedicato e cache con tetto per le locandine; conteggi allineati (296 backend, 735
+> scraper, 260 test app, 16 deploy).
 > Precedente: `1254f1f` (`2026-12-09`): registro a 30 coperte e conteggi allineati.
 > Precedente: `8c2971b` (`2026-12-05`): canarino live e conteggi allineati (114 backend, 555
 > scraper, 32 test app).
@@ -175,7 +175,7 @@ Swagger UI: `http://localhost:8000/docs`.
 ### Test
 
 ```bash
-python -m pytest tests/ -q       # 293 test
+python -m pytest tests/ -q       # 296 test
 python -m pytest tests/ -v       # verbose
 ```
 
@@ -228,7 +228,7 @@ EXPO_PUBLIC_API_BASE="http://<IP-LAN>:8000/api/v1" npx expo start
 - **Web**: apri `http://localhost:8081` (o premi `w`).
 - **Telefono**: Expo Go → scansiona il QR (telefono e backend sulla stessa Wi-Fi).
 - **Build web statica**: `npx expo export --platform web` → `dist/`.
-- **Test dei componenti**: `npm test` (Jest + React Native Testing Library) - 258 test su
+- **Test dei componenti**: `npm test` (Jest + React Native Testing Library) - 260 test su
   griglia, ricerca, `CinemaBadge`, `CinemaFilterSheet` e HTML della mappa.
 - **Smoke E2E**: `npx expo export --platform web` e poi `npx playwright test` — 68 test
   sull'export web (project `mobile` 390×844 e `desktop` 1280×800; 66 eseguiti + 2 skip). La
@@ -256,7 +256,7 @@ sudo journalctl -u cineposto-scraper.service -f --since "1 hour ago"
 ## Job del mattino di produzione
 
 ```bash
-make deploy-test        # 14 test di deploy e asset web, nei container
+make deploy-test        # 16 test di deploy e asset web, nei container
 ```
 
 L'entrypoint vive in `deploy/fly_entrypoint.py`: avvia il thread dello scraping e serve l'API

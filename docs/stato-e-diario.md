@@ -1,7 +1,7 @@
 # CinePosto — Stato attuale e diario
 
-> Verificato su `main` (`69043bd`, 2026-12-11): 293 test backend, 735 scraper, 258 app (37 suite),
-> 14 deploy (1.300 totali); Playwright 68 (66 eseguiti + 2 skip previsti), `expo-doctor` 20/20.
+> Verificato su `main` (`dbd267f`, 2026-12-12): 296 test backend, 735 scraper, 260 app (37 suite),
+> 16 deploy (1.307 totali); Playwright 68 (66 eseguiti + 2 skip previsti), `expo-doctor` 20/20.
 
 **Come si usa questo file.** La sezione «Stato attuale» è una fotografia di oggi e si **riscrive**
 quando cambia. La sezione «Diario» è **append-only**: si aggiunge in coda, non si riscrive mai il
@@ -18,8 +18,8 @@ app (Jest e Playwright), export web e deploy a ogni push.
 | Area | Stato | Dove |
 |---|---|---|
 | Scraper | 30 sale coperte dal registro, 735 test | `scraper/copertura.md` |
-| Backend | 12 endpoint REST + 4 rotte web (SEO/PWA), 293 test | `backend/api.md` |
-| App | web + iOS + Android, 258 test Jest, 68 Playwright (66+2), PWA e offline | `app/overview.md` |
+| Backend | 12 endpoint REST + 4 rotte web (SEO/PWA), 296 test | `backend/api.md` |
+| App | web + iOS + Android, 260 test Jest, 68 Playwright (66+2), PWA e offline | `app/overview.md` |
 | Deploy | online su Fly.io (`cineposto.fly.dev`), la produzione serve `69043bd` del 2026-12-11 (primo deploy dell'immagine `deployment-01M9JP4R5M1X34DBJWG3CEQ4DE` alle 13:56Z, poi redeploy dopo il fix del registro) con SEO e PWA, job con retry e sentinella; run manuale del 2026-12-11 con 60 film e `is_stale=false` | `deploy.md` |
 | Misura | spenta: `ANALYTICS_SRC` vuota, sink inerte, nessun cookie; privacy 1.2 | `app/overview.md` |
 
@@ -1086,3 +1086,14 @@ Una riga per sessione, in coda. Formato: `- **<data>** — cosa è stato fatto, 
   293/258/14/1.300 contro i 296/259/16/1.306 misurati; sono registrati in `problemi-aperti.md` e
   rinviati (AGENTS richiede conferma esplicita, il resto è una passata unica). Referto in
   `docs/reviews/copy-nazionale-20261212.md`.
+
+- **2026-12-12** — chiusi i P2 rimasti dalla seconda review del copy. `LocationTab.js` senza
+  città scelta non titola più «Cinema in Umbria» ma «Cinema in Italia» (test rosso prima, verde
+  dopo; app a **260**); intestazione di `problemi-aperti.md` aggiornata a `dbd267f` / `2026-12-12`;
+  passata unica sui conteggi dopo conferma esplicita per `AGENTS.md`: **296** backend, 735
+  scraper, **260** app, **16** deploy, **1.307** totali in README, AGENTS, Makefile,
+  `development.md`, `development-windows.md`, `panoramica.md`, `stato-e-diario.md` e
+  `app/overview.md`; la voce P2 dei conteggi è cancellata. `AGENTS.md:8` resta invariato: serve
+  una decisione sul perimetro nazionale, non sui conteggi. Gate: `make lint` verde, `make test`
+  **296**, `make deploy-test` **16**, app Jest **260** in 37 suite; push e CI al termine della
+  sessione.
