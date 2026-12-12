@@ -76,8 +76,8 @@ e non la vetrina `README.md`.
 ## Passi
 
 - 0. Committare il piano | files: `docs/briefs/ship-stato-20261212/plan.md` | done: `git show --stat HEAD` elenca solo il piano | Stato: DONE
-- 1. Board della release | files: `docs/release-v1.md` | done: header `69de8b1`/`2026-12-12`; conteggi 296/735/260/16 e Playwright 68; sezione "Cosa resta" con copertura 30 su 4 regioni contro ~300-400, ricavi, store, U3, dominio, P2; U1/U2 chiusi con prova, U3 RIMANDATO, U4/U5 aperti; produzione v19 del `2026-12-11` e fix del 12 non deployati | Stato: TODO
-- 2. Contratto di prodotto | files: `docs/product.md` | done: header a `69de8b1`/`2026-12-12`; §10 "Aperto dopo il lancio" senza U1/U2 (chiusi, con `legal.js:25-30`), con U3/U4/U5 e dominio | Stato: TODO
+- 1. Board della release | files: `docs/release-v1.md` | done: header `69de8b1`/`2026-12-12`; conteggi 296/735/260/16 e Playwright 68; sezione "Cosa resta" con copertura 30 su 4 regioni contro ~300-400, ricavi, store, U3, dominio, P2; U1/U2 chiusi con prova, U3 RIMANDATO, U4/U5 aperti; produzione v19 del `2026-12-11` e fix del 12 non deployati | Stato: DONE
+- 2. Contratto di prodotto | files: `docs/product.md` | done: header a `69de8b1`/`2026-12-12`; §10 "Aperto dopo il lancio" senza U1/U2 (chiusi, con `legal.js:25-30`), con U3/U4/U5 e dominio | Stato: DONE
 - 3. Stato e diario | files: `docs/stato-e-diario.md` | done: header e "Stato attuale" a `69de8b1`/`2026-12-12` (v1 chiusa, soft launch 30 sale, fix del 12 su main, produzione v19, prossimo passo copertura); riga di diario in coda | Stato: TODO
 - 4. Gate dei documenti | files: - | done: `git diff --check` exit 0; fatti citati verificati (`legal.js`, conteggi, CI, immagine Fly, `cinemas_master.json`); `git status --porcelain` pulito dopo i commit | Stato: TODO
 - 5. Review a contesto fresco | files: `docs/reviews/ship-stato-20261212.md` | done: due verdetti (correttezza e contratto), nessun P0/P1; referto committato | Stato: TODO

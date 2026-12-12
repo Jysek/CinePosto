@@ -1,6 +1,6 @@
 # CinePosto - Prodotto
 
-> Contratto di prodotto. Verificato il `2026-12-11` su `main` (`1ffee4b`).
+> Contratto di prodotto. Verificato il `2026-12-12` su `main` (`69de8b1`).
 > Decisioni raccolte dall'utente in due round nell'`2026-12-08` e aggiornate il `2026-12-11`
 > (criterio LCP e misura attiva); i piani che le eseguono stanno in `docs/briefs/` e la sequenza
 > in `docs/release-v1.md`.
@@ -162,11 +162,14 @@ comando o un controllo esplicito:
 | P13 | LCP: criterio rinegoziato per iscritto il `2026-12-11`; vale la misura reale 4G applicata (2,600 s Playwright CDP; 3,043 s Lighthouse come diagnostica più severa, non gate) | 2026-12-11 |
 | P14 | Lancio senza misura attiva: fornitore U3 non scelto, `ANALYTICS_SRC` vuota, privacy 1.2 dichiara nessuna misura; decisione esplicita di lanciare così | 2026-12-11 |
 
-## 10. Aperto, e va chiuso prima del lancio
+## 10. Aperto dopo il lancio
+
+U1 e U2 sono chiusi: l'indirizzo pubblico `cineposto@protonmail.com` e il titolare Andrea Cestelli
+(Sansepolcro, AR) sono nella privacy 1.2 (`app/src/constants/legal.js:25-30`). Restano aperti:
 
 | Cosa | Chi lo chiude | Dove finisce |
 |---|---|---|
-| Indirizzo email pubblico di contatto | utente | `app/src/constants/legal.js` |
-| Nome e città del titolare da scrivere in privacy policy | utente | `app/src/constants/legal.js` |
-| Scelta tra GoatCounter e Cloudflare Web Analytics (U3): **RIMANDATA** per scelta del `2026-12-11`, si lancia senza misura attiva | utente, dopo il lancio | `docs/briefs/v1-web-distribuzione/plan-brief.md` |
-| Dominio definitivo (quando ci saranno donazioni) | utente | `docs/briefs/v1-web-distribuzione/plan.md` |
+| Misura attiva (U3): scelta tra GoatCounter e Cloudflare Web Analytics, **RIMANDATA** per scelta del `2026-12-11`; si lancia senza misura | utente, dopo il lancio | `docs/briefs/v1-web-distribuzione/plan-brief.md` |
+| Canale delle donazioni (U4): GitHub Sponsors o Ko-fi | utente, dopo il lancio | `docs/briefs/v1-ricavi/plan.md` |
+| Dominio definitivo (P12), quando ci saranno donazioni | utente | `docs/briefs/v1-web-distribuzione/plan.md` |
+| Account Apple e Google (U5) e 150 euro | utente, dopo i 150 euro | `docs/briefs/v1-store/plan.md` |

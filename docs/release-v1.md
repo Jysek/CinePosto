@@ -1,6 +1,6 @@
 # Release v1.0 - CinePosto nazionale
 
-> Scritto l'`2026-12-08` su `main` (`d82b111`); board aggiornata il `2026-12-11` (`b4e022a`).
+> Scritto l'`2026-12-08` su `main` (`d82b111`); board aggiornata il `2026-12-12` (`69de8b1`).
 > Contratto di prodotto: [product.md](product.md).
 > Piani eseguibili: `docs/briefs/v1-*/plan.md`. Prompt pronti: `docs/briefs/PROMPTS.md`.
 
@@ -131,21 +131,34 @@ se diverge, vince il piano.
 |---|---|---|---|
 | `v1-legal-prodotto` | 1 | - | DONE: referto `2026-12-08` chiuso (P0 e P1), P2 tracciati |
 | `v1-registro-sale` | 1 | - | DONE: referto `2026-12-08-2` chiuso (P0 e P1), P2 tracciati; 849 sale verificate su 20 regioni, soglia 800 |
-| `v1-scraper-nazionale` | 2 | registro | DONE: referto `2026-12-09` (BLOCK: 1 P0 e 3 P1) chiuso dal ciclo `fix-scraper-nazionale-20261209`; registro a 30 sale coperte (26 manuali + 4 di piattaforma), 728 test scraper; P2 del referto fuori ciclo |
-| `v1-backend-nazionale` | 3 | scraper | DONE: referto `2026-12-10` (BLOCK: 2 P0 e 5 P1) chiuso dal ciclo `fix-p0p1-backend-nazionale`; API filtrabile per città e provincia con tetto di 500 spettacoli, 254 test backend; P2 tracciati |
-| `v1-app-nazionale` | 4 | backend | DONE: referto `2026-12-10` (BLOCK: 1 P0 e 2 P1) chiuso dal ciclo `fix-app-nazionale-20261210` (privacy 1.1); 149 test app (19 suite) e 38 smoke Playwright; P2 del referto fuori ciclo |
+| `v1-scraper-nazionale` | 2 | registro | DONE: referto `2026-12-09` (BLOCK: 1 P0 e 3 P1) chiuso dal ciclo `fix-scraper-nazionale-20261209`; registro a 30 sale coperte (26 manuali + 4 di piattaforma), 735 test scraper; P2 del referto fuori ciclo |
+| `v1-backend-nazionale` | 3 | scraper | DONE: referto `2026-12-10` (BLOCK: 2 P0 e 5 P1) chiuso dal ciclo `fix-p0p1-backend-nazionale`; API filtrabile per città e provincia con tetto di 500 spettacoli, 296 test backend; P2 tracciati |
+| `v1-app-nazionale` | 4 | backend | DONE: referto `2026-12-10` (BLOCK: 1 P0 e 2 P1) chiuso dal ciclo `fix-app-nazionale-20261210` (privacy 1.1); 260 test app (37 suite) e 68 smoke Playwright (66+2); P2 del referto fuori ciclo |
 | `v1-web-distribuzione` | 5 | app | DONE: SEO, robots/sitemap, PWA offline, misura condizionale; dominio N/A |
-| `v1-qualita-lancio` | 6 | tutti | DONE: review `2026-12-11` (BLOCK) chiusa sui cinque P1; LCP e misura rinegoziati per iscritto; push e CI verdi su `69043bd`, deploy in produzione il `2026-12-11` (immagine `deployment-01M9JP4R5M1X34DBJWG3CEQ4DE`, poi redeploy dopo il fix del registro) e run manuale con dati freschi (30 cinema, 60 film, `is_stale=false`); misura U3 `RIMANDATO` per scelta |
+| `v1-qualita-lancio` | 6 | tutti | DONE: review `2026-12-11` (BLOCK) chiusa sui cinque P1; LCP e misura rinegoziati per iscritto; push e CI verdi su `69043bd`; deploy in produzione il `2026-12-11` (release v19, immagine `deployment-01M9JTFVZTAAPP6GYR7N4XX46V`, con il fix del registro) e run manuale con dati freschi (30 cinema, 60 film, `is_stale=false`); i fix del `2026-12-12` sono su `main` con CI verde (`69de8b1`), non ancora in produzione; misura U3 `RIMANDATO` per scelta |
 | `v1-ricavi` | dopo | qualità | TODO |
 | `v1-store` | finanziato | qualità + 150 € | TODO |
 
+### Cosa resta (2026-12-12)
+
+- **Copertura visibile**: 30 sale coperte su 4 regioni (26 Umbria, 2 Lombardia, 1 Veneto, 1
+  Sardegna) contro le ~300-400 della decisione P11 e le 300 su 15 regioni della condizione 2. Il
+  registro ha 849 sale verificate su 20 regioni, ma 792 sono `pending`: non sono sale coperte. È
+  il motivo per cui il web resta in soft launch.
+- **Produzione**: la release v19 del `2026-12-11` include il fix del registro; i fix del 12
+  dicembre sono su `main` (CI verde `69de8b1`) e vanno deployati quando vuoi.
+- **Cicli**: `v1-ricavi` (U4) e `v1-store` (U5 + 150 euro) sono `TODO`; la misura U3 resta
+  `RIMANDATO` e il dominio resta `cineposto.fly.dev` finché non ci sono donazioni (P12).
+- **P2**: i finding P2 dei cicli chiusi restano tracciati in `problemi-aperti.md`; non bloccano.
+
 ## Cosa devi fare tu (e nessun agente può fare)
+
+U1 e U2 sono chiusi: `cineposto@protonmail.com` e Andrea Cestelli (Sansepolcro, AR) sono nella
+privacy 1.2 (`app/src/constants/legal.js:25-30`).
 
 | # | Azione | Quando | Se manca |
 |---|---|---|---|
-| U1 | Scegliere l'indirizzo email pubblico di contatto | prima del passo 4 del ciclo legale | il ciclo legale si ferma lì |
-| U2 | Confermare nome e città del titolare per la privacy policy | sprint 1 | il ciclo legale si ferma |
-| U3 | Scegliere tra GoatCounter e Cloudflare Web Analytics | sprint 5 | la misura è predisposta con `ANALYTICS_SRC`, resta spenta finché non si sceglie |
+| U3 | Scegliere tra GoatCounter e Cloudflare Web Analytics: **RIMANDATO** il `2026-12-11`, si lancia senza misura attiva | dopo il lancio, se la vuoi | resta spenta: nessun cookie, nessun banner |
 | U4 | Scegliere il canale di donazione (GitHub Sponsors, Ko-fi) | dopo il lancio | il ciclo ricavi resta a metà |
 | U5 | Decidere se e quando aprire un account Apple/Google | dopo i 150 € | il ciclo store non parte |
 
