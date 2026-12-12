@@ -125,6 +125,15 @@ describe('LocationTab', () => {
     expect(screen.getByText('Cinema in Umbria')).toBeVisible();
   });
 
+  test('senza città scelta il pannello non dichiara un perimetro regionale', async () => {
+    await AsyncStorage.clear();
+    await mountLocation();
+
+    await waitFor(() => expect(screen.getByTestId('location-empty-scope')).toBeTruthy());
+    expect(screen.getByText('Cinema in Italia')).toBeVisible();
+    expect(screen.queryByText('Cinema in Umbria')).toBeNull();
+  });
+
   test('un errore del catalogo mostra Riprova e richiama il caricamento', async () => {
     getCinemas.mockRejectedValue(new Error('Errore nel caricamento cinema'));
     await mountLocation();

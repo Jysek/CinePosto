@@ -129,7 +129,7 @@ export default function LocationTab({ route, navigation }) {
     ? `Cinema a ${effectiveScope.city}`
     : effectiveScope.region
       ? `Cinema in ${effectiveScope.region}`
-      : 'Cinema in Umbria';
+      : 'Cinema in Italia';
 
   const openInMaps = (cinema) => openCinemaInMaps(cinema);
 
