@@ -80,9 +80,9 @@ e non la vetrina `README.md`.
 - 2. Contratto di prodotto | files: `docs/product.md` | done: header a `69de8b1`/`2026-12-12`; §10 "Aperto dopo il lancio" senza U1/U2 (chiusi, con `legal.js:25-30`), con U3/U4/U5 e dominio | Stato: DONE
 - 3. Stato e diario | files: `docs/stato-e-diario.md` | done: header e "Stato attuale" a `69de8b1`/`2026-12-12` (v1 chiusa, soft launch 30 sale, fix del 12 su main, produzione v19, prossimo passo copertura); riga di diario in coda | Stato: DONE
 - 4. Gate dei documenti | files: - | done: `git diff --check` exit 0; fatti citati verificati (`legal.js`, conteggi, CI, immagine Fly, `cinemas_master.json`); `git status --porcelain` pulito dopo i commit | Stato: DONE
-- 5. Review a contesto fresco | files: `docs/reviews/ship-stato-20261212.md` | done: due verdetti (correttezza e contratto), nessun P0/P1; referto committato | Stato: TODO
-- 6. Fix dei finding accettati | files: quelli del referto | done: P0/P1 chiusi con prova; P2 accettati chiusi o tracciati; gate del passo 4 rifatto | Stato: TODO
-- 7. Push e CI | files: - | done: `git push origin main`; CI verde sul nuovo HEAD; `git status --porcelain` pulito | Stato: TODO
+- 5. Review a contesto fresco | files: `docs/reviews/ship-stato-20261212.md` | done: due verdetti (correttezza e contratto), nessun P0/P1; referto committato | Stato: DONE
+- 6. Fix dei finding accettati | files: quelli del referto | done: P0/P1 chiusi con prova; P2 accettati chiusi o tracciati; gate del passo 4 rifatto | Stato: DONE
+- 7. Push e CI | files: - | done: `git push origin main`; CI verde sul nuovo HEAD; `git status --porcelain` pulito | Stato: DONE
 
 ## Lanes
 

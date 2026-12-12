@@ -32,7 +32,7 @@ Lingua: **italiano**, unica. Il pubblico non è tecnico: l'app deve funzionare s
 | Dentro | Fuori |
 |---|---|
 | Cinema **italiani** (multiplex, catene, sale di città e di paese) | Cinema esteri |
-| Web pubblico su dominio raggiungibile, installabile come PWA | App negli store (rimandata: richiede 99 $/anno Apple) |
+| Web pubblico su dominio raggiungibile, installabile come PWA | App negli store (rimandata: richiede un budget di circa 150 € tra Apple e Google) |
 | iOS e Android dalla stessa codebase, distribuibili quando ci saranno i fondi | Acquisto biglietti in-app |
 | Ricerca per città, regione, "vicino a me" | Account utente, login, profilo |
 | Preferiti cinema salvati sul dispositivo | Sincronizzazione tra dispositivi |

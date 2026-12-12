@@ -14,7 +14,7 @@ fuori calendario.
 La release è pubblicata quando **tutti** questi sono veri e verificabili:
 
 1. Privacy policy, termini, note legali e contatti raggiungibili da web e app.
-2. Almeno 300 sale su 15 regioni nel registro, con le catene nazionali complete.
+2. Almeno 300 sale coperte su 15 regioni, con le catene nazionali complete.
 3. Dataset di produzione non `is_stale`, sentinella verde, sale mute elencate.
 4. Home che apre sulla città giusta; risposta API di una città sotto 500 KB.
 5. Accessibilità AA sulle tre schermate, stati espliciti ovunque e LCP: criterio **rinegoziato
@@ -130,7 +130,7 @@ se diverge, vince il piano.
 | Ciclo | Sprint | Dipende da | Stato |
 |---|---|---|---|
 | `v1-legal-prodotto` | 1 | - | DONE: referto `2026-12-08` chiuso (P0 e P1), P2 tracciati |
-| `v1-registro-sale` | 1 | - | DONE: referto `2026-12-08-2` chiuso (P0 e P1), P2 tracciati; 849 sale verificate su 20 regioni, soglia 800 |
+| `v1-registro-sale` | 1 | - | DONE: referto `2026-12-08-2` chiuso (P0 e P1), P2 tracciati; 849 sale nel registro su 20 regioni (30 coperte), soglia 800 |
 | `v1-scraper-nazionale` | 2 | registro | DONE: referto `2026-12-09` (BLOCK: 1 P0 e 3 P1) chiuso dal ciclo `fix-scraper-nazionale-20261209`; registro a 30 sale coperte (26 manuali + 4 di piattaforma), 735 test scraper; P2 del referto fuori ciclo |
 | `v1-backend-nazionale` | 3 | scraper | DONE: referto `2026-12-10` (BLOCK: 2 P0 e 5 P1) chiuso dal ciclo `fix-p0p1-backend-nazionale`; API filtrabile per città e provincia con tetto di 500 spettacoli, 296 test backend; P2 tracciati |
 | `v1-app-nazionale` | 4 | backend | DONE: referto `2026-12-10` (BLOCK: 1 P0 e 2 P1) chiuso dal ciclo `fix-app-nazionale-20261210` (privacy 1.1); 260 test app (37 suite) e 68 smoke Playwright (66+2); P2 del referto fuori ciclo |
@@ -143,8 +143,8 @@ se diverge, vince il piano.
 
 - **Copertura visibile**: 30 sale coperte su 4 regioni (26 Umbria, 2 Lombardia, 1 Veneto, 1
   Sardegna) contro le ~300-400 della decisione P11 e le 300 su 15 regioni della condizione 2. Il
-  registro ha 849 sale verificate su 20 regioni, ma 792 sono `pending`: non sono sale coperte. È
-  il motivo per cui il web resta in soft launch.
+  registro ha 849 voci: 30 coperte, 8 escluse, 19 stagionali, 792 in attesa; solo le 30 coperte
+  sono sale attive. È il motivo per cui il web resta in soft launch.
 - **Produzione**: la release v19 del `2026-12-11` include il fix del registro; i fix del 12
   dicembre sono su `main` (CI verde `69de8b1`) e vanno deployati quando vuoi.
 - **Cicli**: `v1-ricavi` (U4) e `v1-store` (U5 + 150 euro) sono `TODO`; la misura U3 resta

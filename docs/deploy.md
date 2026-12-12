@@ -1,10 +1,12 @@
 # Deploy
 
-> Verificato su `main` (`69043bd`, `2026-12-11`): deploy dell'immagine
-> `deployment-01M9JP4R5M1X34DBJWG3CEQ4DE` con il ciclo `v1-qualita-lancio` (accessibilita' AA,
-> direzione visiva, code splitting, subset del font, `lang="it"`, legale raggiungibile da ogni
-> tab, Home su `/` senza `undefined`, target della mappa a 44 px) e il fix del registro sale
-> nell'immagine (`pip install -e /opt/scraper-src`). Live: primo paint 0,53-0,74 s su rete vera
+> Verificato su `main` (`69043bd`, `2026-12-11`): due deploy nello stesso giorno. Prima
+> `deployment-01M9JP4R5M1X34DBJWG3CEQ4DE` (release v18, 13:56Z) con il ciclo `v1-qualita-lancio`
+> (accessibilita' AA, direzione visiva, code splitting, subset del font, `lang="it"`, legale
+> raggiungibile da ogni tab, Home su `/` senza `undefined`, target della mappa a 44 px); poi
+> `deployment-01M9JTFVZTAAPP6GYR7N4XX46V` (release v19, 15:11Z) con il fix del registro sale
+> (`pip install -e /opt/scraper-src`), che e' l'immagine in produzione. Live: primo paint
+> 0,53-0,74 s su rete vera
 > (era 3,16 s con la build del 10 dicembre), `og:image` dei film dal proxy locandine, dataset con
 > 30 cinema e 2159 spettacoli, `is_stale=false`. Precedente: `6b5d029` (`2026-12-10`): deploy
 > dell'immagine `deployment-01M9H0K6712KEMJC1NTHGAQGG6` con il ciclo web (meta SEO iniettati a
